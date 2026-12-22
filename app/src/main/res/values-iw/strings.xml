@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">העתקת דוח</string>
     <string name="dialog_diagnostics_copy_button">העתקת יומנים</string>
 
-    <string name="sheet_preview_title">מבקר ספרייה מרכזית</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d רשומות נסרקו ללא חילוץ</string>
     <string name="sheet_preview_close_cd">סגירת תצוגה מקדימה</string>
-    <string name="sheet_preview_search_placeholder">סינון רשומות לפי שם או סיומת...</string>
-    <string name="sheet_preview_encrypted_cd">מוצפן</string>
     <string name="sheet_preview_open_in_explorer">פתיחה בסייר</string>
     <string name="sheet_preview_unpack_now">חילוץ כעת</string>
 
     <string name="sheet_viewer_close_cd">סגירת מציג</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">שיתוף %1$s</string>
-    <string name="sheet_viewer_empty_file">קובץ ריק (0 בתים)</string>
+    <string name="sheet_viewer_empty_file">קובץ ריק</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">ברוכים הבאים ל-KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">סכום ביקורת (CRC32)</string>
     <string name="viewer_method">שיטה</string>
     <string name="viewer_in_archive">בארכיון</string>
+    <string name="viewer_show_raw_bytes">הצגת בייטים גולמיים</string>
+    <string name="viewer_hide_raw_bytes">הסתרת בייטים גולמיים</string>
+    <string name="viewer_show_photo">הצגת התמונה</string>
+    <string name="viewer_shown_part">מוצגים %1$s ראשונים מתוך %2$s</string>
+    <string name="viewer_no_preview_title">אין תצוגה מקדימה לקובץ הזה</string>
+    <string name="viewer_open_elsewhere_archive">אפשר לחלץ או לשתף אותו כדי לפתוח באפליקציה אחרת.</string>
+    <string name="viewer_open_elsewhere">אפשר לשתף אותו כדי לפתוח באפליקציה אחרת.</string>
+    <string name="viewer_photo_too_large">התמונה גדולה מדי לתצוגה מקדימה</string>
+    <string name="viewer_photo_failed_title">לא ניתן להציג את התמונה</string>
+    <string name="viewer_photo_failed_body">ייתכן שהיא פגומה, או שהטלפון לא תומך ב-%1$s.</string>
+    <string name="viewer_unreadable_title">לא ניתן לפתוח את הקובץ</string>
+    <string name="viewer_unreadable_body">ייתכן שהוא פגום או שהועבר.</string>
+    <string name="viewer_unreadable_password">כדאי לבדוק את סיסמת הארכיון ולנסות שוב.</string>
+    <string name="viewer_type_image">תמונת %1$s</string>
+    <string name="viewer_type_video">סרטון %1$s</string>
+    <string name="viewer_type_audio">שמע %1$s</string>
+    <string name="viewer_type_file">קובץ %1$s</string>
+    <string name="viewer_type_text">טקסט</string>
     <string name="explorer_extract_files">חילוץ %1$s</string>
     <string name="explorer_extracted_files">חולצו: %1$s</string>
     <string name="explorer_extracting_position">מחלץ %1$d מתוך %2$d</string>

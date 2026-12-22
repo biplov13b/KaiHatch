@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Salin laporan</string>
     <string name="dialog_diagnostics_copy_button">Salin Log</string>
 
-    <string name="sheet_preview_title">Inspektur Direktori Pusat</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d entri diindeks tanpa mengekstrak</string>
     <string name="sheet_preview_close_cd">Tutup pratinjau</string>
-    <string name="sheet_preview_search_placeholder">Filter entri menurut nama atau ekstensi...</string>
-    <string name="sheet_preview_encrypted_cd">Terenkripsi</string>
     <string name="sheet_preview_open_in_explorer">Buka di Penjelajah</string>
     <string name="sheet_preview_unpack_now">Ekstrak Sekarang</string>
 
     <string name="sheet_viewer_close_cd">Tutup peninjau</string>
-    <string name="sheet_viewer_badge_hex">INSPEKTUR HEX</string>
-    <string name="sheet_viewer_badge_text">ALIRAN TEKS / KODE</string>
     <string name="sheet_viewer_share_chooser">Bagikan %1$s</string>
-    <string name="sheet_viewer_empty_file">File kosong (0 byte)</string>
+    <string name="sheet_viewer_empty_file">File kosong</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Selamat Datang di KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Checksum (CRC32)</string>
     <string name="viewer_method">Metode</string>
     <string name="viewer_in_archive">Di dalam arsip</string>
+    <string name="viewer_show_raw_bytes">Tampilkan byte mentah</string>
+    <string name="viewer_hide_raw_bytes">Sembunyikan byte mentah</string>
+    <string name="viewer_show_photo">Tampilkan foto</string>
+    <string name="viewer_shown_part">Menampilkan %1$s pertama dari %2$s</string>
+    <string name="viewer_no_preview_title">Tidak ada pratinjau untuk file ini</string>
+    <string name="viewer_open_elsewhere_archive">Ekstrak atau bagikan untuk membukanya di aplikasi lain.</string>
+    <string name="viewer_open_elsewhere">Bagikan untuk membukanya di aplikasi lain.</string>
+    <string name="viewer_photo_too_large">Foto ini terlalu besar untuk dipratinjau</string>
+    <string name="viewer_photo_failed_title">Foto ini tidak dapat ditampilkan</string>
+    <string name="viewer_photo_failed_body">Foto mungkin rusak, atau ponsel Anda tidak mendukung %1$s.</string>
+    <string name="viewer_unreadable_title">File ini tidak dapat dibuka</string>
+    <string name="viewer_unreadable_body">File mungkin rusak atau sudah dipindahkan.</string>
+    <string name="viewer_unreadable_password">Periksa kata sandi arsip lalu coba lagi.</string>
+    <string name="viewer_type_image">gambar %1$s</string>
+    <string name="viewer_type_video">video %1$s</string>
+    <string name="viewer_type_audio">audio %1$s</string>
+    <string name="viewer_type_file">file %1$s</string>
+    <string name="viewer_type_text">teks</string>
     <string name="explorer_extract_files">Ekstrak %1$s</string>
     <string name="explorer_extracted_files">%1$s diekstrak</string>
     <string name="explorer_extracting_position">Mengekstrak %1$d dari %2$d</string>

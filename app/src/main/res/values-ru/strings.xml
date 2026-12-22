@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Копировать отчёт</string>
     <string name="dialog_diagnostics_copy_button">Копировать журнал</string>
 
-    <string name="sheet_preview_title">Инспектор центрального каталога</string>
-    <string name="sheet_preview_subtitle">%1$s • проиндексировано записей без распаковки: %2$d</string>
     <string name="sheet_preview_close_cd">Закрыть предпросмотр</string>
-    <string name="sheet_preview_search_placeholder">Фильтр записей по имени или расширению...</string>
-    <string name="sheet_preview_encrypted_cd">Зашифровано</string>
     <string name="sheet_preview_open_in_explorer">Открыть в Проводнике</string>
     <string name="sheet_preview_unpack_now">Распаковать сейчас</string>
 
     <string name="sheet_viewer_close_cd">Закрыть просмотрщик</string>
-    <string name="sheet_viewer_badge_hex">HEX-ИНСПЕКТОР</string>
-    <string name="sheet_viewer_badge_text">ПОТОК ТЕКСТА / КОДА</string>
     <string name="sheet_viewer_share_chooser">Поделиться %1$s</string>
-    <string name="sheet_viewer_empty_file">Пустой файл (0 байт)</string>
+    <string name="sheet_viewer_empty_file">Пустой файл</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Добро пожаловать в KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Контрольная сумма (CRC32)</string>
     <string name="viewer_method">Метод</string>
     <string name="viewer_in_archive">В архиве</string>
+    <string name="viewer_show_raw_bytes">Показать исходные байты</string>
+    <string name="viewer_hide_raw_bytes">Скрыть исходные байты</string>
+    <string name="viewer_show_photo">Показать фото</string>
+    <string name="viewer_shown_part">Показаны первые %1$s из %2$s</string>
+    <string name="viewer_no_preview_title">Нет предпросмотра для этого файла</string>
+    <string name="viewer_open_elsewhere_archive">Распакуйте его или поделитесь им, чтобы открыть в другом приложении.</string>
+    <string name="viewer_open_elsewhere">Поделитесь им, чтобы открыть в другом приложении.</string>
+    <string name="viewer_photo_too_large">Фото слишком большое для предпросмотра</string>
+    <string name="viewer_photo_failed_title">Не удаётся показать это фото</string>
+    <string name="viewer_photo_failed_body">Возможно, оно повреждено или телефон не поддерживает %1$s.</string>
+    <string name="viewer_unreadable_title">Не удаётся открыть этот файл</string>
+    <string name="viewer_unreadable_body">Возможно, он повреждён или перемещён.</string>
+    <string name="viewer_unreadable_password">Проверьте пароль архива и повторите попытку.</string>
+    <string name="viewer_type_image">изображение %1$s</string>
+    <string name="viewer_type_video">видео %1$s</string>
+    <string name="viewer_type_audio">аудио %1$s</string>
+    <string name="viewer_type_file">файл %1$s</string>
+    <string name="viewer_type_text">текст</string>
     <string name="explorer_extract_files">Извлечь %1$s</string>
     <string name="explorer_extracted_files">Извлечено: %1$s</string>
     <string name="explorer_extracting_position">Извлечение %1$d из %2$d</string>

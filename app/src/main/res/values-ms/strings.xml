@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Salin laporan</string>
     <string name="dialog_diagnostics_copy_button">Salin Log</string>
 
-    <string name="sheet_preview_title">Pemeriksa Direktori Pusat</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d entri diindeks tanpa mengekstrak</string>
     <string name="sheet_preview_close_cd">Tutup pratonton</string>
-    <string name="sheet_preview_search_placeholder">Tapis entri mengikut nama atau sambungan...</string>
-    <string name="sheet_preview_encrypted_cd">Disulitkan</string>
     <string name="sheet_preview_open_in_explorer">Buka dalam Penjelajah</string>
     <string name="sheet_preview_unpack_now">Ekstrak Sekarang</string>
 
     <string name="sheet_viewer_close_cd">Tutup pemapar</string>
-    <string name="sheet_viewer_badge_hex">PEMERIKSA HEX</string>
-    <string name="sheet_viewer_badge_text">STRIM TEKS / KOD</string>
     <string name="sheet_viewer_share_chooser">Kongsi %1$s</string>
-    <string name="sheet_viewer_empty_file">Fail kosong (0 bait)</string>
+    <string name="sheet_viewer_empty_file">Fail kosong</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Selamat Datang ke KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Checksum (CRC32)</string>
     <string name="viewer_method">Kaedah</string>
     <string name="viewer_in_archive">Dalam arkib</string>
+    <string name="viewer_show_raw_bytes">Tunjukkan bait mentah</string>
+    <string name="viewer_hide_raw_bytes">Sembunyikan bait mentah</string>
+    <string name="viewer_show_photo">Tunjukkan foto</string>
+    <string name="viewer_shown_part">Menunjukkan %1$s pertama daripada %2$s</string>
+    <string name="viewer_no_preview_title">Tiada pratonton untuk fail ini</string>
+    <string name="viewer_open_elsewhere_archive">Ekstrak atau kongsi untuk membukanya dalam apl lain.</string>
+    <string name="viewer_open_elsewhere">Kongsi untuk membukanya dalam apl lain.</string>
+    <string name="viewer_photo_too_large">Foto ini terlalu besar untuk dipratonton</string>
+    <string name="viewer_photo_failed_title">Foto ini tidak dapat ditunjukkan</string>
+    <string name="viewer_photo_failed_body">Foto mungkin rosak, atau telefon anda tidak menyokong %1$s.</string>
+    <string name="viewer_unreadable_title">Fail ini tidak dapat dibuka</string>
+    <string name="viewer_unreadable_body">Fail mungkin rosak atau telah dialihkan.</string>
+    <string name="viewer_unreadable_password">Semak kata laluan arkib dan cuba lagi.</string>
+    <string name="viewer_type_image">imej %1$s</string>
+    <string name="viewer_type_video">video %1$s</string>
+    <string name="viewer_type_audio">audio %1$s</string>
+    <string name="viewer_type_file">fail %1$s</string>
+    <string name="viewer_type_text">teks</string>
     <string name="explorer_extract_files">Ekstrak %1$s</string>
     <string name="explorer_extracted_files">%1$s diekstrak</string>
     <string name="explorer_extracting_position">Mengekstrak %1$d daripada %2$d</string>

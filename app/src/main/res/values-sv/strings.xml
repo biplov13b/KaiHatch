@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Kopiera rapport</string>
     <string name="dialog_diagnostics_copy_button">Kopiera loggar</string>
 
-    <string name="sheet_preview_title">Inspektör för centralkatalog</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d poster indexerade utan extrahering</string>
     <string name="sheet_preview_close_cd">Stäng förhandsvisning</string>
-    <string name="sheet_preview_search_placeholder">Filtrera poster efter namn eller filändelse...</string>
-    <string name="sheet_preview_encrypted_cd">Krypterad</string>
     <string name="sheet_preview_open_in_explorer">Öppna i Utforskaren</string>
     <string name="sheet_preview_unpack_now">Packa upp nu</string>
 
     <string name="sheet_viewer_close_cd">Stäng visare</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">Dela %1$s</string>
-    <string name="sheet_viewer_empty_file">Tom fil (0 byte)</string>
+    <string name="sheet_viewer_empty_file">Tom fil</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Välkommen till KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Kontrollsumma (CRC32)</string>
     <string name="viewer_method">Metod</string>
     <string name="viewer_in_archive">I arkivet</string>
+    <string name="viewer_show_raw_bytes">Visa råa byte</string>
+    <string name="viewer_hide_raw_bytes">Dölj råa byte</string>
+    <string name="viewer_show_photo">Visa foto</string>
+    <string name="viewer_shown_part">Visar de första %1$s av %2$s</string>
+    <string name="viewer_no_preview_title">Ingen förhandsvisning för den här filen</string>
+    <string name="viewer_open_elsewhere_archive">Packa upp eller dela den för att öppna den i en annan app.</string>
+    <string name="viewer_open_elsewhere">Dela den för att öppna den i en annan app.</string>
+    <string name="viewer_photo_too_large">Fotot är för stort för att förhandsvisas</string>
+    <string name="viewer_photo_failed_title">Det går inte att visa fotot</string>
+    <string name="viewer_photo_failed_body">Det kan vara skadat, eller så stöder telefonen inte %1$s.</string>
+    <string name="viewer_unreadable_title">Det går inte att öppna filen</string>
+    <string name="viewer_unreadable_body">Den kan vara skadad eller ha flyttats.</string>
+    <string name="viewer_unreadable_password">Kontrollera arkivets lösenord och försök igen.</string>
+    <string name="viewer_type_image">%1$s-bild</string>
+    <string name="viewer_type_video">%1$s-video</string>
+    <string name="viewer_type_audio">%1$s-ljud</string>
+    <string name="viewer_type_file">%1$s-fil</string>
+    <string name="viewer_type_text">text</string>
     <string name="explorer_extract_files">Packa upp %1$s</string>
     <string name="explorer_extracted_files">Uppackat: %1$s</string>
     <string name="explorer_extracting_position">Packar upp %1$d av %2$d</string>

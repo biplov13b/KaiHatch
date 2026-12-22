@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Копіювати звіт</string>
     <string name="dialog_diagnostics_copy_button">Копіювати журнал</string>
 
-    <string name="sheet_preview_title">Інспектор центрального каталогу</string>
-    <string name="sheet_preview_subtitle">%1$s • проіндексовано записів без розпакування: %2$d</string>
     <string name="sheet_preview_close_cd">Закрити попередній перегляд</string>
-    <string name="sheet_preview_search_placeholder">Фільтрувати записи за назвою або розширенням...</string>
-    <string name="sheet_preview_encrypted_cd">Зашифровано</string>
     <string name="sheet_preview_open_in_explorer">Відкрити в Провіднику</string>
     <string name="sheet_preview_unpack_now">Розпакувати зараз</string>
 
     <string name="sheet_viewer_close_cd">Закрити переглядач</string>
-    <string name="sheet_viewer_badge_hex">HEX-ІНСПЕКТОР</string>
-    <string name="sheet_viewer_badge_text">ПОТІК ТЕКСТУ / КОДУ</string>
     <string name="sheet_viewer_share_chooser">Поділитися %1$s</string>
-    <string name="sheet_viewer_empty_file">Порожній файл (0 байтів)</string>
+    <string name="sheet_viewer_empty_file">Порожній файл</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Ласкаво просимо до KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Контрольна сума (CRC32)</string>
     <string name="viewer_method">Метод</string>
     <string name="viewer_in_archive">В архіві</string>
+    <string name="viewer_show_raw_bytes">Показати необроблені байти</string>
+    <string name="viewer_hide_raw_bytes">Сховати необроблені байти</string>
+    <string name="viewer_show_photo">Показати фото</string>
+    <string name="viewer_shown_part">Показано перші %1$s із %2$s</string>
+    <string name="viewer_no_preview_title">Немає попереднього перегляду цього файлу</string>
+    <string name="viewer_open_elsewhere_archive">Розпакуйте його або поділіться ним, щоб відкрити в іншому застосунку.</string>
+    <string name="viewer_open_elsewhere">Поділіться ним, щоб відкрити в іншому застосунку.</string>
+    <string name="viewer_photo_too_large">Це фото завелике для перегляду</string>
+    <string name="viewer_photo_failed_title">Не вдається показати це фото</string>
+    <string name="viewer_photo_failed_body">Можливо, воно пошкоджене або телефон не підтримує %1$s.</string>
+    <string name="viewer_unreadable_title">Не вдається відкрити цей файл</string>
+    <string name="viewer_unreadable_body">Можливо, він пошкоджений або переміщений.</string>
+    <string name="viewer_unreadable_password">Перевірте пароль архіву та спробуйте ще раз.</string>
+    <string name="viewer_type_image">зображення %1$s</string>
+    <string name="viewer_type_video">відео %1$s</string>
+    <string name="viewer_type_audio">аудіо %1$s</string>
+    <string name="viewer_type_file">файл %1$s</string>
+    <string name="viewer_type_text">текст</string>
     <string name="explorer_extract_files">Видобути %1$s</string>
     <string name="explorer_extracted_files">Видобуто: %1$s</string>
     <string name="explorer_extracting_position">Видобування %1$d з %2$d</string>

@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Jelentés másolása</string>
     <string name="dialog_diagnostics_copy_button">Naplók másolása</string>
 
-    <string name="sheet_preview_title">Központi könyvtár vizsgáló</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d bejegyzés indexelve kibontás nélkül</string>
     <string name="sheet_preview_close_cd">Előnézet bezárása</string>
-    <string name="sheet_preview_search_placeholder">Bejegyzések szűrése név vagy kiterjesztés alapján...</string>
-    <string name="sheet_preview_encrypted_cd">Titkosított</string>
     <string name="sheet_preview_open_in_explorer">Megnyitás a Fájlkezelőben</string>
     <string name="sheet_preview_unpack_now">Kibontás most</string>
 
     <string name="sheet_viewer_close_cd">Megjelenítő bezárása</string>
-    <string name="sheet_viewer_badge_hex">HEX VIZSGÁLÓ</string>
-    <string name="sheet_viewer_badge_text">SZÖVEG / KÓDFOLYAM</string>
     <string name="sheet_viewer_share_chooser">%1$s megosztása</string>
-    <string name="sheet_viewer_empty_file">Üres fájl (0 bájt)</string>
+    <string name="sheet_viewer_empty_file">Üres fájl</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Üdvözli a KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Ellenőrzőösszeg (CRC32)</string>
     <string name="viewer_method">Módszer</string>
     <string name="viewer_in_archive">Az archívumban</string>
+    <string name="viewer_show_raw_bytes">Nyers bájtok megjelenítése</string>
+    <string name="viewer_hide_raw_bytes">Nyers bájtok elrejtése</string>
+    <string name="viewer_show_photo">Fotó megjelenítése</string>
+    <string name="viewer_shown_part">Az első %1$s látható, összesen %2$s</string>
+    <string name="viewer_no_preview_title">Ehhez a fájlhoz nincs előnézet</string>
+    <string name="viewer_open_elsewhere_archive">Bontsd ki vagy oszd meg, hogy másik alkalmazásban nyisd meg.</string>
+    <string name="viewer_open_elsewhere">Oszd meg, hogy másik alkalmazásban nyisd meg.</string>
+    <string name="viewer_photo_too_large">Ez a fotó túl nagy az előnézethez</string>
+    <string name="viewer_photo_failed_title">Ez a fotó nem jeleníthető meg</string>
+    <string name="viewer_photo_failed_body">Lehet, hogy sérült, vagy a telefonod nem támogatja ezt: %1$s.</string>
+    <string name="viewer_unreadable_title">Ez a fájl nem nyitható meg</string>
+    <string name="viewer_unreadable_body">Lehet, hogy sérült vagy áthelyezték.</string>
+    <string name="viewer_unreadable_password">Ellenőrizd az archívum jelszavát, és próbáld újra.</string>
+    <string name="viewer_type_image">%1$s-kép</string>
+    <string name="viewer_type_video">%1$s-videó</string>
+    <string name="viewer_type_audio">%1$s-hang</string>
+    <string name="viewer_type_file">%1$s-fájl</string>
+    <string name="viewer_type_text">szöveg</string>
     <string name="explorer_extract_files">%1$s kicsomagolása</string>
     <string name="explorer_extracted_files">Kicsomagolva: %1$s</string>
     <string name="explorer_extracting_position">Kicsomagolás: %1$d / %2$d</string>

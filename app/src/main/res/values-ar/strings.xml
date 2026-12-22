@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">نسخ التقرير</string>
     <string name="dialog_diagnostics_copy_button">نسخ السجلات</string>
 
-    <string name="sheet_preview_title">فاحص الدليل المركزي</string>
-    <string name="sheet_preview_subtitle">%1$s • تمت فهرسة %2$d إدخالات دون استخراج</string>
     <string name="sheet_preview_close_cd">إغلاق المعاينة</string>
-    <string name="sheet_preview_search_placeholder">تصفية الإدخالات حسب الاسم أو الامتداد...</string>
-    <string name="sheet_preview_encrypted_cd">مشفر</string>
     <string name="sheet_preview_open_in_explorer">فتح في المستكشف</string>
     <string name="sheet_preview_unpack_now">فك الضغط الآن</string>
 
     <string name="sheet_viewer_close_cd">إغلاق العارض</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">مشاركة %1$s</string>
-    <string name="sheet_viewer_empty_file">ملف فارغ (0 بايت)</string>
+    <string name="sheet_viewer_empty_file">ملف فارغ</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">مرحبًا بك في KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">المجموع الاختباري (CRC32)</string>
     <string name="viewer_method">الطريقة</string>
     <string name="viewer_in_archive">في الأرشيف</string>
+    <string name="viewer_show_raw_bytes">عرض البايتات الخام</string>
+    <string name="viewer_hide_raw_bytes">إخفاء البايتات الخام</string>
+    <string name="viewer_show_photo">عرض الصورة</string>
+    <string name="viewer_shown_part">يُعرض أول %1$s من %2$s</string>
+    <string name="viewer_no_preview_title">لا توجد معاينة لهذا الملف</string>
+    <string name="viewer_open_elsewhere_archive">استخرجه أو شاركه لفتحه في تطبيق آخر.</string>
+    <string name="viewer_open_elsewhere">شاركه لفتحه في تطبيق آخر.</string>
+    <string name="viewer_photo_too_large">هذه الصورة أكبر من أن تُعاين</string>
+    <string name="viewer_photo_failed_title">يتعذر عرض هذه الصورة</string>
+    <string name="viewer_photo_failed_body">قد تكون تالفة، أو قد لا يدعم هاتفك %1$s.</string>
+    <string name="viewer_unreadable_title">يتعذر فتح هذا الملف</string>
+    <string name="viewer_unreadable_body">قد يكون تالفًا أو تم نقله.</string>
+    <string name="viewer_unreadable_password">تحقق من كلمة مرور الأرشيف وحاول مرة أخرى.</string>
+    <string name="viewer_type_image">صورة %1$s</string>
+    <string name="viewer_type_video">فيديو %1$s</string>
+    <string name="viewer_type_audio">صوت %1$s</string>
+    <string name="viewer_type_file">ملف %1$s</string>
+    <string name="viewer_type_text">نص</string>
     <string name="explorer_extract_files">استخراج %1$s</string>
     <string name="explorer_extracted_files">تم استخراج %1$s</string>
     <string name="explorer_extracting_position">جارٍ استخراج %1$d من %2$d</string>

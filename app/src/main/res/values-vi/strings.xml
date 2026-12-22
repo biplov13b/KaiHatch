@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Sao chép báo cáo</string>
     <string name="dialog_diagnostics_copy_button">Sao chép nhật ký</string>
 
-    <string name="sheet_preview_title">Trình kiểm tra Thư mục Trung tâm</string>
-    <string name="sheet_preview_subtitle">%1$s • Đã lập chỉ mục %2$d mục mà không cần giải nén</string>
     <string name="sheet_preview_close_cd">Đóng xem trước</string>
-    <string name="sheet_preview_search_placeholder">Lọc mục theo tên hoặc phần mở rộng...</string>
-    <string name="sheet_preview_encrypted_cd">Đã mã hóa</string>
     <string name="sheet_preview_open_in_explorer">Mở trong Trình khám phá</string>
     <string name="sheet_preview_unpack_now">Giải nén ngay</string>
 
     <string name="sheet_viewer_close_cd">Đóng trình xem</string>
-    <string name="sheet_viewer_badge_hex">TRÌNH KIỂM TRA HEX</string>
-    <string name="sheet_viewer_badge_text">LUỒNG VĂN BẢN / MÃ</string>
     <string name="sheet_viewer_share_chooser">Chia sẻ %1$s</string>
-    <string name="sheet_viewer_empty_file">Tệp trống (0 byte)</string>
+    <string name="sheet_viewer_empty_file">Tệp trống</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Chào mừng đến với KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Mã kiểm tra (CRC32)</string>
     <string name="viewer_method">Phương thức</string>
     <string name="viewer_in_archive">Trong tệp lưu trữ</string>
+    <string name="viewer_show_raw_bytes">Hiện byte thô</string>
+    <string name="viewer_hide_raw_bytes">Ẩn byte thô</string>
+    <string name="viewer_show_photo">Hiện ảnh</string>
+    <string name="viewer_shown_part">Đang hiện %1$s đầu tiên trong %2$s</string>
+    <string name="viewer_no_preview_title">Không có bản xem trước cho tệp này</string>
+    <string name="viewer_open_elsewhere_archive">Giải nén hoặc chia sẻ để mở trong ứng dụng khác.</string>
+    <string name="viewer_open_elsewhere">Chia sẻ để mở trong ứng dụng khác.</string>
+    <string name="viewer_photo_too_large">Ảnh này quá lớn để xem trước</string>
+    <string name="viewer_photo_failed_title">Không thể hiện ảnh này</string>
+    <string name="viewer_photo_failed_body">Ảnh có thể bị hỏng hoặc điện thoại không hỗ trợ %1$s.</string>
+    <string name="viewer_unreadable_title">Không thể mở tệp này</string>
+    <string name="viewer_unreadable_body">Tệp có thể bị hỏng hoặc đã được di chuyển.</string>
+    <string name="viewer_unreadable_password">Kiểm tra mật khẩu của tệp nén rồi thử lại.</string>
+    <string name="viewer_type_image">ảnh %1$s</string>
+    <string name="viewer_type_video">video %1$s</string>
+    <string name="viewer_type_audio">âm thanh %1$s</string>
+    <string name="viewer_type_file">tệp %1$s</string>
+    <string name="viewer_type_text">văn bản</string>
     <string name="explorer_extract_files">Giải nén %1$s</string>
     <string name="explorer_extracted_files">Đã giải nén %1$s</string>
     <string name="explorer_extracting_position">Đang giải nén %1$d trong %2$d</string>

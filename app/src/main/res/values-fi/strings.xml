@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Kopioi raportti</string>
     <string name="dialog_diagnostics_copy_button">Kopioi lokit</string>
 
-    <string name="sheet_preview_title">Keskushakemiston tarkastin</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d tietuetta indeksoitu purkamatta</string>
     <string name="sheet_preview_close_cd">Sulje esikatselu</string>
-    <string name="sheet_preview_search_placeholder">Suodata tietueita nimen tai tiedostopäätteen mukaan...</string>
-    <string name="sheet_preview_encrypted_cd">Salattu</string>
     <string name="sheet_preview_open_in_explorer">Avaa Selailussa</string>
     <string name="sheet_preview_unpack_now">Pura nyt</string>
 
     <string name="sheet_viewer_close_cd">Sulje katselin</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">Jaa %1$s</string>
-    <string name="sheet_viewer_empty_file">Tyhjä tiedosto (0 tavua)</string>
+    <string name="sheet_viewer_empty_file">Tyhjä tiedosto</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Tervetuloa KaiHatchiin</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Tarkistussumma (CRC32)</string>
     <string name="viewer_method">Menetelmä</string>
     <string name="viewer_in_archive">Arkistossa</string>
+    <string name="viewer_show_raw_bytes">Näytä raakatavut</string>
+    <string name="viewer_hide_raw_bytes">Piilota raakatavut</string>
+    <string name="viewer_show_photo">Näytä kuva</string>
+    <string name="viewer_shown_part">Näytetään ensimmäiset %1$s / %2$s</string>
+    <string name="viewer_no_preview_title">Tälle tiedostolle ei ole esikatselua</string>
+    <string name="viewer_open_elsewhere_archive">Pura tai jaa se avataksesi sen toisessa sovelluksessa.</string>
+    <string name="viewer_open_elsewhere">Jaa se avataksesi sen toisessa sovelluksessa.</string>
+    <string name="viewer_photo_too_large">Kuva on liian suuri esikatseltavaksi</string>
+    <string name="viewer_photo_failed_title">Kuvaa ei voi näyttää</string>
+    <string name="viewer_photo_failed_body">Se voi olla vioittunut, tai puhelimesi ei ehkä tue muotoa %1$s.</string>
+    <string name="viewer_unreadable_title">Tiedostoa ei voi avata</string>
+    <string name="viewer_unreadable_body">Se voi olla vioittunut tai siirretty.</string>
+    <string name="viewer_unreadable_password">Tarkista arkiston salasana ja yritä uudelleen.</string>
+    <string name="viewer_type_image">%1$s-kuva</string>
+    <string name="viewer_type_video">%1$s-video</string>
+    <string name="viewer_type_audio">%1$s-ääni</string>
+    <string name="viewer_type_file">%1$s-tiedosto</string>
+    <string name="viewer_type_text">teksti</string>
     <string name="explorer_extract_files">Pura %1$s</string>
     <string name="explorer_extracted_files">Purettu: %1$s</string>
     <string name="explorer_extracting_position">Puretaan %1$d/%2$d</string>

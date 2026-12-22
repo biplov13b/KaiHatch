@@ -103,7 +103,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -134,7 +133,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.biplov.kaihatch.data.ExtractedFileEntry
 import com.biplov.kaihatch.data.ExtractedFolderEntry
-import com.biplov.kaihatch.data.FilePreviewData
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.engine.ZipParser
 import com.biplov.kaihatch.model.ArchiveSummary
@@ -419,7 +417,6 @@ fun HatchExtractScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val coroutineScope = rememberCoroutineScope()
 
     val selectedFile by viewModel.selectedArchiveFile.collectAsStateWithLifecycle()
     val selectedSafUri by viewModel.selectedSafUri.collectAsStateWithLifecycle()
@@ -464,10 +461,18 @@ fun HatchExtractScreen(
     var handledAutoExpandCompletionKey by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingScrollFolderId by rememberSaveable { mutableStateOf<String?>(null) }
     var viewingFileEntry by remember { mutableStateOf<ExtractedFileEntry?>(null) }
-    var viewingPreviewData by remember { mutableStateOf<FilePreviewData?>(null) }
     var showDiagnosticLogDialog by remember { mutableStateOf(false) }
     var folderPendingDeletion by remember { mutableStateOf<ExtractedFolderEntry?>(null) }
     var filePendingDeletion by remember { mutableStateOf<ExtractedFileEntry?>(null) }
+
+    // Unpacking in place consumes the archive, so every way to start it asks first
+    val requestExtraction = {
+        if (isHatchMode && !skipInPlaceConfirmSession && grantedFolder != null) {
+            showInPlaceConfirmDialog = true
+        } else {
+            viewModel.startExtraction()
+        }
+    }
 
     val extractionStatus by remember {
         derivedStateOf { progressState.value.status }
@@ -680,23 +685,30 @@ fun HatchExtractScreen(
                     viewModel.openSafUriInExplorer(selectedSafUri!!)
                 }
             },
-            onExtractArchive = {
-                viewModel.startExtraction()
-            },
+            onExtractArchive = requestExtraction,
             onDismiss = { showArchivePreviewer = false }
         )
     }
 
-    if (viewingFileEntry != null && viewingPreviewData != null) {
+    if (viewingFileEntry != null) {
         val targetEntry = viewingFileEntry!!
         FileViewerDialog(
-            previewData = viewingPreviewData!!,
-            fileEntry = targetEntry,
-            onResolveFileForAction = { targetEntry.localFile },
-            onDismiss = {
-                viewingFileEntry = null
-                viewingPreviewData = null
-            }
+            fileName = targetEntry.name,
+            sizeBytes = targetEntry.sizeBytes,
+            loadPreview = {
+                if (targetEntry.safUri != null) {
+                    StorageHelper.readSafDocumentPreview(
+                        context,
+                        targetEntry.safUri,
+                        targetEntry.name,
+                        targetEntry.sizeBytes
+                    )
+                } else {
+                    StorageHelper.readFilePreview(targetEntry.localFile ?: File(targetEntry.name))
+                }
+            },
+            onResolveFileForAction = targetEntry.localFile?.let { file -> { file } },
+            onDismiss = { viewingFileEntry = null }
         )
     }
 
@@ -1584,13 +1596,7 @@ fun HatchExtractScreen(
                         stringResource(R.string.extract_start_standard_button)
                     },
                     icon = if (isHatchMode) Icons.Default.Bolt else Icons.Default.PlayArrow,
-                    onClick = {
-                        if (isHatchMode && !skipInPlaceConfirmSession && grantedFolder != null) {
-                            showInPlaceConfirmDialog = true
-                        } else {
-                            viewModel.startExtraction()
-                        }
-                    },
+                    onClick = requestExtraction,
                     minHeight = 56.dp,
                     modifier = Modifier.testTag("start_extraction_button")
                 )
@@ -1877,22 +1883,7 @@ fun HatchExtractScreen(
                                         },
                                         onPreviewFile = { childFile ->
                                             HapticUtil.performUIHaptic(view)
-                                            coroutineScope.launch {
-                                                val preview = withContext(Dispatchers.IO) {
-                                                    if (childFile.safUri != null) {
-                                                        StorageHelper.readSafDocumentPreview(
-                                                            context,
-                                                            childFile.safUri,
-                                                            childFile.name,
-                                                            childFile.sizeBytes
-                                                        )
-                                                    } else if (childFile.localFile != null) {
-                                                        StorageHelper.readFilePreview(childFile.localFile)
-                                                    } else null
-                                                }
-                                                viewingFileEntry = childFile
-                                                viewingPreviewData = preview
-                                            }
+                                            viewingFileEntry = childFile
                                         },
                                         onOpenFile = { childFile ->
                                             HapticUtil.performUIHaptic(view)
@@ -1919,22 +1910,7 @@ fun HatchExtractScreen(
                                                 },
                                                 onPreviewFile = { childFile ->
                                                     HapticUtil.performUIHaptic(view)
-                                                    coroutineScope.launch {
-                                                        val preview = withContext(Dispatchers.IO) {
-                                                            if (childFile.safUri != null) {
-                                                                StorageHelper.readSafDocumentPreview(
-                                                                    context,
-                                                                    childFile.safUri,
-                                                                    childFile.name,
-                                                                    childFile.sizeBytes
-                                                                )
-                                                            } else if (childFile.localFile != null) {
-                                                                StorageHelper.readFilePreview(childFile.localFile)
-                                                            } else null
-                                                        }
-                                                        viewingFileEntry = childFile
-                                                        viewingPreviewData = preview
-                                                    }
+                                                    viewingFileEntry = childFile
                                                 },
                                                 onOpenFile = { childFile ->
                                                     HapticUtil.performUIHaptic(view)
@@ -1973,22 +1949,7 @@ fun HatchExtractScreen(
                             },
                             onPreviewFile = { childFile ->
                                 HapticUtil.performUIHaptic(view)
-                                coroutineScope.launch {
-                                    val preview = withContext(Dispatchers.IO) {
-                                        if (childFile.safUri != null) {
-                                            StorageHelper.readSafDocumentPreview(
-                                                context,
-                                                childFile.safUri,
-                                                childFile.name,
-                                                childFile.sizeBytes
-                                            )
-                                        } else if (childFile.localFile != null) {
-                                            StorageHelper.readFilePreview(childFile.localFile)
-                                        } else null
-                                    }
-                                    viewingFileEntry = childFile
-                                    viewingPreviewData = preview
-                                }
+                                viewingFileEntry = childFile
                             },
                             onOpenFile = { childFile ->
                                 HapticUtil.performUIHaptic(view)

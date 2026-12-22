@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Copy report</string>
     <string name="dialog_diagnostics_copy_button">Copy Logs</string>
 
-    <string name="sheet_preview_title">Central Directory Inspector</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d entries indexed without extracting</string>
     <string name="sheet_preview_close_cd">Close preview</string>
-    <string name="sheet_preview_search_placeholder">Filter entries by name or extension...</string>
-    <string name="sheet_preview_encrypted_cd">Encrypted</string>
     <string name="sheet_preview_open_in_explorer">Open in Explorer</string>
-    <string name="sheet_preview_unpack_now">Unpack Now</string>
+    <string name="sheet_preview_unpack_now">Unpack now</string>
 
     <string name="sheet_viewer_close_cd">Close viewer</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">Share %1$s</string>
-    <string name="sheet_viewer_empty_file">Empty file (0 bytes)</string>
+    <string name="sheet_viewer_empty_file">Empty file</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Welcome to KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Checksum (CRC32)</string>
     <string name="viewer_method">Method</string>
     <string name="viewer_in_archive">In the archive</string>
+    <string name="viewer_show_raw_bytes">Show raw bytes</string>
+    <string name="viewer_hide_raw_bytes">Hide raw bytes</string>
+    <string name="viewer_show_photo">Show photo</string>
+    <string name="viewer_shown_part">Showing the first %1$s of %2$s</string>
+    <string name="viewer_no_preview_title">No preview for this file</string>
+    <string name="viewer_open_elsewhere_archive">Extract it or share it to open it in another app.</string>
+    <string name="viewer_open_elsewhere">Share it to open it in another app.</string>
+    <string name="viewer_photo_too_large">This photo is too large to preview</string>
+    <string name="viewer_photo_failed_title">Can\'t show this photo</string>
+    <string name="viewer_photo_failed_body">It may be damaged, or your phone may not support %1$s.</string>
+    <string name="viewer_unreadable_title">Can\'t open this file</string>
+    <string name="viewer_unreadable_body">It may be damaged, or it may have been moved.</string>
+    <string name="viewer_unreadable_password">Check the archive password and try again.</string>
+    <string name="viewer_type_image">%1$s image</string>
+    <string name="viewer_type_video">%1$s video</string>
+    <string name="viewer_type_audio">%1$s audio</string>
+    <string name="viewer_type_file">%1$s file</string>
+    <string name="viewer_type_text">text</string>
     <string name="explorer_extract_files">Extract %1$s</string>
     <string name="explorer_extracted_files">Extracted %1$s</string>
     <string name="explorer_extracting_position">Extracting %1$d of %2$d</string>

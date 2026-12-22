@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">複製報告</string>
     <string name="dialog_diagnostics_copy_button">複製日誌</string>
 
-    <string name="sheet_preview_title">中央目錄檢查器</string>
-    <string name="sheet_preview_subtitle">%1$s • 無需解壓縮已索引 %2$d 個項目</string>
     <string name="sheet_preview_close_cd">關閉預覽</string>
-    <string name="sheet_preview_search_placeholder">依名稱或副檔名篩選項目...</string>
-    <string name="sheet_preview_encrypted_cd">已加密</string>
     <string name="sheet_preview_open_in_explorer">在檔案總管中開啟</string>
     <string name="sheet_preview_unpack_now">立即解壓縮</string>
 
     <string name="sheet_viewer_close_cd">關閉檢視器</string>
-    <string name="sheet_viewer_badge_hex">十六進位檢查器</string>
-    <string name="sheet_viewer_badge_text">文字 / 程式碼串流</string>
     <string name="sheet_viewer_share_chooser">分享 %1$s</string>
-    <string name="sheet_viewer_empty_file">空檔案 (0 位元組)</string>
+    <string name="sheet_viewer_empty_file">空檔案</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">歡迎使用 KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">總和檢查碼 (CRC32)</string>
     <string name="viewer_method">方法</string>
     <string name="viewer_in_archive">在封存檔中</string>
+    <string name="viewer_show_raw_bytes">顯示原始位元組</string>
+    <string name="viewer_hide_raw_bytes">隱藏原始位元組</string>
+    <string name="viewer_show_photo">顯示相片</string>
+    <string name="viewer_shown_part">顯示前 %1$s，共 %2$s</string>
+    <string name="viewer_no_preview_title">此檔案無法預覽</string>
+    <string name="viewer_open_elsewhere_archive">解壓縮或分享後可在其他應用程式中開啟。</string>
+    <string name="viewer_open_elsewhere">分享後可在其他應用程式中開啟。</string>
+    <string name="viewer_photo_too_large">這張相片太大，無法預覽</string>
+    <string name="viewer_photo_failed_title">無法顯示這張相片</string>
+    <string name="viewer_photo_failed_body">相片可能已損毀，或您的手機不支援 %1$s。</string>
+    <string name="viewer_unreadable_title">無法開啟此檔案</string>
+    <string name="viewer_unreadable_body">檔案可能已損毀或被移動。</string>
+    <string name="viewer_unreadable_password">請檢查壓縮檔密碼，然後再試一次。</string>
+    <string name="viewer_type_image">%1$s 圖片</string>
+    <string name="viewer_type_video">%1$s 影片</string>
+    <string name="viewer_type_audio">%1$s 音訊</string>
+    <string name="viewer_type_file">%1$s 檔案</string>
+    <string name="viewer_type_text">文字</string>
     <string name="explorer_extract_files">解壓縮 %1$s</string>
     <string name="explorer_extracted_files">已解壓縮 %1$s</string>
     <string name="explorer_extracting_position">正在解壓縮 %1$d/%2$d</string>

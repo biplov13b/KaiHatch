@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Copiar informe</string>
     <string name="dialog_diagnostics_copy_button">Copiar registros</string>
 
-    <string name="sheet_preview_title">Inspector del directorio central</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d entradas indexadas sin extraer</string>
     <string name="sheet_preview_close_cd">Cerrar vista previa</string>
-    <string name="sheet_preview_search_placeholder">Filtrar entradas por nombre o extensión...</string>
-    <string name="sheet_preview_encrypted_cd">Cifrado</string>
     <string name="sheet_preview_open_in_explorer">Abrir en el explorador</string>
     <string name="sheet_preview_unpack_now">Extraer ahora</string>
 
     <string name="sheet_viewer_close_cd">Cerrar visor</string>
-    <string name="sheet_viewer_badge_hex">INSPECTOR HEX</string>
-    <string name="sheet_viewer_badge_text">FLUJO DE TEXTO / CÓDIGO</string>
     <string name="sheet_viewer_share_chooser">Compartir %1$s</string>
-    <string name="sheet_viewer_empty_file">Archivo vacío (0 bytes)</string>
+    <string name="sheet_viewer_empty_file">Archivo vacío</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Te damos la bienvenida a KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Suma de verificación (CRC32)</string>
     <string name="viewer_method">Método</string>
     <string name="viewer_in_archive">Dentro del archivo</string>
+    <string name="viewer_show_raw_bytes">Mostrar bytes sin procesar</string>
+    <string name="viewer_hide_raw_bytes">Ocultar bytes sin procesar</string>
+    <string name="viewer_show_photo">Mostrar foto</string>
+    <string name="viewer_shown_part">Se muestran los primeros %1$s de %2$s</string>
+    <string name="viewer_no_preview_title">No hay vista previa de este archivo</string>
+    <string name="viewer_open_elsewhere_archive">Extráelo o compártelo para abrirlo en otra aplicación.</string>
+    <string name="viewer_open_elsewhere">Compártelo para abrirlo en otra aplicación.</string>
+    <string name="viewer_photo_too_large">Esta foto es demasiado grande para la vista previa</string>
+    <string name="viewer_photo_failed_title">No se puede mostrar esta foto</string>
+    <string name="viewer_photo_failed_body">Puede que esté dañada o que tu teléfono no admita %1$s.</string>
+    <string name="viewer_unreadable_title">No se puede abrir este archivo</string>
+    <string name="viewer_unreadable_body">Puede que esté dañado o que se haya movido.</string>
+    <string name="viewer_unreadable_password">Comprueba la contraseña del archivo comprimido e inténtalo de nuevo.</string>
+    <string name="viewer_type_image">imagen %1$s</string>
+    <string name="viewer_type_video">vídeo %1$s</string>
+    <string name="viewer_type_audio">audio %1$s</string>
+    <string name="viewer_type_file">archivo %1$s</string>
+    <string name="viewer_type_text">texto</string>
     <string name="explorer_extract_files">Extraer %1$s</string>
     <string name="explorer_extracted_files">Extraído: %1$s</string>
     <string name="explorer_extracting_position">Extrayendo %1$d de %2$d</string>

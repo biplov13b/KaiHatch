@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">کپی گزارش</string>
     <string name="dialog_diagnostics_copy_button">کپی گزارش‌ها</string>
 
-    <string name="sheet_preview_title">بازرس فهرست مرکزی</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d ورودی بدون استخراج فهرست شد</string>
     <string name="sheet_preview_close_cd">بستن پیش‌نمایش</string>
-    <string name="sheet_preview_search_placeholder">فیلتر ورودی‌ها بر اساس نام یا پسوند...</string>
-    <string name="sheet_preview_encrypted_cd">رمزگذاری‌شده</string>
     <string name="sheet_preview_open_in_explorer">باز کردن در مرورگر</string>
     <string name="sheet_preview_unpack_now">باز کردن همین حالا</string>
 
     <string name="sheet_viewer_close_cd">بستن نمایشگر</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">اشتراک‌گذاری %1$s</string>
-    <string name="sheet_viewer_empty_file">فایل خالی (0 بایت)</string>
+    <string name="sheet_viewer_empty_file">فایل خالی</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">به KaiHatch خوش آمدید</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">چک‌سام (CRC32)</string>
     <string name="viewer_method">روش</string>
     <string name="viewer_in_archive">در آرشیو</string>
+    <string name="viewer_show_raw_bytes">نمایش بایت‌های خام</string>
+    <string name="viewer_hide_raw_bytes">پنهان کردن بایت‌های خام</string>
+    <string name="viewer_show_photo">نمایش عکس</string>
+    <string name="viewer_shown_part">نمایش %1$s اول از %2$s</string>
+    <string name="viewer_no_preview_title">پیش‌نمایشی برای این فایل نیست</string>
+    <string name="viewer_open_elsewhere_archive">آن را استخراج کنید یا هم‌رسانی کنید تا در برنامه دیگری باز شود.</string>
+    <string name="viewer_open_elsewhere">آن را هم‌رسانی کنید تا در برنامه دیگری باز شود.</string>
+    <string name="viewer_photo_too_large">این عکس برای پیش‌نمایش خیلی بزرگ است</string>
+    <string name="viewer_photo_failed_title">نمایش این عکس ممکن نیست</string>
+    <string name="viewer_photo_failed_body">شاید خراب باشد یا گوشی شما از %1$s پشتیبانی نکند.</string>
+    <string name="viewer_unreadable_title">این فایل باز نمی‌شود</string>
+    <string name="viewer_unreadable_body">شاید خراب یا جابه‌جا شده باشد.</string>
+    <string name="viewer_unreadable_password">رمز عبور بایگانی را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="viewer_type_image">تصویر %1$s</string>
+    <string name="viewer_type_video">ویدیوی %1$s</string>
+    <string name="viewer_type_audio">صدای %1$s</string>
+    <string name="viewer_type_file">فایل %1$s</string>
+    <string name="viewer_type_text">متن</string>
     <string name="explorer_extract_files">استخراج %1$s</string>
     <string name="explorer_extracted_files">%1$s استخراج شد</string>
     <string name="explorer_extracting_position">در حال استخراج %1$d از %2$d</string>

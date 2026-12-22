@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Copier le rapport</string>
     <string name="dialog_diagnostics_copy_button">Copier les journaux</string>
 
-    <string name="sheet_preview_title">Inspecteur du répertoire central</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d entrées indexées sans extraction</string>
     <string name="sheet_preview_close_cd">Fermer l\'aperçu</string>
-    <string name="sheet_preview_search_placeholder">Filtrer les entrées par nom ou extension...</string>
-    <string name="sheet_preview_encrypted_cd">Chiffré</string>
     <string name="sheet_preview_open_in_explorer">Ouvrir dans l\'explorateur</string>
     <string name="sheet_preview_unpack_now">Extraire maintenant</string>
 
     <string name="sheet_viewer_close_cd">Fermer la visionneuse</string>
-    <string name="sheet_viewer_badge_hex">INSPECTEUR HEX</string>
-    <string name="sheet_viewer_badge_text">FLUX TEXTE / CODE</string>
     <string name="sheet_viewer_share_chooser">Partager %1$s</string>
-    <string name="sheet_viewer_empty_file">Fichier vide (0 octet)</string>
+    <string name="sheet_viewer_empty_file">Fichier vide</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Bienvenue sur KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Somme de contrôle (CRC32)</string>
     <string name="viewer_method">Méthode</string>
     <string name="viewer_in_archive">Dans l\'archive</string>
+    <string name="viewer_show_raw_bytes">Afficher les octets bruts</string>
+    <string name="viewer_hide_raw_bytes">Masquer les octets bruts</string>
+    <string name="viewer_show_photo">Afficher la photo</string>
+    <string name="viewer_shown_part">Affichage des premiers %1$s sur %2$s</string>
+    <string name="viewer_no_preview_title">Aucun aperçu pour ce fichier</string>
+    <string name="viewer_open_elsewhere_archive">Extrayez-le ou partagez-le pour l\'ouvrir dans une autre application.</string>
+    <string name="viewer_open_elsewhere">Partagez-le pour l\'ouvrir dans une autre application.</string>
+    <string name="viewer_photo_too_large">Cette photo est trop volumineuse pour l\'aperçu</string>
+    <string name="viewer_photo_failed_title">Impossible d\'afficher cette photo</string>
+    <string name="viewer_photo_failed_body">Elle est peut-être endommagée, ou votre téléphone ne prend pas en charge %1$s.</string>
+    <string name="viewer_unreadable_title">Impossible d\'ouvrir ce fichier</string>
+    <string name="viewer_unreadable_body">Il est peut-être endommagé ou a été déplacé.</string>
+    <string name="viewer_unreadable_password">Vérifiez le mot de passe de l\'archive et réessayez.</string>
+    <string name="viewer_type_image">image %1$s</string>
+    <string name="viewer_type_video">vidéo %1$s</string>
+    <string name="viewer_type_audio">audio %1$s</string>
+    <string name="viewer_type_file">fichier %1$s</string>
+    <string name="viewer_type_text">texte</string>
     <string name="explorer_extract_files">Extraire %1$s</string>
     <string name="explorer_extracted_files">Extrait : %1$s</string>
     <string name="explorer_extracting_position">Extraction %1$d sur %2$d</string>

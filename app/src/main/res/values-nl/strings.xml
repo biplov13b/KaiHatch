@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Rapport kopiëren</string>
     <string name="dialog_diagnostics_copy_button">Logboeken kopiëren</string>
 
-    <string name="sheet_preview_title">Centrale map-inspecteur</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d items geïndexeerd zonder uitpakken</string>
     <string name="sheet_preview_close_cd">Voorbeeld sluiten</string>
-    <string name="sheet_preview_search_placeholder">Filter items op naam of extensie...</string>
-    <string name="sheet_preview_encrypted_cd">Versleuteld</string>
     <string name="sheet_preview_open_in_explorer">Openen in Verkenner</string>
     <string name="sheet_preview_unpack_now">Nu uitpakken</string>
 
     <string name="sheet_viewer_close_cd">Viewer sluiten</string>
-    <string name="sheet_viewer_badge_hex">HEX-INSPECTEUR</string>
-    <string name="sheet_viewer_badge_text">TEKST- / CODESTROOM</string>
     <string name="sheet_viewer_share_chooser">%1$s delen</string>
-    <string name="sheet_viewer_empty_file">Leeg bestand (0 bytes)</string>
+    <string name="sheet_viewer_empty_file">Leeg bestand</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Welkom bij KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Controlegetal (CRC32)</string>
     <string name="viewer_method">Methode</string>
     <string name="viewer_in_archive">In het archief</string>
+    <string name="viewer_show_raw_bytes">Onbewerkte bytes tonen</string>
+    <string name="viewer_hide_raw_bytes">Onbewerkte bytes verbergen</string>
+    <string name="viewer_show_photo">Foto tonen</string>
+    <string name="viewer_shown_part">De eerste %1$s van %2$s worden getoond</string>
+    <string name="viewer_no_preview_title">Geen voorbeeld voor dit bestand</string>
+    <string name="viewer_open_elsewhere_archive">Pak het uit of deel het om het in een andere app te openen.</string>
+    <string name="viewer_open_elsewhere">Deel het om het in een andere app te openen.</string>
+    <string name="viewer_photo_too_large">Deze foto is te groot voor een voorbeeld</string>
+    <string name="viewer_photo_failed_title">Kan deze foto niet tonen</string>
+    <string name="viewer_photo_failed_body">De foto is misschien beschadigd, of je telefoon ondersteunt %1$s niet.</string>
+    <string name="viewer_unreadable_title">Kan dit bestand niet openen</string>
+    <string name="viewer_unreadable_body">Het is misschien beschadigd of verplaatst.</string>
+    <string name="viewer_unreadable_password">Controleer het wachtwoord van het archief en probeer het opnieuw.</string>
+    <string name="viewer_type_image">%1$s-afbeelding</string>
+    <string name="viewer_type_video">%1$s-video</string>
+    <string name="viewer_type_audio">%1$s-audio</string>
+    <string name="viewer_type_file">%1$s-bestand</string>
+    <string name="viewer_type_text">tekst</string>
     <string name="explorer_extract_files">%1$s uitpakken</string>
     <string name="explorer_extracted_files">%1$s uitgepakt</string>
     <string name="explorer_extracting_position">%1$d van %2$d uitpakken</string>

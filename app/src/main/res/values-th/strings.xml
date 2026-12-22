@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">คัดลอกรายงาน</string>
     <string name="dialog_diagnostics_copy_button">คัดลอกบันทึก</string>
 
-    <string name="sheet_preview_title">ตัวตรวจสอบ Central Directory</string>
-    <string name="sheet_preview_subtitle">%1$s • ทำดัชนีแล้ว %2$d รายการโดยไม่ต้องแตกไฟล์</string>
     <string name="sheet_preview_close_cd">ปิดตัวอย่าง</string>
-    <string name="sheet_preview_search_placeholder">กรองรายการตามชื่อหรือนามสกุลไฟล์...</string>
-    <string name="sheet_preview_encrypted_cd">เข้ารหัสแล้ว</string>
     <string name="sheet_preview_open_in_explorer">เปิดในตัวสำรวจไฟล์</string>
     <string name="sheet_preview_unpack_now">แตกไฟล์ทันที</string>
 
     <string name="sheet_viewer_close_cd">ปิดตัวแสดงไฟล์</string>
-    <string name="sheet_viewer_badge_hex">ตัวตรวจสอบ HEX</string>
-    <string name="sheet_viewer_badge_text">สตรีมข้อความ / โค้ด</string>
     <string name="sheet_viewer_share_chooser">แชร์ %1$s</string>
-    <string name="sheet_viewer_empty_file">ไฟล์ว่างเปล่า (0 ไบต์)</string>
+    <string name="sheet_viewer_empty_file">ไฟล์ว่างเปล่า</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">ค่าตรวจสอบ (CRC32)</string>
     <string name="viewer_method">วิธี</string>
     <string name="viewer_in_archive">ในไฟล์อาร์ไคฟ์</string>
+    <string name="viewer_show_raw_bytes">แสดงไบต์ดิบ</string>
+    <string name="viewer_hide_raw_bytes">ซ่อนไบต์ดิบ</string>
+    <string name="viewer_show_photo">แสดงรูปภาพ</string>
+    <string name="viewer_shown_part">แสดง %1$s แรกจาก %2$s</string>
+    <string name="viewer_no_preview_title">ไม่มีตัวอย่างสำหรับไฟล์นี้</string>
+    <string name="viewer_open_elsewhere_archive">แตกไฟล์หรือแชร์เพื่อเปิดในแอปอื่น</string>
+    <string name="viewer_open_elsewhere">แชร์เพื่อเปิดในแอปอื่น</string>
+    <string name="viewer_photo_too_large">รูปภาพนี้ใหญ่เกินกว่าจะแสดงตัวอย่าง</string>
+    <string name="viewer_photo_failed_title">แสดงรูปภาพนี้ไม่ได้</string>
+    <string name="viewer_photo_failed_body">รูปภาพอาจเสียหาย หรือโทรศัพท์ของคุณอาจไม่รองรับ %1$s</string>
+    <string name="viewer_unreadable_title">เปิดไฟล์นี้ไม่ได้</string>
+    <string name="viewer_unreadable_body">ไฟล์อาจเสียหายหรือถูกย้าย</string>
+    <string name="viewer_unreadable_password">ตรวจสอบรหัสผ่านของไฟล์บีบอัดแล้วลองอีกครั้ง</string>
+    <string name="viewer_type_image">รูปภาพ %1$s</string>
+    <string name="viewer_type_video">วิดีโอ %1$s</string>
+    <string name="viewer_type_audio">เสียง %1$s</string>
+    <string name="viewer_type_file">ไฟล์ %1$s</string>
+    <string name="viewer_type_text">ข้อความ</string>
     <string name="explorer_extract_files">แตก %1$s</string>
     <string name="explorer_extracted_files">แตกแล้ว %1$s</string>
     <string name="explorer_extracting_position">กำลังแตกไฟล์ %1$d จาก %2$d</string>

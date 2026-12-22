@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">复制报告</string>
     <string name="dialog_diagnostics_copy_button">复制日志</string>
 
-    <string name="sheet_preview_title">中央目录检查器</string>
-    <string name="sheet_preview_subtitle">%1$s • 无需解压已索引 %2$d 个条目</string>
     <string name="sheet_preview_close_cd">关闭预览</string>
-    <string name="sheet_preview_search_placeholder">按名称或扩展名筛选条目...</string>
-    <string name="sheet_preview_encrypted_cd">已加密</string>
     <string name="sheet_preview_open_in_explorer">在资源管理器中打开</string>
     <string name="sheet_preview_unpack_now">立即解压</string>
 
     <string name="sheet_viewer_close_cd">关闭查看器</string>
-    <string name="sheet_viewer_badge_hex">十六进制检查器</string>
-    <string name="sheet_viewer_badge_text">文本 / 代码流</string>
     <string name="sheet_viewer_share_chooser">分享 %1$s</string>
-    <string name="sheet_viewer_empty_file">空文件 (0 字节)</string>
+    <string name="sheet_viewer_empty_file">空文件</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">欢迎使用 KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">校验和 (CRC32)</string>
     <string name="viewer_method">方法</string>
     <string name="viewer_in_archive">在压缩包中</string>
+    <string name="viewer_show_raw_bytes">显示原始字节</string>
+    <string name="viewer_hide_raw_bytes">隐藏原始字节</string>
+    <string name="viewer_show_photo">显示照片</string>
+    <string name="viewer_shown_part">显示前 %1$s，共 %2$s</string>
+    <string name="viewer_no_preview_title">此文件无法预览</string>
+    <string name="viewer_open_elsewhere_archive">解压或分享后可在其他应用中打开。</string>
+    <string name="viewer_open_elsewhere">分享后可在其他应用中打开。</string>
+    <string name="viewer_photo_too_large">这张照片太大，无法预览</string>
+    <string name="viewer_photo_failed_title">无法显示这张照片</string>
+    <string name="viewer_photo_failed_body">照片可能已损坏，或您的手机不支持 %1$s。</string>
+    <string name="viewer_unreadable_title">无法打开此文件</string>
+    <string name="viewer_unreadable_body">文件可能已损坏或被移动。</string>
+    <string name="viewer_unreadable_password">请检查压缩包密码，然后重试。</string>
+    <string name="viewer_type_image">%1$s 图片</string>
+    <string name="viewer_type_video">%1$s 视频</string>
+    <string name="viewer_type_audio">%1$s 音频</string>
+    <string name="viewer_type_file">%1$s 文件</string>
+    <string name="viewer_type_text">文本</string>
     <string name="explorer_extract_files">解压 %1$s</string>
     <string name="explorer_extracted_files">已解压 %1$s</string>
     <string name="explorer_extracting_position">正在解压 %1$d/%2$d</string>

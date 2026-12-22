@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Kopiuj raport</string>
     <string name="dialog_diagnostics_copy_button">Kopiuj logi</string>
 
-    <string name="sheet_preview_title">Inspektor Katalogu Centralnego</string>
-    <string name="sheet_preview_subtitle">%1$s • zindeksowano %2$d wpisów bez wypakowywania</string>
     <string name="sheet_preview_close_cd">Zamknij podgląd</string>
-    <string name="sheet_preview_search_placeholder">Filtruj wpisy według nazwy lub rozszerzenia...</string>
-    <string name="sheet_preview_encrypted_cd">Zaszyfrowane</string>
     <string name="sheet_preview_open_in_explorer">Otwórz w Eksploratorze</string>
     <string name="sheet_preview_unpack_now">Wypakuj teraz</string>
 
     <string name="sheet_viewer_close_cd">Zamknij podgląd pliku</string>
-    <string name="sheet_viewer_badge_hex">INSPEKTOR HEX</string>
-    <string name="sheet_viewer_badge_text">STRUMIEŃ TEKSTU / KODU</string>
     <string name="sheet_viewer_share_chooser">Udostępnij %1$s</string>
-    <string name="sheet_viewer_empty_file">Pusty plik (0 bajtów)</string>
+    <string name="sheet_viewer_empty_file">Pusty plik</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Witaj w KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Suma kontrolna (CRC32)</string>
     <string name="viewer_method">Metoda</string>
     <string name="viewer_in_archive">W archiwum</string>
+    <string name="viewer_show_raw_bytes">Pokaż surowe bajty</string>
+    <string name="viewer_hide_raw_bytes">Ukryj surowe bajty</string>
+    <string name="viewer_show_photo">Pokaż zdjęcie</string>
+    <string name="viewer_shown_part">Pokazano pierwsze %1$s z %2$s</string>
+    <string name="viewer_no_preview_title">Brak podglądu tego pliku</string>
+    <string name="viewer_open_elsewhere_archive">Wypakuj go lub udostępnij, aby otworzyć w innej aplikacji.</string>
+    <string name="viewer_open_elsewhere">Udostępnij go, aby otworzyć w innej aplikacji.</string>
+    <string name="viewer_photo_too_large">To zdjęcie jest za duże na podgląd</string>
+    <string name="viewer_photo_failed_title">Nie można pokazać tego zdjęcia</string>
+    <string name="viewer_photo_failed_body">Może być uszkodzone lub telefon nie obsługuje formatu %1$s.</string>
+    <string name="viewer_unreadable_title">Nie można otworzyć tego pliku</string>
+    <string name="viewer_unreadable_body">Może być uszkodzony lub przeniesiony.</string>
+    <string name="viewer_unreadable_password">Sprawdź hasło archiwum i spróbuj ponownie.</string>
+    <string name="viewer_type_image">obraz %1$s</string>
+    <string name="viewer_type_video">wideo %1$s</string>
+    <string name="viewer_type_audio">dźwięk %1$s</string>
+    <string name="viewer_type_file">plik %1$s</string>
+    <string name="viewer_type_text">tekst</string>
     <string name="explorer_extract_files">Wypakuj %1$s</string>
     <string name="explorer_extracted_files">Wypakowano: %1$s</string>
     <string name="explorer_extracting_position">Wypakowywanie %1$d z %2$d</string>

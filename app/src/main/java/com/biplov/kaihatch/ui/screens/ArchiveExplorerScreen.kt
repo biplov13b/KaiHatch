@@ -54,7 +54,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,7 +73,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.biplov.kaihatch.R
-import com.biplov.kaihatch.data.FilePreviewData
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
@@ -83,9 +81,7 @@ import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
 import com.biplov.kaihatch.ui.components.FileViewerDialog
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -95,7 +91,6 @@ fun ArchiveExplorerScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
     val exploringArchive by viewModel.exploringArchive.collectAsStateWithLifecycle()
     val exploringSafUri by viewModel.exploringSafUri.collectAsStateWithLifecycle()
@@ -109,7 +104,6 @@ fun ArchiveExplorerScreen(
     val showPersistentFolderPrompt by viewModel.showPersistentFolderPrompt.collectAsStateWithLifecycle()
 
     var activeEntry by remember { mutableStateOf<ZipEntryInfo?>(null) }
-    var activePreview by remember { mutableStateOf<FilePreviewData?>(null) }
 
     val destinationFolderPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -154,7 +148,6 @@ fun ArchiveExplorerScreen(
         when {
             activeEntry != null -> {
                 activeEntry = null
-                activePreview = null
             }
             selectedPaths.isNotEmpty() -> viewModel.clearExplorerSelection()
             searchQuery.isNotEmpty() -> viewModel.setSearchQuery("")
@@ -162,10 +155,20 @@ fun ArchiveExplorerScreen(
         }
     }
 
-    if (activeEntry != null && activePreview != null && hasOpenedArchive) {
+    if (activeEntry != null && hasOpenedArchive) {
         val entryToExtract = activeEntry!!
         FileViewerDialog(
-            previewData = activePreview!!,
+            fileName = entryToExtract.path.trimEnd('/').substringAfterLast('/'),
+            sizeBytes = entryToExtract.uncompressedSize,
+            loadPreview = {
+                StorageHelper.readArchiveEntryPreview(
+                    context = context,
+                    archiveFile = exploringArchive,
+                    safUri = exploringSafUri,
+                    entry = entryToExtract,
+                    password = archivePassword.ifEmpty { null }
+                )
+            },
             archiveEntry = entryToExtract,
             onResolveFileForAction = {
                 StorageHelper.extractSingleArchiveEntry(
@@ -177,10 +180,7 @@ fun ArchiveExplorerScreen(
                     password = archivePassword.ifEmpty { null }
                 )
             },
-            onDismiss = {
-                activeEntry = null
-                activePreview = null
-            }
+            onDismiss = { activeEntry = null }
         )
     }
 
@@ -409,19 +409,7 @@ fun ArchiveExplorerScreen(
                                 if (entry.isDirectory) {
                                     viewModel.navigateToFolder(entry.path)
                                 } else {
-                                    scope.launch {
-                                        val preview = withContext(Dispatchers.IO) {
-                                            StorageHelper.readArchiveEntryPreview(
-                                                context = context,
-                                                archiveFile = exploringArchive,
-                                                safUri = exploringSafUri,
-                                                entry = entry,
-                                                password = archivePassword.ifEmpty { null }
-                                            )
-                                        }
-                                        activeEntry = entry
-                                        activePreview = preview
-                                    }
+                                    activeEntry = entry
                                 }
                             }
                         )

@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">レポートをコピー</string>
     <string name="dialog_diagnostics_copy_button">ログをコピー</string>
 
-    <string name="sheet_preview_title">セントラルディレクトリ・インスペクター</string>
-    <string name="sheet_preview_subtitle">%1$s • 展開せずに %2$d 件のエントリをインデックス化</string>
     <string name="sheet_preview_close_cd">プレビューを閉じる</string>
-    <string name="sheet_preview_search_placeholder">名前または拡張子でエントリを絞り込む...</string>
-    <string name="sheet_preview_encrypted_cd">暗号化済み</string>
     <string name="sheet_preview_open_in_explorer">エクスプローラーで開く</string>
     <string name="sheet_preview_unpack_now">今すぐ展開</string>
 
     <string name="sheet_viewer_close_cd">ビューアーを閉じる</string>
-    <string name="sheet_viewer_badge_hex">HEX インスペクター</string>
-    <string name="sheet_viewer_badge_text">テキスト / コードストリーム</string>
     <string name="sheet_viewer_share_chooser">%1$s を共有</string>
-    <string name="sheet_viewer_empty_file">空のファイル (0 バイト)</string>
+    <string name="sheet_viewer_empty_file">空のファイル</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">KaiHatch へようこそ</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">チェックサム (CRC32)</string>
     <string name="viewer_method">方式</string>
     <string name="viewer_in_archive">アーカイブ内</string>
+    <string name="viewer_show_raw_bytes">生のバイトを表示</string>
+    <string name="viewer_hide_raw_bytes">生のバイトを非表示</string>
+    <string name="viewer_show_photo">写真を表示</string>
+    <string name="viewer_shown_part">%2$s のうち最初の %1$s を表示中</string>
+    <string name="viewer_no_preview_title">このファイルはプレビューできません</string>
+    <string name="viewer_open_elsewhere_archive">解凍または共有すると、別のアプリで開けます。</string>
+    <string name="viewer_open_elsewhere">共有すると、別のアプリで開けます。</string>
+    <string name="viewer_photo_too_large">この写真は大きすぎてプレビューできません</string>
+    <string name="viewer_photo_failed_title">この写真を表示できません</string>
+    <string name="viewer_photo_failed_body">破損しているか、お使いのスマートフォンが %1$s に対応していない可能性があります。</string>
+    <string name="viewer_unreadable_title">このファイルを開けません</string>
+    <string name="viewer_unreadable_body">破損しているか、移動された可能性があります。</string>
+    <string name="viewer_unreadable_password">アーカイブのパスワードを確認して、もう一度お試しください。</string>
+    <string name="viewer_type_image">%1$s 画像</string>
+    <string name="viewer_type_video">%1$s 動画</string>
+    <string name="viewer_type_audio">%1$s 音声</string>
+    <string name="viewer_type_file">%1$s ファイル</string>
+    <string name="viewer_type_text">テキスト</string>
     <string name="explorer_extract_files">%1$s を展開</string>
     <string name="explorer_extracted_files">%1$s を展開しました</string>
     <string name="explorer_extracting_position">展開中 %1$d/%2$d</string>

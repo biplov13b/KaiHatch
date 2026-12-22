@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Raporu kopyala</string>
     <string name="dialog_diagnostics_copy_button">Günlükleri Kopyala</string>
 
-    <string name="sheet_preview_title">Merkezi Dizin Denetçisi</string>
-    <string name="sheet_preview_subtitle">%1$s • çıkartmadan %2$d kayıt dizine eklendi</string>
     <string name="sheet_preview_close_cd">Önizlemeyi kapat</string>
-    <string name="sheet_preview_search_placeholder">Kayıtları ada veya uzantıya göre filtrele...</string>
-    <string name="sheet_preview_encrypted_cd">Şifreli</string>
     <string name="sheet_preview_open_in_explorer">Gezgin\'de Aç</string>
     <string name="sheet_preview_unpack_now">Şimdi Çıkart</string>
 
     <string name="sheet_viewer_close_cd">Görüntüleyiciyi kapat</string>
-    <string name="sheet_viewer_badge_hex">HEX DENETÇİSİ</string>
-    <string name="sheet_viewer_badge_text">METİN / KOD AKIŞI</string>
     <string name="sheet_viewer_share_chooser">%1$s paylaş</string>
-    <string name="sheet_viewer_empty_file">Boş dosya (0 bayt)</string>
+    <string name="sheet_viewer_empty_file">Boş dosya</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">KaiHatch\'e Hoş Geldiniz</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Sağlama toplamı (CRC32)</string>
     <string name="viewer_method">Yöntem</string>
     <string name="viewer_in_archive">Arşivde</string>
+    <string name="viewer_show_raw_bytes">Ham baytları göster</string>
+    <string name="viewer_hide_raw_bytes">Ham baytları gizle</string>
+    <string name="viewer_show_photo">Fotoğrafı göster</string>
+    <string name="viewer_shown_part">%2$s içinden ilk %1$s gösteriliyor</string>
+    <string name="viewer_no_preview_title">Bu dosya için önizleme yok</string>
+    <string name="viewer_open_elsewhere_archive">Başka bir uygulamada açmak için çıkarın veya paylaşın.</string>
+    <string name="viewer_open_elsewhere">Başka bir uygulamada açmak için paylaşın.</string>
+    <string name="viewer_photo_too_large">Bu fotoğraf önizleme için çok büyük</string>
+    <string name="viewer_photo_failed_title">Bu fotoğraf gösterilemiyor</string>
+    <string name="viewer_photo_failed_body">Hasarlı olabilir veya telefonunuz %1$s biçimini desteklemiyor olabilir.</string>
+    <string name="viewer_unreadable_title">Bu dosya açılamıyor</string>
+    <string name="viewer_unreadable_body">Hasarlı olabilir veya taşınmış olabilir.</string>
+    <string name="viewer_unreadable_password">Arşiv parolasını kontrol edip yeniden deneyin.</string>
+    <string name="viewer_type_image">%1$s görüntüsü</string>
+    <string name="viewer_type_video">%1$s videosu</string>
+    <string name="viewer_type_audio">%1$s sesi</string>
+    <string name="viewer_type_file">%1$s dosyası</string>
+    <string name="viewer_type_text">metin</string>
     <string name="explorer_extract_files">%1$s çıkar</string>
     <string name="explorer_extracted_files">%1$s çıkarıldı</string>
     <string name="explorer_extracting_position">Çıkarılıyor: %1$d / %2$d</string>

@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Αντιγραφή αναφοράς</string>
     <string name="dialog_diagnostics_copy_button">Αντιγραφή καταγραφών</string>
 
-    <string name="sheet_preview_title">Επιθεωρητής Κεντρικού Καταλόγου</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d εγγραφές ευρετηριάστηκαν χωρίς εξαγωγή</string>
     <string name="sheet_preview_close_cd">Κλείσιμο προεπισκόπησης</string>
-    <string name="sheet_preview_search_placeholder">Φιλτράρισμα εγγραφών με όνομα ή επέκταση...</string>
-    <string name="sheet_preview_encrypted_cd">Κρυπτογραφημένο</string>
     <string name="sheet_preview_open_in_explorer">Άνοιγμα στον Εξερευνητή</string>
     <string name="sheet_preview_unpack_now">Εξαγωγή τώρα</string>
 
     <string name="sheet_viewer_close_cd">Κλείσιμο προβολής</string>
-    <string name="sheet_viewer_badge_hex">ΕΠΙΘΕΩΡΗΤΗΣ HEX</string>
-    <string name="sheet_viewer_badge_text">ΡΟΗ ΚΕΙΜΕΝΟΥ / ΚΩΔΙΚΑ</string>
     <string name="sheet_viewer_share_chooser">Κοινοποίηση %1$s</string>
-    <string name="sheet_viewer_empty_file">Κενό αρχείο (0 byte)</string>
+    <string name="sheet_viewer_empty_file">Κενό αρχείο</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Καλώς ήρθατε στο KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Άθροισμα ελέγχου (CRC32)</string>
     <string name="viewer_method">Μέθοδος</string>
     <string name="viewer_in_archive">Στο συμπιεσμένο αρχείο</string>
+    <string name="viewer_show_raw_bytes">Εμφάνιση ακατέργαστων byte</string>
+    <string name="viewer_hide_raw_bytes">Απόκρυψη ακατέργαστων byte</string>
+    <string name="viewer_show_photo">Εμφάνιση φωτογραφίας</string>
+    <string name="viewer_shown_part">Εμφανίζονται τα πρώτα %1$s από %2$s</string>
+    <string name="viewer_no_preview_title">Δεν υπάρχει προεπισκόπηση για αυτό το αρχείο</string>
+    <string name="viewer_open_elsewhere_archive">Εξαγάγετε ή κοινοποιήστε το για να ανοίξει σε άλλη εφαρμογή.</string>
+    <string name="viewer_open_elsewhere">Κοινοποιήστε το για να ανοίξει σε άλλη εφαρμογή.</string>
+    <string name="viewer_photo_too_large">Η φωτογραφία είναι πολύ μεγάλη για προεπισκόπηση</string>
+    <string name="viewer_photo_failed_title">Δεν είναι δυνατή η εμφάνιση της φωτογραφίας</string>
+    <string name="viewer_photo_failed_body">Ίσως είναι κατεστραμμένη ή το τηλέφωνό σας δεν υποστηρίζει %1$s.</string>
+    <string name="viewer_unreadable_title">Δεν είναι δυνατό το άνοιγμα του αρχείου</string>
+    <string name="viewer_unreadable_body">Ίσως είναι κατεστραμμένο ή έχει μετακινηθεί.</string>
+    <string name="viewer_unreadable_password">Ελέγξτε τον κωδικό του αρχείου και δοκιμάστε ξανά.</string>
+    <string name="viewer_type_image">εικόνα %1$s</string>
+    <string name="viewer_type_video">βίντεο %1$s</string>
+    <string name="viewer_type_audio">ήχος %1$s</string>
+    <string name="viewer_type_file">αρχείο %1$s</string>
+    <string name="viewer_type_text">κείμενο</string>
     <string name="explorer_extract_files">Εξαγωγή: %1$s</string>
     <string name="explorer_extracted_files">Εξήχθησαν: %1$s</string>
     <string name="explorer_extracting_position">Εξαγωγή %1$d από %2$d</string>

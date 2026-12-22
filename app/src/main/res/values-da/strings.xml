@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Kopier rapport</string>
     <string name="dialog_diagnostics_copy_button">Kopier logfiler</string>
 
-    <string name="sheet_preview_title">Centralkataloginspektør</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d poster indekseret uden udpakning</string>
     <string name="sheet_preview_close_cd">Luk forhåndsvisning</string>
-    <string name="sheet_preview_search_placeholder">Filtrer poster efter navn eller filtype...</string>
-    <string name="sheet_preview_encrypted_cd">Krypteret</string>
     <string name="sheet_preview_open_in_explorer">Åbn i Stifinder</string>
     <string name="sheet_preview_unpack_now">Udpak nu</string>
 
     <string name="sheet_viewer_close_cd">Luk fremviser</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPECTOR</string>
-    <string name="sheet_viewer_badge_text">TEXT / CODE STREAM</string>
     <string name="sheet_viewer_share_chooser">Del %1$s</string>
-    <string name="sheet_viewer_empty_file">Tom fil (0 byte)</string>
+    <string name="sheet_viewer_empty_file">Tom fil</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Velkommen til KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Kontrolsum (CRC32)</string>
     <string name="viewer_method">Metode</string>
     <string name="viewer_in_archive">I arkivet</string>
+    <string name="viewer_show_raw_bytes">Vis rå bytes</string>
+    <string name="viewer_hide_raw_bytes">Skjul rå bytes</string>
+    <string name="viewer_show_photo">Vis billede</string>
+    <string name="viewer_shown_part">Viser de første %1$s af %2$s</string>
+    <string name="viewer_no_preview_title">Ingen forhåndsvisning af denne fil</string>
+    <string name="viewer_open_elsewhere_archive">Udpak eller del den for at åbne den i en anden app.</string>
+    <string name="viewer_open_elsewhere">Del den for at åbne den i en anden app.</string>
+    <string name="viewer_photo_too_large">Billedet er for stort til forhåndsvisning</string>
+    <string name="viewer_photo_failed_title">Billedet kan ikke vises</string>
+    <string name="viewer_photo_failed_body">Det kan være beskadiget, eller din telefon understøtter måske ikke %1$s.</string>
+    <string name="viewer_unreadable_title">Filen kan ikke åbnes</string>
+    <string name="viewer_unreadable_body">Den kan være beskadiget eller flyttet.</string>
+    <string name="viewer_unreadable_password">Tjek arkivets adgangskode, og prøv igen.</string>
+    <string name="viewer_type_image">%1$s-billede</string>
+    <string name="viewer_type_video">%1$s-video</string>
+    <string name="viewer_type_audio">%1$s-lyd</string>
+    <string name="viewer_type_file">%1$s-fil</string>
+    <string name="viewer_type_text">tekst</string>
     <string name="explorer_extract_files">Udpak %1$s</string>
     <string name="explorer_extracted_files">Udpakket: %1$s</string>
     <string name="explorer_extracting_position">Udpakker %1$d af %2$d</string>

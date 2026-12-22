@@ -187,19 +187,13 @@
     <string name="dialog_diagnostics_copy_cd">Kopírovat zprávu</string>
     <string name="dialog_diagnostics_copy_button">Kopírovat protokoly</string>
 
-    <string name="sheet_preview_title">Inspektor centrálního adresáře</string>
-    <string name="sheet_preview_subtitle">%1$s • %2$d položek zaindexováno bez rozbalování</string>
     <string name="sheet_preview_close_cd">Zavřít náhled</string>
-    <string name="sheet_preview_search_placeholder">Filtrovat položky podle názvu nebo přípony...</string>
-    <string name="sheet_preview_encrypted_cd">Šifrováno</string>
     <string name="sheet_preview_open_in_explorer">Otevřít v Průzkumníku</string>
     <string name="sheet_preview_unpack_now">Rozbalit nyní</string>
 
     <string name="sheet_viewer_close_cd">Zavřít prohlížeč</string>
-    <string name="sheet_viewer_badge_hex">HEX INSPEKTOR</string>
-    <string name="sheet_viewer_badge_text">PROUD TEXTU / KÓDU</string>
     <string name="sheet_viewer_share_chooser">Sdílet %1$s</string>
-    <string name="sheet_viewer_empty_file">Prázdný soubor (0 bajtů)</string>
+    <string name="sheet_viewer_empty_file">Prázdný soubor</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Vítejte v KaiHatch</string>
@@ -540,6 +534,24 @@
     <string name="viewer_checksum">Kontrolní součet (CRC32)</string>
     <string name="viewer_method">Metoda</string>
     <string name="viewer_in_archive">V archivu</string>
+    <string name="viewer_show_raw_bytes">Zobrazit surové bajty</string>
+    <string name="viewer_hide_raw_bytes">Skrýt surové bajty</string>
+    <string name="viewer_show_photo">Zobrazit fotku</string>
+    <string name="viewer_shown_part">Zobrazeno prvních %1$s z %2$s</string>
+    <string name="viewer_no_preview_title">Pro tento soubor není náhled</string>
+    <string name="viewer_open_elsewhere_archive">Rozbalte ho nebo sdílejte a otevřete v jiné aplikaci.</string>
+    <string name="viewer_open_elsewhere">Sdílejte ho a otevřete v jiné aplikaci.</string>
+    <string name="viewer_photo_too_large">Tato fotka je pro náhled příliš velká</string>
+    <string name="viewer_photo_failed_title">Tuto fotku nelze zobrazit</string>
+    <string name="viewer_photo_failed_body">Může být poškozená nebo telefon nepodporuje %1$s.</string>
+    <string name="viewer_unreadable_title">Tento soubor nelze otevřít</string>
+    <string name="viewer_unreadable_body">Může být poškozený nebo přesunutý.</string>
+    <string name="viewer_unreadable_password">Zkontrolujte heslo archivu a zkuste to znovu.</string>
+    <string name="viewer_type_image">obrázek %1$s</string>
+    <string name="viewer_type_video">video %1$s</string>
+    <string name="viewer_type_audio">zvuk %1$s</string>
+    <string name="viewer_type_file">soubor %1$s</string>
+    <string name="viewer_type_text">text</string>
     <string name="explorer_extract_files">Rozbalit %1$s</string>
     <string name="explorer_extracted_files">Rozbaleno: %1$s</string>
     <string name="explorer_extracting_position">Rozbaluje se %1$d z %2$d</string>
