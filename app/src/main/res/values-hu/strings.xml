@@ -161,6 +161,7 @@
     <string name="action_next">Tovább</string>
     <string name="action_skip">Kihagyás</string>
     <string name="action_get_started">Kezdés</string>
+    <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Megosztás</string>
     <string name="cd_selected">Kiválasztva</string>
     <string name="cd_not_selected">Nincs kiválasztva</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Üdvözli a KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Bontson ki archívumokat kétszeres tárhelyigény nélkül. A KaiHatch menet közben szabadít fel helyet, így korlátozott tárhely esetén is segít kibontani a fájlokat.</string>
-    <string name="onboarding_feature_inplace_title">Progresszív helyben történő kibontás</string>
+    <string name="onboarding_feature_inplace_title">Helyben csomagol ki</string>
     <string name="onboarding_feature_inplace_subtitle">Felszabadítja a helyet az archívumból a fájlok kibontása közben.</string>
-    <string name="onboarding_feature_local_title">Helyi eszköztárhelyre tervezve</string>
+    <string name="onboarding_feature_local_title">Helyi tárhelyre tervezve</string>
     <string name="onboarding_feature_local_subtitle">Közvetlenül a helyi archívumokkal dolgozik teljes ideiglenes másolatok nélkül.</string>
-    <string name="onboarding_supported_formats">Támogatja a ZIP, ZIP64, APK, TAR, 7Z és RAR archívumokat</string>
+    <string name="onboarding_supported_formats">Támogatja a ZIP, ZIP64, APK, TAR, TAR.GZ és 7Z archívumokat</string>
 
     <string name="onboarding_what_is_title">Mi az a KaiHatch?</string>
     <string name="onboarding_what_is_p1">A KaiHatch egy valódi helyben történő (in-place) kibontásra épülő Androidos archívumkibontó.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Ez azt jelenti, hogy a támogatott archívumokat lényegesen kevesebb további szabad tárhellyel is kibonthatja.</string>
     <string name="onboarding_what_is_p4">A hagyományos kibontáshoz a Normál módot is használhatja.</string>
     <string name="onboarding_warning_cd">Fontos figyelmeztetés</string>
-    <string name="onboarding_warning_text">Fontos: A Hatch Mode módosítja az eredeti archívumot. A kibontás megszakítása helyreállíthatatlanná teheti azt.</string>
+    <string name="onboarding_warning_text">A Hatch Mode módosítja az eredeti archívumot. A kibontás megszakítása helyreállíthatatlanná teheti azt.</string>
 
-    <string name="onboarding_permissions_title">Engedélyek és célmappa</string>
+    <string name="onboarding_permissions_title">Engedélyek és mappa</string>
     <string name="onboarding_permissions_subtitle">Állítsa be az opcionális értesítéseket, és válassza ki, hová kerüljenek a kibontott fájlok. Ezeket bármikor módosíthatja a Beállításokban.</string>
-    <string name="onboarding_notifications_title">Kibontási értesítések</string>
-    <string name="onboarding_notifications_enabled_subtitle">Engedélyezve • Folyamat- és befejezési értesítések aktívak</string>
-    <string name="onboarding_notifications_disabled_subtitle">Kibontási folyamat és befejezési értesítések megjelenítése</string>
-    <string name="onboarding_permission_granted">Engedély megadva</string>
-    <string name="onboarding_allow_notifications">Értesítések engedélyezése</string>
-    <string name="onboarding_all_files_access_subtitle">Javítja a tárhelyhozzáférést, és segít a KaiHatchnek biztonságosan folytatni vagy helyreállítani a kicsomagolásokat összeomlás után.</string>
-    <string name="onboarding_all_files_status_granted">Megadva</string>
+    <string name="onboarding_notifications_title">Értesítések</string>
+    <string name="onboarding_notifications_disabled_subtitle">Értesítés a folyamatról és a befejezésről</string>
+    <string name="onboarding_permission_granted">Be</string>
+    <string name="onboarding_all_files_access_subtitle">Nem kötelező. Lehetővé teszi, hogy a KaiHatch összeomlás után folytassa vagy helyreállítsa a kibontást.</string>
+    <string name="onboarding_all_files_status_granted">Engedélyezve</string>
     <string name="onboarding_all_files_status_not_granted">Nincs megadva</string>
-    <string name="onboarding_allow_all_files_access">Összes fájl elérésének engedélyezése</string>
-    <string name="onboarding_destination_title">Kibontási célhely</string>
-    <string name="onboarding_destination_default_subtitle">Alapértelmezett célhely (vagy válasszon egy előnyben részesített mappát, pl. Letöltések)</string>
-    <string name="onboarding_destination_change">Célhely módosítása (%1$s)</string>
-    <string name="onboarding_destination_choose">Kibontási mappa kiválasztása</string>
+    <string name="onboarding_destination_title">Kibontási mappa</string>
+    <string name="onboarding_destination_default_subtitle">Alapértelmezett mappa, vagy válasszon egyet, például a Letöltéseket</string>
+    <string name="onboarding_destination_choose">Kiválasztás</string>
 
     <string name="onboarding_appearance_title">Alakítsa saját ízlésére</string>
     <string name="onboarding_appearance_subtitle">Válassza ki a KaiHatch megjelenését. A választás azonnal érvénybe lép, és mentésre kerül a Beállításokban.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Értesítési engedély elutasítva</string>
     <string name="settings_toast_notifications_open_error">Nem sikerült megnyitni az értesítési beállításokat</string>
 
-    <string name="settings_all_files_access_title">Hozzáférés az összes fájlhoz (Opcionális)</string>
+    <string name="settings_all_files_access_title">Hozzáférés az összes fájlhoz</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktív • Ellenőrzött közvetlen helyi elérés a belső tárhelyhez és a Letöltésekhez</string>
     <string name="settings_all_files_access_disabled_subtitle">Opcionális Android 11+ rendszeren • Közvetlen POSIX-hozzáférést biztosít a gyorsabb, megbízhatóbb folytatáshoz és helyreállításhoz</string>
     <string name="settings_all_files_access_allow">Engedélyezés</string>

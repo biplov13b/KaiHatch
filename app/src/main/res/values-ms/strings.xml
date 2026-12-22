@@ -161,6 +161,7 @@
     <string name="action_next">Seterusnya</string>
     <string name="action_skip">Langkau</string>
     <string name="action_get_started">Mulakan</string>
+    <string name="onboarding_step_count">%1$d daripada %2$d</string>
     <string name="action_share">Kongsi</string>
     <string name="cd_selected">Dipilih</string>
     <string name="cd_not_selected">Tidak dipilih</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Selamat Datang ke KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Ekstrak arkib tanpa memerlukan dua kali ganda ruang storan. KaiHatch menyediakan ruang sambil berjalan, membantu anda mengekstrak fail walaupun storan terhad.</string>
-    <string name="onboarding_feature_inplace_title">Pengekstrakan Di Tempat Progresif</string>
+    <string name="onboarding_feature_inplace_title">Nyahpek di tempat</string>
     <string name="onboarding_feature_inplace_subtitle">Menuntut semula ruang daripada arkib semasa fail diekstrak.</string>
-    <string name="onboarding_feature_local_title">Dibina untuk Storan Peranti Tempatan</string>
+    <string name="onboarding_feature_local_title">Dibina untuk storan setempat</string>
     <string name="onboarding_feature_local_subtitle">Berfungsi terus dengan arkib tempatan tanpa salinan sementara penuh.</string>
-    <string name="onboarding_supported_formats">Menyokong arkib ZIP, ZIP64, APK, TAR, 7Z &amp; RAR</string>
+    <string name="onboarding_supported_formats">Menyokong arkib ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">Apakah itu KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch ialah pengekstrak arkib Android yang dibina berasaskan pengekstrakan di tempat yang tulen.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Ini bermakna anda boleh mengekstrak arkib yang disokong dengan ruang kosong tambahan yang jauh lebih sedikit.</string>
     <string name="onboarding_what_is_p4">Anda juga boleh menggunakan Mod Standard untuk pengekstrakan konvensional.</string>
     <string name="onboarding_warning_cd">Amaran penting</string>
-    <string name="onboarding_warning_text">Penting: Hatch Mode mengubah suai arkib asal. Mengganggu pengekstrakan mungkin menyebabkannya tidak dapat dipulihkan.</string>
+    <string name="onboarding_warning_text">Hatch Mode mengubah suai arkib asal. Mengganggu pengekstrakan mungkin menyebabkannya tidak dapat dipulihkan.</string>
 
-    <string name="onboarding_permissions_title">Kebenaran &amp; Destinasi</string>
+    <string name="onboarding_permissions_title">Kebenaran dan folder</string>
     <string name="onboarding_permissions_subtitle">Konfigurasikan pemberitahuan pilihan dan pilih tempat fail yang diekstrak patut disimpan. Anda boleh menukar tetapan ini pada bila-bila masa dalam Tetapan.</string>
-    <string name="onboarding_notifications_title">Pemberitahuan Pengekstrakan</string>
-    <string name="onboarding_notifications_enabled_subtitle">Didayakan • Makluman kemajuan &amp; penyelesaian aktif</string>
-    <string name="onboarding_notifications_disabled_subtitle">Tunjukkan pemberitahuan kemajuan dan penyelesaian pengekstrakan</string>
-    <string name="onboarding_permission_granted">Kebenaran Diberikan</string>
-    <string name="onboarding_allow_notifications">Benarkan Pemberitahuan</string>
-    <string name="onboarding_all_files_access_subtitle">Meningkatkan akses storan dan membantu KaiHatch menyambung semula atau memulihkan pengekstrakan dengan selamat selepas ranap.</string>
+    <string name="onboarding_notifications_title">Pemberitahuan</string>
+    <string name="onboarding_notifications_disabled_subtitle">Makluman kemajuan dan selesai</string>
+    <string name="onboarding_permission_granted">Hidup</string>
+    <string name="onboarding_all_files_access_subtitle">Pilihan. Membolehkan KaiHatch menyambung atau memulihkan pengekstrakan selepas ranap.</string>
     <string name="onboarding_all_files_status_granted">Dibenarkan</string>
     <string name="onboarding_all_files_status_not_granted">Tidak Dibenarkan</string>
-    <string name="onboarding_allow_all_files_access">Benarkan Akses Semua Fail</string>
-    <string name="onboarding_destination_title">Destinasi Pengekstrakan</string>
-    <string name="onboarding_destination_default_subtitle">Destinasi lalai (atau pilih folder pilihan seperti Download)</string>
-    <string name="onboarding_destination_change">Tukar Destinasi (%1$s)</string>
-    <string name="onboarding_destination_choose">Pilih Folder Pengekstrakan</string>
+    <string name="onboarding_destination_title">Folder pengekstrakan</string>
+    <string name="onboarding_destination_default_subtitle">Folder lalai, atau pilih folder seperti Muat Turun</string>
+    <string name="onboarding_destination_choose">Pilih</string>
 
     <string name="onboarding_appearance_title">Jadikan ia milik anda</string>
     <string name="onboarding_appearance_subtitle">Pilih rupa KaiHatch. Pilihan anda digunakan serta-merta dan disimpan ke Tetapan.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Kebenaran pemberitahuan ditolak</string>
     <string name="settings_toast_notifications_open_error">Tidak dapat membuka tetapan pemberitahuan</string>
 
-    <string name="settings_all_files_access_title">Akses Semua Fail (Pilihan)</string>
+    <string name="settings_all_files_access_title">Akses Semua Fail</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktif • Akses storan tempatan langsung disahkan untuk storan dalaman dan Muat Turun</string>
     <string name="settings_all_files_access_disabled_subtitle">Pilihan untuk Android 11+ • Mengaktifkan akses POSIX langsung untuk Sambung &amp; Pulih yang lebih pantas dan boleh dipercayai</string>
     <string name="settings_all_files_access_allow">Benarkan</string>

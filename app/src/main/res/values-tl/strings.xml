@@ -161,6 +161,7 @@
     <string name="action_next">Susunod</string>
     <string name="action_skip">Laktawan</string>
     <string name="action_get_started">Magsimula</string>
+    <string name="onboarding_step_count">%1$d ng %2$d</string>
     <string name="action_share">Ibahagi</string>
     <string name="cd_selected">Napili</string>
     <string name="cd_not_selected">Hindi napili</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Maligayang pagdating sa KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Mag-extract ng mga archive nang hindi nangangailangan ng dobleng storage. Gumagawa ng espasyo ang KaiHatch habang nagpapatuloy, na tumutulong sa iyong mag-unpack ng mga file kahit limitado ang storage.</string>
-    <string name="onboarding_feature_inplace_title">Progresibong In-Place Unpacking</string>
+    <string name="onboarding_feature_inplace_title">Nag-a-unpack sa mismong lugar</string>
     <string name="onboarding_feature_inplace_subtitle">Binabawi ang espasyo mula sa archive habang ini-extract ang mga file.</string>
-    <string name="onboarding_feature_local_title">Ginawa para sa Lokal na Storage ng Device</string>
+    <string name="onboarding_feature_local_title">Ginawa para sa lokal na storage</string>
     <string name="onboarding_feature_local_subtitle">Direktang gumagana sa mga lokal na archive nang walang buong pansamantalang kopya.</string>
-    <string name="onboarding_supported_formats">Sinusuportahan ang mga archive na ZIP, ZIP64, APK, TAR, 7Z at RAR</string>
+    <string name="onboarding_supported_formats">Sinusuportahan ang mga archive na ZIP, ZIP64, APK, TAR, TAR.GZ at 7Z</string>
 
     <string name="onboarding_what_is_title">Ano ang KaiHatch?</string>
     <string name="onboarding_what_is_p1">Ang KaiHatch ay isang Android archive extractor na ginawa para sa tunay na in-place extraction.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Nangangahulugan ito na maaari kang mag-extract ng mga sinusuportahang archive gamit ang mas kaunting karagdagang libreng storage.</string>
     <string name="onboarding_what_is_p4">Maaari mo ring gamitin ang Standard Mode para sa karaniwang pag-extract.</string>
     <string name="onboarding_warning_cd">Mahalagang babala</string>
-    <string name="onboarding_warning_text">Mahalaga: Binabago ng Hatch Mode ang orihinal na archive. Ang pag-antala sa pag-extract ay maaaring mag-iwan dito na hindi na ma-recover.</string>
+    <string name="onboarding_warning_text">Binabago ng Hatch Mode ang orihinal na archive. Ang pag-antala sa pag-extract ay maaaring mag-iwan dito na hindi na ma-recover.</string>
 
-    <string name="onboarding_permissions_title">Mga Pahintulot at Destinasyon</string>
+    <string name="onboarding_permissions_title">Mga pahintulot at folder</string>
     <string name="onboarding_permissions_subtitle">I-configure ang mga opsyonal na notification at piliin kung saan dapat i-save ang mga na-extract na file. Maaari mong baguhin ang mga ito anumang oras sa Mga Setting.</string>
-    <string name="onboarding_notifications_title">Mga Notification sa Pag-extract</string>
-    <string name="onboarding_notifications_enabled_subtitle">Naka-enable • Aktibo ang mga alerto sa progreso at pagkumpleto</string>
-    <string name="onboarding_notifications_disabled_subtitle">Ipakita ang mga notification ng progreso at pagkumpleto ng pag-extract</string>
-    <string name="onboarding_permission_granted">Binigyan ng Pahintulot</string>
-    <string name="onboarding_allow_notifications">Payagan ang Mga Notification</string>
-    <string name="onboarding_all_files_access_subtitle">Pinapahusay ang access sa storage at tinutulungan ang KaiHatch na ligtas na ipagpatuloy o i-restore ang pag-extract pagkatapos ng mga crash.</string>
-    <string name="onboarding_all_files_status_granted">Pinayagan</string>
+    <string name="onboarding_notifications_title">Mga notification</string>
+    <string name="onboarding_notifications_disabled_subtitle">Mga alerto sa progreso at pagkumpleto</string>
+    <string name="onboarding_permission_granted">Naka-on</string>
+    <string name="onboarding_all_files_access_subtitle">Opsyonal. Hinahayaan ang KaiHatch na ipagpatuloy o i-restore ang pag-extract pagkatapos ng crash.</string>
+    <string name="onboarding_all_files_status_granted">Pinapayagan</string>
     <string name="onboarding_all_files_status_not_granted">Hindi Pinayagan</string>
-    <string name="onboarding_allow_all_files_access">Payagan ang Access sa Lahat ng File</string>
-    <string name="onboarding_destination_title">Destinasyon ng Pag-extract</string>
-    <string name="onboarding_destination_default_subtitle">Default na destinasyon (o pumili ng gustong folder tulad ng Downloads)</string>
-    <string name="onboarding_destination_change">Palitan ang Destinasyon (%1$s)</string>
-    <string name="onboarding_destination_choose">Piliin ang Folder ng Pag-extract</string>
+    <string name="onboarding_destination_title">Folder ng pag-extract</string>
+    <string name="onboarding_destination_default_subtitle">Default na folder, o pumili ng isa gaya ng Downloads</string>
+    <string name="onboarding_destination_choose">Pumili</string>
 
     <string name="onboarding_appearance_title">Gawin itong sa iyo</string>
     <string name="onboarding_appearance_subtitle">Piliin ang hitsura ng KaiHatch. Agad na mailalapat ang iyong pinili at mase-save sa Mga Setting.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Tinanggihan ang pahintulot sa notification</string>
     <string name="settings_toast_notifications_open_error">Hindi mabuksan ang mga setting ng notification</string>
 
-    <string name="settings_all_files_access_title">Access sa Lahat ng File (Opsyonal)</string>
+    <string name="settings_all_files_access_title">Access sa Lahat ng File</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktibo • Pinagana ang napatunayang direktang lokal na access para sa internal storage at Downloads</string>
     <string name="settings_all_files_access_disabled_subtitle">Opsyonal para sa Android 11+ • Pinapagana ang direktang POSIX access para sa mas mabilis at maaasahang Resume &amp; Restore</string>
     <string name="settings_all_files_access_allow">Payagan</string>

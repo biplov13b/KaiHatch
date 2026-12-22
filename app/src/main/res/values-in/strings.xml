@@ -161,6 +161,7 @@
     <string name="action_next">Berikutnya</string>
     <string name="action_skip">Lewati</string>
     <string name="action_get_started">Mulai</string>
+    <string name="onboarding_step_count">%1$d dari %2$d</string>
     <string name="action_share">Bagikan</string>
     <string name="cd_selected">Dipilih</string>
     <string name="cd_not_selected">Tidak dipilih</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Selamat Datang di KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Ekstrak arsip tanpa memerlukan dua kali lipat ruang penyimpanan. KaiHatch meluangkan ruang sembari berjalan, membantu Anda mengekstrak file bahkan saat penyimpanan terbatas.</string>
-    <string name="onboarding_feature_inplace_title">Ekstraksi Di Tempat Progresif</string>
+    <string name="onboarding_feature_inplace_title">Membongkar di tempat</string>
     <string name="onboarding_feature_inplace_subtitle">Memulihkan ruang dari arsip saat file sedang diekstrak.</string>
-    <string name="onboarding_feature_local_title">Dirancang untuk Penyimpanan Lokal</string>
+    <string name="onboarding_feature_local_title">Dibuat untuk penyimpanan lokal</string>
     <string name="onboarding_feature_local_subtitle">Bekerja langsung dengan arsip lokal tanpa salinan sementara penuh.</string>
-    <string name="onboarding_supported_formats">Mendukung arsip ZIP, ZIP64, APK, TAR, 7Z &amp; RAR</string>
+    <string name="onboarding_supported_formats">Mendukung arsip ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">Apa itu KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch adalah ekstraktor arsip Android yang dibangun dengan ekstraksi di tempat (in-place) sejati.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Artinya, Anda dapat mengekstrak arsip yang didukung dengan ruang kosong tambahan yang jauh lebih sedikit.</string>
     <string name="onboarding_what_is_p4">Anda juga dapat menggunakan Mode Standar untuk ekstraksi konvensional.</string>
     <string name="onboarding_warning_cd">Peringatan penting</string>
-    <string name="onboarding_warning_text">Penting: Hatch Mode memodifikasi arsip asli. Menghentikan ekstraksi di tengah jalan dapat membuatnya tidak dapat dipulihkan.</string>
+    <string name="onboarding_warning_text">Hatch Mode memodifikasi arsip asli. Menghentikan ekstraksi di tengah jalan dapat membuatnya tidak dapat dipulihkan.</string>
 
-    <string name="onboarding_permissions_title">Izin &amp; Tujuan</string>
+    <string name="onboarding_permissions_title">Izin dan folder</string>
     <string name="onboarding_permissions_subtitle">Konfigurasikan notifikasi opsional dan pilih tempat menyimpan file yang diekstrak. Anda dapat mengubahnya kapan saja di Setelan.</string>
-    <string name="onboarding_notifications_title">Notifikasi Ekstraksi</string>
-    <string name="onboarding_notifications_enabled_subtitle">Aktif • Peringatan progres &amp; penyelesaian aktif</string>
-    <string name="onboarding_notifications_disabled_subtitle">Tampilkan progres ekstraksi dan notifikasi penyelesaian</string>
-    <string name="onboarding_permission_granted">Izin Diberikan</string>
-    <string name="onboarding_allow_notifications">Izinkan Notifikasi</string>
-    <string name="onboarding_all_files_access_subtitle">Meningkatkan akses penyimpanan dan membantu KaiHatch melanjutkan atau memulihkan ekstraksi dengan aman setelah crash.</string>
+    <string name="onboarding_notifications_title">Notifikasi</string>
+    <string name="onboarding_notifications_disabled_subtitle">Pemberitahuan progres dan selesai</string>
+    <string name="onboarding_permission_granted">Aktif</string>
+    <string name="onboarding_all_files_access_subtitle">Opsional. Memungkinkan KaiHatch melanjutkan atau memulihkan ekstraksi setelah crash.</string>
     <string name="onboarding_all_files_status_granted">Diizinkan</string>
     <string name="onboarding_all_files_status_not_granted">Belum Diizinkan</string>
-    <string name="onboarding_allow_all_files_access">Izinkan Akses Semua File</string>
-    <string name="onboarding_destination_title">Tujuan Ekstraksi</string>
-    <string name="onboarding_destination_default_subtitle">Tujuan default (atau pilih folder pilihan seperti Download)</string>
-    <string name="onboarding_destination_change">Ubah Tujuan (%1$s)</string>
-    <string name="onboarding_destination_choose">Pilih Folder Ekstraksi</string>
+    <string name="onboarding_destination_title">Folder ekstraksi</string>
+    <string name="onboarding_destination_default_subtitle">Folder default, atau pilih folder seperti Download</string>
+    <string name="onboarding_destination_choose">Pilih</string>
 
     <string name="onboarding_appearance_title">Sesuaikan tampilan Anda</string>
     <string name="onboarding_appearance_subtitle">Pilih tampilan KaiHatch. Pilihan Anda langsung diterapkan dan disimpan ke Setelan.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Izin notifikasi ditolak</string>
     <string name="settings_toast_notifications_open_error">Tidak dapat membuka setelan notifikasi</string>
 
-    <string name="settings_all_files_access_title">Akses Semua File (Opsional)</string>
+    <string name="settings_all_files_access_title">Akses Semua File</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktif • Akses penyimpanan lokal langsung terverifikasi untuk penyimpanan internal dan Unduhan</string>
     <string name="settings_all_files_access_disabled_subtitle">Opsional untuk Android 11+ • Mengaktifkan akses POSIX langsung agar Lanjutkan &amp; Pulihkan lebih cepat dan andal</string>
     <string name="settings_all_files_access_allow">Izinkan</string>

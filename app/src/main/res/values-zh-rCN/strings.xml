@@ -161,6 +161,7 @@
     <string name="action_next">下一步</string>
     <string name="action_skip">跳过</string>
     <string name="action_get_started">开始使用</string>
+    <string name="onboarding_step_count">%1$d / %2$d</string>
     <string name="action_share">分享</string>
     <string name="cd_selected">已选择</string>
     <string name="cd_not_selected">未选择</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">欢迎使用 KaiHatch</string>
     <string name="onboarding_welcome_subtitle">无需双倍存储空间即可解压压缩包。KaiHatch 边解压边释放空间，即使在存储空间有限时也能帮您顺利解压文件。</string>
-    <string name="onboarding_feature_inplace_title">渐进式原位解压</string>
+    <string name="onboarding_feature_inplace_title">就地解压</string>
     <string name="onboarding_feature_inplace_subtitle">在提取文件的同时从压缩包中回收空间。</string>
-    <string name="onboarding_feature_local_title">专为本地设备存储打造</string>
+    <string name="onboarding_feature_local_title">专为本地存储打造</string>
     <string name="onboarding_feature_local_subtitle">直接处理本地压缩包，无需完整的临时副本。</string>
-    <string name="onboarding_supported_formats">支持 ZIP、ZIP64、APK、TAR、7Z 和 RAR 压缩包</string>
+    <string name="onboarding_supported_formats">支持 ZIP、ZIP64、APK、TAR、TAR.GZ 和 7Z 压缩包</string>
 
     <string name="onboarding_what_is_title">什么是 KaiHatch？</string>
     <string name="onboarding_what_is_p1">KaiHatch 是一款围绕真正的原位解压技术构建的 Android 解压工具。</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">这意味着您只需很少的额外可用空间即可解压受支持的压缩包。</string>
     <string name="onboarding_what_is_p4">您也可以使用标准模式进行传统方式的解压。</string>
     <string name="onboarding_warning_cd">重要警告</string>
-    <string name="onboarding_warning_text">重要提示：Hatch Mode 会修改原始压缩包。中途打断解压可能会导致原压缩包无法恢复。</string>
+    <string name="onboarding_warning_text">Hatch Mode 会修改原始压缩包。中途打断解压可能会导致原压缩包无法恢复。</string>
 
-    <string name="onboarding_permissions_title">权限与保存位置</string>
+    <string name="onboarding_permissions_title">权限和文件夹</string>
     <string name="onboarding_permissions_subtitle">配置可选的通知，并选择解压文件的保存位置。您可以随时在“设置”中更改这些选项。</string>
-    <string name="onboarding_notifications_title">解压通知</string>
-    <string name="onboarding_notifications_enabled_subtitle">已启用 • 进度与完成提醒已开启</string>
-    <string name="onboarding_notifications_disabled_subtitle">显示解压进度和完成通知</string>
-    <string name="onboarding_permission_granted">已授予权限</string>
-    <string name="onboarding_allow_notifications">允许通知</string>
-    <string name="onboarding_all_files_access_subtitle">提升存储访问能力，并帮助 KaiHatch 在崩溃后安全地继续或恢复解压。</string>
-    <string name="onboarding_all_files_status_granted">已授予</string>
+    <string name="onboarding_notifications_title">通知</string>
+    <string name="onboarding_notifications_disabled_subtitle">进度和完成提醒</string>
+    <string name="onboarding_permission_granted">已开启</string>
+    <string name="onboarding_all_files_access_subtitle">可选。让 KaiHatch 在崩溃后继续或恢复解压。</string>
+    <string name="onboarding_all_files_status_granted">已允许</string>
     <string name="onboarding_all_files_status_not_granted">未授予</string>
-    <string name="onboarding_allow_all_files_access">允许访问所有文件</string>
-    <string name="onboarding_destination_title">解压目标位置</string>
-    <string name="onboarding_destination_default_subtitle">默认位置（或选择常用文件夹，如 Download）</string>
-    <string name="onboarding_destination_change">更改位置 (%1$s)</string>
-    <string name="onboarding_destination_choose">选择解压文件夹</string>
+    <string name="onboarding_destination_title">解压文件夹</string>
+    <string name="onboarding_destination_default_subtitle">默认文件夹，或选择“下载”等文件夹</string>
+    <string name="onboarding_destination_choose">选择</string>
 
     <string name="onboarding_appearance_title">个性化外观</string>
     <string name="onboarding_appearance_subtitle">选择 KaiHatch 的显示风格。您的选择会立即生效并保存到设置中。</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">通知权限被拒绝</string>
     <string name="settings_toast_notifications_open_error">无法打开通知设置</string>
 
-    <string name="settings_all_files_access_title">所有文件访问权限（可选）</string>
+    <string name="settings_all_files_access_title">所有文件访问权限</string>
     <string name="settings_all_files_access_enabled_subtitle">已启用 • 已为内部存储和“下载”开启经验证的直接本地访问</string>
     <string name="settings_all_files_access_disabled_subtitle">Android 11+ 可选 • 启用直接 POSIX 访问，实现更快、更可靠的继续解包与恢复</string>
     <string name="settings_all_files_access_allow">允许</string>

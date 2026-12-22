@@ -161,6 +161,7 @@
     <string name="action_next">次へ</string>
     <string name="action_skip">スキップ</string>
     <string name="action_get_started">始める</string>
+    <string name="onboarding_step_count">%1$d / %2$d</string>
     <string name="action_share">共有</string>
     <string name="cd_selected">選択済み</string>
     <string name="cd_not_selected">未選択</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">KaiHatch へようこそ</string>
     <string name="onboarding_welcome_subtitle">2倍の空き容量を必要とせずにアーカイブを展開。KaiHatch は処理を進めながら空き容量を確保するため、ストレージが限られていてもファイルを展開できます。</string>
-    <string name="onboarding_feature_inplace_title">段階的インプレース展開</string>
+    <string name="onboarding_feature_inplace_title">その場で展開</string>
     <string name="onboarding_feature_inplace_subtitle">ファイルを展開しながらアーカイブから容量を回収します。</string>
     <string name="onboarding_feature_local_title">ローカルストレージ向けに設計</string>
     <string name="onboarding_feature_local_subtitle">完全な一時コピーを作らずにローカルアーカイブを直接処理します。</string>
-    <string name="onboarding_supported_formats">ZIP、ZIP64、APK、TAR、7Z、RAR アーカイブに対応</string>
+    <string name="onboarding_supported_formats">ZIP、ZIP64、APK、TAR、TAR.GZ、7Z アーカイブに対応</string>
 
     <string name="onboarding_what_is_title">KaiHatch とは？</string>
     <string name="onboarding_what_is_p1">KaiHatch は、真のインプレース展開を中心に構築された Android 用アーカイブ展開ツールです。</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">そのため、必要な空きストレージ容量を大幅に抑えて対応アーカイブを展開できます。</string>
     <string name="onboarding_what_is_p4">従来どおりの展開には標準モードも使用できます。</string>
     <string name="onboarding_warning_cd">重要な警告</string>
-    <string name="onboarding_warning_text">重要: Hatch Mode は元のアーカイブを変更します。展開を中断すると復元できなくなる場合があります。</string>
+    <string name="onboarding_warning_text">Hatch Mode は元のアーカイブを変更します。展開を中断すると復元できなくなる場合があります。</string>
 
-    <string name="onboarding_permissions_title">権限と保存先</string>
+    <string name="onboarding_permissions_title">権限とフォルダ</string>
     <string name="onboarding_permissions_subtitle">オプションの通知を設定し、展開したファイルの保存先を選択してください。これらは後から設定でいつでも変更できます。</string>
-    <string name="onboarding_notifications_title">展開の通知</string>
-    <string name="onboarding_notifications_enabled_subtitle">有効 • 進行状況と完了の通知がオンになっています</string>
-    <string name="onboarding_notifications_disabled_subtitle">展開の進行状況と完了の通知を表示する</string>
-    <string name="onboarding_permission_granted">権限が許可されました</string>
-    <string name="onboarding_allow_notifications">通知を許可</string>
-    <string name="onboarding_all_files_access_subtitle">ストレージアクセスを改善し、クラッシュ後にKaiHatchが安全に展開を再開または復元できるようにします。</string>
+    <string name="onboarding_notifications_title">通知</string>
+    <string name="onboarding_notifications_disabled_subtitle">進行状況と完了の通知</string>
+    <string name="onboarding_permission_granted">オン</string>
+    <string name="onboarding_all_files_access_subtitle">任意。クラッシュ後に KaiHatch が展開を再開または復元できるようにします。</string>
     <string name="onboarding_all_files_status_granted">許可済み</string>
     <string name="onboarding_all_files_status_not_granted">未許可</string>
-    <string name="onboarding_allow_all_files_access">すべてのファイルへのアクセスを許可</string>
-    <string name="onboarding_destination_title">展開の保存先</string>
-    <string name="onboarding_destination_default_subtitle">デフォルトの保存先（またはダウンロードなどの優先フォルダを選択）</string>
-    <string name="onboarding_destination_change">保存先を変更 (%1$s)</string>
-    <string name="onboarding_destination_choose">展開先フォルダを選択</string>
+    <string name="onboarding_destination_title">展開先フォルダ</string>
+    <string name="onboarding_destination_default_subtitle">既定のフォルダ、またはダウンロードなどを選択</string>
+    <string name="onboarding_destination_choose">選択</string>
 
     <string name="onboarding_appearance_title">外観のカスタマイズ</string>
     <string name="onboarding_appearance_subtitle">KaiHatch の外観を選択してください。選択内容はすぐに適用され、設定に保存されます。</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">通知の権限が拒否されました</string>
     <string name="settings_toast_notifications_open_error">通知設定を開けません</string>
 
-    <string name="settings_all_files_access_title">すべてのファイルへのアクセス（任意）</string>
+    <string name="settings_all_files_access_title">すべてのファイルへのアクセス</string>
     <string name="settings_all_files_access_enabled_subtitle">有効 • 内部ストレージおよびダウンロードへの検証済み直接アクセスが有効です</string>
     <string name="settings_all_files_access_disabled_subtitle">Android 11+ 任意 • 内部ストレージやダウンロードで高速かつ安全な再開・復元を行う直接 POSIX アクセスを有効にします</string>
     <string name="settings_all_files_access_allow">許可</string>

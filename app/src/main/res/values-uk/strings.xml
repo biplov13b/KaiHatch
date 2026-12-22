@@ -161,6 +161,7 @@
     <string name="action_next">Далі</string>
     <string name="action_skip">Пропустити</string>
     <string name="action_get_started">Почати</string>
+    <string name="onboarding_step_count">%1$d з %2$d</string>
     <string name="action_share">Поділитися</string>
     <string name="cd_selected">Вибрано</string>
     <string name="cd_not_selected">Не вибрано</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Ласкаво просимо до KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Розпаковуйте архіви без потреби мати подвійний запас пам\'яті. KaiHatch звільняє місце просто під час роботи, допомагаючи видобувати файли навіть за обмеженого сховища.</string>
-    <string name="onboarding_feature_inplace_title">Прогресивне розпакування на місці</string>
+    <string name="onboarding_feature_inplace_title">Розпакування на місці</string>
     <string name="onboarding_feature_inplace_subtitle">Звільняє місце з самого архіву під час видобування файлів.</string>
-    <string name="onboarding_feature_local_title">Створено для локальної пам\'яті пристрою</string>
+    <string name="onboarding_feature_local_title">Створено для локального сховища</string>
     <string name="onboarding_feature_local_subtitle">Працює безпосередньо з локальними архівами без повних тимчасових копій.</string>
-    <string name="onboarding_supported_formats">Підтримує архіви ZIP, ZIP64, APK, TAR, 7Z та RAR</string>
+    <string name="onboarding_supported_formats">Підтримує архіви ZIP, ZIP64, APK, TAR, TAR.GZ та 7Z</string>
 
     <string name="onboarding_what_is_title">Що таке KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch — це розпакувальник архівів для Android, побудований навколо справжнього видобування на місці (in-place).</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Це означає, що ви можете розпаковувати підтримувані архіви зі значно меншим обсягом додаткового вільного місця.</string>
     <string name="onboarding_what_is_p4">Ви також можете використовувати стандартний режим для звичайного розпакування.</string>
     <string name="onboarding_warning_cd">Важливе попередження</string>
-    <string name="onboarding_warning_text">Важливо: Hatch Mode змінює початковий архів. Переривання розпакування може зробити його невідновлюваним.</string>
+    <string name="onboarding_warning_text">Hatch Mode змінює початковий архів. Переривання розпакування може зробити його невідновлюваним.</string>
 
-    <string name="onboarding_permissions_title">Дозволи та папка призначення</string>
+    <string name="onboarding_permissions_title">Дозволи та папка</string>
     <string name="onboarding_permissions_subtitle">Налаштуйте необов\'язкові сповіщення та виберіть місце для збереження видобутих файлів. Ви можете змінити це будь-коли в Налаштуваннях.</string>
-    <string name="onboarding_notifications_title">Сповіщення про розпакування</string>
-    <string name="onboarding_notifications_enabled_subtitle">Увімкнено • Сповіщення про перебіг і завершення активні</string>
-    <string name="onboarding_notifications_disabled_subtitle">Показувати сповіщення про перебіг і завершення розпакування</string>
-    <string name="onboarding_permission_granted">Дозвіл надано</string>
-    <string name="onboarding_allow_notifications">Дозволити сповіщення</string>
-    <string name="onboarding_all_files_access_subtitle">Покращує доступ до сховища та допомагає KaiHatch безпечно відновлювати або продовжувати розпакування після збоїв.</string>
-    <string name="onboarding_all_files_status_granted">Надано</string>
+    <string name="onboarding_notifications_title">Сповіщення</string>
+    <string name="onboarding_notifications_disabled_subtitle">Сповіщення про перебіг і завершення</string>
+    <string name="onboarding_permission_granted">Увімкнено</string>
+    <string name="onboarding_all_files_access_subtitle">Необов\'язково. Дає змогу KaiHatch продовжити або відновити розпакування після збою.</string>
+    <string name="onboarding_all_files_status_granted">Дозволено</string>
     <string name="onboarding_all_files_status_not_granted">Не надано</string>
-    <string name="onboarding_allow_all_files_access">Дозволити доступ до всіх файлів</string>
-    <string name="onboarding_destination_title">Папка призначення</string>
-    <string name="onboarding_destination_default_subtitle">Папка за замовчуванням (або виберіть зручну папку, наприклад Завантаження)</string>
-    <string name="onboarding_destination_change">Змінити папку (%1$s)</string>
-    <string name="onboarding_destination_choose">Вибрати папку для розпакування</string>
+    <string name="onboarding_destination_title">Папка для розпакування</string>
+    <string name="onboarding_destination_default_subtitle">Типова папка або інша, наприклад «Завантаження»</string>
+    <string name="onboarding_destination_choose">Вибрати</string>
 
     <string name="onboarding_appearance_title">Налаштуйте під себе</string>
     <string name="onboarding_appearance_subtitle">Виберіть вигляд KaiHatch. Ваш вибір застосовується миттєво та зберігається в Налаштуваннях.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Дозвіл на сповіщення відхилено</string>
     <string name="settings_toast_notifications_open_error">Не вдалося відкрити налаштування сповіщень</string>
 
-    <string name="settings_all_files_access_title">Доступ до всіх файлів (Необов\'язково)</string>
+    <string name="settings_all_files_access_title">Доступ до всіх файлів</string>
     <string name="settings_all_files_access_enabled_subtitle">Активно • Підтверджений прямий локальний доступ для внутрішньої пам\'яті та Завантажень</string>
     <string name="settings_all_files_access_disabled_subtitle">Необов\'язково для Android 11+ • Вмикає прямий POSIX-доступ для швидшого й надійнішого продовження та відновлення</string>
     <string name="settings_all_files_access_allow">Дозволити</string>

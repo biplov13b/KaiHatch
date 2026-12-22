@@ -161,6 +161,7 @@
     <string name="action_next">Tiếp theo</string>
     <string name="action_skip">Bỏ qua</string>
     <string name="action_get_started">Bắt đầu</string>
+    <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Chia sẻ</string>
     <string name="cd_selected">Đã chọn</string>
     <string name="cd_not_selected">Chưa chọn</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Chào mừng đến với KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Giải nén tệp lưu trữ mà không cần gấp đôi dung lượng trống. KaiHatch giải phóng dung lượng ngay trong lúc xử lý, giúp bạn mở các tệp lớn ngay cả khi bộ nhớ hạn chế.</string>
-    <string name="onboarding_feature_inplace_title">Giải nén tại chỗ lũy tiến</string>
+    <string name="onboarding_feature_inplace_title">Giải nén tại chỗ</string>
     <string name="onboarding_feature_inplace_subtitle">Thu hồi dung lượng từ chính tệp lưu trữ trong khi các tệp đang được giải nén.</string>
-    <string name="onboarding_feature_local_title">Tối ưu cho bộ nhớ cục bộ</string>
+    <string name="onboarding_feature_local_title">Thiết kế cho bộ nhớ trong máy</string>
     <string name="onboarding_feature_local_subtitle">Làm việc trực tiếp với tệp lưu trữ trên máy mà không tạo bản sao tạm đầy đủ.</string>
-    <string name="onboarding_supported_formats">Hỗ trợ các định dạng ZIP, ZIP64, APK, TAR, 7Z &amp; RAR</string>
+    <string name="onboarding_supported_formats">Hỗ trợ các định dạng ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch là gì?</string>
     <string name="onboarding_what_is_p1">KaiHatch là trình giải nén trên Android được xây dựng xoay quanh công nghệ giải nén tại chỗ thực thụ.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Điều này có nghĩa là bạn có thể giải nén các tệp lưu trữ được hỗ trợ với dung lượng trống bổ sung ít hơn đáng kể.</string>
     <string name="onboarding_what_is_p4">Bạn cũng có thể sử dụng Chế độ tiêu chuẩn để giải nén theo cách truyền thống.</string>
     <string name="onboarding_warning_cd">Cảnh báo quan trọng</string>
-    <string name="onboarding_warning_text">Quan trọng: Hatch Mode sẽ sửa đổi tệp lưu trữ gốc. Việc gián đoạn quá trình giải nén có thể khiến tệp không thể khôi phục.</string>
+    <string name="onboarding_warning_text">Hatch Mode sẽ sửa đổi tệp lưu trữ gốc. Việc gián đoạn quá trình giải nén có thể khiến tệp không thể khôi phục.</string>
 
-    <string name="onboarding_permissions_title">Quyền &amp; Thư mục đích</string>
+    <string name="onboarding_permissions_title">Quyền và thư mục</string>
     <string name="onboarding_permissions_subtitle">Cấu hình thông báo tùy chọn và chọn nơi lưu các tệp sau khi giải nén. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.</string>
-    <string name="onboarding_notifications_title">Thông báo giải nén</string>
-    <string name="onboarding_notifications_enabled_subtitle">Đã bật • Cảnh báo tiến trình &amp; hoàn tất đang hoạt động</string>
-    <string name="onboarding_notifications_disabled_subtitle">Hiển thị tiến trình giải nén và thông báo khi hoàn tất</string>
-    <string name="onboarding_permission_granted">Đã cấp quyền</string>
-    <string name="onboarding_allow_notifications">Cho phép thông báo</string>
-    <string name="onboarding_all_files_access_subtitle">Cải thiện quyền truy cập bộ nhớ và giúp KaiHatch tiếp tục hoặc khôi phục giải nén an toàn sau khi gặp sự cố.</string>
-    <string name="onboarding_all_files_status_granted">Đã cấp</string>
+    <string name="onboarding_notifications_title">Thông báo</string>
+    <string name="onboarding_notifications_disabled_subtitle">Thông báo tiến độ và hoàn tất</string>
+    <string name="onboarding_permission_granted">Bật</string>
+    <string name="onboarding_all_files_access_subtitle">Tùy chọn. Cho phép KaiHatch tiếp tục hoặc khôi phục giải nén sau khi gặp sự cố.</string>
+    <string name="onboarding_all_files_status_granted">Đã cho phép</string>
     <string name="onboarding_all_files_status_not_granted">Chưa cấp</string>
-    <string name="onboarding_allow_all_files_access">Cho phép truy cập tất cả tệp</string>
-    <string name="onboarding_destination_title">Thư mục đích giải nén</string>
-    <string name="onboarding_destination_default_subtitle">Thư mục đích mặc định (hoặc chọn thư mục ưa thích như Download)</string>
-    <string name="onboarding_destination_change">Đổi thư mục đích (%1$s)</string>
-    <string name="onboarding_destination_choose">Chọn thư mục giải nén</string>
+    <string name="onboarding_destination_title">Thư mục giải nén</string>
+    <string name="onboarding_destination_default_subtitle">Thư mục mặc định hoặc chọn thư mục như Tải xuống</string>
+    <string name="onboarding_destination_choose">Chọn</string>
 
     <string name="onboarding_appearance_title">Mang đậm dấu ấn của bạn</string>
     <string name="onboarding_appearance_subtitle">Chọn giao diện cho KaiHatch. Lựa chọn của bạn được áp dụng ngay lập tức và lưu vào Cài đặt.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Đã từ chối quyền thông báo</string>
     <string name="settings_toast_notifications_open_error">Không thể mở cài đặt thông báo</string>
 
-    <string name="settings_all_files_access_title">Quyền truy cập tất cả tệp (Tùy chọn)</string>
+    <string name="settings_all_files_access_title">Quyền truy cập tất cả tệp</string>
     <string name="settings_all_files_access_enabled_subtitle">Đang bật • Đã xác minh quyền truy cập cục bộ trực tiếp cho bộ nhớ trong và Tải xuống</string>
     <string name="settings_all_files_access_disabled_subtitle">Tùy chọn cho Android 11+ • Bật quyền truy cập POSIX trực tiếp giúp Tiếp tục &amp; Khôi phục nhanh và ổn định hơn</string>
     <string name="settings_all_files_access_allow">Cho phép</string>

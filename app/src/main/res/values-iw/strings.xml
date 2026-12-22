@@ -161,6 +161,7 @@
     <string name="action_next">הבא</string>
     <string name="action_skip">דילוג</string>
     <string name="action_get_started">בואו נתחיל</string>
+    <string name="onboarding_step_count">%1$d מתוך %2$d</string>
     <string name="action_share">שיתוף</string>
     <string name="cd_selected">נבחר</string>
     <string name="cd_not_selected">לא נבחר</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">ברוכים הבאים ל-KaiHatch</string>
     <string name="onboarding_welcome_subtitle">חלץ ארכיונים בלי להזדקק לנפח אחסון כפול. KaiHatch מפנה מקום תוך כדי עבודה, ועוזר לך לחלץ קבצים גם כששטח האחסון מוגבל.</string>
-    <string name="onboarding_feature_inplace_title">חילוץ הדרגתי במקום</string>
+    <string name="onboarding_feature_inplace_title">חילוץ במקום</string>
     <string name="onboarding_feature_inplace_subtitle">מפנה שטח מהארכיון בזמן שהקבצים מחולצים.</string>
-    <string name="onboarding_feature_local_title">בנוי לאחסון מקומי במכשיר</string>
+    <string name="onboarding_feature_local_title">נבנה לאחסון מקומי</string>
     <string name="onboarding_feature_local_subtitle">עובד ישירות עם ארכיונים מקומיים ללא עותקים זמניים מלאים.</string>
-    <string name="onboarding_supported_formats">תומך בארכיוני ZIP, ZIP64, APK, TAR, 7Z ו-RAR</string>
+    <string name="onboarding_supported_formats">תומך בארכיוני ZIP, ZIP64, APK, TAR, TAR.GZ ו-7Z</string>
 
     <string name="onboarding_what_is_title">מה זה KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch הוא מחלץ ארכיונים ל-Android הבנוי סביב חילוץ אמיתי במקום.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">משמעות הדבר היא שניתן לחלץ ארכיונים נתמכים עם הרבה פחות שטח אחסון פנוי נוסף.</string>
     <string name="onboarding_what_is_p4">ניתן גם להשתמש במצב רגיל לחילוץ מסורתי.</string>
     <string name="onboarding_warning_cd">אזהרה חשובה</string>
-    <string name="onboarding_warning_text">חשוב: Hatch Mode משנה את הארכיון המקורי. הפסקת החילוץ באמצע עלולה להותיר אותו בלתי ניתן לשחזור.</string>
+    <string name="onboarding_warning_text">Hatch Mode משנה את הארכיון המקורי. הפסקת החילוץ באמצע עלולה להותיר אותו בלתי ניתן לשחזור.</string>
 
-    <string name="onboarding_permissions_title">הרשאות ויעד</string>
+    <string name="onboarding_permissions_title">הרשאות ותיקייה</string>
     <string name="onboarding_permissions_subtitle">הגדר התראות אופציונליות ובחר היכן לשמור קבצים שחולצו. תוכל לשנות זאת בכל עת בהגדרות.</string>
-    <string name="onboarding_notifications_title">התראות חילוץ</string>
-    <string name="onboarding_notifications_enabled_subtitle">מופעל • התראות התקדמות והשלמה פעילות</string>
-    <string name="onboarding_notifications_disabled_subtitle">הצגת התראות על התקדמות והשלמת החילוץ</string>
-    <string name="onboarding_permission_granted">ההרשאה ניתנה</string>
-    <string name="onboarding_allow_notifications">אפשר התראות</string>
-    <string name="onboarding_all_files_access_subtitle">משפר את הגישה לאחסון ועוזר ל-KaiHatch להמשיך או לשחזר חילוצים בבטחה לאחר קריסות.</string>
-    <string name="onboarding_all_files_status_granted">אושר</string>
+    <string name="onboarding_notifications_title">התראות</string>
+    <string name="onboarding_notifications_disabled_subtitle">התראות על התקדמות וסיום</string>
+    <string name="onboarding_permission_granted">פועל</string>
+    <string name="onboarding_all_files_access_subtitle">אופציונלי. מאפשר ל-KaiHatch להמשיך או לשחזר חילוץ לאחר קריסה.</string>
+    <string name="onboarding_all_files_status_granted">מותר</string>
     <string name="onboarding_all_files_status_not_granted">לא אושר</string>
-    <string name="onboarding_allow_all_files_access">אפשר גישה לכל הקבצים</string>
-    <string name="onboarding_destination_title">יעד חילוץ</string>
-    <string name="onboarding_destination_default_subtitle">יעד ברירת מחדל (או בחירת תיקייה מועדפת כגון הורדות)</string>
-    <string name="onboarding_destination_change">שינוי יעד (%1$s)</string>
-    <string name="onboarding_destination_choose">בחירת תיקיית חילוץ</string>
+    <string name="onboarding_destination_title">תיקיית חילוץ</string>
+    <string name="onboarding_destination_default_subtitle">תיקיית ברירת המחדל, או בחר תיקייה כמו הורדות</string>
+    <string name="onboarding_destination_choose">בחירה</string>
 
     <string name="onboarding_appearance_title">התאמה אישית</string>
     <string name="onboarding_appearance_subtitle">בחר כיצד KaiHatch ייראה. הבחירה שלך חלה מיד ונשמרת בהגדרות.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">הרשאת ההתראות נדחתה</string>
     <string name="settings_toast_notifications_open_error">לא ניתן לפתוח את הגדרות ההתראות</string>
 
-    <string name="settings_all_files_access_title">גישה לכל הקבצים (אופציונלי)</string>
+    <string name="settings_all_files_access_title">גישה לכל הקבצים</string>
     <string name="settings_all_files_access_enabled_subtitle">פעיל • גישה מקומית ישירה מאומתת לאחסון הפנימי ולהורדות</string>
     <string name="settings_all_files_access_disabled_subtitle">אופציונלי ל-Android 11+ • מאפשר גישת POSIX ישירה להמשך ושחזור מהירים ואמינים יותר</string>
     <string name="settings_all_files_access_allow">אפשר</string>

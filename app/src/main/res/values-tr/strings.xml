@@ -161,6 +161,7 @@
     <string name="action_next">İleri</string>
     <string name="action_skip">Atla</string>
     <string name="action_get_started">Başla</string>
+    <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Paylaş</string>
     <string name="cd_selected">Seçildi</string>
     <string name="cd_not_selected">Seçilmedi</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">KaiHatch\'e Hoş Geldiniz</string>
     <string name="onboarding_welcome_subtitle">İki kat depolama alanına ihtiyaç duymadan arşivleri çıkartın. KaiHatch ilerledikçe yer açar ve depolama alanı sınırlı olduğunda bile dosyaları çıkartmanıza yardımcı olur.</string>
-    <string name="onboarding_feature_inplace_title">Aşamalı Yerinde (In-Place) Çıkartma</string>
+    <string name="onboarding_feature_inplace_title">Yerinde açar</string>
     <string name="onboarding_feature_inplace_subtitle">Dosyalar çıkartılırken arşivdeki alanı geri kazanır.</string>
-    <string name="onboarding_feature_local_title">Yerel Cihaz Depolaması İçin Tasarlandı</string>
+    <string name="onboarding_feature_local_title">Yerel depolama için tasarlandı</string>
     <string name="onboarding_feature_local_subtitle">Tam geçici kopyalar oluşturmadan doğrudan yerel arşivlerle çalışır.</string>
-    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, 7Z ve RAR arşivlerini destekler</string>
+    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, TAR.GZ ve 7Z arşivlerini destekler</string>
 
     <string name="onboarding_what_is_title">KaiHatch nedir?</string>
     <string name="onboarding_what_is_p1">KaiHatch, gerçek yerinde (in-place) çıkartma üzerine kurulmuş bir Android arşiv çıkartıcısıdır.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Bu sayede desteklenen arşivleri çok daha az ek boş depolama alanıyla çıkartabilirsiniz.</string>
     <string name="onboarding_what_is_p4">Geleneksel çıkartma için Standart Mod\'u da kullanabilirsiniz.</string>
     <string name="onboarding_warning_cd">Önemli uyarı</string>
-    <string name="onboarding_warning_text">Önemli: Hatch Mode orijinal arşivi değiştirir. Çıkartmanın yarıda kesilmesi arşivi kurtarılamaz hale getirebilir.</string>
+    <string name="onboarding_warning_text">Hatch Mode orijinal arşivi değiştirir. Çıkartmanın yarıda kesilmesi arşivi kurtarılamaz hale getirebilir.</string>
 
-    <string name="onboarding_permissions_title">İzinler ve Hedef</string>
+    <string name="onboarding_permissions_title">İzinler ve klasör</string>
     <string name="onboarding_permissions_subtitle">İsteğe bağlı bildirimleri yapılandırın ve çıkartılan dosyaların nereye kaydedileceğini seçin. Bunları istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
-    <string name="onboarding_notifications_title">Çıkartma Bildirimleri</string>
-    <string name="onboarding_notifications_enabled_subtitle">Etkin • İlerleme ve tamamlanma uyarıları aktif</string>
-    <string name="onboarding_notifications_disabled_subtitle">Çıkartma ilerleme ve tamamlanma bildirimlerini göster</string>
-    <string name="onboarding_permission_granted">İzin Verildi</string>
-    <string name="onboarding_allow_notifications">Bildirimlere İzin Ver</string>
-    <string name="onboarding_all_files_access_subtitle">Depolama erişimini iyileştirir ve KaiHatch\'in çökmelerden sonra çıkarmaları güvenle sürdürmesine veya geri yüklemesine yardımcı olur.</string>
-    <string name="onboarding_all_files_status_granted">Verildi</string>
+    <string name="onboarding_notifications_title">Bildirimler</string>
+    <string name="onboarding_notifications_disabled_subtitle">İlerleme ve tamamlanma bildirimleri</string>
+    <string name="onboarding_permission_granted">Açık</string>
+    <string name="onboarding_all_files_access_subtitle">İsteğe bağlı. KaiHatch\'in çökme sonrasında çıkartmayı sürdürmesini veya geri yüklemesini sağlar.</string>
+    <string name="onboarding_all_files_status_granted">İzin verildi</string>
     <string name="onboarding_all_files_status_not_granted">Verilmedi</string>
-    <string name="onboarding_allow_all_files_access">Tüm Dosyalara Erişime İzin Ver</string>
-    <string name="onboarding_destination_title">Çıkartma Hedefi</string>
-    <string name="onboarding_destination_default_subtitle">Varsayılan hedef (veya İndirilenler gibi tercih edilen bir klasör seçin)</string>
-    <string name="onboarding_destination_change">Hedefi Değiştir (%1$s)</string>
-    <string name="onboarding_destination_choose">Çıkartma Klasörü Seç</string>
+    <string name="onboarding_destination_title">Çıkartma klasörü</string>
+    <string name="onboarding_destination_default_subtitle">Varsayılan klasör veya İndirilenler gibi bir klasör seçin</string>
+    <string name="onboarding_destination_choose">Seç</string>
 
     <string name="onboarding_appearance_title">Kişiselleştirin</string>
     <string name="onboarding_appearance_subtitle">KaiHatch\'in nasıl görüneceğini seçin. Seçiminiz hemen uygulanır ve Ayarlar\'a kaydedilir.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Bildirim izni reddedildi</string>
     <string name="settings_toast_notifications_open_error">Bildirim ayarları açılamadı</string>
 
-    <string name="settings_all_files_access_title">Tüm Dosyalara Erişim (İsteğe Bağlı)</string>
+    <string name="settings_all_files_access_title">Tüm Dosyalara Erişim</string>
     <string name="settings_all_files_access_enabled_subtitle">Etkin • Dahili depolama ve İndirilenler için doğrulanmış doğrudan yerel erişim açık</string>
     <string name="settings_all_files_access_disabled_subtitle">Android 11+ için isteğe bağlı • Daha hızlı ve güvenilir Sürdürme ve Geri Yükleme için doğrudan POSIX erişimi sağlar</string>
     <string name="settings_all_files_access_allow">İzin Ver</string>

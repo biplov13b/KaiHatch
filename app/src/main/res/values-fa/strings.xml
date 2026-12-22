@@ -161,6 +161,7 @@
     <string name="action_next">بعدی</string>
     <string name="action_skip">رد شدن</string>
     <string name="action_get_started">شروع کار</string>
+    <string name="onboarding_step_count">%1$d از %2$d</string>
     <string name="action_share">اشتراک‌گذاری</string>
     <string name="cd_selected">انتخاب‌شده</string>
     <string name="cd_not_selected">انتخاب‌نشده</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">به KaiHatch خوش آمدید</string>
     <string name="onboarding_welcome_subtitle">آرشیوها را بدون نیاز به دو برابر فضای ذخیره‌سازی استخراج کنید. KaiHatch در حین کار جا باز می‌کند و به شما کمک می‌کند حتی در زمان کمبود حافظه، فایل‌ها را باز کنید.</string>
-    <string name="onboarding_feature_inplace_title">باز کردن تدریجی درجا</string>
+    <string name="onboarding_feature_inplace_title">باز کردن در همان محل</string>
     <string name="onboarding_feature_inplace_subtitle">هم‌زمان با استخراج فایل‌ها، فضا را از آرشیو بازپس می‌گیرد.</string>
-    <string name="onboarding_feature_local_title">ساخته‌شده برای حافظه محلی دستگاه</string>
+    <string name="onboarding_feature_local_title">ساخته‌شده برای حافظه محلی</string>
     <string name="onboarding_feature_local_subtitle">مستقیماً با آرشیوهای محلی بدون کپی‌های موقت کامل کار می‌کند.</string>
-    <string name="onboarding_supported_formats">پشتیبانی از آرشیوهای ZIP، ZIP64، APK، TAR، 7Z و RAR</string>
+    <string name="onboarding_supported_formats">پشتیبانی از آرشیوهای ZIP، ZIP64، APK، TAR، TAR.GZ و 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch چیست؟</string>
     <string name="onboarding_what_is_p1">KaiHatch یک استخراج‌کننده آرشیو اندروید است که بر پایه استخراج درجای واقعی ساخته شده است.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">این یعنی می‌توانید آرشیوهای پشتیبانی‌شده را با فضای خالی اضافی بسیار کمتری استخراج کنید.</string>
     <string name="onboarding_what_is_p4">همچنین می‌توانید برای استخراج معمولی از حالت استاندارد استفاده کنید.</string>
     <string name="onboarding_warning_cd">هشدار مهم</string>
-    <string name="onboarding_warning_text">مهم: Hatch Mode آرشیو اصلی را تغییر می‌دهد. قطع کردن استخراج ممکن است آن را غیرقابل بازیابی کند.</string>
+    <string name="onboarding_warning_text">Hatch Mode آرشیو اصلی را تغییر می‌دهد. قطع کردن استخراج ممکن است آن را غیرقابل بازیابی کند.</string>
 
-    <string name="onboarding_permissions_title">مجوزها و مقصد</string>
+    <string name="onboarding_permissions_title">مجوزها و پوشه</string>
     <string name="onboarding_permissions_subtitle">اعلان‌های اختیاری را تنظیم کنید و محل ذخیره فایل‌های استخراج‌شده را انتخاب کنید. هر زمان بخواهید می‌توانید این موارد را در تنظیمات تغییر دهید.</string>
-    <string name="onboarding_notifications_title">اعلان‌های استخراج</string>
-    <string name="onboarding_notifications_enabled_subtitle">فعال • هشدارهای پیشرفت و تکمیل فعال هستند</string>
-    <string name="onboarding_notifications_disabled_subtitle">نمایش اعلان‌های پیشرفت و تکمیل استخراج</string>
-    <string name="onboarding_permission_granted">مجوز داده شد</string>
-    <string name="onboarding_allow_notifications">اجازه دادن به اعلان‌ها</string>
-    <string name="onboarding_all_files_access_subtitle">دسترسی به حافظه را بهبود می‌بخشد و به KaiHatch کمک می‌کند پس از خطا، استخراج‌ها را با ایمنی ادامه دهد یا بازیابی کند.</string>
-    <string name="onboarding_all_files_status_granted">اعطا شده</string>
+    <string name="onboarding_notifications_title">اعلان‌ها</string>
+    <string name="onboarding_notifications_disabled_subtitle">هشدارهای پیشرفت و تکمیل</string>
+    <string name="onboarding_permission_granted">روشن</string>
+    <string name="onboarding_all_files_access_subtitle">اختیاری. به KaiHatch امکان می‌دهد پس از خرابی، استخراج را ادامه دهد یا بازیابی کند.</string>
+    <string name="onboarding_all_files_status_granted">مجاز</string>
     <string name="onboarding_all_files_status_not_granted">اعطا نشده</string>
-    <string name="onboarding_allow_all_files_access">اجازه دسترسی به همه فایل‌ها</string>
-    <string name="onboarding_destination_title">مقصد استخراج</string>
-    <string name="onboarding_destination_default_subtitle">مقصد پیش‌فرض (یا یک پوشه دلخواه مانند Downloads انتخاب کنید)</string>
-    <string name="onboarding_destination_change">تغییر مقصد (%1$s)</string>
-    <string name="onboarding_destination_choose">انتخاب پوشه استخراج</string>
+    <string name="onboarding_destination_title">پوشه استخراج</string>
+    <string name="onboarding_destination_default_subtitle">پوشه پیش‌فرض، یا پوشه‌ای مانند دانلودها را انتخاب کنید</string>
+    <string name="onboarding_destination_choose">انتخاب</string>
 
     <string name="onboarding_appearance_title">مطابق سلیقه خود بسازید</string>
     <string name="onboarding_appearance_subtitle">ظاهر KaiHatch را انتخاب کنید. انتخاب شما بلافاصله اعمال و در تنظیمات ذخیره می‌شود.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">مجوز اعلان رد شد</string>
     <string name="settings_toast_notifications_open_error">باز کردن تنظیمات اعلان امکان‌پذیر نیست</string>
 
-    <string name="settings_all_files_access_title">دسترسی به همه فایل‌ها (اختیاری)</string>
+    <string name="settings_all_files_access_title">دسترسی به همه فایل‌ها</string>
     <string name="settings_all_files_access_enabled_subtitle">فعال • دسترسی مستقیم تاییدشده به حافظه داخلی و دانلودها</string>
     <string name="settings_all_files_access_disabled_subtitle">اختیاری برای Android 11+ • دسترسی مستقیم POSIX را برای ادامه و بازیابی سریع‌تر و مطمئن‌تر فعال می‌کند</string>
     <string name="settings_all_files_access_allow">مجاز کردن</string>

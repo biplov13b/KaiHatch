@@ -161,6 +161,7 @@
     <string name="action_next">Suivant</string>
     <string name="action_skip">Ignorer</string>
     <string name="action_get_started">Commencer</string>
+    <string name="onboarding_step_count">%1$d sur %2$d</string>
     <string name="action_share">Partager</string>
     <string name="cd_selected">Sélectionné</string>
     <string name="cd_not_selected">Non sélectionné</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Bienvenue sur KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Extrayez des archives sans avoir besoin du double d\'espace de stockage. KaiHatch libère de la place au fur et à mesure, vous aidant à décompresser vos fichiers même lorsque l\'espace est limité.</string>
-    <string name="onboarding_feature_inplace_title">Décompression progressive sur place</string>
+    <string name="onboarding_feature_inplace_title">Décompresse sur place</string>
     <string name="onboarding_feature_inplace_subtitle">Récupère l\'espace de l\'archive au fur et à mesure que les fichiers sont extraits.</string>
     <string name="onboarding_feature_local_title">Conçu pour le stockage local</string>
     <string name="onboarding_feature_local_subtitle">Fonctionne directement avec les archives locales sans copies temporaires complètes.</string>
-    <string name="onboarding_supported_formats">Prend en charge les archives ZIP, ZIP64, APK, TAR, 7Z et RAR</string>
+    <string name="onboarding_supported_formats">Prend en charge les archives ZIP, ZIP64, APK, TAR, TAR.GZ et 7Z</string>
 
     <string name="onboarding_what_is_title">Qu\'est-ce que KaiHatch ?</string>
     <string name="onboarding_what_is_p1">KaiHatch est un extracteur d\'archives Android conçu autour d\'une véritable extraction sur place.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Cela signifie que vous pouvez extraire les archives prises en charge avec beaucoup moins d\'espace libre supplémentaire.</string>
     <string name="onboarding_what_is_p4">Vous pouvez également utiliser le mode Standard pour une extraction classique.</string>
     <string name="onboarding_warning_cd">Avertissement important</string>
-    <string name="onboarding_warning_text">Important : le mode Hatch modifie l\'archive d\'origine. Interrompre l\'extraction peut la rendre irrécupérable.</string>
+    <string name="onboarding_warning_text">Le mode Hatch modifie l\'archive d\'origine. Interrompre l\'extraction peut la rendre irrécupérable.</string>
 
-    <string name="onboarding_permissions_title">Autorisations et destination</string>
+    <string name="onboarding_permissions_title">Autorisations et dossier</string>
     <string name="onboarding_permissions_subtitle">Configurez les notifications facultatives et choisissez où enregistrer les fichiers extraits. Vous pouvez modifier ces options à tout moment dans les Paramètres.</string>
-    <string name="onboarding_notifications_title">Notifications d\'extraction</string>
-    <string name="onboarding_notifications_enabled_subtitle">Activées • Alertes de progression et de fin actives</string>
-    <string name="onboarding_notifications_disabled_subtitle">Afficher les notifications de progression et de fin d\'extraction</string>
-    <string name="onboarding_permission_granted">Autorisation accordée</string>
-    <string name="onboarding_allow_notifications">Autoriser les notifications</string>
-    <string name="onboarding_all_files_access_subtitle">Améliore l\'accès au stockage et aide KaiHatch à reprendre ou restaurer les extractions en toute sécurité après un plantage.</string>
-    <string name="onboarding_all_files_status_granted">Accordé</string>
+    <string name="onboarding_notifications_title">Notifications</string>
+    <string name="onboarding_notifications_disabled_subtitle">Alertes de progression et de fin</string>
+    <string name="onboarding_permission_granted">Activé</string>
+    <string name="onboarding_all_files_access_subtitle">Facultatif. Permet à KaiHatch de reprendre ou de restaurer une extraction après un plantage.</string>
+    <string name="onboarding_all_files_status_granted">Autorisé</string>
     <string name="onboarding_all_files_status_not_granted">Non accordé</string>
-    <string name="onboarding_allow_all_files_access">Autoriser l\'accès à tous les fichiers</string>
-    <string name="onboarding_destination_title">Destination d\'extraction</string>
-    <string name="onboarding_destination_default_subtitle">Destination par défaut (ou choisissez un dossier préféré tel que Téléchargements)</string>
-    <string name="onboarding_destination_change">Changer de destination (%1$s)</string>
-    <string name="onboarding_destination_choose">Choisir le dossier d\'extraction</string>
+    <string name="onboarding_destination_title">Dossier d\'extraction</string>
+    <string name="onboarding_destination_default_subtitle">Dossier par défaut, ou choisissez-en un comme Téléchargements</string>
+    <string name="onboarding_destination_choose">Choisir</string>
 
     <string name="onboarding_appearance_title">Personnalisez votre expérience</string>
     <string name="onboarding_appearance_subtitle">Choisissez l\'apparence de KaiHatch. Votre sélection s\'applique immédiatement et est enregistrée dans les Paramètres.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Autorisation de notification refusée</string>
     <string name="settings_toast_notifications_open_error">Impossible d\'ouvrir les paramètres de notification</string>
 
-    <string name="settings_all_files_access_title">Accès à tous les fichiers (Optionnel)</string>
+    <string name="settings_all_files_access_title">Accès à tous les fichiers</string>
     <string name="settings_all_files_access_enabled_subtitle">Actif • Accès local direct vérifié pour le stockage interne et Téléchargements</string>
     <string name="settings_all_files_access_disabled_subtitle">Optionnel sous Android 11+ • Active l\'accès POSIX direct pour une reprise et une restauration plus rapides et fiables</string>
     <string name="settings_all_files_access_allow">Autoriser</string>

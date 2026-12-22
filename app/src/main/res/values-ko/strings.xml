@@ -161,6 +161,7 @@
     <string name="action_next">다음</string>
     <string name="action_skip">건너뛰기</string>
     <string name="action_get_started">시작하기</string>
+    <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">공유</string>
     <string name="cd_selected">선택됨</string>
     <string name="cd_not_selected">선택 안 됨</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">KaiHatch에 오신 것을 환영합니다</string>
     <string name="onboarding_welcome_subtitle">두 배의 여유 공간 없이 아카이브 압축을 해제하세요. KaiHatch는 작업하면서 공간을 확보하여 저장 공간이 부족할 때도 파일을 풀 수 있도록 도와줍니다.</string>
-    <string name="onboarding_feature_inplace_title">점진적 제자리(In-Place) 압축 해제</string>
+    <string name="onboarding_feature_inplace_title">제자리 압축 해제</string>
     <string name="onboarding_feature_inplace_subtitle">파일이 추출되는 동안 아카이브에서 공간을 회수합니다.</string>
-    <string name="onboarding_feature_local_title">로컬 기기 저장소에 최적화</string>
+    <string name="onboarding_feature_local_title">로컬 저장소에 맞게 설계</string>
     <string name="onboarding_feature_local_subtitle">전체 임시 복사본 없이 로컬 아카이브에서 직접 작동합니다.</string>
-    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, 7Z 및 RAR 아카이브 지원</string>
+    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, TAR.GZ 및 7Z 아카이브 지원</string>
 
     <string name="onboarding_what_is_title">KaiHatch란 무엇인가요?</string>
     <string name="onboarding_what_is_p1">KaiHatch는 진정한 제자리(In-Place) 압축 해제를 중심으로 설계된 Android 아카이브 추출기입니다.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">즉, 훨씬 적은 추가 여유 공간만으로도 지원되는 아카이브의 압축을 풀 수 있습니다.</string>
     <string name="onboarding_what_is_p4">기존 방식의 압축 해제를 원할 때는 표준 모드를 사용할 수도 있습니다.</string>
     <string name="onboarding_warning_cd">중요 경고</string>
-    <string name="onboarding_warning_text">중요: Hatch Mode는 원본 아카이브를 수정합니다. 압축 해제를 중단하면 복구할 수 없게 될 수 있습니다.</string>
+    <string name="onboarding_warning_text">Hatch Mode는 원본 아카이브를 수정합니다. 압축 해제를 중단하면 복구할 수 없게 될 수 있습니다.</string>
 
-    <string name="onboarding_permissions_title">권한 및 저장 위치</string>
+    <string name="onboarding_permissions_title">권한 및 폴더</string>
     <string name="onboarding_permissions_subtitle">선택적 알림을 구성하고 압축 해제된 파일이 저장될 위치를 선택하세요. 설정에서 언제든지 변경할 수 있습니다.</string>
-    <string name="onboarding_notifications_title">압축 해제 알림</string>
-    <string name="onboarding_notifications_enabled_subtitle">사용 설정됨 • 진행률 및 완료 알림 활성</string>
-    <string name="onboarding_notifications_disabled_subtitle">압축 해제 진행률 및 완료 알림 표시</string>
-    <string name="onboarding_permission_granted">권한 허용됨</string>
-    <string name="onboarding_allow_notifications">알림 허용</string>
-    <string name="onboarding_all_files_access_subtitle">저장소 접근을 개선하고 충돌 후 KaiHatch가 압축 해제를 안전하게 재개하거나 복원할 수 있도록 돕습니다.</string>
+    <string name="onboarding_notifications_title">알림</string>
+    <string name="onboarding_notifications_disabled_subtitle">진행 및 완료 알림</string>
+    <string name="onboarding_permission_granted">켜짐</string>
+    <string name="onboarding_all_files_access_subtitle">선택 사항입니다. 충돌 후 KaiHatch가 압축 해제를 재개하거나 복원할 수 있습니다.</string>
     <string name="onboarding_all_files_status_granted">허용됨</string>
     <string name="onboarding_all_files_status_not_granted">허용 안 됨</string>
-    <string name="onboarding_allow_all_files_access">모든 파일 접근 허용</string>
-    <string name="onboarding_destination_title">압축 해제 위치</string>
-    <string name="onboarding_destination_default_subtitle">기본 위치 (또는 다운로드 등 원하는 폴더 선택)</string>
-    <string name="onboarding_destination_change">위치 변경 (%1$s)</string>
-    <string name="onboarding_destination_choose">압축 해제 폴더 선택</string>
+    <string name="onboarding_destination_title">압축 해제 폴더</string>
+    <string name="onboarding_destination_default_subtitle">기본 폴더 또는 다운로드 같은 폴더 선택</string>
+    <string name="onboarding_destination_choose">선택</string>
 
     <string name="onboarding_appearance_title">나만의 스타일로 꾸미기</string>
     <string name="onboarding_appearance_subtitle">KaiHatch의 화면 스타일을 선택하세요. 선택한 설정은 즉시 적용되며 설정에 저장됩니다.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">알림 권한이 거부되었습니다</string>
     <string name="settings_toast_notifications_open_error">알림 설정을 열 수 없습니다</string>
 
-    <string name="settings_all_files_access_title">모든 파일 접근 권한 (선택 사항)</string>
+    <string name="settings_all_files_access_title">모든 파일 접근 권한</string>
     <string name="settings_all_files_access_enabled_subtitle">활성화됨 • 내부 저장소 및 다운로드의 검증된 직접 로컬 접근 활성화됨</string>
     <string name="settings_all_files_access_disabled_subtitle">Android 11+ 선택 사항 • 내부 저장소와 다운로드에서 더 빠르고 안전한 이어받기 및 복구를 위해 직접 POSIX 접근을 활성화합니다</string>
     <string name="settings_all_files_access_allow">허용</string>

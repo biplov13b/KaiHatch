@@ -161,6 +161,7 @@
     <string name="action_next">Volgende</string>
     <string name="action_skip">Overslaan</string>
     <string name="action_get_started">Aan de slag</string>
+    <string name="onboarding_step_count">%1$d van %2$d</string>
     <string name="action_share">Delen</string>
     <string name="cd_selected">Geselecteerd</string>
     <string name="cd_not_selected">Niet geselecteerd</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Welkom bij KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Pak archieven uit zonder dat u twee keer zoveel opslagruimte nodig hebt. KaiHatch maakt gaandeweg ruimte vrij, zodat u ook bij weinig vrije opslag bestanden kunt uitpakken.</string>
-    <string name="onboarding_feature_inplace_title">Progressief In-Place Uitpakken</string>
+    <string name="onboarding_feature_inplace_title">Pakt ter plekke uit</string>
     <string name="onboarding_feature_inplace_subtitle">Wint ruimte uit het archief terug terwijl bestanden worden uitgepakt.</string>
-    <string name="onboarding_feature_local_title">Gemaakt voor lokale apparaatopslag</string>
+    <string name="onboarding_feature_local_title">Gemaakt voor lokale opslag</string>
     <string name="onboarding_feature_local_subtitle">Werkt rechtstreeks met lokale archieven zonder volledige tijdelijke kopieën.</string>
-    <string name="onboarding_supported_formats">Ondersteunt ZIP-, ZIP64-, APK-, TAR-, 7Z- &amp; RAR-archieven</string>
+    <string name="onboarding_supported_formats">Ondersteunt ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- &amp; 7Z-archieven</string>
 
     <string name="onboarding_what_is_title">Wat is KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch is een archiefuitpakker voor Android die is gebouwd rondom echt in-place uitpakken.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Hierdoor kunt u ondersteunde archieven uitpakken met aanzienlijk minder extra vrije opslagruimte.</string>
     <string name="onboarding_what_is_p4">U kunt ook de Standaardmodus gebruiken voor conventioneel uitpakken.</string>
     <string name="onboarding_warning_cd">Belangrijke waarschuwing</string>
-    <string name="onboarding_warning_text">Belangrijk: Hatch Mode wijzigt het oorspronkelijke archief. Als het uitpakken wordt onderbroken, kan het archief onherstelbaar raken.</string>
+    <string name="onboarding_warning_text">Hatch Mode wijzigt het oorspronkelijke archief. Als het uitpakken wordt onderbroken, kan het archief onherstelbaar raken.</string>
 
-    <string name="onboarding_permissions_title">Machtigingen &amp; Bestemming</string>
+    <string name="onboarding_permissions_title">Rechten en map</string>
     <string name="onboarding_permissions_subtitle">Stel optionele meldingen in en kies waar uitgepakte bestanden moeten worden opgeslagen. U kunt dit altijd wijzigen in de Instellingen.</string>
-    <string name="onboarding_notifications_title">Uitpakmeldingen</string>
-    <string name="onboarding_notifications_enabled_subtitle">Ingeschakeld • Voortgangs- &amp; voltooiingsmeldingen actief</string>
-    <string name="onboarding_notifications_disabled_subtitle">Meldingen over de voortgang en voltooiing van het uitpakken tonen</string>
-    <string name="onboarding_permission_granted">Toestemming verleend</string>
-    <string name="onboarding_allow_notifications">Meldingen toestaan</string>
-    <string name="onboarding_all_files_access_subtitle">Verbetert de opslagtoegang en helpt KaiHatch om uitpakken na crashes veilig te hervatten of te herstellen.</string>
+    <string name="onboarding_notifications_title">Meldingen</string>
+    <string name="onboarding_notifications_disabled_subtitle">Meldingen over voortgang en voltooiing</string>
+    <string name="onboarding_permission_granted">Aan</string>
+    <string name="onboarding_all_files_access_subtitle">Optioneel. Hiermee kan KaiHatch het uitpakken na een crash hervatten of herstellen.</string>
     <string name="onboarding_all_files_status_granted">Toegestaan</string>
     <string name="onboarding_all_files_status_not_granted">Niet toegestaan</string>
-    <string name="onboarding_allow_all_files_access">Toegang tot alle bestanden toestaan</string>
-    <string name="onboarding_destination_title">Uitpakbestemming</string>
-    <string name="onboarding_destination_default_subtitle">Standaardbestemming (of kies een voorkeursmap zoals Downloads)</string>
-    <string name="onboarding_destination_change">Bestemming wijzigen (%1$s)</string>
-    <string name="onboarding_destination_choose">Uitpakmap kiezen</string>
+    <string name="onboarding_destination_title">Uitpakmap</string>
+    <string name="onboarding_destination_default_subtitle">Standaardmap, of kies er een zoals Downloads</string>
+    <string name="onboarding_destination_choose">Kiezen</string>
 
     <string name="onboarding_appearance_title">Maak het van uzelf</string>
     <string name="onboarding_appearance_subtitle">Kies hoe KaiHatch eruitziet. Uw keuze wordt direct toegepast en opgeslagen in de Instellingen.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Meldingstoestemming geweigerd</string>
     <string name="settings_toast_notifications_open_error">Kan meldingsinstellingen niet openen</string>
 
-    <string name="settings_all_files_access_title">Toegang tot alle bestanden (Optioneel)</string>
+    <string name="settings_all_files_access_title">Toegang tot alle bestanden</string>
     <string name="settings_all_files_access_enabled_subtitle">Actief • Geverifieerde directe lokale toegang voor interne opslag en Downloads</string>
     <string name="settings_all_files_access_disabled_subtitle">Optioneel voor Android 11+ • Schakelt directe POSIX-toegang in voor sneller en betrouwbaarder hervatten en herstellen</string>
     <string name="settings_all_files_access_allow">Toestaan</string>

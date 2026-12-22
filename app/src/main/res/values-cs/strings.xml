@@ -161,6 +161,7 @@
     <string name="action_next">Další</string>
     <string name="action_skip">Přeskočit</string>
     <string name="action_get_started">Začít</string>
+    <string name="onboarding_step_count">%1$d z %2$d</string>
     <string name="action_share">Sdílet</string>
     <string name="cd_selected">Vybráno</string>
     <string name="cd_not_selected">Nevybráno</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Vítejte v KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Rozbalujte archivy bez nutnosti dvojnásobného volného místa. KaiHatch uvolňuje prostor za pochodu, takže soubory rozbalíte i při omezeném úložišti.</string>
-    <string name="onboarding_feature_inplace_title">Progresivní rozbalování na místě</string>
+    <string name="onboarding_feature_inplace_title">Rozbaluje na místě</string>
     <string name="onboarding_feature_inplace_subtitle">Uvolňuje místo ze samotného archivu souběžně s rozbalováním souborů.</string>
-    <string name="onboarding_feature_local_title">Navrženo pro místní úložiště zařízení</string>
+    <string name="onboarding_feature_local_title">Vytvořeno pro místní úložiště</string>
     <string name="onboarding_feature_local_subtitle">Pracuje přímo s místními archivy bez úplných dočasných kopií.</string>
-    <string name="onboarding_supported_formats">Podporuje archivy ZIP, ZIP64, APK, TAR, 7Z a RAR</string>
+    <string name="onboarding_supported_formats">Podporuje archivy ZIP, ZIP64, APK, TAR, TAR.GZ a 7Z</string>
 
     <string name="onboarding_what_is_title">Co je KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch je nástroj pro rozbalování archivů v systému Android postavený na skutečném rozbalování na místě (in-place).</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Díky tomu můžete podporované archivy rozbalit s výrazně menším množstvím dalšího volného místa.</string>
     <string name="onboarding_what_is_p4">Pro klasické rozbalování můžete použít také standardní režim.</string>
     <string name="onboarding_warning_cd">Důležité upozornění</string>
-    <string name="onboarding_warning_text">Důležité: Hatch Mode upravuje původní archiv. Přerušení rozbalování jej může zanechat neobnovitelný.</string>
+    <string name="onboarding_warning_text">Hatch Mode upravuje původní archiv. Přerušení rozbalování jej může zanechat neobnovitelný.</string>
 
-    <string name="onboarding_permissions_title">Oprávnění a cílová složka</string>
+    <string name="onboarding_permissions_title">Oprávnění a složka</string>
     <string name="onboarding_permissions_subtitle">Nastavte volitelná oznámení a zvolte, kam se mají rozbalené soubory ukládat. Tyto možnosti můžete kdykoli změnit v Nastavení.</string>
-    <string name="onboarding_notifications_title">Oznámení o rozbalování</string>
-    <string name="onboarding_notifications_enabled_subtitle">Zapnuto • Upozornění na průběh a dokončení jsou aktivní</string>
-    <string name="onboarding_notifications_disabled_subtitle">Zobrazovat oznámení o průběhu a dokončení rozbalování</string>
-    <string name="onboarding_permission_granted">Oprávnění uděleno</string>
-    <string name="onboarding_allow_notifications">Povolit oznámení</string>
-    <string name="onboarding_all_files_access_subtitle">Zlepšuje přístup k úložišti a pomáhá KaiHatch bezpečně pokračovat v extrakci nebo ji obnovit po pádu.</string>
-    <string name="onboarding_all_files_status_granted">Uděleno</string>
+    <string name="onboarding_notifications_title">Oznámení</string>
+    <string name="onboarding_notifications_disabled_subtitle">Upozornění na průběh a dokončení</string>
+    <string name="onboarding_permission_granted">Zapnuto</string>
+    <string name="onboarding_all_files_access_subtitle">Volitelné. Umožní KaiHatch pokračovat v rozbalování nebo ho obnovit po pádu.</string>
+    <string name="onboarding_all_files_status_granted">Povoleno</string>
     <string name="onboarding_all_files_status_not_granted">Neuděleno</string>
-    <string name="onboarding_allow_all_files_access">Povolit přístup ke všem souborům</string>
-    <string name="onboarding_destination_title">Cíl rozbalování</string>
-    <string name="onboarding_destination_default_subtitle">Výchozí cíl (nebo zvolte upřednostňovanou složku, např. Stažené soubory)</string>
-    <string name="onboarding_destination_change">Změnit cíl (%1$s)</string>
-    <string name="onboarding_destination_choose">Vybrat složku pro rozbalování</string>
+    <string name="onboarding_destination_title">Složka pro rozbalení</string>
+    <string name="onboarding_destination_default_subtitle">Výchozí složka, nebo vyberte jinou, například Stažené</string>
+    <string name="onboarding_destination_choose">Vybrat</string>
 
     <string name="onboarding_appearance_title">Přizpůsobte si vzhled</string>
     <string name="onboarding_appearance_subtitle">Zvolte, jak bude KaiHatch vypadat. Váš výběr se použije okamžitě a uloží se do Nastavení.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Oprávnění k oznámením zamítnuto</string>
     <string name="settings_toast_notifications_open_error">Nelze otevřít nastavení oznámení</string>
 
-    <string name="settings_all_files_access_title">Přístup ke všem souborům (volitelné)</string>
+    <string name="settings_all_files_access_title">Přístup ke všem souborům</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktivní • Ověřený přímý přístup k internímu úložišti a Staženým souborům</string>
     <string name="settings_all_files_access_disabled_subtitle">Volitelné pro Android 11+ • Umožňuje přímý POSIX přístup pro rychlejší a spolehlivější obnovení a opravu</string>
     <string name="settings_all_files_access_allow">Povolit</string>

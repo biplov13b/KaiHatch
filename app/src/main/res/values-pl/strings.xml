@@ -161,6 +161,7 @@
     <string name="action_next">Dalej</string>
     <string name="action_skip">Pomiń</string>
     <string name="action_get_started">Rozpocznij</string>
+    <string name="onboarding_step_count">%1$d z %2$d</string>
     <string name="action_share">Udostępnij</string>
     <string name="cd_selected">Zaznaczono</string>
     <string name="cd_not_selected">Nie zaznaczono</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Witaj w KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Wypakowuj archiwa bez potrzeby posiadania podwójnej ilości wolnego miejsca. KaiHatch zwalnia przestrzeń na bieżąco, pomagając rozpakować pliki nawet przy ograniczonej pamięci.</string>
-    <string name="onboarding_feature_inplace_title">Progresywne wypakowywanie w miejscu</string>
+    <string name="onboarding_feature_inplace_title">Wypakowuje w miejscu</string>
     <string name="onboarding_feature_inplace_subtitle">Odzyskuje miejsce z archiwum w trakcie wypakowywania plików.</string>
-    <string name="onboarding_feature_local_title">Stworzony dla pamięci lokalnej urządzenia</string>
+    <string name="onboarding_feature_local_title">Stworzony dla pamięci lokalnej</string>
     <string name="onboarding_feature_local_subtitle">Działa bezpośrednio na lokalnych archiwach bez pełnych kopii tymczasowych.</string>
-    <string name="onboarding_supported_formats">Obsługuje archiwa ZIP, ZIP64, APK, TAR, 7Z oraz RAR</string>
+    <string name="onboarding_supported_formats">Obsługuje archiwa ZIP, ZIP64, APK, TAR, TAR.GZ oraz 7Z</string>
 
     <string name="onboarding_what_is_title">Czym jest KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch to narzędzie do wypakowywania archiwów na Androida, zbudowane wokół prawdziwego wypakowywania w miejscu (in-place).</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Oznacza to, że możesz wypakowywać obsługiwane archiwa przy znacznie mniejszej ilości dodatkowego wolnego miejsca.</string>
     <string name="onboarding_what_is_p4">Możesz również korzystać z trybu standardowego do tradycyjnego wypakowywania.</string>
     <string name="onboarding_warning_cd">Ważne ostrzeżenie</string>
-    <string name="onboarding_warning_text">Ważne: tryb Hatch Mode modyfikuje oryginalne archiwum. Przerwanie wypakowywania może uniemożliwić jego odzyskanie.</string>
+    <string name="onboarding_warning_text">Tryb Hatch Mode modyfikuje oryginalne archiwum. Przerwanie wypakowywania może uniemożliwić jego odzyskanie.</string>
 
-    <string name="onboarding_permissions_title">Uprawnienia i miejsce docelowe</string>
+    <string name="onboarding_permissions_title">Uprawnienia i folder</string>
     <string name="onboarding_permissions_subtitle">Skonfiguruj opcjonalne powiadomienia i wybierz, gdzie mają być zapisywane wypakowane pliki. Możesz to zmienić w dowolnej chwili w Ustawieniach.</string>
-    <string name="onboarding_notifications_title">Powiadomienia o wypakowywaniu</string>
-    <string name="onboarding_notifications_enabled_subtitle">Włączone • Powiadomienia o postępie i zakończeniu są aktywne</string>
-    <string name="onboarding_notifications_disabled_subtitle">Pokazuj powiadomienia o postępie i zakończeniu wypakowywania</string>
-    <string name="onboarding_permission_granted">Uprawnienie przyznane</string>
-    <string name="onboarding_allow_notifications">Zezwól na powiadomienia</string>
-    <string name="onboarding_all_files_access_subtitle">Ulepsza dostęp do pamięci i pomaga KaiHatch bezpiecznie wznawiać lub przywracać rozpakowywanie po awariach.</string>
-    <string name="onboarding_all_files_status_granted">Przyznano</string>
+    <string name="onboarding_notifications_title">Powiadomienia</string>
+    <string name="onboarding_notifications_disabled_subtitle">Powiadomienia o postępie i zakończeniu</string>
+    <string name="onboarding_permission_granted">Włączone</string>
+    <string name="onboarding_all_files_access_subtitle">Opcjonalne. Pozwala KaiHatch wznowić lub przywrócić wypakowywanie po awarii.</string>
+    <string name="onboarding_all_files_status_granted">Zezwolono</string>
     <string name="onboarding_all_files_status_not_granted">Nie przyznano</string>
-    <string name="onboarding_allow_all_files_access">Zezwól na dostęp do wszystkich plików</string>
-    <string name="onboarding_destination_title">Miejsce docelowe wypakowywania</string>
-    <string name="onboarding_destination_default_subtitle">Domyślne miejsce docelowe (lub wybierz preferowany folder, np. Pobrane)</string>
-    <string name="onboarding_destination_change">Zmień miejsce docelowe (%1$s)</string>
-    <string name="onboarding_destination_choose">Wybierz folder wypakowywania</string>
+    <string name="onboarding_destination_title">Folder wypakowywania</string>
+    <string name="onboarding_destination_default_subtitle">Folder domyślny lub wybrany, np. Pobrane</string>
+    <string name="onboarding_destination_choose">Wybierz</string>
 
     <string name="onboarding_appearance_title">Dopasuj do siebie</string>
     <string name="onboarding_appearance_subtitle">Wybierz wygląd KaiHatch. Twój wybór zostanie zastosowany natychmiast i zapisany w Ustawieniach.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Odmówiono uprawnienia do powiadomień</string>
     <string name="settings_toast_notifications_open_error">Nie można otworzyć ustawień powiadomień</string>
 
-    <string name="settings_all_files_access_title">Dostęp do wszystkich plików (Opcjonalny)</string>
+    <string name="settings_all_files_access_title">Dostęp do wszystkich plików</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktywny • Zweryfikowany bezpośredni dostęp do pamięci wewnętrznej i Pobranych</string>
     <string name="settings_all_files_access_disabled_subtitle">Opcjonalny w Android 11+ • Zapewnia bezpośredni dostęp POSIX dla szybszego i pewniejszego wznawiania oraz przywracania</string>
     <string name="settings_all_files_access_allow">Zezwól</string>

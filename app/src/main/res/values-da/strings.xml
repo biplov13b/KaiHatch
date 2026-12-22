@@ -161,6 +161,7 @@
     <string name="action_next">Næste</string>
     <string name="action_skip">Spring over</string>
     <string name="action_get_started">Kom i gang</string>
+    <string name="onboarding_step_count">%1$d af %2$d</string>
     <string name="action_share">Del</string>
     <string name="cd_selected">Valgt</string>
     <string name="cd_not_selected">Ikke valgt</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Velkommen til KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Udpak arkiver uden at skulle bruge dobbelt så meget lagerplads. KaiHatch skaber plads undervejs og hjælper dig med at udpakke filer, selv når lagerpladsen er begrænset.</string>
-    <string name="onboarding_feature_inplace_title">Progressiv In-Place-udpakning</string>
+    <string name="onboarding_feature_inplace_title">Pakker ud på stedet</string>
     <string name="onboarding_feature_inplace_subtitle">Frigør plads fra arkivet, mens filerne udpakkes.</string>
-    <string name="onboarding_feature_local_title">Bygget til lokalt enhedslager</string>
+    <string name="onboarding_feature_local_title">Bygget til lokalt lager</string>
     <string name="onboarding_feature_local_subtitle">Arbejder direkte med lokale arkiver uden fulde midlertidige kopier.</string>
-    <string name="onboarding_supported_formats">Understøtter ZIP-, ZIP64-, APK-, TAR-, 7Z- og RAR-arkiver</string>
+    <string name="onboarding_supported_formats">Understøtter ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- og 7Z-arkiver</string>
 
     <string name="onboarding_what_is_title">Hvad er KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch er et Android-arkivudpakningsprogram bygget op omkring ægte In-Place-udpakning.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Det betyder, at du kan udpakke understøttede arkiver med betydeligt mindre ekstra ledig lagerplads.</string>
     <string name="onboarding_what_is_p4">Du kan også bruge Standardtilstand til almindelig udpakning.</string>
     <string name="onboarding_warning_cd">Vigtig advarsel</string>
-    <string name="onboarding_warning_text">Vigtigt: Hatch Mode ændrer det oprindelige arkiv. Hvis udpakningen afbrydes, kan det muligvis ikke gendannes.</string>
+    <string name="onboarding_warning_text">Hatch Mode ændrer det oprindelige arkiv. Hvis udpakningen afbrydes, kan det muligvis ikke gendannes.</string>
 
-    <string name="onboarding_permissions_title">Tilladelser og destination</string>
+    <string name="onboarding_permissions_title">Tilladelser og mappe</string>
     <string name="onboarding_permissions_subtitle">Konfigurer valgfrie notifikationer, og vælg, hvor udpakkede filer skal gemmes. Du kan til enhver tid ændre dette i Indstillinger.</string>
-    <string name="onboarding_notifications_title">Udpakningsnotifikationer</string>
-    <string name="onboarding_notifications_enabled_subtitle">Aktiveret • Notifikationer om status og fuldførelse er aktive</string>
-    <string name="onboarding_notifications_disabled_subtitle">Vis notifikationer om status og fuldførelse af udpakning</string>
-    <string name="onboarding_permission_granted">Tilladelse givet</string>
-    <string name="onboarding_allow_notifications">Tillad notifikationer</string>
-    <string name="onboarding_all_files_access_subtitle">Forbedrer lageradgang og hjælper KaiHatch med sikkert at genoptage eller gendanne udpakninger efter nedbrud.</string>
-    <string name="onboarding_all_files_status_granted">Givet</string>
+    <string name="onboarding_notifications_title">Notifikationer</string>
+    <string name="onboarding_notifications_disabled_subtitle">Besked om status og fuldførelse</string>
+    <string name="onboarding_permission_granted">Til</string>
+    <string name="onboarding_all_files_access_subtitle">Valgfrit. Lader KaiHatch genoptage eller gendanne en udpakning efter et nedbrud.</string>
+    <string name="onboarding_all_files_status_granted">Tilladt</string>
     <string name="onboarding_all_files_status_not_granted">Ikke givet</string>
-    <string name="onboarding_allow_all_files_access">Tillad adgang til alle filer</string>
-    <string name="onboarding_destination_title">Udpakningsdestination</string>
-    <string name="onboarding_destination_default_subtitle">Standarddestination (eller vælg en foretrukken mappe som Overførsler)</string>
-    <string name="onboarding_destination_change">Skift destination (%1$s)</string>
-    <string name="onboarding_destination_choose">Vælg udpakningsmappe</string>
+    <string name="onboarding_destination_title">Udpakningsmappe</string>
+    <string name="onboarding_destination_default_subtitle">Standardmappe, eller vælg en, f.eks. Downloads</string>
+    <string name="onboarding_destination_choose">Vælg</string>
 
     <string name="onboarding_appearance_title">Gør den til din egen</string>
     <string name="onboarding_appearance_subtitle">Vælg, hvordan KaiHatch skal se ud. Dit valg anvendes med det samme og gemmes i Indstillinger.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Notifikationstilladelse afvist</string>
     <string name="settings_toast_notifications_open_error">Kunne ikke åbne notifikationsindstillinger</string>
 
-    <string name="settings_all_files_access_title">Adgang til alle filer (valgfrit)</string>
+    <string name="settings_all_files_access_title">Adgang til alle filer</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktiv • Verificeret direkte lokal lageradgang til internt lager og Downloads</string>
     <string name="settings_all_files_access_disabled_subtitle">Valgfrit til Android 11+ • Giver direkte POSIX-adgang til hurtigere og mere pålidelig genoptagelse og gendannelse</string>
     <string name="settings_all_files_access_allow">Tillad</string>

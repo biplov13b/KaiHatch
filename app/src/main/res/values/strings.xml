@@ -160,7 +160,8 @@
     <string name="action_back">Back</string>
     <string name="action_next">Next</string>
     <string name="action_skip">Skip</string>
-    <string name="action_get_started">Get Started</string>
+    <string name="action_get_started">Get started</string>
+    <string name="onboarding_step_count">%1$d of %2$d</string>
     <string name="action_share">Share</string>
     <string name="cd_selected">Selected</string>
     <string name="cd_not_selected">Not selected</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Welcome to KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Extract archives without needing twice the storage. KaiHatch makes room as it goes, helping you unpack files even when storage is limited.</string>
-    <string name="onboarding_feature_inplace_title">Progressive In-Place Unpacking</string>
+    <string name="onboarding_feature_inplace_title">Unpacks in place</string>
     <string name="onboarding_feature_inplace_subtitle">Reclaims space from the archive while files are extracted.</string>
-    <string name="onboarding_feature_local_title">Built for Local Device Storage</string>
+    <string name="onboarding_feature_local_title">Built for local storage</string>
     <string name="onboarding_feature_local_subtitle">Works directly with local archives without full temporary copies.</string>
-    <string name="onboarding_supported_formats">Supports ZIP, ZIP64, APK, TAR, 7Z &amp; RAR archives</string>
+    <string name="onboarding_supported_formats">Opens ZIP, ZIP64, APK, TAR, TAR.GZ and 7Z archives</string>
 
     <string name="onboarding_what_is_title">What\'s KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch is an Android archive extractor built around genuine in-place extraction.</string>
@@ -234,26 +235,22 @@
     <string name="onboarding_what_is_p3">This means you can extract supported archives with significantly less additional free storage.</string>
     <string name="onboarding_what_is_p4">You can also use Standard Mode for conventional extraction.</string>
     <string name="onboarding_warning_cd">Important warning</string>
-    <string name="onboarding_warning_text">Important: Hatch Mode modifies the original archive. Interrupting extraction may leave it unrecoverable.</string>
+    <string name="onboarding_warning_text">Hatch Mode changes the original archive as it unpacks. If it\'s interrupted, the archive may not be recoverable.</string>
 
-    <string name="onboarding_permissions_title">Permissions &amp; Destination</string>
-    <string name="onboarding_permissions_subtitle">Configure optional notifications and choose where extracted files should be saved. You can change these anytime in Settings.</string>
-    <string name="onboarding_notifications_title">Extraction Notifications</string>
-    <string name="onboarding_notifications_enabled_subtitle">Enabled • Progress &amp; completion alerts active</string>
-    <string name="onboarding_notifications_disabled_subtitle">Show extraction progress and completion notifications</string>
-    <string name="onboarding_permission_granted">Permission Granted</string>
-    <string name="onboarding_allow_notifications">Allow Notifications</string>
-    <string name="onboarding_all_files_access_subtitle">Improves storage access and helps KaiHatch safely resume or restore extractions after crashes.</string>
-    <string name="onboarding_all_files_status_granted">Granted</string>
+    <string name="onboarding_permissions_title">Permissions and folder</string>
+    <string name="onboarding_permissions_subtitle">Turn on notifications and choose where extracted files go. You can change these anytime in Settings.</string>
+    <string name="onboarding_notifications_title">Notifications</string>
+    <string name="onboarding_notifications_disabled_subtitle">Progress and completion alerts</string>
+    <string name="onboarding_permission_granted">On</string>
+    <string name="onboarding_all_files_access_subtitle">Optional. Lets KaiHatch resume or restore an extraction after a crash.</string>
+    <string name="onboarding_all_files_status_granted">Allowed</string>
     <string name="onboarding_all_files_status_not_granted">Not Granted</string>
-    <string name="onboarding_allow_all_files_access">Allow All Files Access</string>
-    <string name="onboarding_destination_title">Extraction Destination</string>
-    <string name="onboarding_destination_default_subtitle">Default destination (or choose a preferred folder such as Downloads)</string>
-    <string name="onboarding_destination_change">Change Destination (%1$s)</string>
-    <string name="onboarding_destination_choose">Choose Extraction Folder</string>
+    <string name="onboarding_destination_title">Extraction folder</string>
+    <string name="onboarding_destination_default_subtitle">Default folder, or pick one such as Downloads</string>
+    <string name="onboarding_destination_choose">Choose</string>
 
     <string name="onboarding_appearance_title">Make it yours</string>
-    <string name="onboarding_appearance_subtitle">Choose how KaiHatch looks. Your selection applies immediately and is saved to Settings.</string>
+    <string name="onboarding_appearance_subtitle">Choose how KaiHatch looks. Your choice applies right away and is saved to Settings.</string>
     <string name="onboarding_theme_light_title">Light</string>
     <string name="onboarding_theme_light_subtitle">Warm, balanced surfaces with crisp contrast</string>
     <string name="onboarding_theme_dark_title">Dark</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Notification permission declined</string>
     <string name="settings_toast_notifications_open_error">Unable to open notification settings</string>
 
-    <string name="settings_all_files_access_title">All Files Access (Optional)</string>
+    <string name="settings_all_files_access_title">All files access</string>
     <string name="settings_all_files_access_enabled_subtitle">Active • Verified direct local storage access enabled for internal storage and Downloads</string>
     <string name="settings_all_files_access_disabled_subtitle">Optional for Android 11+ • Enables direct POSIX access for faster, more reliable crash-safe Resume &amp; Restore on internal storage and Downloads</string>
     <string name="settings_all_files_access_allow">Allow</string>

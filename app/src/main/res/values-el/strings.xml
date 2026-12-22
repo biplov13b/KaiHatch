@@ -161,6 +161,7 @@
     <string name="action_next">Επόμενο</string>
     <string name="action_skip">Παράλειψη</string>
     <string name="action_get_started">Ξεκινήστε</string>
+    <string name="onboarding_step_count">%1$d από %2$d</string>
     <string name="action_share">Κοινοποίηση</string>
     <string name="cd_selected">Επιλεγμένο</string>
     <string name="cd_not_selected">Μη επιλεγμένο</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Καλώς ήρθατε στο KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Εξαγάγετε αρχεία χωρίς να χρειάζεστε διπλάσιο αποθηκευτικό χώρο. Το KaiHatch ελευθερώνει χώρο καθώς προχωρά, βοηθώντας σας να αποσυμπιέσετε αρχεία ακόμα και όταν ο χώρος είναι περιορισμένος.</string>
-    <string name="onboarding_feature_inplace_title">Προοδευτική Επιτόπια Εξαγωγή</string>
+    <string name="onboarding_feature_inplace_title">Αποσυμπίεση επί τόπου</string>
     <string name="onboarding_feature_inplace_subtitle">Ανακτά χώρο από το ίδιο το αρχείο ενώ εξάγονται τα περιεχόμενά του.</string>
-    <string name="onboarding_feature_local_title">Σχεδιασμένο για την τοπική αποθήκευση</string>
+    <string name="onboarding_feature_local_title">Φτιαγμένο για τοπικό χώρο</string>
     <string name="onboarding_feature_local_subtitle">Λειτουργεί απευθείας με τοπικά αρχεία χωρίς πλήρη προσωρινά αντίγραφα.</string>
-    <string name="onboarding_supported_formats">Υποστηρίζει αρχεία ZIP, ZIP64, APK, TAR, 7Z &amp; RAR</string>
+    <string name="onboarding_supported_formats">Υποστηρίζει αρχεία ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">Τι είναι το KaiHatch;</string>
     <string name="onboarding_what_is_p1">Το KaiHatch είναι ένα εργαλείο εξαγωγής αρχείων για Android βασισμένο στην αυθεντική επιτόπια εξαγωγή (in-place).</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Αυτό σημαίνει ότι μπορείτε να εξαγάγετε υποστηριζόμενα αρχεία με σημαντικά λιγότερο επιπλέον ελεύθερο χώρο.</string>
     <string name="onboarding_what_is_p4">Μπορείτε επίσης να χρησιμοποιήσετε την Τυπική Λειτουργία για συμβατική εξαγωγή.</string>
     <string name="onboarding_warning_cd">Σημαντική προειδοποίηση</string>
-    <string name="onboarding_warning_text">Σημαντικό: Το Hatch Mode τροποποιεί το αρχικό αρχείο. Η διακοπή της εξαγωγής μπορεί να το καταστήσει μη ανακτήσιμο.</string>
+    <string name="onboarding_warning_text">Το Hatch Mode τροποποιεί το αρχικό αρχείο. Η διακοπή της εξαγωγής μπορεί να το καταστήσει μη ανακτήσιμο.</string>
 
-    <string name="onboarding_permissions_title">Άδειες &amp; Προορισμός</string>
+    <string name="onboarding_permissions_title">Δικαιώματα και φάκελος</string>
     <string name="onboarding_permissions_subtitle">Ρυθμίστε προαιρετικές ειδοποιήσεις και επιλέξτε πού θα αποθηκεύονται τα εξαγόμενα αρχεία. Μπορείτε να τα αλλάξετε ανά πάσα στιγμή στις Ρυθμίσεις.</string>
-    <string name="onboarding_notifications_title">Ειδοποιήσεις Εξαγωγής</string>
-    <string name="onboarding_notifications_enabled_subtitle">Ενεργές • Ειδοποιήσεις προόδου &amp; ολοκλήρωσης ενεργές</string>
-    <string name="onboarding_notifications_disabled_subtitle">Εμφάνιση ειδοποιήσεων προόδου και ολοκλήρωσης εξαγωγής</string>
-    <string name="onboarding_permission_granted">Η άδεια χορηγήθηκε</string>
-    <string name="onboarding_allow_notifications">Να επιτρέπονται οι ειδοποιήσεις</string>
-    <string name="onboarding_all_files_access_subtitle">Βελτιώνει την πρόσβαση στον αποθηκευτικό χώρο και βοηθά το KaiHatch να συνεχίζει ή να επαναφέρει με ασφάλεια εξαγωγές μετά από σφάλματα.</string>
-    <string name="onboarding_all_files_status_granted">Χορηγήθηκε</string>
+    <string name="onboarding_notifications_title">Ειδοποιήσεις</string>
+    <string name="onboarding_notifications_disabled_subtitle">Ειδοποιήσεις προόδου και ολοκλήρωσης</string>
+    <string name="onboarding_permission_granted">Ενεργό</string>
+    <string name="onboarding_all_files_access_subtitle">Προαιρετικό. Επιτρέπει στο KaiHatch να συνεχίσει ή να επαναφέρει μια εξαγωγή μετά από σφάλμα.</string>
+    <string name="onboarding_all_files_status_granted">Επιτρέπεται</string>
     <string name="onboarding_all_files_status_not_granted">Δεν χορηγήθηκε</string>
-    <string name="onboarding_allow_all_files_access">Να επιτρέπεται η πρόσβαση σε όλα τα αρχεία</string>
-    <string name="onboarding_destination_title">Προορισμός Εξαγωγής</string>
-    <string name="onboarding_destination_default_subtitle">Προεπιλεγμένος προορισμός (ή επιλέξτε έναν φάκελο όπως οι Λήψεις)</string>
-    <string name="onboarding_destination_change">Αλλαγή προορισμού (%1$s)</string>
-    <string name="onboarding_destination_choose">Επιλογή φακέλου εξαγωγής</string>
+    <string name="onboarding_destination_title">Φάκελος εξαγωγής</string>
+    <string name="onboarding_destination_default_subtitle">Προεπιλεγμένος φάκελος ή επιλέξτε έναν, όπως Λήψεις</string>
+    <string name="onboarding_destination_choose">Επιλογή</string>
 
     <string name="onboarding_appearance_title">Φέρτε το στα μέτρα σας</string>
     <string name="onboarding_appearance_subtitle">Επιλέξτε την εμφάνιση του KaiHatch. Η επιλογή σας εφαρμόζεται αμέσως και αποθηκεύεται στις Ρυθμίσεις.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Η άδεια ειδοποιήσεων απορρίφθηκε</string>
     <string name="settings_toast_notifications_open_error">Αδυναμία ανοίγματος ρυθμίσεων ειδοποιήσεων</string>
 
-    <string name="settings_all_files_access_title">Πρόσβαση σε όλα τα αρχεία (Προαιρετικό)</string>
+    <string name="settings_all_files_access_title">Πρόσβαση σε όλα τα αρχεία</string>
     <string name="settings_all_files_access_enabled_subtitle">Ενεργό • Επαληθευμένη άμεση πρόσβαση για εσωτερικό χώρο και Λήψεις</string>
     <string name="settings_all_files_access_disabled_subtitle">Προαιρετικό για Android 11+ • Επιτρέπει άμεση πρόσβαση POSIX για ταχύτερη και αξιόπιστη συνέχιση &amp; επαναφορά</string>
     <string name="settings_all_files_access_allow">Αποδοχή</string>

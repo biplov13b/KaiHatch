@@ -161,6 +161,7 @@
     <string name="action_next">ถัดไป</string>
     <string name="action_skip">ข้าม</string>
     <string name="action_get_started">เริ่มต้นใช้งาน</string>
+    <string name="onboarding_step_count">%1$d จาก %2$d</string>
     <string name="action_share">แชร์</string>
     <string name="cd_selected">เลือกอยู่</string>
     <string name="cd_not_selected">ไม่ได้เลือก</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ KaiHatch</string>
     <string name="onboarding_welcome_subtitle">แตกไฟล์อาร์ไคฟ์โดยไม่ต้องใช้พื้นที่จัดเก็บเป็นสองเท่า KaiHatch คืนพื้นที่ว่างไปพร้อมกับขณะทำงาน ช่วยให้คุณแตกไฟล์ได้แม้ในยามที่พื้นที่จัดเก็บมีจำกัด</string>
-    <string name="onboarding_feature_inplace_title">การแตกไฟล์ในที่เดียวแบบต่อเนื่อง</string>
+    <string name="onboarding_feature_inplace_title">แตกไฟล์ในที่เดิม</string>
     <string name="onboarding_feature_inplace_subtitle">เรียกคืนพื้นที่จากไฟล์อาร์ไคฟ์ในขณะที่กำลังแตกไฟล์ออกมา</string>
-    <string name="onboarding_feature_local_title">สร้างมาเพื่อพื้นที่จัดเก็บในอุปกรณ์</string>
+    <string name="onboarding_feature_local_title">สร้างมาเพื่อพื้นที่จัดเก็บในเครื่อง</string>
     <string name="onboarding_feature_local_subtitle">ทำงานกับไฟล์อาร์ไคฟ์ในเครื่องโดยตรงโดยไม่ต้องสร้างสำเนาชั่วคราวทั้งไฟล์</string>
-    <string name="onboarding_supported_formats">รองรับไฟล์อาร์ไคฟ์ ZIP, ZIP64, APK, TAR, 7Z และ RAR</string>
+    <string name="onboarding_supported_formats">รองรับไฟล์อาร์ไคฟ์ ZIP, ZIP64, APK, TAR, TAR.GZ และ 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch คืออะไร?</string>
     <string name="onboarding_what_is_p1">KaiHatch คือเครื่องมือแตกไฟล์อาร์ไคฟ์บน Android ที่สร้างขึ้นรอบแนวคิดการแตกไฟล์ในที่เดียว (In-Place Extraction) อย่างแท้จริง</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">นั่นหมายความว่าคุณสามารถแตกไฟล์อาร์ไคฟ์ที่รองรับได้โดยใช้พื้นที่ว่างเพิ่มเติมน้อยลงอย่างมาก</string>
     <string name="onboarding_what_is_p4">คุณยังสามารถใช้โหมดมาตรฐานสำหรับการแตกไฟล์แบบทั่วไปได้เช่นกัน</string>
     <string name="onboarding_warning_cd">คำเตือนสำคัญ</string>
-    <string name="onboarding_warning_text">สำคัญ: Hatch Mode จะแก้ไขไฟล์อาร์ไคฟ์ต้นฉบับ การขัดจังหวะระหว่างแตกไฟล์อาจทำให้ไม่สามารถกู้คืนไฟล์ได้</string>
+    <string name="onboarding_warning_text">Hatch Mode จะแก้ไขไฟล์อาร์ไคฟ์ต้นฉบับ การขัดจังหวะระหว่างแตกไฟล์อาจทำให้ไม่สามารถกู้คืนไฟล์ได้</string>
 
-    <string name="onboarding_permissions_title">สิทธิ์และโฟลเดอร์ปลายทาง</string>
+    <string name="onboarding_permissions_title">สิทธิ์และโฟลเดอร์</string>
     <string name="onboarding_permissions_subtitle">กำหนดค่าการแจ้งเตือนเพิ่มเติมและเลือกตำแหน่งที่จะบันทึกไฟล์ที่แตกออกมา คุณสามารถเปลี่ยนการตั้งค่าเหล่านี้ได้ทุกเมื่อในการตั้งค่า</string>
-    <string name="onboarding_notifications_title">การแจ้งเตือนการแตกไฟล์</string>
-    <string name="onboarding_notifications_enabled_subtitle">เปิดใช้งานแล้ว • การแจ้งเตือนความคืบหน้าและเมื่อเสร็จสิ้นทำงานอยู่</string>
-    <string name="onboarding_notifications_disabled_subtitle">แสดงความคืบหน้าการแตกไฟล์และการแจ้งเตือนเมื่อเสร็จสิ้น</string>
-    <string name="onboarding_permission_granted">อนุญาตสิทธิ์แล้ว</string>
-    <string name="onboarding_allow_notifications">อนุญาตการแจ้งเตือน</string>
-    <string name="onboarding_all_files_access_subtitle">ปรับปรุงการเข้าถึงพื้นที่จัดเก็บและช่วยให้ KaiHatch ดำเนินการต่อหรือกู้คืนการแตกไฟล์ได้อย่างปลอดภัยหลังจากเกิดข้อขัดข้อง</string>
+    <string name="onboarding_notifications_title">การแจ้งเตือน</string>
+    <string name="onboarding_notifications_disabled_subtitle">แจ้งเตือนความคืบหน้าและเมื่อเสร็จสิ้น</string>
+    <string name="onboarding_permission_granted">เปิด</string>
+    <string name="onboarding_all_files_access_subtitle">ไม่บังคับ ช่วยให้ KaiHatch ดำเนินการต่อหรือกู้คืนการแตกไฟล์หลังแอปขัดข้อง</string>
     <string name="onboarding_all_files_status_granted">อนุญาตแล้ว</string>
     <string name="onboarding_all_files_status_not_granted">ยังไม่ได้อนุญาต</string>
-    <string name="onboarding_allow_all_files_access">อนุญาตการเข้าถึงไฟล์ทั้งหมด</string>
-    <string name="onboarding_destination_title">ปลายทางการแตกไฟล์</string>
-    <string name="onboarding_destination_default_subtitle">ปลายทางเริ่มต้น (หรือเลือกโฟลเดอร์ที่ต้องการ เช่น Download)</string>
-    <string name="onboarding_destination_change">เปลี่ยนปลายทาง (%1$s)</string>
-    <string name="onboarding_destination_choose">เลือกโฟลเดอร์สำหรับแตกไฟล์</string>
+    <string name="onboarding_destination_title">โฟลเดอร์สำหรับแตกไฟล์</string>
+    <string name="onboarding_destination_default_subtitle">โฟลเดอร์เริ่มต้น หรือเลือกโฟลเดอร์ เช่น ดาวน์โหลด</string>
+    <string name="onboarding_destination_choose">เลือก</string>
 
     <string name="onboarding_appearance_title">ปรับแต่งในสไตล์ของคุณ</string>
     <string name="onboarding_appearance_subtitle">เลือกรูปแบบการแสดงผลของ KaiHatch การเลือกของคุณจะมีผลทันทีและถูกบันทึกไว้ในการตั้งค่า</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">ปฏิเสธสิทธิ์การแจ้งเตือนแล้ว</string>
     <string name="settings_toast_notifications_open_error">ไม่สามารถเปิดการตั้งค่าการแจ้งเตือนได้</string>
 
-    <string name="settings_all_files_access_title">การเข้าถึงไฟล์ทั้งหมด (ไม่บังคับ)</string>
+    <string name="settings_all_files_access_title">การเข้าถึงไฟล์ทั้งหมด</string>
     <string name="settings_all_files_access_enabled_subtitle">เปิดใช้งานอยู่ • เปิดใช้การเข้าถึงพื้นที่เก็บข้อมูลในเครื่องโดยตรงที่ตรวจสอบแล้วสำหรับที่เก็บข้อมูลภายในและดาวน์โหลด</string>
     <string name="settings_all_files_access_disabled_subtitle">ไม่บังคับสำหรับ Android 11+ • เปิดใช้การเข้าถึง POSIX โดยตรงเพื่อให้ทำต่อและกู้คืนได้เร็วและเสถียรยิ่งขึ้น</string>
     <string name="settings_all_files_access_allow">อนุญาต</string>

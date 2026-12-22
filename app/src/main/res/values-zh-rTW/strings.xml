@@ -161,6 +161,7 @@
     <string name="action_next">下一步</string>
     <string name="action_skip">略過</string>
     <string name="action_get_started">開始使用</string>
+    <string name="onboarding_step_count">%1$d / %2$d</string>
     <string name="action_share">分享</string>
     <string name="cd_selected">已選取</string>
     <string name="cd_not_selected">未選取</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">歡迎使用 KaiHatch</string>
     <string name="onboarding_welcome_subtitle">無需雙倍儲存空間即可解壓縮封存檔。KaiHatch 邊解壓縮邊釋放空間，即使在儲存空間有限時也能幫您順利解壓縮檔案。</string>
-    <string name="onboarding_feature_inplace_title">漸進式原地解壓縮</string>
+    <string name="onboarding_feature_inplace_title">就地解壓縮</string>
     <string name="onboarding_feature_inplace_subtitle">在擷取檔案的同時從封存檔中回收空間。</string>
-    <string name="onboarding_feature_local_title">專為本機裝置儲存空間打造</string>
+    <string name="onboarding_feature_local_title">專為本機儲存空間打造</string>
     <string name="onboarding_feature_local_subtitle">直接處理本機封存檔，無需完整的暫存副本。</string>
-    <string name="onboarding_supported_formats">支援 ZIP、ZIP64、APK、TAR、7Z 與 RAR 封存檔</string>
+    <string name="onboarding_supported_formats">支援 ZIP、ZIP64、APK、TAR、TAR.GZ 與 7Z 封存檔</string>
 
     <string name="onboarding_what_is_title">什麼是 KaiHatch？</string>
     <string name="onboarding_what_is_p1">KaiHatch 是一款圍繞真正的原地解壓縮技術打造的 Android 解壓縮工具。</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">這意味著您只需極少的額外可用空間即可解壓縮受支援的封存檔。</string>
     <string name="onboarding_what_is_p4">您也可以使用標準模式進行傳統方式的解壓縮。</string>
     <string name="onboarding_warning_cd">重要警告</string>
-    <string name="onboarding_warning_text">重要提示：Hatch Mode 會修改原始封存檔。中途打斷解壓縮可能會導致原始封存檔無法復原。</string>
+    <string name="onboarding_warning_text">Hatch Mode 會修改原始封存檔。中途打斷解壓縮可能會導致原始封存檔無法復原。</string>
 
-    <string name="onboarding_permissions_title">權限與儲存位置</string>
+    <string name="onboarding_permissions_title">權限與資料夾</string>
     <string name="onboarding_permissions_subtitle">設定選用的通知，並選擇解壓縮檔案的儲存位置。您可以隨時在「設定」中變更這些選項。</string>
-    <string name="onboarding_notifications_title">解壓縮通知</string>
-    <string name="onboarding_notifications_enabled_subtitle">已啟用 • 進度與完成提醒已開啟</string>
-    <string name="onboarding_notifications_disabled_subtitle">顯示解壓縮進度和完成通知</string>
-    <string name="onboarding_permission_granted">已授予權限</string>
-    <string name="onboarding_allow_notifications">允許通知</string>
-    <string name="onboarding_all_files_access_subtitle">提升儲存空間存取能力，並協助 KaiHatch 在當機後安全地繼續或還原解壓縮。</string>
-    <string name="onboarding_all_files_status_granted">已授予</string>
+    <string name="onboarding_notifications_title">通知</string>
+    <string name="onboarding_notifications_disabled_subtitle">進度與完成提醒</string>
+    <string name="onboarding_permission_granted">已開啟</string>
+    <string name="onboarding_all_files_access_subtitle">選用。讓 KaiHatch 在當機後繼續或還原解壓縮。</string>
+    <string name="onboarding_all_files_status_granted">已允許</string>
     <string name="onboarding_all_files_status_not_granted">未授予</string>
-    <string name="onboarding_allow_all_files_access">允許存取所有檔案</string>
-    <string name="onboarding_destination_title">解壓縮目標位置</string>
-    <string name="onboarding_destination_default_subtitle">預設位置（或選擇常用資料夾，例如 Download）</string>
-    <string name="onboarding_destination_change">變更位置 (%1$s)</string>
-    <string name="onboarding_destination_choose">選取解壓縮資料夾</string>
+    <string name="onboarding_destination_title">解壓縮資料夾</string>
+    <string name="onboarding_destination_default_subtitle">預設資料夾，或選擇「下載」等資料夾</string>
+    <string name="onboarding_destination_choose">選擇</string>
 
     <string name="onboarding_appearance_title">打造專屬外觀</string>
     <string name="onboarding_appearance_subtitle">選擇 KaiHatch 的顯示風格。您的選擇會立即套用並儲存至設定中。</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">已拒絕通知權限</string>
     <string name="settings_toast_notifications_open_error">無法開啟通知設定</string>
 
-    <string name="settings_all_files_access_title">所有檔案存取權限（選用）</string>
+    <string name="settings_all_files_access_title">所有檔案存取權限</string>
     <string name="settings_all_files_access_enabled_subtitle">已啟用 • 已為內部儲存空間與「下載」開啟經驗證的直接本機存取</string>
     <string name="settings_all_files_access_disabled_subtitle">Android 11+ 選用 • 啟用直接 POSIX 存取，實現更快、更可靠的繼續解壓與還原</string>
     <string name="settings_all_files_access_allow">允許</string>

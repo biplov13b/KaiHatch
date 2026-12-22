@@ -161,6 +161,7 @@
     <string name="action_next">Siguiente</string>
     <string name="action_skip">Omitir</string>
     <string name="action_get_started">Comenzar</string>
+    <string name="onboarding_step_count">%1$d de %2$d</string>
     <string name="action_share">Compartir</string>
     <string name="cd_selected">Seleccionado</string>
     <string name="cd_not_selected">No seleccionado</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Te damos la bienvenida a KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Extrae archivos sin necesitar el doble de almacenamiento. KaiHatch libera espacio sobre la marcha para ayudarte a descomprimir archivos incluso con poco espacio libre.</string>
-    <string name="onboarding_feature_inplace_title">Descompresión progresiva in situ</string>
+    <string name="onboarding_feature_inplace_title">Descomprime en el sitio</string>
     <string name="onboarding_feature_inplace_subtitle">Recupera espacio del propio archivo a medida que se extraen los datos.</string>
-    <string name="onboarding_feature_local_title">Diseñado para el almacenamiento local</string>
+    <string name="onboarding_feature_local_title">Hecho para el almacenamiento local</string>
     <string name="onboarding_feature_local_subtitle">Trabaja directamente con archivos locales sin copias temporales completas.</string>
-    <string name="onboarding_supported_formats">Compatible con archivos ZIP, ZIP64, APK, TAR, 7Z y RAR</string>
+    <string name="onboarding_supported_formats">Compatible con archivos ZIP, ZIP64, APK, TAR, TAR.GZ y 7Z</string>
 
     <string name="onboarding_what_is_title">¿Qué es KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch es un extractor de archivos para Android diseñado en torno a la extracción in situ real.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Esto significa que puedes extraer archivos compatibles con mucho menos almacenamiento libre adicional.</string>
     <string name="onboarding_what_is_p4">También puedes usar el modo estándar para una extracción convencional.</string>
     <string name="onboarding_warning_cd">Advertencia importante</string>
-    <string name="onboarding_warning_text">Importante: Hatch Mode modifica el archivo original. Interrumpir la extracción puede dejarlo irrecuperable.</string>
+    <string name="onboarding_warning_text">Hatch Mode modifica el archivo original. Interrumpir la extracción puede dejarlo irrecuperable.</string>
 
-    <string name="onboarding_permissions_title">Permisos y destino</string>
+    <string name="onboarding_permissions_title">Permisos y carpeta</string>
     <string name="onboarding_permissions_subtitle">Configura notificaciones opcionales y elige dónde se guardarán los archivos extraídos. Puedes cambiarlo en cualquier momento en Ajustes.</string>
-    <string name="onboarding_notifications_title">Notificaciones de extracción</string>
-    <string name="onboarding_notifications_enabled_subtitle">Activadas • Alertas de progreso y finalización activas</string>
-    <string name="onboarding_notifications_disabled_subtitle">Muestra notificaciones de progreso y finalización de extracción</string>
-    <string name="onboarding_permission_granted">Permiso concedido</string>
-    <string name="onboarding_allow_notifications">Permitir notificaciones</string>
-    <string name="onboarding_all_files_access_subtitle">Mejora el acceso al almacenamiento y ayuda a KaiHatch a reanudar o restaurar extracciones de forma segura tras cierres inesperados.</string>
-    <string name="onboarding_all_files_status_granted">Concedido</string>
+    <string name="onboarding_notifications_title">Notificaciones</string>
+    <string name="onboarding_notifications_disabled_subtitle">Avisos de progreso y finalización</string>
+    <string name="onboarding_permission_granted">Activado</string>
+    <string name="onboarding_all_files_access_subtitle">Opcional. Permite a KaiHatch reanudar o restaurar una extracción tras un cierre inesperado.</string>
+    <string name="onboarding_all_files_status_granted">Permitido</string>
     <string name="onboarding_all_files_status_not_granted">No concedido</string>
-    <string name="onboarding_allow_all_files_access">Permitir acceso a todos los archivos</string>
-    <string name="onboarding_destination_title">Destino de extracción</string>
-    <string name="onboarding_destination_default_subtitle">Destino predeterminado (o elige una carpeta preferida como Descargas)</string>
-    <string name="onboarding_destination_change">Cambiar destino (%1$s)</string>
-    <string name="onboarding_destination_choose">Elegir carpeta de extracción</string>
+    <string name="onboarding_destination_title">Carpeta de extracción</string>
+    <string name="onboarding_destination_default_subtitle">Carpeta predeterminada, o elige una como Descargas</string>
+    <string name="onboarding_destination_choose">Elegir</string>
 
     <string name="onboarding_appearance_title">Hazlo tuyo</string>
     <string name="onboarding_appearance_subtitle">Elige cómo se ve KaiHatch. Tu selección se aplica de inmediato y se guarda en Ajustes.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Permiso de notificaciones denegado</string>
     <string name="settings_toast_notifications_open_error">No se pueden abrir los ajustes de notificaciones</string>
 
-    <string name="settings_all_files_access_title">Acceso a todos los archivos (Opcional)</string>
+    <string name="settings_all_files_access_title">Acceso a todos los archivos</string>
     <string name="settings_all_files_access_enabled_subtitle">Activo • Acceso local directo verificado para almacenamiento interno y Descargas</string>
     <string name="settings_all_files_access_disabled_subtitle">Opcional en Android 11+ • Habilita acceso POSIX directo para reanudar y restaurar de forma más rápida y fiable</string>
     <string name="settings_all_files_access_allow">Permitir</string>

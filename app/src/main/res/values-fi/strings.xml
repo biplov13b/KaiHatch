@@ -161,6 +161,7 @@
     <string name="action_next">Seuraava</string>
     <string name="action_skip">Ohita</string>
     <string name="action_get_started">Aloita</string>
+    <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Jaa</string>
     <string name="cd_selected">Valittu</string>
     <string name="cd_not_selected">Ei valittu</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Tervetuloa KaiHatchiin</string>
     <string name="onboarding_welcome_subtitle">Pura arkistoja tarvitsematta kaksinkertaista tallennustilaa. KaiHatch tekee tilaa työn edetessä ja auttaa sinua purkamaan tiedostoja, vaikka tallennustila olisi vähissä.</string>
-    <string name="onboarding_feature_inplace_title">Asteittainen In-Place-purkaminen</string>
+    <string name="onboarding_feature_inplace_title">Purkaa paikallaan</string>
     <string name="onboarding_feature_inplace_subtitle">Vapauttaa tilaa arkistosta samalla kun tiedostoja puretaan.</string>
-    <string name="onboarding_feature_local_title">Rakennettu laitteen paikalliselle tallennustilalle</string>
+    <string name="onboarding_feature_local_title">Tehty paikalliselle tallennustilalle</string>
     <string name="onboarding_feature_local_subtitle">Toimii suoraan paikallisten arkistojen kanssa ilman täysiä väliaikaisia kopioita.</string>
-    <string name="onboarding_supported_formats">Tukee ZIP-, ZIP64-, APK-, TAR-, 7Z- ja RAR-arkistoja</string>
+    <string name="onboarding_supported_formats">Tukee ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- ja 7Z-arkistoja</string>
 
     <string name="onboarding_what_is_title">Mikä on KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch on Android-arkistonpurkaja, joka on rakennettu aidon paikallaan tapahtuvan (In-Place) purkamisen ympärille.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Tämä tarkoittaa, että voit purkaa tuettuja arkistoja huomattavasti pienemmällä määrällä vapaata lisätilaa.</string>
     <string name="onboarding_what_is_p4">Voit myös käyttää Tavallista tilaa perinteiseen purkamiseen.</string>
     <string name="onboarding_warning_cd">Tärkeä varoitus</string>
-    <string name="onboarding_warning_text">Tärkeää: Hatch Mode muokkaa alkuperäistä arkistoa. Purkamisen keskeyttäminen voi jättää sen palautuskelvottomaksi.</string>
+    <string name="onboarding_warning_text">Hatch Mode muokkaa alkuperäistä arkistoa. Purkamisen keskeyttäminen voi jättää sen palautuskelvottomaksi.</string>
 
-    <string name="onboarding_permissions_title">Käyttöoikeudet ja kohde</string>
+    <string name="onboarding_permissions_title">Luvat ja kansio</string>
     <string name="onboarding_permissions_subtitle">Määritä valinnaiset ilmoitukset ja valitse, mihin puretut tiedostot tallennetaan. Voit muuttaa näitä milloin tahansa Asetuksissa.</string>
-    <string name="onboarding_notifications_title">Purkuilmoitukset</string>
-    <string name="onboarding_notifications_enabled_subtitle">Käytössä • Edistymis- ja valmistumisilmoitukset aktiivisia</string>
-    <string name="onboarding_notifications_disabled_subtitle">Näytä purkamisen edistymis- ja valmistumisilmoitukset</string>
-    <string name="onboarding_permission_granted">Käyttöoikeus myönnetty</string>
-    <string name="onboarding_allow_notifications">Salli ilmoitukset</string>
-    <string name="onboarding_all_files_access_subtitle">Parantaa tallennustilan käyttöä ja auttaa KaiHatchia jatkamaan tai palauttamaan purkamisia turvallisesti kaatumisten jälkeen.</string>
-    <string name="onboarding_all_files_status_granted">Myönnetty</string>
+    <string name="onboarding_notifications_title">Ilmoitukset</string>
+    <string name="onboarding_notifications_disabled_subtitle">Ilmoitukset edistymisestä ja valmistumisesta</string>
+    <string name="onboarding_permission_granted">Päällä</string>
+    <string name="onboarding_all_files_access_subtitle">Valinnainen. Antaa KaiHatchin jatkaa purkamista tai palauttaa sen kaatumisen jälkeen.</string>
+    <string name="onboarding_all_files_status_granted">Sallittu</string>
     <string name="onboarding_all_files_status_not_granted">Ei myönnetty</string>
-    <string name="onboarding_allow_all_files_access">Salli pääsy kaikkiin tiedostoihin</string>
-    <string name="onboarding_destination_title">Purkukohde</string>
-    <string name="onboarding_destination_default_subtitle">Oletuskohde (tai valitse haluamasi kansio, kuten Lataukset)</string>
-    <string name="onboarding_destination_change">Vaihda kohde (%1$s)</string>
-    <string name="onboarding_destination_choose">Valitse purkukansio</string>
+    <string name="onboarding_destination_title">Purkukansio</string>
+    <string name="onboarding_destination_default_subtitle">Oletuskansio, tai valitse esimerkiksi Lataukset</string>
+    <string name="onboarding_destination_choose">Valitse</string>
 
     <string name="onboarding_appearance_title">Tee siitä omasi</string>
     <string name="onboarding_appearance_subtitle">Valitse miltä KaiHatch näyttää. Valintasi tulee voimaan heti ja tallennetaan Asetuksiin.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Ilmoitusoikeus evätty</string>
     <string name="settings_toast_notifications_open_error">Ilmoitusasetuksia ei voitu avata</string>
 
-    <string name="settings_all_files_access_title">Pääsy kaikkiin tiedostoihin (Valinnainen)</string>
+    <string name="settings_all_files_access_title">Pääsy kaikkiin tiedostoihin</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktiivinen • Vahvistettu suora pääsy sisäiseen tallennustilaan ja Latauksiin</string>
     <string name="settings_all_files_access_disabled_subtitle">Valinnainen Android 11+:lle • Mahdollistaa suoran POSIX-pääsyn nopeampaan ja luotettavampaan jatkamiseen ja palautukseen</string>
     <string name="settings_all_files_access_allow">Salli</string>

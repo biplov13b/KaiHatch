@@ -161,6 +161,7 @@
     <string name="action_next">Weiter</string>
     <string name="action_skip">Überspringen</string>
     <string name="action_get_started">Loslegen</string>
+    <string name="onboarding_step_count">%1$d von %2$d</string>
     <string name="action_share">Teilen</string>
     <string name="cd_selected">Ausgewählt</string>
     <string name="cd_not_selected">Nicht ausgewählt</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Willkommen bei KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Entpacken Sie Archive ohne doppelten Speicherbedarf. KaiHatch schafft schon während des Entpackens Platz – ideal bei knappem Gerätespeicher.</string>
-    <string name="onboarding_feature_inplace_title">Progressives In-Place-Entpacken</string>
+    <string name="onboarding_feature_inplace_title">Entpackt direkt im Archiv</string>
     <string name="onboarding_feature_inplace_subtitle">Gibt Speicherplatz aus dem Archiv frei, während Dateien entpackt werden.</string>
-    <string name="onboarding_feature_local_title">Für lokalen Gerätespeicher entwickelt</string>
+    <string name="onboarding_feature_local_title">Für lokalen Speicher gemacht</string>
     <string name="onboarding_feature_local_subtitle">Arbeitet direkt mit lokalen Archiven ohne vollständige temporäre Kopien.</string>
-    <string name="onboarding_supported_formats">Unterstützt ZIP-, ZIP64-, APK-, TAR-, 7Z- &amp; RAR-Archive</string>
+    <string name="onboarding_supported_formats">Unterstützt ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- &amp; 7Z-Archive</string>
 
     <string name="onboarding_what_is_title">Was ist KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch ist ein Android-Archiv-Entpacker, der auf echtes In-Place-Entpacken ausgelegt ist.</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Dadurch können Sie unterstützte Archive mit deutlich weniger zusätzlichem freien Speicher entpacken.</string>
     <string name="onboarding_what_is_p4">Für herkömmliches Entpacken steht Ihnen außerdem der Standardmodus zur Verfügung.</string>
     <string name="onboarding_warning_cd">Wichtiger Hinweis</string>
-    <string name="onboarding_warning_text">Wichtig: Hatch Mode verändert das Originalarchiv. Ein Abbruch während des Entpackens kann es unwiederbringlich beschädigen.</string>
+    <string name="onboarding_warning_text">Hatch Mode verändert das Originalarchiv. Ein Abbruch während des Entpackens kann es unwiederbringlich beschädigen.</string>
 
-    <string name="onboarding_permissions_title">Berechtigungen &amp; Zielordner</string>
+    <string name="onboarding_permissions_title">Berechtigungen und Ordner</string>
     <string name="onboarding_permissions_subtitle">Richten Sie optionale Benachrichtigungen ein und wählen Sie den Speicherort für entpackte Dateien. Sie können dies jederzeit in den Einstellungen ändern.</string>
-    <string name="onboarding_notifications_title">Entpackungsbenachrichtigungen</string>
-    <string name="onboarding_notifications_enabled_subtitle">Aktiviert • Fortschritts- &amp; Abschlussmeldungen aktiv</string>
-    <string name="onboarding_notifications_disabled_subtitle">Fortschritts- und Abschlussbenachrichtigungen beim Entpacken anzeigen</string>
-    <string name="onboarding_permission_granted">Berechtigung erteilt</string>
-    <string name="onboarding_allow_notifications">Benachrichtigungen erlauben</string>
-    <string name="onboarding_all_files_access_subtitle">Verbessert den Speicherzugriff und hilft KaiHatch, Extraktionen nach Abstürzen sicher fortzusetzen oder wiederherzustellen.</string>
-    <string name="onboarding_all_files_status_granted">Erteilt</string>
+    <string name="onboarding_notifications_title">Benachrichtigungen</string>
+    <string name="onboarding_notifications_disabled_subtitle">Hinweise zu Fortschritt und Abschluss</string>
+    <string name="onboarding_permission_granted">An</string>
+    <string name="onboarding_all_files_access_subtitle">Optional. Damit kann KaiHatch das Entpacken nach einem Absturz fortsetzen oder das Archiv wiederherstellen.</string>
+    <string name="onboarding_all_files_status_granted">Erlaubt</string>
     <string name="onboarding_all_files_status_not_granted">Nicht erteilt</string>
-    <string name="onboarding_allow_all_files_access">Zugriff auf alle Dateien erlauben</string>
-    <string name="onboarding_destination_title">Zielordner zum Entpacken</string>
-    <string name="onboarding_destination_default_subtitle">Standardziel (oder bevorzugten Ordner wie Downloads wählen)</string>
-    <string name="onboarding_destination_change">Zielordner ändern (%1$s)</string>
-    <string name="onboarding_destination_choose">Entpackungsordner auswählen</string>
+    <string name="onboarding_destination_title">Zielordner</string>
+    <string name="onboarding_destination_default_subtitle">Standardordner, oder wählen Sie einen wie Downloads</string>
+    <string name="onboarding_destination_choose">Auswählen</string>
 
     <string name="onboarding_appearance_title">Ganz nach Ihrem Geschmack</string>
     <string name="onboarding_appearance_subtitle">Wählen Sie das Erscheinungsbild von KaiHatch. Ihre Auswahl wird sofort übernommen und in den Einstellungen gespeichert.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Benachrichtigungsberechtigung abgelehnt</string>
     <string name="settings_toast_notifications_open_error">Benachrichtigungseinstellungen konnten nicht geöffnet werden</string>
 
-    <string name="settings_all_files_access_title">Zugriff auf alle Dateien (Optional)</string>
+    <string name="settings_all_files_access_title">Zugriff auf alle Dateien</string>
     <string name="settings_all_files_access_enabled_subtitle">Aktiv • Verifizierter direkter Speicherzugriff für internen Speicher und Downloads</string>
     <string name="settings_all_files_access_disabled_subtitle">Optional ab Android 11 • Ermöglicht direkten POSIX-Zugriff für schnelleres, zuverlässigeres Fortsetzen &amp; Wiederherstellen</string>
     <string name="settings_all_files_access_allow">Erlauben</string>

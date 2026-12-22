@@ -161,6 +161,7 @@
     <string name="action_next">Înainte</string>
     <string name="action_skip">Omite</string>
     <string name="action_get_started">Începe</string>
+    <string name="onboarding_step_count">%1$d din %2$d</string>
     <string name="action_share">Distribuie</string>
     <string name="cd_selected">Selectat</string>
     <string name="cd_not_selected">Neselectat</string>
@@ -222,11 +223,11 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Bun venit în KaiHatch</string>
     <string name="onboarding_welcome_subtitle">Extrage arhive fără a avea nevoie de dublul spațiului de stocare. KaiHatch eliberează spațiu pe măsură ce avansează, ajutându-te să dezarhivezi fișiere chiar și atunci când stocarea este limitată.</string>
-    <string name="onboarding_feature_inplace_title">Dezarhivare Progresivă In-Place</string>
+    <string name="onboarding_feature_inplace_title">Dezarhivează pe loc</string>
     <string name="onboarding_feature_inplace_subtitle">Recuperează spațiu din arhivă în timp ce fișierele sunt extrase.</string>
-    <string name="onboarding_feature_local_title">Conceput pentru stocarea locală</string>
+    <string name="onboarding_feature_local_title">Creat pentru stocarea locală</string>
     <string name="onboarding_feature_local_subtitle">Funcționează direct cu arhivele locale fără copii temporare complete.</string>
-    <string name="onboarding_supported_formats">Acceptă arhive ZIP, ZIP64, APK, TAR, 7Z și RAR</string>
+    <string name="onboarding_supported_formats">Acceptă arhive ZIP, ZIP64, APK, TAR, TAR.GZ și 7Z</string>
 
     <string name="onboarding_what_is_title">Ce este KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch este un extractor de arhive pentru Android construit în jurul extragerii autentice pe loc (in-place).</string>
@@ -234,23 +235,19 @@
     <string name="onboarding_what_is_p3">Aceasta înseamnă că poți extrage arhivele compatibile având nevoie de mult mai puțin spațiu liber suplimentar.</string>
     <string name="onboarding_what_is_p4">Poți folosi, de asemenea, Modul Standard pentru extragerea convențională.</string>
     <string name="onboarding_warning_cd">Avertisment important</string>
-    <string name="onboarding_warning_text">Important: Hatch Mode modifică arhiva originală. Întreruperea extragerii o poate lăsa irecuperabilă.</string>
+    <string name="onboarding_warning_text">Hatch Mode modifică arhiva originală. Întreruperea extragerii o poate lăsa irecuperabilă.</string>
 
-    <string name="onboarding_permissions_title">Permisiuni și Destinație</string>
+    <string name="onboarding_permissions_title">Permisiuni și folder</string>
     <string name="onboarding_permissions_subtitle">Configurează notificările opționale și alege unde trebuie salvate fișierele extrase. Le poți modifica oricând în Setări.</string>
-    <string name="onboarding_notifications_title">Notificări de Extragere</string>
-    <string name="onboarding_notifications_enabled_subtitle">Activate • Alertele de progres și finalizare sunt active</string>
-    <string name="onboarding_notifications_disabled_subtitle">Afișează notificări privind progresul și finalizarea extragerii</string>
-    <string name="onboarding_permission_granted">Permisiune acordată</string>
-    <string name="onboarding_allow_notifications">Permite notificările</string>
-    <string name="onboarding_all_files_access_subtitle">Îmbunătățește accesul la stocare și ajută KaiHatch să reia sau să restaureze în siguranță extragerile după blocări.</string>
-    <string name="onboarding_all_files_status_granted">Acordat</string>
+    <string name="onboarding_notifications_title">Notificări</string>
+    <string name="onboarding_notifications_disabled_subtitle">Alerte de progres și finalizare</string>
+    <string name="onboarding_permission_granted">Activat</string>
+    <string name="onboarding_all_files_access_subtitle">Opțional. Permite KaiHatch să reia sau să restaureze o extragere după o blocare.</string>
+    <string name="onboarding_all_files_status_granted">Permis</string>
     <string name="onboarding_all_files_status_not_granted">Neacordat</string>
-    <string name="onboarding_allow_all_files_access">Permite accesul la toate fișierele</string>
-    <string name="onboarding_destination_title">Destinația Extragerii</string>
-    <string name="onboarding_destination_default_subtitle">Destinație implicită (sau alege un dosar preferat, cum ar fi Descărcări)</string>
-    <string name="onboarding_destination_change">Schimbă destinația (%1$s)</string>
-    <string name="onboarding_destination_choose">Alege dosarul de extragere</string>
+    <string name="onboarding_destination_title">Folder de extragere</string>
+    <string name="onboarding_destination_default_subtitle">Folderul implicit sau alege unul, cum ar fi Descărcări</string>
+    <string name="onboarding_destination_choose">Alege</string>
 
     <string name="onboarding_appearance_title">Personalizează-l</string>
     <string name="onboarding_appearance_subtitle">Alege cum arată KaiHatch. Selecția ta se aplică imediat și este salvată în Setări.</string>
@@ -285,7 +282,7 @@
     <string name="settings_toast_notifications_declined">Permisiunea pentru notificări a fost refuzată</string>
     <string name="settings_toast_notifications_open_error">Nu s-au putut deschide setările de notificări</string>
 
-    <string name="settings_all_files_access_title">Acces la toate fișierele (Opțional)</string>
+    <string name="settings_all_files_access_title">Acces la toate fișierele</string>
     <string name="settings_all_files_access_enabled_subtitle">Activ • Acces local direct verificat pentru stocarea internă și Descărcări</string>
     <string name="settings_all_files_access_disabled_subtitle">Opțional pe Android 11+ • Activează accesul POSIX direct pentru reluare și restaurare mai rapide și sigure</string>
     <string name="settings_all_files_access_allow">Permite</string>
