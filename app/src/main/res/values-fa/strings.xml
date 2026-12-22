@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">استخراج</string>
     <string name="shortcut_extract_long">استخراج آرشیو</string>
     <string name="shortcut_extract_disabled">استخراج در دسترس نیست</string>
-    <string name="shortcut_labs_short">آزمایشگاه</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">آزمایشگاه در دسترس نیست</string>
     <string name="shortcut_settings_short">تنظیمات</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">نروژی بوکمال (nb)</string>
     <string name="language_finnish">فنلاندی</string>
     <string name="language_finnish_subtitle">فنلاندی (fi)</string>
-    <string name="language_auto_badge">خودکار</string>
     <string name="settings_language_title">زبان</string>
     <string name="language_picker_title">زبان برنامه</string>
     <string name="language_picker_search_placeholder">جستجوی زبان‌ها…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">از فایل‌های خود ZIP، ‏7Z، ‏TAR یا TAR.GZ بسازید.</string>
     <string name="explorer_header_title">مرورگر</string>
     <string name="explorer_header_subtitle_default">پوشه‌ها را بررسی کنید، فایل‌ها را پیش‌نمایش دهید و فقط آنچه نیاز دارید استخراج کنید</string>
-    <string name="explorer_empty_title">هیچ آرشیوی بارگذاری نشده است</string>
     <string name="explorer_empty_subtitle">یک ZIP، ‏7Z، ‏APK، ‏TAR یا TAR.GZ باز کنید تا داخل آن را ببینید و فقط آنچه نیاز دارید استخراج کنید.</string>
     <string name="history_header_title">دفتر صرفه‌جویی</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">شروع کار</string>
     <string name="onboarding_step_count">%1$d از %2$d</string>
     <string name="action_share">اشتراک‌گذاری</string>
-    <string name="cd_selected">انتخاب‌شده</string>
-    <string name="cd_not_selected">انتخاب‌نشده</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">باز کردن متوقف شود؟</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">عیب‌یابی</string>
     <string name="dialog_diagnostics_default_archive">آرشیو</string>
     <string name="dialog_diagnostics_journal_header">گزارش رویدادها · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">هنوز هیچ رویدادی برای این نشست ثبت نشده است.</string>
     <string name="dialog_diagnostics_clipboard_label">عیب‌یابی KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">گزارش عیب‌یابی در کلیپ‌بورد کپی شد</string>
 
     <string name="sheet_preview_close_cd">بستن پیش‌نمایش</string>
     <string name="sheet_preview_open_in_explorer">باز کردن در مرورگر</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">پوشه انتخاب شد: %1$s</string>
     <string name="settings_toast_folder_removed">مجوز پوشه حذف شد</string>
 
-    <string name="settings_toast_system_settings_error">باز کردن تنظیمات سیستم امکان‌پذیر نیست</string>
 
-    <string name="settings_inplace_title">باز کردن هوشمند درجا</string>
-    <string name="settings_inplace_subtitle">با استخراج هر فایل، فضای ذخیره‌سازی را بازپس می‌گیرد</string>
     <string name="settings_spacelab_subtitle">ببینید باز کردن در محل چگونه کار می‌کند</string>
     <string name="settings_temp_cache_title">حافظه پنهان موقت پیش‌نمایش</string>
     <string name="settings_temp_cache_subtitle">پاک کردن فایل‌های موقت ایجادشده هنگام پیش‌نمایش درون آرشیوها</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">بدین‌وسیله اجازه استفاده، کپی، ویرایش و/یا توزیع این نرم‌افزار برای هر منظوری با یا بدون هزینه اعطا می‌شود.\n\nاین نرم‌افزار «همان‌طور که هست» ارائه می‌شود و نویسنده هرگونه ضمانت مرتبط با این نرم‌افزار از جمله تمام ضمانت‌های ضمنی قابلیت فروش و تناسب برای هدف خاص را سلب می‌کند. نویسنده در هیچ شرایطی در قبال خسارات خاص، مستقیم، غیرمستقیم یا تبعی یا هرگونه خسارت ناشی از دست دادن استفاده، داده یا سود، چه در دعوای قرارداد، قصور یا سایر اعمال حقوقی، که ناشی از یا در ارتباط با استفاده یا عملکرد این نرم‌افزار باشد، مسئول نخواهد بود.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">آرشیو RAR</string>
-    <string name="format_label_apk">بسته APK (ZIP)</string>
-    <string name="format_label_tar">TAR (قابل برش بلوکی)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip Stream)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Multi-Part Split ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">تکمیل بازسازی Central Directory به‌صورت درجا (%1$d مورد)</string>
     <string name="extract_restore_pending_title">بازیابی آرشیو در انتظار است</string>
     <string name="extract_recovery_unavailable_title">بازیابی در دسترس نیست</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">تکمیل فایل نیمه‌کاره و سپس بازسازی ZIP درجا (%1$d مورد باقی‌مانده)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">یک فایل ناتمام مانده است. بازیابی آن را کامل می‌کند و سپس ZIP را با %1$d فایل باقی‌مانده بازسازی می‌کند.</string>
     <string name="extract_restore_pending_hint">بازیابی آرشیو متوقف شد — برای ساخت ZIP معتبر پیش از استخراج مجدد آن را کامل کنید.</string>
     <string name="extract_recovery_saf_limitation_note">دسترسی به همه فایل‌ها را در تنظیمات روشن کنید تا KaiHatch دفعه بعد بتواند بازیابی کند.</string>
     <string name="extract_selected_archive_meta">%1$d فایل · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">مرور محتویات آرشیو</string>
     <string name="extract_password_set">رمز عبور تنظیم شد</string>
     <string name="extract_password_label">رمز عبور</string>
-    <string name="extract_toast_integrity_verified">سلامت CRC32 و سرآیند آرشیو تأیید شد</string>
-    <string name="extract_open_logs_cd">باز کردن گزارش‌ها</string>
     <string name="extract_logs_count">گزارش‌ها (%1$d)</string>
     <string name="extract_logs_label">گزارش‌ها</string>
     <string name="extract_decryption_password_label">رمز عبور رمزگشایی آرشیو</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">فضای تلفن شما تمام شد</string>
     <string name="extract_out_of_space_retry">فضا آزاد کنید و دوباره امتحان کنید.</string>
     <string name="extract_out_of_space_resume">فضا آزاد کنید، سپس روی «ادامه استخراج درجا» بزنید.</string>
-    <string name="extract_error_view_logs_cd">مشاهده گزارش‌ها و عیب‌یابی</string>
     <string name="extract_error_full_diagnostics">عیب‌یابی کامل</string>
     <string name="extract_error_clipboard_label">گزارش‌های استخراج KaiHatch</string>
     <string name="extract_error_copied_toast">گزارش‌های عیب‌یابی در کلیپ‌بورد کپی شدند</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">بازسازی Central Directory و EOCD به‌صورت درجا</string>
     <string name="extract_hud_worker_notif_subtitle">با خروج از برنامه ادامه می‌یابد</string>
     <string name="extract_hud_preparing">در حال آماده‌سازی...</string>
-    <string name="extract_hud_prefix_finalizing">در حال نهایی‌سازی</string>
-    <string name="extract_hud_prefix_pausing">در حال مکث</string>
-    <string name="extract_hud_prefix_paused">متوقف‌شده</string>
     <string name="extract_hud_crc_err">مجموع کنترلی یک فایل مطابقت نداشت</string>
     <string name="extract_hud_file_position">فایل %1$d از %2$d</string>
     <string name="extract_hud_freed_so_far">تاکنون %1$s آزاد شده</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">مقایسه حافظه</string>
-    <string name="storage_gauge_badge_live">زنده</string>
     <string name="storage_gauge_badge_estimated">تخمینی</string>
     <string name="storage_gauge_standard_peak">اوج استاندارد</string>
     <string name="storage_gauge_inplace_peak">اوج درجا</string>
     <string name="storage_gauge_fits_notice">استخراج استاندارد از فضای خالی فراتر می‌رود — استخراج درجا جا می‌شود!</string>
-    <string name="storage_gauge_saved_live">صرفه‌جویی در اوج حافظه</string>
     <string name="storage_gauge_saved_estimated">تخمین صرفه‌جویی در اوج حافظه</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% مصرف حافظه کمتر در اوج نسبت به استخراج استاندارد.</string>
     <string name="storage_gauge_standard_intact_format">استخراج استاندارد آرشیو مبدأ را دست‌نخورده نگه می‌دارد (نیازمند اوج %1$s).</string>
     <string name="storage_gauge_archive_size">اندازه آرشیو</string>
     <string name="storage_gauge_extracted_size">اندازه استخراج‌شده</string>
-    <string name="storage_gauge_live_disk_usage">مصرف زنده دیسک</string>
-    <string name="storage_gauge_live_disk_meta">آرشیو %1$s • خروجی %2$s</string>
-    <string name="storage_planner_title">طرح ذخیره‌سازی</string>
     <string name="storage_planner_standard_additional">استاندارد +نیازمند</string>
     <string name="storage_planner_inplace_additional">درجا +نیازمند</string>
     <string name="storage_planner_temp_working">فضای کاری موقت</string>
     <string name="storage_planner_safety_reserve">ذخیره ایمنی</string>
     <string name="storage_planner_destination_free">فضای خالی مقصد</string>
     <string name="storage_planner_unknown_saf">نامشخص (SAF)</string>
-    <string name="storage_planner_unsupported">فقط استاندارد</string>
-    <string name="storage_planner_badge_fits">به‌طور ایمن جا می‌شود</string>
-    <string name="storage_planner_badge_hatch_recommended">به‌صورت درجا جا می‌شود</string>
-    <string name="storage_planner_badge_insufficient">فضای ناکافی</string>
-    <string name="storage_planner_badge_unknown_saf">ظرفیت نامشخص</string>
-    <string name="storage_planner_badge_approximate">تقریبی</string>
+    <string name="storage_planner_unsupported">در دسترس نیست</string>
     <string name="extract_insufficient_storage_both_title">فضای ذخیره‌سازی برای استخراج کافی نیست</string>
     <string name="extract_insufficient_storage_both_body">%1$s فضای بیشتر به‌علاوه %2$s ذخیره لازم است؛ %3$s آزاد است. فضا آزاد کنید یا پوشه دیگری انتخاب کنید.</string>
     <string name="extract_unknown_saf_capacity_title">ظرفیت ذخیره‌سازی SAF نامشخص است</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">ناموفق</string>
     <string name="verify_see_logs">دیدن گزارش‌ها</string>
     <string name="verify_checking">در حال بررسی…</string>
-    <string name="verify_badge_cancelled">لغو شد</string>
-    <string name="verify_badge_source_modified">مبدأ تغییر یافته است</string>
-    <string name="verify_running_entries_format">%1$d / %2$d مورد</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">کنسول I/O</string>
-    <string name="journal_terminal_subtitle_active">گزارش فعالیت زنده</string>
-    <string name="journal_terminal_subtitle_idle">گزارش فعالیت و حافظه</string>
+    <string name="journal_terminal_title">گزارش فعالیت</string>
     <string name="journal_terminal_collapse_cd">جمع کردن کنسول</string>
     <string name="journal_terminal_expand_cd">باز کردن کنسول</string>
-    <string name="journal_terminal_collapse">جمع کردن</string>
-    <string name="journal_terminal_expand">باز کردن</string>
-    <string name="journal_terminal_empty">&gt; آماده\n&gt; برای شروع باز کردن، یک آرشیو انتخاب کنید.</string>
+    <string name="journal_terminal_empty">هنوز چیزی ثبت نشده است.</string>
+    <string name="action_copy">کپی</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">قالب</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">امتحان کنید</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">موتور KaiHatch فعال است</string>
-    <string name="notif_worker_default_title">موتور آرشیو KaiHatch</string>
-    <string name="notif_default_subtitle">در حال پردازش آرشیو...</string>
-    <string name="notif_channel_progress_name">اعلان‌های استخراج و فشرده‌سازی</string>
-    <string name="notif_channel_progress_desc">اعلان‌های پیشرفت استخراج و فشرده‌سازی همراه با به‌روزرسانی‌های زنده</string>
-    <string name="notif_channel_completion_name">کارهای تکمیل‌شده آرشیو</string>
-    <string name="notif_channel_completion_desc">هشدار هنگام پایان عملیات آرشیو و گزارش مجموع فضای ذخیره‌شده</string>
-    <string name="notif_remaining_size_only">باقی‌مانده: %1$s</string>
-    <string name="notif_remaining_eta_size">باقی‌مانده: %1$s • %2$s</string>
-    <string name="notif_chip_prep">آماده‌سازی</string>
-    <string name="notif_count_one_file">1 فایل</string>
-    <string name="notif_count_many_files">%1$d فایل</string>
+    <string name="notif_channel_progress_name">پیشرفت</string>
+    <string name="notif_channel_progress_desc">هنگام باز کردن یا بسته‌بندی آرشیو</string>
+    <string name="notif_channel_completion_name">پایان‌یافته و ناموفق</string>
+    <string name="notif_channel_completion_desc">وقتی باز کردن یا بسته‌بندی تمام شود</string>
     <string name="notif_extracting_title">در حال استخراج %1$s</string>
     <string name="notif_extracted_title">%1$s استخراج شد</string>
-    <string name="notif_archiving_title">در حال آرشیو کردن %1$s</string>
-    <string name="notif_archived_title">%1$s آرشیو شد</string>
-    <string name="notif_pausing_title">در حال مکث استخراج...</string>
-    <string name="notif_pausing_detail">در حال پایان دادن به گام اتمی فعلی • %1$s باقی‌مانده</string>
-    <string name="notif_paused_title">استخراج متوقف شد</string>
-    <string name="notif_paused_detail">متوقف‌شده در %1$d%% • %2$s باقی‌مانده</string>
-    <string name="error_inspect_archive_failed">بررسی آرشیو \'%1$s\' ناموفق بود: %2$s</string>
-    <string name="error_unrecognized_archive">ساختار آرشیو در \'%1$s\' شناسایی نشد. فرمت‌های پشتیبانی‌شده: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">بررسی \'%1$s\' ناموفق بود: %2$s</string>
+    <string name="notif_pausing_title">در حال مکث %1$s</string>
+    <string name="notif_pausing_detail">در حال تمام کردن بخش فعلی…</string>
+    <string name="notif_paused_title">مکث‌شده: %1$s</string>
+    <string name="notif_paused_detail">%1$s انجام شد · %2$s مانده. برای ادامه KaiHatch را باز کنید.</string>
+    <string name="notif_working_title">KaiHatch در حال کار است</string>
+    <string name="notif_preparing">در حال آماده‌سازی…</string>
+    <string name="notif_packing_title">در حال بسته‌بندی %1$s</string>
+    <string name="notif_packed_title">%1$s ساخته شد</string>
+    <string name="notif_unpack_failed_title">باز کردن %1$s ممکن نشد</string>
+    <string name="notif_pack_failed_title">ساخت %1$s ممکن نشد</string>
+    <string name="notif_finishing_detail">در حال بازسازی %1$s با فایل‌های باقی‌مانده</string>
+    <string name="notif_file_position">فایل %1$d از %2$d</string>
+    <string name="notif_to_go">%1$s مانده</string>
+    <string name="notif_percent_done">%1$s انجام شد</string>
+    <string name="notif_time_under_minute">کمتر از یک دقیقه مانده</string>
+    <string name="notif_time_minutes">حدود %1$d دقیقه مانده</string>
+    <string name="notif_time_hours">حدود %1$d ساعت و %2$d دقیقه مانده</string>
+    <string name="open_failed_title">%1$s باز نمی‌شود</string>
+    <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، APK، TAR و TAR.GZ باز می‌شوند.</string>
+    <string name="open_failed_damaged">آرشیو خراب یا ناقص به نظر می‌رسد. دوباره آن را دانلود یا کپی کنید.</string>
     <string name="error_selected_file_fallback">فایل انتخاب‌شده</string>
     <string name="toast_file_not_found">فایل یافت نشد</string>
-    <string name="toast_unable_to_share">اشتراک‌گذاری فایل امکان‌پذیر نیست: %1$s</string>
+    <string name="toast_unable_to_share">اشتراک‌گذاری فایل امکان‌پذیر نیست</string>
     <string name="toast_unable_to_open_missing">باز کردن %1$s امکان‌پذیر نیست: فایل موجود نیست یا غیرقابل دسترسی است.</string>
     <string name="toast_no_app_to_open">هیچ برنامه سازگاری برای باز کردن %1$s نصب نشده است.</string>
     <string name="chooser_open_file">باز کردن %1$s</string>
-    <string name="toast_unable_to_open_error">باز کردن %1$s امکان‌پذیر نیست: %2$s</string>
+    <string name="toast_unable_to_open_error">باز کردن %1$s امکان‌پذیر نیست</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">در حال بررسی به‌روزرسانی…</string>
     <string name="about_check_updates_cd">بررسی به‌روزرسانی</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch به‌روز است (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">بررسی به‌روزرسانی ممکن نشد. بعداً دوباره امتحان کنید.</string>
+    <string name="update_toast_install_permission_needed">ابتدا به KaiHatch اجازهٔ نصب به‌روزرسانی بدهید</string>
+    <string name="update_toast_installer_error">برنامهٔ نصب باز نشد</string>
     <string name="update_dialog_title">به‌روزرسانی به %1$s</string>
     <string name="update_dialog_you_have">نسخهٔ شما %1$s است</string>
     <string name="update_dialog_whats_new">تازه‌ها</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">نصب</string>
     <string name="update_action_open_settings">باز کردن تنظیمات</string>
     <string name="update_action_retry">تلاش دوباره</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">به‌روزرسانی‌های برنامه</string>
+    <string name="update_notif_channel_desc">نسخه‌های جدید، دانلودها و نصب‌ها</string>
+    <string name="update_notif_available_title">KaiHatch %1$s در دسترس است</string>
+    <string name="update_notif_available_body">نسخهٔ شما %1$s است.</string>
+    <string name="update_notif_downloading_title">در حال دانلود KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s آمادهٔ نصب است</string>
+    <string name="update_notif_ready_body">دانلود و بررسی شد.</string>
+    <string name="update_notif_failed_title">دانلود به‌روزرسانی ممکن نشد</string>
+    <string name="update_notif_starting">در حال شروع…</string>
+    <string name="update_failed_offline">اتصال اینترنت نیست. برای تلاش دوباره ضربه بزنید.</string>
+    <string name="update_failed_unsafe">فایل دانلودشده از بررسی ایمنی رد نشد، برای همین حذف شد.</string>
+    <string name="update_failed_other">مشکلی پیش آمد.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d فایل</item>
         <item quantity="other">%1$d فایل</item>

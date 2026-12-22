@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">חילוץ</string>
     <string name="shortcut_extract_long">חילוץ ארכיון</string>
     <string name="shortcut_extract_disabled">החילוץ אינו זמין</string>
-    <string name="shortcut_labs_short">מעבדות</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">המעבדות אינן זמינות</string>
     <string name="shortcut_settings_short">הגדרות</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">נורווגית ספרותית (nb)</string>
     <string name="language_finnish">פינית</string>
     <string name="language_finnish_subtitle">פינית (fi)</string>
-    <string name="language_auto_badge">אוטומטי</string>
     <string name="settings_language_title">שפה</string>
     <string name="language_picker_title">שפת האפליקציה</string>
     <string name="language_picker_search_placeholder">חיפוש שפות…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">יצירת ZIP, ‏7Z, ‏TAR או TAR.GZ מהקבצים שלך.</string>
     <string name="explorer_header_title">סייר</string>
     <string name="explorer_header_subtitle_default">בדיקת תיקיות, תצוגה מקדימה של קבצים וחילוץ של מה שנחוץ בלבד</string>
-    <string name="explorer_empty_title">לא נטען ארכיון</string>
     <string name="explorer_empty_subtitle">פתח ZIP, ‏7Z, ‏APK, ‏TAR או TAR.GZ כדי לראות מה יש בפנים ולחלץ רק את מה שצריך.</string>
     <string name="history_header_title">יומן חיסכון</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">בואו נתחיל</string>
     <string name="onboarding_step_count">%1$d מתוך %2$d</string>
     <string name="action_share">שיתוף</string>
-    <string name="cd_selected">נבחר</string>
-    <string name="cd_not_selected">לא נבחר</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">לעצור את החילוץ?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">אבחון</string>
     <string name="dialog_diagnostics_default_archive">ארכיון</string>
     <string name="dialog_diagnostics_journal_header">יומן אירועים · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">טרם נרשמו אירועים להפעלה זו.</string>
     <string name="dialog_diagnostics_clipboard_label">אבחון KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">יומן האבחון הועתק ללוח</string>
 
     <string name="sheet_preview_close_cd">סגירת תצוגה מקדימה</string>
     <string name="sheet_preview_open_in_explorer">פתיחה בסייר</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">תיקייה שנבחרה: %1$s</string>
     <string name="settings_toast_folder_removed">הרשאת התיקייה הוסרה</string>
 
-    <string name="settings_toast_system_settings_error">לא ניתן לפתוח את הגדרות המערכת</string>
 
-    <string name="settings_inplace_title">חילוץ חכם במקום</string>
-    <string name="settings_inplace_subtitle">מפנה שטח אחסון ככל שכל קובץ מחולץ</string>
     <string name="settings_spacelab_subtitle">איך עובד חילוץ במקום</string>
     <string name="settings_temp_cache_title">מטמון תצוגה מקדימה זמני</string>
     <string name="settings_temp_cache_subtitle">ניקוי קבצים זמניים שנוצרו בעת תצוגה מקדימה בתוך ארכיונים</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">ניתנת בזאת רשות להשתמש, להעתיק, לשנות ו/או להפיץ תוכנה זו לכל מטרה בתשלום או ללא תשלום.\n\nהתוכנה מסופקת \"כמות שהיא\" (\"AS IS\") והמחבר מתנער מכל אחריות בנוגע לתוכנה זו לרבות כל אחריות משתמעת לסחירות ולהתאמה למטרה מסוימת. בשום מקרה לא יהיה המחבר אחראי לכל נזק מיוחד, ישיר, עקיף או תוצאתי או לכל נזק שהוא הנובע מאובדן שימוש, נתונים או רווחים, בין אם בפעולה חוזית, רשלנות או עוולה אחרת, הנובעת מתוך או בקשר לשימוש או לביצועים של תוכנה זו.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">ארכיון RAR</string>
-    <string name="format_label_apk">חבילת APK (ZIP)</string>
-    <string name="format_label_tar">TAR (ניתן לקיטוע בלוקים)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip Stream)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Multi-Part Split ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">השלמת בנייה מחדש של Central Directory במקום (%1$d רשומות)</string>
     <string name="extract_restore_pending_title">שחזור ארכיון ממתין</string>
     <string name="extract_recovery_unavailable_title">שחזור אינו זמין</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">השלמת רשומה שנקטעה ובנייה מחדש של ZIP במקום (%1$d נותרו)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">קובץ אחד נקטע. השחזור משלים אותו ואז בונה מחדש את ה-ZIP עם %1$d הקבצים שנותרו.</string>
     <string name="extract_restore_pending_hint">שחזור הארכיון הופסק — השלם אותו כדי לבנות מחדש קובץ ZIP תקין לפני חילוץ נוסף.</string>
     <string name="extract_recovery_saf_limitation_note">הפעל גישה לכל הקבצים בהגדרות כדי ש-KaiHatch יוכל לשחזר בפעם הבאה.</string>
     <string name="extract_selected_archive_meta">%1$d קבצים · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">עיון בתוכן הארכיון</string>
     <string name="extract_password_set">הוגדרה סיסמה</string>
     <string name="extract_password_label">סיסמה</string>
-    <string name="extract_toast_integrity_verified">תקינות CRC32 וכותרות הארכיון אומתה</string>
-    <string name="extract_open_logs_cd">פתיחת יומנים</string>
     <string name="extract_logs_count">יומנים (%1$d)</string>
     <string name="extract_logs_label">יומנים</string>
     <string name="extract_decryption_password_label">סיסמת פענוח ארכיון</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">נגמר המקום בטלפון</string>
     <string name="extract_out_of_space_retry">יש לפנות מקום ולנסות שוב.</string>
     <string name="extract_out_of_space_resume">יש לפנות מקום ואז להקיש על ״המשך חילוץ במקום״.</string>
-    <string name="extract_error_view_logs_cd">צפייה ביומנים ובאבחון</string>
     <string name="extract_error_full_diagnostics">אבחון מלא</string>
     <string name="extract_error_clipboard_label">יומני חילוץ של KaiHatch</string>
     <string name="extract_error_copied_toast">יומני האבחון הועתקו ללוח</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">בונה מחדש את Central Directory ו-EOCD במקום</string>
     <string name="extract_hud_worker_notif_subtitle">ממשיך גם אם תצא מהאפליקציה</string>
     <string name="extract_hud_preparing">מכין...</string>
-    <string name="extract_hud_prefix_finalizing">מסיים</string>
-    <string name="extract_hud_prefix_pausing">משהה</string>
-    <string name="extract_hud_prefix_paused">מושהה</string>
     <string name="extract_hud_crc_err">סכום הביקורת של קובץ אחד שגוי</string>
     <string name="extract_hud_file_position">קובץ %1$d מתוך %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s פונו עד כה</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">השוואת אחסון</string>
-    <string name="storage_gauge_badge_live">בזמן אמת</string>
     <string name="storage_gauge_badge_estimated">משוער</string>
     <string name="storage_gauge_standard_peak">שיא רגיל</string>
     <string name="storage_gauge_inplace_peak">שיא במקום</string>
     <string name="storage_gauge_fits_notice">חילוץ רגיל חורג מהשטח הפנוי — חילוץ במקום מתאים!</string>
-    <string name="storage_gauge_saved_live">שיא אחסון שנחסך</string>
     <string name="storage_gauge_saved_estimated">שיא אחסון משוער שנחסך</string>
-    <string name="storage_gauge_lower_peak_format">שימוש נמוך ב-%1$d%% בשיא האחסון לעומת חילוץ רגיל.</string>
     <string name="storage_gauge_standard_intact_format">חילוץ רגיל שומר על ארכיון המקור בשלמותו (דורש שיא של %1$s).</string>
     <string name="storage_gauge_archive_size">גודל הארכיון</string>
     <string name="storage_gauge_extracted_size">גודל לאחר חילוץ</string>
-    <string name="storage_gauge_live_disk_usage">שימוש בדיסק בזמן אמת</string>
-    <string name="storage_gauge_live_disk_meta">ארכיון %1$s • פלט %2$s</string>
-    <string name="storage_planner_title">תוכנית אחסון</string>
     <string name="storage_planner_standard_additional">רגיל +נדרש</string>
     <string name="storage_planner_inplace_additional">במקום +נדרש</string>
     <string name="storage_planner_temp_working">שטח עבודה זמני</string>
     <string name="storage_planner_safety_reserve">רזרבת בטיחות</string>
     <string name="storage_planner_destination_free">פנוי ביעד</string>
     <string name="storage_planner_unknown_saf">לא ידוע (SAF)</string>
-    <string name="storage_planner_unsupported">רגיל בלבד</string>
-    <string name="storage_planner_badge_fits">מתאים בבטחה</string>
-    <string name="storage_planner_badge_hatch_recommended">מתאים במקום</string>
-    <string name="storage_planner_badge_insufficient">אין מספיק מקום</string>
-    <string name="storage_planner_badge_unknown_saf">קיבולת לא ידועה</string>
-    <string name="storage_planner_badge_approximate">משוער</string>
+    <string name="storage_planner_unsupported">לא זמין</string>
     <string name="extract_insufficient_storage_both_title">אין מספיק אחסון לחילוץ</string>
     <string name="extract_insufficient_storage_both_body">נדרשים עוד %1$s ועתודה של %2$s; פנויים %3$s. פנה מקום או בחר תיקייה אחרת.</string>
     <string name="extract_unknown_saf_capacity_title">קיבולת אחסון SAF לא ידועה</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">נכשל</string>
     <string name="verify_see_logs">הצגת יומנים</string>
     <string name="verify_checking">בבדיקה…</string>
-    <string name="verify_badge_cancelled">בוטל</string>
-    <string name="verify_badge_source_modified">המקור שונה</string>
-    <string name="verify_running_entries_format">%1$d / %2$d רשומות</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">מסוף I/O</string>
-    <string name="journal_terminal_subtitle_active">יומן פעילות בזמן אמת</string>
-    <string name="journal_terminal_subtitle_idle">יומן פעילות ואחסון</string>
+    <string name="journal_terminal_title">יומן פעילות</string>
     <string name="journal_terminal_collapse_cd">כיווץ מסוף</string>
     <string name="journal_terminal_expand_cd">הרחבת מסוף</string>
-    <string name="journal_terminal_collapse">כיווץ</string>
-    <string name="journal_terminal_expand">הרחבה</string>
-    <string name="journal_terminal_empty">&gt; מוכן\n&gt; בחר ארכיון כדי להתחיל בחילוץ.</string>
+    <string name="journal_terminal_empty">עדיין אין רישומים.</string>
+    <string name="action_copy">העתקה</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">פורמט</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">לנסות</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">מנוע KaiHatch פעיל</string>
-    <string name="notif_worker_default_title">מנוע הארכיונים של KaiHatch</string>
-    <string name="notif_default_subtitle">מעבד ארכיון...</string>
-    <string name="notif_channel_progress_name">התראות חילוץ ודחיסה</string>
-    <string name="notif_channel_progress_desc">התראות על התקדמות חילוץ ודחיסה עם עדכונים חיים</string>
-    <string name="notif_channel_completion_name">משימות ארכיון שהושלמו</string>
-    <string name="notif_channel_completion_desc">התראות כאשר פעולות ארכיון מסתיימות ודיווח על סך האחסון שנחסך</string>
-    <string name="notif_remaining_size_only">נותר: %1$s</string>
-    <string name="notif_remaining_eta_size">נותר: %1$s • %2$s</string>
-    <string name="notif_chip_prep">הכנה</string>
-    <string name="notif_count_one_file">קובץ 1</string>
-    <string name="notif_count_many_files">%1$d קבצים</string>
+    <string name="notif_channel_progress_name">התקדמות</string>
+    <string name="notif_channel_progress_desc">בזמן חילוץ או אריזה של ארכיון</string>
+    <string name="notif_channel_completion_name">הסתיימו ונכשלו</string>
+    <string name="notif_channel_completion_desc">כשהחילוץ או האריזה מסתיימים</string>
     <string name="notif_extracting_title">מחלץ את %1$s</string>
     <string name="notif_extracted_title">%1$s חולץ</string>
-    <string name="notif_archiving_title">דוחס לארכיון את %1$s</string>
-    <string name="notif_archived_title">%1$s נדחס לארכיון</string>
-    <string name="notif_pausing_title">משהה חילוץ...</string>
-    <string name="notif_pausing_detail">מסיים את השלב האטומי הנוכחי • נותר %1$s</string>
-    <string name="notif_paused_title">החילוץ הושהה</string>
-    <string name="notif_paused_detail">הושהה ב-%1$d%% • נותר %2$s</string>
-    <string name="error_inspect_archive_failed">בדיקת הארכיון \'%1$s\' נכשלה: %2$s</string>
-    <string name="error_unrecognized_archive">לא ניתן לזהות את מבנה הארכיון ב-\'%1$s\'. פורמטים נתמכים: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">בדיקת \'%1$s\' נכשלה: %2$s</string>
+    <string name="notif_pausing_title">משהה את %1$s</string>
+    <string name="notif_pausing_detail">מסיים את החלק הנוכחי…</string>
+    <string name="notif_paused_title">מושהה: %1$s</string>
+    <string name="notif_paused_detail">%1$s הושלמו · נותרו %2$s. פתחו את KaiHatch כדי להמשיך.</string>
+    <string name="notif_working_title">KaiHatch פועל</string>
+    <string name="notif_preparing">בהכנה…</string>
+    <string name="notif_packing_title">אורז את %1$s</string>
+    <string name="notif_packed_title">%1$s נוצר</string>
+    <string name="notif_unpack_failed_title">לא ניתן לחלץ את %1$s</string>
+    <string name="notif_pack_failed_title">לא ניתן ליצור את %1$s</string>
+    <string name="notif_finishing_detail">בונה מחדש את %1$s עם הקבצים שנותרו</string>
+    <string name="notif_file_position">קובץ %1$d מתוך %2$d</string>
+    <string name="notif_to_go">נותרו %1$s</string>
+    <string name="notif_percent_done">%1$s הושלמו</string>
+    <string name="notif_time_under_minute">נותרה פחות מדקה</string>
+    <string name="notif_time_minutes">נותרו בערך %1$d דק׳</string>
+    <string name="notif_time_hours">נותרו בערך %1$d שע׳ ו-%2$d דק׳</string>
+    <string name="open_failed_title">לא ניתן לפתוח את %1$s</string>
+    <string name="open_failed_not_archive">זה לא ארכיון ש-KaiHatch יכול לקרוא. הוא פותח ZIP,‏ 7Z,‏ APK,‏ TAR ו-TAR.GZ.</string>
+    <string name="open_failed_damaged">נראה שהארכיון פגום או חלקי. נסו להוריד או להעתיק אותו שוב.</string>
     <string name="error_selected_file_fallback">הקובץ שנבחר</string>
     <string name="toast_file_not_found">הקובץ לא נמצא</string>
-    <string name="toast_unable_to_share">לא ניתן לשתף קובץ: %1$s</string>
+    <string name="toast_unable_to_share">לא ניתן לשתף קובץ</string>
     <string name="toast_unable_to_open_missing">לא ניתן לפתוח את %1$s: הקובץ חסר או שאינו נגיש.</string>
     <string name="toast_no_app_to_open">לא מותקנת אפליקציה תואמת לפתיחת %1$s.</string>
     <string name="chooser_open_file">פתיחת %1$s</string>
-    <string name="toast_unable_to_open_error">לא ניתן לפתוח את %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">לא ניתן לפתוח את %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">בודק עדכונים…</string>
     <string name="about_check_updates_cd">בדיקת עדכונים</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch מעודכן (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">לא ניתן לבדוק אם יש עדכונים. נסו שוב מאוחר יותר.</string>
+    <string name="update_toast_install_permission_needed">תחילה אפשרו ל-KaiHatch להתקין עדכונים</string>
+    <string name="update_toast_installer_error">לא ניתן לפתוח את תוכנית ההתקנה</string>
     <string name="update_dialog_title">עדכון ל-%1$s</string>
     <string name="update_dialog_you_have">הגרסה שלך: %1$s</string>
     <string name="update_dialog_whats_new">מה חדש</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">התקנה</string>
     <string name="update_action_open_settings">פתיחת ההגדרות</string>
     <string name="update_action_retry">ניסיון חוזר</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">עדכוני האפליקציה</string>
+    <string name="update_notif_channel_desc">גרסאות חדשות, הורדות והתקנות</string>
+    <string name="update_notif_available_title">KaiHatch %1$s זמין</string>
+    <string name="update_notif_available_body">יש לך %1$s.</string>
+    <string name="update_notif_downloading_title">מוריד את KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s מוכן להתקנה</string>
+    <string name="update_notif_ready_body">ההורדה הושלמה ונבדקה.</string>
+    <string name="update_notif_failed_title">לא ניתן להוריד את העדכון</string>
+    <string name="update_notif_starting">מתחיל…</string>
+    <string name="update_failed_offline">אין חיבור לאינטרנט. הקישו כדי לנסות שוב.</string>
+    <string name="update_failed_unsafe">ההורדה לא עברה את בדיקת הבטיחות ולכן נמחקה.</string>
+    <string name="update_failed_other">משהו השתבש.</string>
     <plurals name="file_count">
         <item quantity="one">קובץ אחד (%1$d)</item>
         <item quantity="two">%1$d קבצים</item>

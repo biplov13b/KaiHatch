@@ -7,10 +7,14 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.biplov.kaihatch.BuildConfig
 import com.biplov.kaihatch.MainActivity
 import com.biplov.kaihatch.R
+import com.biplov.kaihatch.data.ArchiveNotificationTexts
+import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.data.HatchNotificationHelper
 import java.io.File
 
@@ -31,7 +35,8 @@ object UpdateNotificationHelper {
     const val EXTRA_TAG_NAME = "extra_tag_name"
     const val EXTRA_APK_PATH = "extra_apk_path"
 
-    fun ensureChannel(context: Context) {
+    fun ensureChannel(baseContext: Context) {
+        val context = LanguageHelper.wrapContext(baseContext)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val channel = NotificationChannel(
@@ -47,9 +52,10 @@ object UpdateNotificationHelper {
 
     @SuppressLint("MissingPermission")
     fun showUpdateAvailableNotification(
-        context: Context,
+        baseContext: Context,
         release: GitHubReleaseInfo
     ): Boolean {
+        val context = LanguageHelper.wrapContext(baseContext)
         if (!HatchNotificationHelper.hasNotificationPermission(context)) return false
         ensureChannel(context)
 
@@ -81,10 +87,11 @@ object UpdateNotificationHelper {
         )
 
         val title = context.getString(R.string.update_notif_available_title, release.versionName)
-        val body = context.getString(R.string.update_notif_available_body)
+        val body = context.getString(R.string.update_notif_available_body, BuildConfig.VERSION_NAME)
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
+            .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -108,11 +115,12 @@ object UpdateNotificationHelper {
 
     @SuppressLint("MissingPermission")
     fun showDownloadProgressNotification(
-        context: Context,
+        baseContext: Context,
         release: GitHubReleaseInfo,
         progressPercent: Int,
         indeterminate: Boolean
     ): Boolean {
+        val context = LanguageHelper.wrapContext(baseContext)
         if (!HatchNotificationHelper.hasNotificationPermission(context)) return false
         ensureChannel(context)
 
@@ -144,13 +152,14 @@ object UpdateNotificationHelper {
         val title = context.getString(R.string.update_notif_downloading_title, release.versionName)
         val clamped = progressPercent.coerceIn(0, 100)
         val text = if (indeterminate) {
-            context.getString(R.string.update_downloading_preparing)
+            context.getString(R.string.update_notif_starting)
         } else {
-            context.getString(R.string.update_notif_downloading_percent, clamped)
+            ArchiveNotificationTexts.formatPercent(context, clamped / 100f)
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
+            .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(text)
             .setProgress(100, clamped, indeterminate)
@@ -176,10 +185,11 @@ object UpdateNotificationHelper {
 
     @SuppressLint("MissingPermission")
     fun showReadyToInstallNotification(
-        context: Context,
+        baseContext: Context,
         release: GitHubReleaseInfo,
         apkFile: File
     ): Boolean {
+        val context = LanguageHelper.wrapContext(baseContext)
         cancelProgressNotification(context)
         cancelAvailableNotification(context)
         if (!HatchNotificationHelper.hasNotificationPermission(context)) return false
@@ -206,6 +216,7 @@ object UpdateNotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
+            .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -229,10 +240,11 @@ object UpdateNotificationHelper {
 
     @SuppressLint("MissingPermission")
     fun showDownloadFailedNotification(
-        context: Context,
+        baseContext: Context,
         release: GitHubReleaseInfo,
-        detail: String
+        @StringRes detailRes: Int
     ): Boolean {
+        val context = LanguageHelper.wrapContext(baseContext)
         cancelProgressNotification(context)
         if (!HatchNotificationHelper.hasNotificationPermission(context)) return false
         ensureChannel(context)
@@ -252,8 +264,10 @@ object UpdateNotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val detail = context.getString(detailRes)
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
+            .setColor(0xFFEF4444.toInt())
             .setContentTitle(context.getString(R.string.update_notif_failed_title))
             .setContentText(detail)
             .setStyle(NotificationCompat.BigTextStyle().bigText(detail))

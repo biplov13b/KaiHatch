@@ -147,6 +147,7 @@ import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.ui.components.AppUpdateDialog
 import com.biplov.kaihatch.ui.theme.KaiHatchTheme
+import com.biplov.kaihatch.ui.theme.updateSplashTheme
 import com.biplov.kaihatch.updater.AppUpdateManager
 import com.biplov.kaihatch.updater.UpdateNotificationHelper
 import com.biplov.kaihatch.updater.UpdateUiEvent
@@ -241,6 +242,10 @@ class MainActivity : ComponentActivity() {
             // so those need the chosen language too, not only the composition.
             LaunchedEffect(currentConfig, appLanguage) {
                 applyLanguageToActivityResources(appLanguage)
+            }
+
+            LaunchedEffect(themeMode, accentPalette) {
+                updateSplashTheme(themeMode, accentPalette)
             }
 
             KaiHatchTheme(

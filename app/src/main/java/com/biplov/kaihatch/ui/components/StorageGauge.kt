@@ -39,8 +39,6 @@ import com.biplov.kaihatch.model.PlanModeVerdict
 fun StorageGauge(
     archiveBytes: Long,
     uncompressedBytes: Long,
-    currentArchiveOnDisk: Long,
-    extractedOnDisk: Long,
     isHatchMode: Boolean,
     deviceFreeBytes: Long = 0L,
     hatchPeakOverrideBytes: Long = 0L,
@@ -55,10 +53,8 @@ fun StorageGauge(
     val savedBytes = (standardPeakBytes - hatchPeakBytes).coerceAtLeast(0L)
     val savingsPercent = ((savedBytes.toDouble() / standardPeakBytes.toDouble()) * 100.0).toInt()
 
-    val isLiveExtracting = extractedOnDisk > 0L || currentArchiveOnDisk != archiveBytes
     val usedFraction = when {
         !isHatchMode -> 1f
-        isLiveExtracting -> (currentArchiveOnDisk + extractedOnDisk).toFloat() / standardPeakBytes.toFloat()
         else -> hatchPeakBytes.toFloat() / standardPeakBytes.toFloat()
     }.coerceIn(0f, 1f)
     val animatedUsedFraction by animateFloatAsState(
@@ -94,7 +90,7 @@ fun StorageGauge(
             )
             Text(
                 text = stringResource(
-                    if (isLiveExtracting) R.string.storage_gauge_badge_live else R.string.storage_gauge_badge_estimated
+                    R.string.storage_gauge_badge_estimated
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -161,7 +157,7 @@ fun StorageGauge(
         if (isHatchMode) {
             StorageBreakdownRow(
                 label = stringResource(
-                    if (isLiveExtracting) R.string.storage_gauge_saved_live else R.string.storage_gauge_saved_estimated
+                    R.string.storage_gauge_saved_estimated
                 ),
                 value = savedBytesFormatted + " · " +
                     stringResource(R.string.storage_gauge_percent_less, savingsPercent),
@@ -188,7 +184,9 @@ fun StorageGauge(
                     .fillMaxWidth(animatedUsedFraction)
                     .height(8.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(
+                        if (isHatchMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
             )
         }
 
@@ -256,15 +254,6 @@ fun StorageGauge(
             )
         }
 
-        if (isLiveExtracting) {
-            Spacer(modifier = Modifier.height(8.dp))
-            val archiveNowFormatted = remember(currentArchiveOnDisk) { StorageHelper.formatBytesForDisplay(currentArchiveOnDisk) }
-            val extractedNowFormatted = remember(extractedOnDisk) { StorageHelper.formatBytesForDisplay(extractedOnDisk) }
-            StorageBreakdownRow(
-                label = stringResource(R.string.storage_gauge_live_disk_usage),
-                value = stringResource(R.string.storage_gauge_live_disk_meta, archiveNowFormatted, extractedNowFormatted)
-            )
-        }
     }
 }
 

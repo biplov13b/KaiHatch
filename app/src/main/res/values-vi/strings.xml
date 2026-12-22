@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Giải nén</string>
     <string name="shortcut_extract_long">Giải nén tệp lưu trữ</string>
     <string name="shortcut_extract_disabled">Giải nén không khả dụng</string>
-    <string name="shortcut_labs_short">Phòng lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Phòng lab không khả dụng</string>
     <string name="shortcut_settings_short">Cài đặt</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Tiếng Na Uy (Bokmål) (nb)</string>
     <string name="language_finnish">Tiếng Phần Lan</string>
     <string name="language_finnish_subtitle">Tiếng Phần Lan (fi)</string>
-    <string name="language_auto_badge">TỰ ĐỘNG</string>
     <string name="settings_language_title">Ngôn ngữ</string>
     <string name="language_picker_title">Ngôn ngữ ứng dụng</string>
     <string name="language_picker_search_placeholder">Tìm kiếm ngôn ngữ…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Tạo ZIP, 7Z, TAR hoặc TAR.GZ từ tệp của bạn.</string>
     <string name="explorer_header_title">Trình khám phá</string>
     <string name="explorer_header_subtitle_default">Kiểm tra thư mục, xem trước tệp và chỉ giải nén những gì bạn cần</string>
-    <string name="explorer_empty_title">Chưa tải tệp lưu trữ nào</string>
     <string name="explorer_empty_subtitle">Mở ZIP, 7Z, APK, TAR hoặc TAR.GZ để xem bên trong và chỉ giải nén những gì bạn cần.</string>
     <string name="history_header_title">Sổ cái tiết kiệm</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Bắt đầu</string>
     <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Chia sẻ</string>
-    <string name="cd_selected">Đã chọn</string>
-    <string name="cd_not_selected">Chưa chọn</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Dừng giải nén?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Chẩn đoán</string>
     <string name="dialog_diagnostics_default_archive">Tệp lưu trữ</string>
     <string name="dialog_diagnostics_journal_header">Nhật ký sự kiện · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Chưa có sự kiện nào được ghi lại cho phiên này.</string>
     <string name="dialog_diagnostics_clipboard_label">Chẩn đoán KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Đã sao chép nhật ký chẩn đoán vào bảng nhớ tạm</string>
 
     <string name="sheet_preview_close_cd">Đóng xem trước</string>
     <string name="sheet_preview_open_in_explorer">Mở trong Trình khám phá</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Đã chọn thư mục: %1$s</string>
     <string name="settings_toast_folder_removed">Đã gỡ quyền thư mục</string>
 
-    <string name="settings_toast_system_settings_error">Không thể mở cài đặt hệ thống</string>
 
-    <string name="settings_inplace_title">Giải nén tại chỗ thông minh</string>
-    <string name="settings_inplace_subtitle">Thu hồi dung lượng lưu trữ ngay khi từng tệp được giải nén</string>
     <string name="settings_spacelab_subtitle">Xem cách giải nén tại chỗ hoạt động</string>
     <string name="settings_temp_cache_title">Bộ nhớ đệm xem trước tạm thời</string>
     <string name="settings_temp_cache_subtitle">Xóa các tệp tạm được tạo khi xem trước bên trong tệp lưu trữ</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Tệp lưu trữ RAR</string>
-    <string name="format_label_apk">Gói APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Cắt khối tại chỗ)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Luồng Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">ZIP chia nhỏ nhiều phần</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Hoàn tất dựng lại Central Directory tại chỗ (%1$d mục)</string>
     <string name="extract_restore_pending_title">Đang chờ khôi phục tệp nén</string>
     <string name="extract_recovery_unavailable_title">Không thể khôi phục</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Hoàn tất mục bị gián đoạn rồi dựng lại ZIP tại chỗ (còn %1$d mục)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">một tệp bị ngắt giữa chừng. Khôi phục sẽ hoàn tất tệp đó rồi dựng lại ZIP với %1$d tệp còn lại.</string>
     <string name="extract_restore_pending_hint">Quá trình khôi phục tệp nén đã bị gián đoạn — hãy hoàn tất để dựng lại tệp ZIP hợp lệ trước khi giải nén lại.</string>
     <string name="extract_recovery_saf_limitation_note">Bật Quyền truy cập tất cả tệp trong Cài đặt để KaiHatch có thể khôi phục vào lần sau.</string>
     <string name="extract_selected_archive_meta">%1$d tệp · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Duyệt nội dung tệp lưu trữ</string>
     <string name="extract_password_set">Đã đặt mật khẩu</string>
     <string name="extract_password_label">Mật khẩu</string>
-    <string name="extract_toast_integrity_verified">Đã xác minh tính toàn vẹn CRC32 &amp; tiêu đề tệp lưu trữ</string>
-    <string name="extract_open_logs_cd">Mở nhật ký</string>
     <string name="extract_logs_count">Nhật ký (%1$d)</string>
     <string name="extract_logs_label">Nhật ký</string>
     <string name="extract_decryption_password_label">Mật khẩu giải mã tệp lưu trữ</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Điện thoại đã hết dung lượng</string>
     <string name="extract_out_of_space_retry">Giải phóng dung lượng rồi thử lại.</string>
     <string name="extract_out_of_space_resume">Giải phóng dung lượng rồi nhấn “Tiếp tục giải nén tại chỗ”.</string>
-    <string name="extract_error_view_logs_cd">Xem nhật ký &amp; chẩn đoán</string>
     <string name="extract_error_full_diagnostics">Chẩn đoán đầy đủ</string>
     <string name="extract_error_clipboard_label">Nhật ký giải nén KaiHatch</string>
     <string name="extract_error_copied_toast">Đã sao chép nhật ký chẩn đoán vào bảng nhớ tạm</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Đang dựng lại Central Directory &amp; EOCD tại chỗ</string>
     <string name="extract_hud_worker_notif_subtitle">Vẫn tiếp tục nếu bạn rời ứng dụng</string>
     <string name="extract_hud_preparing">Đang chuẩn bị...</string>
-    <string name="extract_hud_prefix_finalizing">HOÀN TẤT</string>
-    <string name="extract_hud_prefix_pausing">ĐANG DỪNG</string>
-    <string name="extract_hud_prefix_paused">ĐÃ DỪNG</string>
     <string name="extract_hud_crc_err">Mã kiểm tra của một tệp không khớp</string>
     <string name="extract_hud_file_position">tệp %1$d / %2$d</string>
     <string name="extract_hud_freed_so_far">đã giải phóng %1$s</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">So sánh dung lượng</string>
-    <string name="storage_gauge_badge_live">Trực tiếp</string>
     <string name="storage_gauge_badge_estimated">Ước tính</string>
     <string name="storage_gauge_standard_peak">Đỉnh tiêu chuẩn</string>
     <string name="storage_gauge_inplace_peak">Đỉnh tại chỗ</string>
     <string name="storage_gauge_fits_notice">Giải nén tiêu chuẩn vượt quá dung lượng trống — Giải nén tại chỗ vừa đủ!</string>
-    <string name="storage_gauge_saved_live">Dung lượng đỉnh đã tiết kiệm</string>
     <string name="storage_gauge_saved_estimated">Dung lượng đỉnh tiết kiệm ước tính</string>
-    <string name="storage_gauge_lower_peak_format">Sử dụng dung lượng đỉnh thấp hơn %1$d%% so với giải nén tiêu chuẩn.</string>
     <string name="storage_gauge_standard_intact_format">Giải nén tiêu chuẩn giữ nguyên tệp lưu trữ nguồn (cần đỉnh %1$s).</string>
     <string name="storage_gauge_archive_size">Kích thước lưu trữ</string>
     <string name="storage_gauge_extracted_size">Kích thước sau giải nén</string>
-    <string name="storage_gauge_live_disk_usage">Sử dụng đĩa trực tiếp</string>
-    <string name="storage_gauge_live_disk_meta">Lưu trữ %1$s • Đầu ra %2$s</string>
-    <string name="storage_planner_title">Kế hoạch lưu trữ</string>
     <string name="storage_planner_standard_additional">Tiêu chuẩn +Cần thêm</string>
     <string name="storage_planner_inplace_additional">Tại chỗ +Cần thêm</string>
     <string name="storage_planner_temp_working">Không gian làm việc tạm</string>
     <string name="storage_planner_safety_reserve">Dự phòng an toàn</string>
     <string name="storage_planner_destination_free">Trống tại đích</string>
     <string name="storage_planner_unknown_saf">Không rõ (SAF)</string>
-    <string name="storage_planner_unsupported">Chỉ tiêu chuẩn</string>
-    <string name="storage_planner_badge_fits">Đủ chỗ an toàn</string>
-    <string name="storage_planner_badge_hatch_recommended">Đủ chỗ tại chỗ</string>
-    <string name="storage_planner_badge_insufficient">Không đủ dung lượng</string>
-    <string name="storage_planner_badge_unknown_saf">Không rõ dung lượng</string>
-    <string name="storage_planner_badge_approximate">Ước chừng</string>
+    <string name="storage_planner_unsupported">Không khả dụng</string>
     <string name="extract_insufficient_storage_both_title">Không đủ dung lượng để giải nén</string>
     <string name="extract_insufficient_storage_both_body">Cần thêm %1$s và %2$s dự phòng; còn trống %3$s. Hãy giải phóng dung lượng hoặc chọn thư mục khác.</string>
     <string name="extract_unknown_saf_capacity_title">Không rõ dung lượng lưu trữ SAF</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Thất bại</string>
     <string name="verify_see_logs">Xem nhật ký</string>
     <string name="verify_checking">Đang kiểm tra…</string>
-    <string name="verify_badge_cancelled">Đã hủy</string>
-    <string name="verify_badge_source_modified">Nguồn đã bị sửa đổi</string>
-    <string name="verify_running_entries_format">%1$d / %2$d mục</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Bảng điều khiển I/O</string>
-    <string name="journal_terminal_subtitle_active">Nhật ký hoạt động trực tiếp</string>
-    <string name="journal_terminal_subtitle_idle">Nhật ký hoạt động &amp; bộ nhớ</string>
+    <string name="journal_terminal_title">Nhật ký hoạt động</string>
     <string name="journal_terminal_collapse_cd">Thu gọn bảng điều khiển</string>
     <string name="journal_terminal_expand_cd">Mở rộng bảng điều khiển</string>
-    <string name="journal_terminal_collapse">Thu gọn</string>
-    <string name="journal_terminal_expand">Mở rộng</string>
-    <string name="journal_terminal_empty">&gt; Sẵn sàng\n&gt; Chọn một tệp lưu trữ để bắt đầu giải nén.</string>
+    <string name="journal_terminal_empty">Chưa có mục nào.</string>
+    <string name="action_copy">Sao chép</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Định dạng</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Dùng thử</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Công cụ KaiHatch đang hoạt động</string>
-    <string name="notif_worker_default_title">Công cụ lưu trữ KaiHatch</string>
-    <string name="notif_default_subtitle">Đang xử lý tệp lưu trữ...</string>
-    <string name="notif_channel_progress_name">Thông báo giải nén &amp; nén</string>
-    <string name="notif_channel_progress_desc">Thông báo tiến trình giải nén và nén với Cập nhật trực tiếp</string>
-    <string name="notif_channel_completion_name">Tác vụ lưu trữ đã hoàn tất</string>
-    <string name="notif_channel_completion_desc">Thông báo khi thao tác lưu trữ hoàn tất và báo cáo tổng dung lượng đã tiết kiệm</string>
-    <string name="notif_remaining_size_only">Còn lại: %1$s</string>
-    <string name="notif_remaining_eta_size">Còn lại: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Chuẩn bị</string>
-    <string name="notif_count_one_file">1 tệp</string>
-    <string name="notif_count_many_files">%1$d tệp</string>
+    <string name="notif_channel_progress_name">Tiến trình</string>
+    <string name="notif_channel_progress_desc">Khi đang giải nén hoặc nén tệp</string>
+    <string name="notif_channel_completion_name">Hoàn tất và thất bại</string>
+    <string name="notif_channel_completion_desc">Khi giải nén hoặc nén kết thúc</string>
     <string name="notif_extracting_title">Đang giải nén %1$s</string>
     <string name="notif_extracted_title">Đã giải nén %1$s</string>
-    <string name="notif_archiving_title">Đang nén %1$s</string>
-    <string name="notif_archived_title">Đã nén %1$s</string>
-    <string name="notif_pausing_title">Đang tạm dừng giải nén...</string>
-    <string name="notif_pausing_detail">Đang hoàn tất bước nguyên tử hiện tại • còn lại %1$s</string>
-    <string name="notif_paused_title">Đã tạm dừng giải nén</string>
-    <string name="notif_paused_detail">Đã dừng ở %1$d%% • còn lại %2$s</string>
-    <string name="error_inspect_archive_failed">Không thể kiểm tra tệp lưu trữ \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Không thể nhận diện cấu trúc lưu trữ trong \'%1$s\'. Định dạng hỗ trợ: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Không thể kiểm tra \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Đang tạm dừng %1$s</string>
+    <string name="notif_pausing_detail">Đang hoàn tất phần hiện tại…</string>
+    <string name="notif_paused_title">Đã tạm dừng: %1$s</string>
+    <string name="notif_paused_detail">Xong %1$s · còn %2$s. Mở KaiHatch để tiếp tục.</string>
+    <string name="notif_working_title">KaiHatch đang hoạt động</string>
+    <string name="notif_preparing">Đang chuẩn bị…</string>
+    <string name="notif_packing_title">Đang nén %1$s</string>
+    <string name="notif_packed_title">Đã tạo %1$s</string>
+    <string name="notif_unpack_failed_title">Không thể giải nén %1$s</string>
+    <string name="notif_pack_failed_title">Không thể tạo %1$s</string>
+    <string name="notif_finishing_detail">Đang dựng lại %1$s với các tệp còn lại</string>
+    <string name="notif_file_position">Tệp %1$d/%2$d</string>
+    <string name="notif_to_go">còn %1$s</string>
+    <string name="notif_percent_done">xong %1$s</string>
+    <string name="notif_time_under_minute">còn chưa đến một phút</string>
+    <string name="notif_time_minutes">còn khoảng %1$d phút</string>
+    <string name="notif_time_hours">còn khoảng %1$d giờ %2$d phút</string>
+    <string name="open_failed_title">Không thể mở %1$s</string>
+    <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, APK, TAR và TAR.GZ.</string>
+    <string name="open_failed_damaged">Tệp lưu trữ có vẻ bị hỏng hoặc không đầy đủ. Hãy thử tải xuống hoặc sao chép lại.</string>
     <string name="error_selected_file_fallback">Tệp đã chọn</string>
     <string name="toast_file_not_found">Không tìm thấy tệp</string>
-    <string name="toast_unable_to_share">Không thể chia sẻ tệp: %1$s</string>
+    <string name="toast_unable_to_share">Không thể chia sẻ tệp</string>
     <string name="toast_unable_to_open_missing">Không thể mở %1$s: tệp bị thiếu hoặc không thể truy cập.</string>
     <string name="toast_no_app_to_open">Không có ứng dụng tương thích nào được cài đặt để mở %1$s.</string>
     <string name="chooser_open_file">Mở %1$s</string>
-    <string name="toast_unable_to_open_error">Không thể mở %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Không thể mở %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Đang kiểm tra cập nhật…</string>
     <string name="about_check_updates_cd">Kiểm tra cập nhật</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch đã là bản mới nhất (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Không thể kiểm tra bản cập nhật. Hãy thử lại sau.</string>
+    <string name="update_toast_install_permission_needed">Trước tiên hãy cho phép KaiHatch cài đặt bản cập nhật</string>
+    <string name="update_toast_installer_error">Không thể mở trình cài đặt</string>
     <string name="update_dialog_title">Cập nhật lên %1$s</string>
     <string name="update_dialog_you_have">Bạn đang dùng %1$s</string>
     <string name="update_dialog_whats_new">Có gì mới</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Cài đặt</string>
     <string name="update_action_open_settings">Mở cài đặt</string>
     <string name="update_action_retry">Thử lại</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Cập nhật ứng dụng</string>
+    <string name="update_notif_channel_desc">Phiên bản mới, tải xuống và cài đặt</string>
+    <string name="update_notif_available_title">Đã có KaiHatch %1$s</string>
+    <string name="update_notif_available_body">Bạn đang dùng %1$s.</string>
+    <string name="update_notif_downloading_title">Đang tải KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s đã sẵn sàng để cài đặt</string>
+    <string name="update_notif_ready_body">Đã tải xuống và kiểm tra.</string>
+    <string name="update_notif_failed_title">Không thể tải bản cập nhật</string>
+    <string name="update_notif_starting">Đang bắt đầu…</string>
+    <string name="update_failed_offline">Không có kết nối internet. Nhấn để thử lại.</string>
+    <string name="update_failed_unsafe">Tệp tải xuống không vượt qua kiểm tra an toàn nên đã bị xóa.</string>
+    <string name="update_failed_other">Đã xảy ra sự cố.</string>
     <plurals name="file_count">
         <item quantity="other">%1$d tệp</item>
     </plurals>

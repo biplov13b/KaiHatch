@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.ArchiveJobRunner
+import com.biplov.kaihatch.data.ArchiveNotificationTexts
 import com.biplov.kaihatch.data.ExtractedFileEntry
 import com.biplov.kaihatch.data.ExtractedFolderEntry
 import com.biplov.kaihatch.data.GrantedFolderInfo
@@ -17,6 +18,7 @@ import com.biplov.kaihatch.data.IoConsoleLogStore
 import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.engine.ArchiveOpenFailures
 import com.biplov.kaihatch.engine.ArchiveVerifierEngine
 import com.biplov.kaihatch.engine.HatchCompressEngine
 import com.biplov.kaihatch.engine.KaiHatchEngine
@@ -26,6 +28,8 @@ import com.biplov.kaihatch.model.AppAccentPalette
 import com.biplov.kaihatch.model.AppLanguage
 import com.biplov.kaihatch.model.AppThemeMode
 import com.biplov.kaihatch.model.ArchiveFormat
+import com.biplov.kaihatch.model.ArchiveOpenFailure
+import com.biplov.kaihatch.ui.screens.messageRes
 import com.biplov.kaihatch.model.ArchiveSummary
 import com.biplov.kaihatch.model.ArchiveVerificationState
 import com.biplov.kaihatch.model.CompressionProgress
@@ -1011,7 +1015,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 if (summary.entryCount == 0) {
                     val openFailureReason = withContext(Dispatchers.IO) {
                         when {
-                            !actualFile.exists() -> "Archive file no longer exists on disk."
+                            !actualFile.exists() -> localizedAppContext.getString(R.string.toast_file_not_found)
                             actualFile.length() == 0L -> "Archive file is empty (0 bytes)."
                             summary.format == ArchiveFormat.ZIP || summary.format == ArchiveFormat.APK -> {
                                 try {
@@ -1033,11 +1037,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                             (_pendingResumeStates.value.ifEmpty { ResumeJournalManager.loadPendingStates(app) })
                                 .firstOrNull { it.archivePath == actualFile.absolutePath || it.archiveName == actualFile.name }
                         }
-                        val errMsg = app.getString(
-                            R.string.error_inspect_archive_failed,
-                            actualFile.name,
-                            openFailureReason
-                        )
+                        val errMsg = openFailureReason
                         val openLogs = buildList {
                             add("[Archive Open Error] Cannot open '${actualFile.name}' (${StorageHelper.formatBytes(actualFile.length())})")
                             add("[Cause] $openFailureReason")
@@ -1051,7 +1051,17 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                             status = ExtractionStatus.ERROR,
                             isCrcValid = false,
                             errorMessage = errMsg,
-                            journalLogs = mergedLogs
+                            journalLogs = mergedLogs,
+                            openFailure = if (actualFile.exists()) {
+                                withContext(Dispatchers.IO) {
+                                    ArchiveOpenFailures.classify(
+                                        actualFile.name,
+                                        actualFile.inputStream().use(ArchiveOpenFailures::readHeader)
+                                    )
+                                }
+                            } else {
+                                ArchiveOpenFailure.OTHER
+                            }
                         )
                         return@launch
                     }
@@ -1080,11 +1090,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 val app = getApplication<Application>()
                 com.biplov.kaihatch.engine.CommonsCompressBufferStrategy.onLowMemoryCleanup()
                 val detail = t.localizedMessage ?: t.javaClass.simpleName
-                val errMsg = app.getString(
-                    R.string.error_inspect_archive_failed,
-                    file.name,
-                    detail
-                )
+                val errMsg = detail
                 val matchingPending = _pendingResumeStates.value.firstOrNull {
                     it.archivePath == file.absolutePath || it.archiveName == file.name
                 }
@@ -1101,7 +1107,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     errorMessage = errMsg,
-                    journalLogs = mergedLogs
+                    journalLogs = mergedLogs,
+                    openFailure = openFailureFor(t, file.name)
                 )
             }
         }
@@ -1194,7 +1201,13 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     val name = withContext(Dispatchers.IO) {
                         StorageHelper.queryFileName(app, uri)
                     } ?: app.getString(R.string.error_selected_file_fallback)
-                    val errMsg = app.getString(R.string.error_unrecognized_archive, name)
+                    val openFailure = withContext(Dispatchers.IO) {
+                        val header = runCatching {
+                            app.contentResolver.openInputStream(uri)?.use(ArchiveOpenFailures::readHeader)
+                        }.getOrNull() ?: ByteArray(0)
+                        ArchiveOpenFailures.classify(name, header)
+                    }
+                    val errMsg = localizedAppContext.getString(openFailure.messageRes ?: R.string.open_failed_damaged)
                     val matchingPending = _pendingResumeStates.value.firstOrNull {
                         it.sourceUriString == uri.toString() || it.archiveName == name
                     }
@@ -1212,7 +1225,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         errorMessage = errMsg,
-                        journalLogs = mergedLogs
+                        journalLogs = mergedLogs,
+                        openFailure = openFailure
                     )
                 }
             } catch (t: Throwable) {
@@ -1221,11 +1235,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     StorageHelper.queryFileName(app, uri)
                 } ?: app.getString(R.string.error_selected_file_fallback)
                 val detail = t.localizedMessage ?: t.javaClass.simpleName
-                val errMsg = app.getString(
-                    R.string.error_inspect_uri_failed,
-                    name,
-                    detail
-                )
+                val errMsg = detail
                 val matchingPending = _pendingResumeStates.value.firstOrNull {
                     it.sourceUriString == uri.toString() || it.archiveName == name
                 }
@@ -1243,11 +1253,19 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     errorMessage = errMsg,
-                    journalLogs = mergedLogs
+                    journalLogs = mergedLogs,
+                    openFailure = openFailureFor(t, name)
                 )
             }
         }
     }
+
+    private fun openFailureFor(cause: Throwable, fileName: String): ArchiveOpenFailure =
+        if (ArchiveOpenFailures.isBrokenData(cause)) {
+            ArchiveOpenFailures.classify(fileName, ByteArray(0))
+        } else {
+            ArchiveOpenFailure.OTHER
+        }
 
     /**
      * Runs a fast structural & header integrity check (`QUICK_CHECK`) on the currently selected archive.
@@ -1492,16 +1510,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
         extractJob?.cancel()
         val locCtx = localizedAppContext
-        val entryLabel = if (summary.entryCount == 1) {
-            locCtx.getString(R.string.notif_count_one_file)
-        } else {
-            locCtx.getString(R.string.notif_count_many_files, summary.entryCount)
-        }
-        val taskTitle = locCtx.getString(R.string.notif_extracting_title, entryLabel)
         extractJob = ArchiveJobRunner.launchExtractionJob(
             context = app,
-            title = taskTitle,
-            subtitle = summary.fileName
+            title = locCtx.getString(R.string.notif_extracting_title, summary.fileName),
+            subtitle = locCtx.getString(R.string.notif_preparing)
         ) { pauseController ->
             // Detect if the source archive was modified between verification and extraction
             val verifySnapshot = _verificationState.value
@@ -1622,16 +1634,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         )
         extractJob?.cancel()
         val locCtx = localizedAppContext
-        val remainingCount = resumeState.remainingEntries.size
-        val resumeLabel = if (remainingCount == 1) {
-            locCtx.getString(R.string.notif_count_one_file)
-        } else {
-            locCtx.getString(R.string.notif_count_many_files, remainingCount)
-        }
         extractJob = ArchiveJobRunner.launchExtractionJob(
             context = app,
-            title = locCtx.getString(R.string.notif_extracting_title, resumeLabel),
-            subtitle = resumeState.archiveName
+            title = locCtx.getString(R.string.notif_extracting_title, resumeState.archiveName),
+            subtitle = locCtx.getString(R.string.notif_preparing)
         ) { pauseController ->
             val resumeTargetDir = File(resumeState.targetDirPath)
             val resumeTreeUri = resumeState.targetTreeUriString?.takeIf { it.isNotEmpty() }?.let {
@@ -1702,7 +1708,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         extractJob = ArchiveJobRunner.launchExtractionJob(
             context = app,
             title = locCtx.getString(R.string.extract_hud_finalizing_title),
-            subtitle = resumeState.archiveName
+            subtitle = locCtx.getString(R.string.notif_finishing_detail, resumeState.archiveName)
         ) { _ ->
             val resumeTargetDir = File(resumeState.targetDirPath)
             val resumeFolderDocUri = resumeState.targetFolderDocUriString?.takeIf { it.isNotEmpty() }?.let {
@@ -1723,6 +1729,29 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     runId = runId
                 )
             }
+        }
+    }
+
+    private fun showUnpackingNotification(
+        progress: ExtractionProgress,
+        archiveName: String,
+        forceUpdate: Boolean = false,
+        alreadyThrottled: Boolean = false
+    ) {
+        val locCtx = localizedAppContext
+        val text = ArchiveNotificationTexts.unpacking(locCtx, progress, archiveName) ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            HatchNotificationHelper.showLiveProgressNotification(locCtx, text, forceUpdate, alreadyThrottled)
+        }
+    }
+
+    private fun showPackFailedNotification(archiveName: String, reason: String?) {
+        val locCtx = localizedAppContext
+        viewModelScope.launch(Dispatchers.IO) {
+            HatchNotificationHelper.showErrorNotification(
+                locCtx,
+                ArchiveNotificationTexts.packFailed(locCtx, archiveName, reason)
+            )
         }
     }
 
@@ -1828,96 +1857,16 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         when (progress.status) {
             ExtractionStatus.ANALYZING, ExtractionStatus.EXTRACTING, ExtractionStatus.TRUNCATING -> {
                 if (!HatchNotificationHelper.shouldDispatchLiveUpdate()) return
-                val locCtx = localizedAppContext
-                val speedText = if (progress.bytesPerSecond > 0L) {
-                    "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s"
-                } else ""
-                val countText = when {
-                    progress.totalEntries == 1 -> locCtx.getString(R.string.notif_count_one_file)
-                    progress.totalEntries > 1 -> locCtx.getString(R.string.notif_count_many_files, progress.totalEntries)
-                    else -> archiveName
-                }
-                val notifTitle = locCtx.getString(R.string.notif_extracting_title, countText)
-                val fileLine = progress.currentFileName.substringAfterLast('/').ifEmpty { archiveName }
-                val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                val remainingLine = HatchNotificationHelper.formatRemainingLine(
-                    remainingBytes = remainingBytes,
-                    bytesPerSecond = progress.bytesPerSecond,
-                    context = locCtx
-                )
-                viewModelScope.launch(Dispatchers.IO) {
-                    HatchNotificationHelper.showLiveProgressNotification(
-                        context = locCtx,
-                        title = notifTitle,
-                        subtitle = fileLine,
-                        detailBigText = remainingLine,
-                        progressFraction = progress.overallProgressFraction,
-                        speedText = speedText,
-                        indeterminate = progress.status == ExtractionStatus.ANALYZING,
-                        alreadyThrottled = true
-                    )
-                }
+                showUnpackingNotification(progress, archiveName, alreadyThrottled = true)
             }
 
-            ExtractionStatus.PAUSING -> {
-                val locCtx = localizedAppContext
-                val fileLine = progress.currentFileName.substringAfterLast('/').ifEmpty { archiveName }
-                val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                viewModelScope.launch(Dispatchers.IO) {
-                    HatchNotificationHelper.showLiveProgressNotification(
-                        context = locCtx,
-                        title = locCtx.getString(R.string.notif_pausing_title),
-                        subtitle = fileLine,
-                        detailBigText = locCtx.getString(
-                            R.string.notif_pausing_detail,
-                            StorageHelper.formatBytes(remainingBytes)
-                        ),
-                        progressFraction = progress.overallProgressFraction,
-                        speedText = locCtx.getString(R.string.extract_hud_prefix_pausing),
-                        indeterminate = false,
-                        forceUpdate = true
-                    )
-                }
-            }
-
-            ExtractionStatus.PAUSED -> {
-                val locCtx = localizedAppContext
-                val fileLine = progress.currentFileName.substringAfterLast('/').ifEmpty { archiveName }
-                val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                viewModelScope.launch(Dispatchers.IO) {
-                    HatchNotificationHelper.showLiveProgressNotification(
-                        context = locCtx,
-                        title = locCtx.getString(R.string.notif_paused_title),
-                        subtitle = fileLine,
-                        detailBigText = locCtx.getString(
-                            R.string.notif_paused_detail,
-                            (progress.overallProgressFraction * 100f).toInt(),
-                            StorageHelper.formatBytes(remainingBytes)
-                        ),
-                        progressFraction = progress.overallProgressFraction,
-                        speedText = locCtx.getString(R.string.extract_hud_prefix_paused),
-                        indeterminate = false,
-                        forceUpdate = true
-                    )
-                }
-            }
+            ExtractionStatus.PAUSING, ExtractionStatus.PAUSED ->
+                showUnpackingNotification(progress, archiveName, forceUpdate = true)
 
             ExtractionStatus.FINALIZING -> {
                 _isFloatingControlsExpanded.value = false
                 _showStopConfirmDialog.value = false
-                val locCtx = localizedAppContext
-                viewModelScope.launch(Dispatchers.IO) {
-                    HatchNotificationHelper.showLiveProgressNotification(
-                        context = locCtx,
-                        title = locCtx.getString(R.string.extract_hud_finalizing_title),
-                        subtitle = archiveName,
-                        detailBigText = locCtx.getString(R.string.extract_hud_finalizing_subtitle),
-                        progressFraction = progress.overallProgressFraction,
-                        speedText = locCtx.getString(R.string.extract_hud_prefix_finalizing),
-                        indeterminate = true,
-                        forceUpdate = true
-                    )
-                }
+                showUnpackingNotification(progress, archiveName, forceUpdate = true)
             }
 
             ExtractionStatus.COMPLETED -> {
@@ -1953,17 +1902,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 )
 
                 val locCtx = localizedAppContext
-                val doneCountText = if (progress.totalEntries == 1) {
-                    locCtx.getString(R.string.notif_count_one_file)
-                } else {
-                    locCtx.getString(R.string.notif_count_many_files, progress.totalEntries)
-                }
-                val summaryMsg = "$archiveName • ${StorageHelper.formatBytes(progress.bytesExtracted)}"
                 viewModelScope.launch(Dispatchers.IO) {
                     HatchNotificationHelper.showCompletionNotification(
-                        context = locCtx,
-                        title = locCtx.getString(R.string.notif_extracted_title, doneCountText),
-                        message = summaryMsg
+                        locCtx,
+                        ArchiveNotificationTexts.unpacked(locCtx, progress, archiveName)
                     )
                 }
             }
@@ -1972,13 +1914,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 _isFloatingControlsExpanded.value = false
                 _showStopConfirmDialog.value = false
                 val locCtx = localizedAppContext
-                val errTitle = locCtx.getString(R.string.extract_error_title)
-                val errMsg = progress.errorMessage?.takeIf { it.isNotBlank() } ?: archiveName
                 viewModelScope.launch(Dispatchers.IO) {
                     HatchNotificationHelper.showErrorNotification(
-                        context = locCtx,
-                        title = errTitle,
-                        message = errMsg
+                        locCtx,
+                        ArchiveNotificationTexts.unpackFailed(locCtx, archiveName, progress.errorMessage)
                     )
                 }
                 refreshStorage()
@@ -2458,15 +2397,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
         compressJob?.cancel()
         val locCtxInit = localizedAppContext
-        val initialFileLabel = if (items.size == 1) {
-            locCtxInit.getString(R.string.notif_count_one_file)
-        } else {
-            locCtxInit.getString(R.string.notif_count_many_files, items.size)
-        }
         compressJob = ArchiveJobRunner.launchCompressionJob(
             context = app,
-            title = locCtxInit.getString(R.string.notif_archiving_title, initialFileLabel),
-            subtitle = safeName
+            title = locCtxInit.getString(R.string.notif_packing_title, safeName),
+            subtitle = locCtxInit.getString(R.string.notif_preparing)
         ) {
             var folderTarget: StorageHelper.GrantedFolderArchiveTarget? = null
             var compressionSucceeded = false
@@ -2532,31 +2466,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
                             if (!HatchNotificationHelper.shouldDispatchLiveUpdate()) return@collect
                             val locCtx = localizedAppContext
-                            val speedText = if (progress.bytesPerSecond > 0L) {
-                                "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s"
-                            } else ""
-                            val totalCount = if (progress.totalFiles > 0) progress.totalFiles else items.size
-                            val countLabel = if (totalCount == 1) {
-                                locCtx.getString(R.string.notif_count_one_file)
-                            } else {
-                                locCtx.getString(R.string.notif_count_many_files, totalCount)
-                            }
-                            val fileLine = progress.currentFileName.substringAfterLast('/').ifEmpty { safeName }
-                            val remainingBytes = (progress.totalInputBytes - progress.processedInputBytes).coerceAtLeast(0L)
-                            val remainingLine = HatchNotificationHelper.formatRemainingLine(
-                                remainingBytes = remainingBytes,
-                                bytesPerSecond = progress.bytesPerSecond,
-                                context = locCtx
-                            )
                             viewModelScope.launch(Dispatchers.IO) {
                                 HatchNotificationHelper.showLiveProgressNotification(
-                                    context = locCtx,
-                                    title = locCtx.getString(R.string.notif_archiving_title, countLabel),
-                                    subtitle = fileLine,
-                                    detailBigText = remainingLine,
-                                    progressFraction = progress.overallProgressFraction,
-                                    speedText = speedText,
-                                    indeterminate = progress.status == CompressionStatus.PREPARING,
+                                    locCtx,
+                                    ArchiveNotificationTexts.packing(locCtx, progress, safeName),
                                     alreadyThrottled = true
                                 )
                             }
@@ -2600,16 +2513,11 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                                 )
 
                                 val locCtx = localizedAppContext
-                                val archivedCountLabel = if (items.size == 1) {
-                                    locCtx.getString(R.string.notif_count_one_file)
-                                } else {
-                                    locCtx.getString(R.string.notif_count_many_files, items.size)
-                                }
+                                val packedFileCount = if (progress.totalFiles > 0) progress.totalFiles else items.size
                                 viewModelScope.launch(Dispatchers.IO) {
                                     HatchNotificationHelper.showCompletionNotification(
-                                        context = locCtx,
-                                        title = locCtx.getString(R.string.notif_archived_title, archivedCountLabel),
-                                        message = "$safeName • ${StorageHelper.formatBytes(outSize)}"
+                                        locCtx,
+                                        ArchiveNotificationTexts.packed(locCtx, packedFileCount, outSize, safeName)
                                     )
                                 }
                             } catch (finalizeEx: Exception) {
@@ -2620,9 +2528,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                                 )
                                 _compressionProgress.value = errorProgress
                                 ArchiveJobRunner.updateCompressionProgress(errorProgress)
-                                viewModelScope.launch(Dispatchers.IO) {
-                                    HatchNotificationHelper.cancelProgressNotification(app)
-                                }
+                                showPackFailedNotification(safeName, finalizeEx.message)
                             }
                         }
 
@@ -2633,8 +2539,12 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                             )
                             _compressionProgress.value = progress
                             ArchiveJobRunner.updateCompressionProgress(progress)
-                            viewModelScope.launch(Dispatchers.IO) {
-                                HatchNotificationHelper.cancelProgressNotification(app)
+                            if (progress.status == CompressionStatus.ERROR) {
+                                showPackFailedNotification(safeName, progress.errorMessage)
+                            } else {
+                                viewModelScope.launch(Dispatchers.IO) {
+                                    HatchNotificationHelper.cancelProgressNotification(app)
+                                }
                             }
                         }
 
@@ -2663,9 +2573,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                     )
                     _compressionProgress.value = errorProgress
                     ArchiveJobRunner.updateCompressionProgress(errorProgress)
-                    viewModelScope.launch(Dispatchers.IO) {
-                        HatchNotificationHelper.cancelProgressNotification(app)
-                    }
+                    showPackFailedNotification(safeName, e.message)
                 }
             } finally {
                 folderTarget?.let { target ->
@@ -3009,11 +2917,6 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 manager.findReusableCachedApk(release)
             }
             if (cached != null) {
-                _updateEvents.trySend(
-                    UpdateUiEvent.ShowToast(
-                        localizedAppContext.getString(R.string.update_toast_reusing_cache)
-                    )
-                )
                 requestOrLaunchInstaller(release, cached)
                 return@launch
             }
@@ -3058,7 +2961,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 is UpdateDownloadOutcome.Failed -> {
                     _updateDialogState.value = UpdateDialogState.Error(
                         release = release,
-                        message = outcome.message
+                        message = localizedAppContext.getString(outcome.dialogMessageRes)
                     )
                 }
             }

@@ -1,11 +1,11 @@
 <resources>
     <string name="app_name">KaiHatch</string>
-    <string name="shortcut_extract_short">Extract</string>
-    <string name="shortcut_extract_long">Extract Archive</string>
-    <string name="shortcut_extract_disabled">Extract is unavailable</string>
-    <string name="shortcut_labs_short">Labs</string>
+    <string name="shortcut_extract_short">Unpack</string>
+    <string name="shortcut_extract_long">Unpack an archive</string>
+    <string name="shortcut_extract_disabled">Unpack is unavailable</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
-    <string name="shortcut_labs_disabled">Labs is unavailable</string>
+    <string name="shortcut_labs_disabled">Space Lab is unavailable</string>
     <string name="shortcut_settings_short">Settings</string>
     <string name="shortcut_settings_long">Settings</string>
     <string name="shortcut_settings_disabled">Settings is unavailable</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norwegian Bokmål (nb)</string>
     <string name="language_finnish">Finnish</string>
     <string name="language_finnish_subtitle">Finnish (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Language</string>
     <string name="language_picker_title">App language</string>
     <string name="language_picker_search_placeholder">Search languages</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Make a ZIP, 7Z, TAR or TAR.GZ from your files.</string>
     <string name="explorer_header_title">Explorer</string>
     <string name="explorer_header_subtitle_default">Inspect folders, preview files, and extract only what you need</string>
-    <string name="explorer_empty_title">No Archive Loaded</string>
     <string name="explorer_empty_subtitle">Open a ZIP, 7Z, APK, TAR or TAR.GZ to look inside and extract only what you need.</string>
     <string name="history_header_title">Savings Ledger</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Get started</string>
     <string name="onboarding_step_count">%1$d of %2$d</string>
     <string name="action_share">Share</string>
-    <string name="cd_selected">Selected</string>
-    <string name="cd_not_selected">Not selected</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Stop unpacking?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnostics</string>
     <string name="dialog_diagnostics_default_archive">Archive</string>
     <string name="dialog_diagnostics_journal_header">Event log · %1$d entries</string>
-    <string name="dialog_diagnostics_journal_empty">No events logged for this session yet.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch Diagnostics</string>
-    <string name="dialog_diagnostics_copied_toast">Diagnostic log copied to clipboard</string>
 
     <string name="sheet_preview_close_cd">Close preview</string>
     <string name="sheet_preview_open_in_explorer">Open in Explorer</string>
@@ -251,9 +245,9 @@
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_notifications_disabled_subtitle">Progress while unpacking and packing</string>
     <string name="settings_notifications_allow">Allow</string>
-    <string name="settings_toast_notifications_enabled">Notifications enabled</string>
-    <string name="settings_toast_notifications_declined">Notification permission declined</string>
-    <string name="settings_toast_notifications_open_error">Unable to open notification settings</string>
+    <string name="settings_toast_notifications_enabled">Notifications on</string>
+    <string name="settings_toast_notifications_declined">Notifications are off</string>
+    <string name="settings_toast_notifications_open_error">Couldn\'t open notification settings</string>
 
     <string name="settings_all_files_access_title">All files access</string>
     <string name="settings_all_files_access_allow">Allow</string>
@@ -261,18 +255,15 @@
     <string name="settings_folder_access_title">Saved folder</string>
     <string name="settings_folder_access_inactive_subtitle">Choose a folder once to unpack large archives (4 GB+) without asking each time</string>
     <string name="settings_folder_remove">Remove</string>
-    <string name="settings_toast_folder_selected">Folder selected: %1$s</string>
-    <string name="settings_toast_folder_removed">Folder permission removed</string>
+    <string name="settings_toast_folder_selected">Saving to %1$s</string>
+    <string name="settings_toast_folder_removed">Folder removed</string>
 
-    <string name="settings_toast_system_settings_error">Unable to open system settings</string>
 
-    <string name="settings_inplace_title">Smart In-Place Unpacking</string>
-    <string name="settings_inplace_subtitle">Reclaims storage space as each file is extracted</string>
     <string name="settings_spacelab_subtitle">See how in-place unpacking works</string>
     <string name="settings_temp_cache_title">Temporary preview cache</string>
     <string name="settings_temp_cache_subtitle">Temporary files from previewing inside archives</string>
     <string name="settings_temp_cache_clean_button">Clean</string>
-    <string name="settings_toast_temp_cache_cleared">Temporary preview cache cleared</string>
+    <string name="settings_toast_temp_cache_cleared">Cache cleared</string>
     <string name="settings_reset_history_title">Reset activity and savings</string>
     <string name="settings_reset_history_subtitle">Deletes the history and the saved space total. Asks first</string>
     <string name="settings_reset_history_button">Reset</string>
@@ -294,10 +285,10 @@
     <string name="about_licenses_subtitle">View app and third-party licenses</string>
     <string name="about_licenses_cd">Open-source licenses: View app and third-party licenses</string>
     <string name="about_app_icon_cd">KaiHatch App Icon</string>
-    <string name="about_toast_open_link_error">Unable to open link on this device</string>
+    <string name="about_toast_open_link_error">Couldn\'t open the link</string>
     <string name="about_email_subject">KaiHatch Feedback</string>
     <string name="about_email_chooser_title">Send email</string>
-    <string name="about_toast_no_email_app">No email app available (%1$s)</string>
+    <string name="about_toast_no_email_app">No email app found. Write to %1$s</string>
 
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
     <string name="licenses_app_body">Licensed under the Apache License, Version 2.0.</string>
@@ -310,13 +301,13 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR Archive</string>
-    <string name="format_label_apk">APK Package (ZIP)</string>
-    <string name="format_label_tar">TAR (Block-Truncatable)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip Stream)</string>
-    <string name="format_label_split_zip">Multi-Part Split ZIP</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
+    <string name="format_label_split_zip">Split ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
     <string name="extract_resume_ready_title">Unpack interrupted</string>
@@ -328,7 +319,7 @@
     <string name="extract_resume_button_subtitle">%1$s already freed</string>
     <string name="extract_restore_remaining_zip_title">Restore the ZIP</string>
     <string name="extract_restore_remaining_zip_subtitle">Makes a working ZIP from the %1$d files still in the archive</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Finishes the interrupted file, then makes a working ZIP from the %1$d files left</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">one file was cut off. Restoring finishes it, then rebuilds the ZIP with the %1$d files left.</string>
     <string name="extract_restore_retry_title">Finish restoring</string>
     <string name="extract_restore_retry_subtitle">Rebuilds the ZIP with its %1$d files</string>
     <string name="extract_restore_pending_hint">Finish this before unpacking the archive again.</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Browse archive contents</string>
     <string name="extract_password_set">Password set</string>
     <string name="extract_password_label">Password</string>
-    <string name="extract_toast_integrity_verified">Archive CRC32 &amp; header integrity verified</string>
-    <string name="extract_open_logs_cd">Open logs</string>
     <string name="extract_logs_count">Logs %1$d</string>
     <string name="extract_logs_label">Logs</string>
     <string name="extract_decryption_password_label">Archive password</string>
@@ -380,10 +369,9 @@
     <string name="extract_out_of_space_title">Your phone ran out of space</string>
     <string name="extract_out_of_space_retry">Free up space and try again.</string>
     <string name="extract_out_of_space_resume">Free up space, then tap “Resume unpacking”.</string>
-    <string name="extract_error_view_logs_cd">View Logs &amp; Diagnostics</string>
     <string name="extract_error_full_diagnostics">Full diagnostics</string>
     <string name="extract_error_clipboard_label">KaiHatch Extraction Logs</string>
-    <string name="extract_error_copied_toast">Diagnostic logs copied to clipboard</string>
+    <string name="extract_error_copied_toast">Logs copied</string>
     <string name="extract_error_copy_cd">Copy logs</string>
     <string name="extract_hud_paused_title">Paused</string>
     <string name="extract_hud_pausing_title">Pausing at a safe point…</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Rebuilding the rest of the archive</string>
     <string name="extract_hud_worker_notif_subtitle">Keeps going if you leave the app</string>
     <string name="extract_hud_preparing">Preparing…</string>
-    <string name="extract_hud_prefix_finalizing">FINALIZING</string>
-    <string name="extract_hud_prefix_pausing">PAUSING</string>
-    <string name="extract_hud_prefix_paused">PAUSED</string>
     <string name="extract_hud_crc_err">A file failed its checksum</string>
     <string name="extract_hud_file_position">file %1$d of %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s freed so far</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Storage comparison</string>
-    <string name="storage_gauge_badge_live">Live</string>
     <string name="storage_gauge_badge_estimated">Estimated</string>
     <string name="storage_gauge_standard_peak">Standard peak</string>
     <string name="storage_gauge_inplace_peak">In-place peak</string>
-    <string name="storage_gauge_fits_notice">Standard won\'t fit in the free space. In place does.</string>
-    <string name="storage_gauge_saved_live">Peak storage saved</string>
+    <string name="storage_gauge_fits_notice">Only In place fits in your free space.</string>
     <string name="storage_gauge_saved_estimated">Saved vs standard</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% lower peak storage use than standard extraction.</string>
     <string name="storage_gauge_standard_intact_format">Standard keeps the archive, so it needs %1$s at its peak.</string>
     <string name="storage_gauge_archive_size">Archive size</string>
     <string name="storage_gauge_extracted_size">Extracted size</string>
-    <string name="storage_gauge_live_disk_usage">Live disk usage</string>
-    <string name="storage_gauge_live_disk_meta">Archive %1$s • Output %2$s</string>
-    <string name="storage_planner_title">Storage Plan</string>
     <string name="storage_planner_standard_additional">Extra space, standard</string>
     <string name="storage_planner_inplace_additional">Extra space, in place</string>
     <string name="storage_planner_temp_working">Working space</string>
     <string name="storage_planner_safety_reserve">Safety reserve</string>
     <string name="storage_planner_destination_free">Free on destination</string>
     <string name="storage_planner_unknown_saf">Unknown</string>
-    <string name="storage_planner_unsupported">Standard only</string>
-    <string name="storage_planner_badge_fits">Fits safely</string>
-    <string name="storage_planner_badge_hatch_recommended">In-Place fits</string>
-    <string name="storage_planner_badge_insufficient">Insufficient space</string>
-    <string name="storage_planner_badge_unknown_saf">Capacity unknown</string>
-    <string name="storage_planner_badge_approximate">Approximate</string>
+    <string name="storage_planner_unsupported">Not available</string>
     <string name="extract_insufficient_storage_both_title">Not enough space to unpack</string>
     <string name="extract_insufficient_storage_both_body">Needs %1$s more plus a %2$s reserve; %3$s free. Free up space or choose another folder.</string>
     <string name="extract_unknown_saf_capacity_title">Free space unknown</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Failed</string>
     <string name="verify_see_logs">See logs</string>
     <string name="verify_checking">Checking…</string>
-    <string name="verify_badge_cancelled">Cancelled</string>
-    <string name="verify_badge_source_modified">Source Modified</string>
-    <string name="verify_running_entries_format">%1$d / %2$d entries</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O Console</string>
-    <string name="journal_terminal_subtitle_active">Live activity log</string>
-    <string name="journal_terminal_subtitle_idle">Activity &amp; storage log</string>
+    <string name="journal_terminal_title">Activity log</string>
     <string name="journal_terminal_collapse_cd">Collapse console</string>
     <string name="journal_terminal_expand_cd">Expand console</string>
-    <string name="journal_terminal_collapse">Collapse</string>
-    <string name="journal_terminal_expand">Expand</string>
-    <string name="journal_terminal_empty">&gt; Ready\n&gt; Select an archive to start unpacking.</string>
+    <string name="journal_terminal_empty">Nothing logged yet.</string>
+    <string name="action_copy">Copy</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Format</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Try it</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch Engine Active</string>
-    <string name="notif_worker_default_title">KaiHatch Archive Engine</string>
-    <string name="notif_default_subtitle">Processing archive...</string>
-    <string name="notif_channel_progress_name">Extraction &amp; Compression Notifications</string>
-    <string name="notif_channel_progress_desc">Extraction and compression progress notifications with Live Updates</string>
-    <string name="notif_channel_completion_name">Completed Archive Tasks</string>
-    <string name="notif_channel_completion_desc">Alerts when archive operations finish and reports total saved storage</string>
-    <string name="notif_remaining_size_only">Remaining: %1$s</string>
-    <string name="notif_remaining_eta_size">Remaining: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Prep</string>
-    <string name="notif_count_one_file">1 file</string>
-    <string name="notif_count_many_files">%1$d files</string>
-    <string name="notif_extracting_title">Extracting %1$s</string>
-    <string name="notif_extracted_title">Extracted %1$s</string>
-    <string name="notif_archiving_title">Archiving %1$s</string>
-    <string name="notif_archived_title">Archived %1$s</string>
-    <string name="notif_pausing_title">Pausing extraction...</string>
-    <string name="notif_pausing_detail">Finishing current atomic step • %1$s remaining</string>
-    <string name="notif_paused_title">Extraction paused</string>
-    <string name="notif_paused_detail">Paused at %1$d%% • %2$s remaining</string>
-    <string name="error_inspect_archive_failed">Failed to inspect archive \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Could not recognize archive structure in \'%1$s\'. Supported formats: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Failed to inspect \'%1$s\': %2$s</string>
+    <string name="notif_channel_progress_name">Progress</string>
+    <string name="notif_channel_progress_desc">While an archive is being unpacked or packed</string>
+    <string name="notif_channel_completion_name">Finished and failed</string>
+    <string name="notif_channel_completion_desc">When unpacking or packing ends</string>
+    <string name="notif_extracting_title">Unpacking %1$s</string>
+    <string name="notif_extracted_title">%1$s unpacked</string>
+    <string name="notif_pausing_title">Pausing %1$s</string>
+    <string name="notif_pausing_detail">Finishing the current chunk…</string>
+    <string name="notif_paused_title">Paused: %1$s</string>
+    <string name="notif_paused_detail">%1$s done · %2$s to go. Open KaiHatch to resume.</string>
+    <string name="notif_working_title">KaiHatch is working</string>
+    <string name="notif_preparing">Preparing…</string>
+    <string name="notif_packing_title">Packing %1$s</string>
+    <string name="notif_packed_title">%1$s created</string>
+    <string name="notif_unpack_failed_title">Couldn\'t unpack %1$s</string>
+    <string name="notif_pack_failed_title">Couldn\'t create %1$s</string>
+    <string name="notif_finishing_detail">Rebuilding %1$s with the files that are left</string>
+    <string name="notif_file_position">File %1$d of %2$d</string>
+    <string name="notif_to_go">%1$s to go</string>
+    <string name="notif_percent_done">%1$s done</string>
+    <string name="notif_time_under_minute">less than a minute left</string>
+    <string name="notif_time_minutes">about %1$d min left</string>
+    <string name="notif_time_hours">about %1$d h %2$d min left</string>
+    <string name="open_failed_title">Can\'t open %1$s</string>
+    <string name="open_failed_not_archive">It isn\'t an archive KaiHatch can read. It opens ZIP, 7Z, APK, TAR and TAR.GZ.</string>
+    <string name="open_failed_damaged">The archive looks damaged or incomplete. Try downloading or copying it again.</string>
     <string name="error_selected_file_fallback">Selected file</string>
-    <string name="toast_file_not_found">File not found</string>
-    <string name="toast_unable_to_share">Unable to share file: %1$s</string>
-    <string name="toast_unable_to_open_missing">Unable to open %1$s: file is missing or inaccessible.</string>
-    <string name="toast_no_app_to_open">No compatible app installed to open %1$s.</string>
+    <string name="toast_file_not_found">This file is no longer there</string>
+    <string name="toast_unable_to_share">Couldn\'t share this file</string>
+    <string name="toast_unable_to_open_missing">Can\'t open %1$s. It was moved or deleted.</string>
+    <string name="toast_no_app_to_open">No app on this phone can open %1$s</string>
     <string name="chooser_open_file">Open %1$s</string>
-    <string name="toast_unable_to_open_error">Unable to open %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Couldn\'t open %1$s</string>
 
     <!-- Default Archive App Expressive Guide Dialog -->
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Checking for updates…</string>
     <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch is up to date (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Couldn\'t check for updates. Try again later.</string>
+    <string name="update_toast_install_permission_needed">Allow KaiHatch to install updates first</string>
+    <string name="update_toast_installer_error">Couldn\'t open the installer</string>
     <string name="update_dialog_title">Update to %1$s</string>
     <string name="update_dialog_you_have">You have %1$s</string>
     <string name="update_dialog_whats_new">What\'s new</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Open settings</string>
     <string name="update_action_retry">Retry</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">App updates</string>
+    <string name="update_notif_channel_desc">New versions, downloads and installs</string>
+    <string name="update_notif_available_title">KaiHatch %1$s is available</string>
+    <string name="update_notif_available_body">You have %1$s.</string>
+    <string name="update_notif_downloading_title">Downloading KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s is ready to install</string>
+    <string name="update_notif_ready_body">Downloaded and checked.</string>
+    <string name="update_notif_failed_title">Couldn\'t download the update</string>
+    <string name="update_notif_starting">Starting…</string>
+    <string name="update_failed_offline">No internet connection. Tap to try again.</string>
+    <string name="update_failed_unsafe">The download didn\'t pass its safety check, so it was deleted.</string>
+    <string name="update_failed_other">Something went wrong.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d file</item>
         <item quantity="other">%1$d files</item>

@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Uitpakken</string>
     <string name="shortcut_extract_long">Archief uitpakken</string>
     <string name="shortcut_extract_disabled">Uitpakken is niet beschikbaar</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Lab is niet beschikbaar</string>
     <string name="shortcut_settings_short">Instellingen</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Noors Bokmål (nb)</string>
     <string name="language_finnish">Fins</string>
     <string name="language_finnish_subtitle">Fins (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Taal</string>
     <string name="language_picker_title">App-taal</string>
     <string name="language_picker_search_placeholder">Talen zoeken…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Maak een ZIP, 7Z, TAR of TAR.GZ van je bestanden.</string>
     <string name="explorer_header_title">Verkenner</string>
     <string name="explorer_header_subtitle_default">Inspecteer mappen, bekijk bestanden vooraf en pak alleen uit wat u nodig hebt</string>
-    <string name="explorer_empty_title">Geen archief geladen</string>
     <string name="explorer_empty_subtitle">Open een ZIP, 7Z, APK, TAR of TAR.GZ om de inhoud te bekijken en alleen uit te pakken wat je nodig hebt.</string>
     <string name="history_header_title">Besparingsoverzicht</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Aan de slag</string>
     <string name="onboarding_step_count">%1$d van %2$d</string>
     <string name="action_share">Delen</string>
-    <string name="cd_selected">Geselecteerd</string>
-    <string name="cd_not_selected">Niet geselecteerd</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Uitpakken stoppen?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnose</string>
     <string name="dialog_diagnostics_default_archive">Archief</string>
     <string name="dialog_diagnostics_journal_header">Gebeurtenislogboek · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Nog geen gebeurtenissen geregistreerd voor deze sessie.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnose</string>
-    <string name="dialog_diagnostics_copied_toast">Diagnoselogboek gekopieerd naar klembord</string>
 
     <string name="sheet_preview_close_cd">Voorbeeld sluiten</string>
     <string name="sheet_preview_open_in_explorer">Openen in Verkenner</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Map geselecteerd: %1$s</string>
     <string name="settings_toast_folder_removed">Maptoestemming verwijderd</string>
 
-    <string name="settings_toast_system_settings_error">Kan systeeminstellingen niet openen</string>
 
-    <string name="settings_inplace_title">Slim In-Place Uitpakken</string>
-    <string name="settings_inplace_subtitle">Wint opslagruimte terug zodra elk bestand is uitgepakt</string>
     <string name="settings_spacelab_subtitle">Bekijk hoe ter plekke uitpakken werkt</string>
     <string name="settings_temp_cache_title">Tijdelijke voorbeeldcache</string>
     <string name="settings_temp_cache_subtitle">Wis tijdelijke bestanden die zijn gemaakt bij het bekijken van bestanden in archieven</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR-archief</string>
-    <string name="format_label_apk">APK-pakket (ZIP)</string>
-    <string name="format_label_tar">TAR (Blok-inkortbaar)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip-stroom)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Meerdelig gesplitst ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Central Directory in-place afbouwen (%1$d items)</string>
     <string name="extract_restore_pending_title">Archiefherstel in behandeling</string>
     <string name="extract_recovery_unavailable_title">Herstel niet beschikbaar</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Onderbroken item afronden en ZIP in-place herbouwen (%1$d over)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">één bestand is afgebroken. Herstellen maakt het af en bouwt daarna de ZIP opnieuw op met de %1$d overgebleven bestanden.</string>
     <string name="extract_restore_pending_hint">Archiefherstel is onderbroken — rond dit af om een geldig ZIP-bestand te herbouwen voordat je opnieuw uitpakt.</string>
     <string name="extract_recovery_saf_limitation_note">Zet Toegang tot alle bestanden aan in Instellingen, zodat KaiHatch dit de volgende keer kan herstellen.</string>
     <string name="extract_selected_archive_meta">%1$d bestanden · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Archiefinhoud bekijken</string>
     <string name="extract_password_set">Wachtwoord ingesteld</string>
     <string name="extract_password_label">Wachtwoord</string>
-    <string name="extract_toast_integrity_verified">CRC32- &amp; header-integriteit van archief geverifieerd</string>
-    <string name="extract_open_logs_cd">Logboeken openen</string>
     <string name="extract_logs_count">Logboeken (%1$d)</string>
     <string name="extract_logs_label">Logboeken</string>
     <string name="extract_decryption_password_label">Wachtwoord voor archiefdecryptie</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Je telefoon heeft geen ruimte meer</string>
     <string name="extract_out_of_space_retry">Maak ruimte vrij en probeer het opnieuw.</string>
     <string name="extract_out_of_space_resume">Maak ruimte vrij en tik op ‘In-Place Uitpakken hervatten’.</string>
-    <string name="extract_error_view_logs_cd">Logboeken &amp; diagnose bekijken</string>
     <string name="extract_error_full_diagnostics">Volledige diagnose</string>
     <string name="extract_error_clipboard_label">KaiHatch-uitpaklogboeken</string>
     <string name="extract_error_copied_toast">Diagnoselogboeken gekopieerd naar klembord</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Central Directory &amp; EOCD in-place opnieuw opbouwen</string>
     <string name="extract_hud_worker_notif_subtitle">Gaat door als u de app verlaat</string>
     <string name="extract_hud_preparing">Voorbereiden...</string>
-    <string name="extract_hud_prefix_finalizing">VOLTOOIEN</string>
-    <string name="extract_hud_prefix_pausing">PAUZEREN</string>
-    <string name="extract_hud_prefix_paused">GEPAUZEERD</string>
     <string name="extract_hud_crc_err">De controlesom van een bestand klopt niet</string>
     <string name="extract_hud_file_position">bestand %1$d van %2$d</string>
     <string name="extract_hud_freed_so_far">tot nu toe %1$s vrijgemaakt</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Opslagvergelijking</string>
-    <string name="storage_gauge_badge_live">Live</string>
     <string name="storage_gauge_badge_estimated">Geschat</string>
     <string name="storage_gauge_standard_peak">Standaard piek</string>
     <string name="storage_gauge_inplace_peak">In-place piek</string>
     <string name="storage_gauge_fits_notice">Standaard uitpakken overschrijdt vrije ruimte — In-Place past!</string>
-    <string name="storage_gauge_saved_live">Piekopslag bespaard</string>
     <string name="storage_gauge_saved_estimated">Geschatte bespaarde piekopslag</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% lager piekopslaggebruik dan bij standaard uitpakken.</string>
     <string name="storage_gauge_standard_intact_format">Standaard uitpakken houdt het bronarchief intact (vereist %1$s piek).</string>
     <string name="storage_gauge_archive_size">Archiefgrootte</string>
     <string name="storage_gauge_extracted_size">Uitgepakte grootte</string>
-    <string name="storage_gauge_live_disk_usage">Live schijfgebruik</string>
-    <string name="storage_gauge_live_disk_meta">Archief %1$s • Uitvoer %2$s</string>
-    <string name="storage_planner_title">Opslagplan</string>
     <string name="storage_planner_standard_additional">Standaard +Nodig</string>
     <string name="storage_planner_inplace_additional">In-Place +Nodig</string>
     <string name="storage_planner_temp_working">Tijdelijke werkruimte</string>
     <string name="storage_planner_safety_reserve">Veiligheidsreserve</string>
     <string name="storage_planner_destination_free">Vrij op bestemming</string>
     <string name="storage_planner_unknown_saf">Onbekend (SAF)</string>
-    <string name="storage_planner_unsupported">Alleen standaard</string>
-    <string name="storage_planner_badge_fits">Past veilig</string>
-    <string name="storage_planner_badge_hatch_recommended">In-Place past</string>
-    <string name="storage_planner_badge_insufficient">Onvoldoende ruimte</string>
-    <string name="storage_planner_badge_unknown_saf">Capaciteit onbekend</string>
-    <string name="storage_planner_badge_approximate">Ongeveer</string>
+    <string name="storage_planner_unsupported">Niet beschikbaar</string>
     <string name="extract_insufficient_storage_both_title">Onvoldoende opslag om uit te pakken</string>
     <string name="extract_insufficient_storage_both_body">Heeft nog %1$s nodig plus een reserve van %2$s; %3$s vrij. Maak ruimte vrij of kies een andere map.</string>
     <string name="extract_unknown_saf_capacity_title">SAF-opslagcapaciteit onbekend</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Mislukt</string>
     <string name="verify_see_logs">Logboeken bekijken</string>
     <string name="verify_checking">Controleren…</string>
-    <string name="verify_badge_cancelled">Geannuleerd</string>
-    <string name="verify_badge_source_modified">Bron gewijzigd</string>
-    <string name="verify_running_entries_format">%1$d / %2$d items</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O-console</string>
-    <string name="journal_terminal_subtitle_active">Live activiteitenlogboek</string>
-    <string name="journal_terminal_subtitle_idle">Activiteiten- &amp; opslaglogboek</string>
+    <string name="journal_terminal_title">Activiteitenlogboek</string>
     <string name="journal_terminal_collapse_cd">Console inklappen</string>
     <string name="journal_terminal_expand_cd">Console uitklappen</string>
-    <string name="journal_terminal_collapse">Inklappen</string>
-    <string name="journal_terminal_expand">Uitklappen</string>
-    <string name="journal_terminal_empty">&gt; Gereed\n&gt; Selecteer een archief om te beginnen met uitpakken.</string>
+    <string name="journal_terminal_empty">Nog niets vastgelegd.</string>
+    <string name="action_copy">Kopiëren</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Indeling</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Probeer het</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch-engine actief</string>
-    <string name="notif_worker_default_title">KaiHatch-archiefengine</string>
-    <string name="notif_default_subtitle">Archief verwerken...</string>
-    <string name="notif_channel_progress_name">Meldingen voor uitpakken &amp; comprimeren</string>
-    <string name="notif_channel_progress_desc">Voortgangsmeldingen voor uitpakken en comprimeren met live updates</string>
-    <string name="notif_channel_completion_name">Voltooide archieftaken</string>
-    <string name="notif_channel_completion_desc">Meldt wanneer archiefbewerkingen zijn voltooid en toont de totaal bespaarde opslag</string>
-    <string name="notif_remaining_size_only">Resterend: %1$s</string>
-    <string name="notif_remaining_eta_size">Resterend: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Voorb.</string>
-    <string name="notif_count_one_file">1 bestand</string>
-    <string name="notif_count_many_files">%1$d bestanden</string>
+    <string name="notif_channel_progress_name">Voortgang</string>
+    <string name="notif_channel_progress_desc">Terwijl een archief wordt uitgepakt of ingepakt</string>
+    <string name="notif_channel_completion_name">Voltooid en mislukt</string>
+    <string name="notif_channel_completion_desc">Wanneer het uitpakken of inpakken eindigt</string>
     <string name="notif_extracting_title">%1$s uitpakken</string>
     <string name="notif_extracted_title">%1$s uitgepakt</string>
-    <string name="notif_archiving_title">%1$s archiveren</string>
-    <string name="notif_archived_title">%1$s gearchiveerd</string>
-    <string name="notif_pausing_title">Uitpakken pauzeren...</string>
-    <string name="notif_pausing_detail">Huidige atomaire stap voltooien • %1$s resterend</string>
-    <string name="notif_paused_title">Uitpakken gepauzeerd</string>
-    <string name="notif_paused_detail">Gepauzeerd op %1$d%% • %2$s resterend</string>
-    <string name="error_inspect_archive_failed">Inspecteren van archief \'%1$s\' mislukt: %2$s</string>
-    <string name="error_unrecognized_archive">Kan archiefstructuur in \'%1$s\' niet herkennen. Ondersteunde formaten: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Inspecteren van \'%1$s\' mislukt: %2$s</string>
+    <string name="notif_pausing_title">%1$s pauzeren</string>
+    <string name="notif_pausing_detail">Het huidige deel wordt afgemaakt…</string>
+    <string name="notif_paused_title">Gepauzeerd: %1$s</string>
+    <string name="notif_paused_detail">%1$s klaar · nog %2$s. Open KaiHatch om verder te gaan.</string>
+    <string name="notif_working_title">KaiHatch is bezig</string>
+    <string name="notif_preparing">Voorbereiden…</string>
+    <string name="notif_packing_title">%1$s inpakken</string>
+    <string name="notif_packed_title">%1$s gemaakt</string>
+    <string name="notif_unpack_failed_title">Kan %1$s niet uitpakken</string>
+    <string name="notif_pack_failed_title">Kan %1$s niet maken</string>
+    <string name="notif_finishing_detail">%1$s opnieuw opbouwen met de overgebleven bestanden</string>
+    <string name="notif_file_position">Bestand %1$d van %2$d</string>
+    <string name="notif_to_go">nog %1$s</string>
+    <string name="notif_percent_done">%1$s klaar</string>
+    <string name="notif_time_under_minute">minder dan een minuut te gaan</string>
+    <string name="notif_time_minutes">nog ongeveer %1$d min</string>
+    <string name="notif_time_hours">nog ongeveer %1$d u %2$d min</string>
+    <string name="open_failed_title">Kan %1$s niet openen</string>
+    <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, APK, TAR en TAR.GZ.</string>
+    <string name="open_failed_damaged">Het archief lijkt beschadigd of onvolledig. Probeer het opnieuw te downloaden of te kopiëren.</string>
     <string name="error_selected_file_fallback">Geselecteerd bestand</string>
     <string name="toast_file_not_found">Bestand niet gevonden</string>
-    <string name="toast_unable_to_share">Kan bestand niet delen: %1$s</string>
+    <string name="toast_unable_to_share">Kan bestand niet delen</string>
     <string name="toast_unable_to_open_missing">Kan %1$s niet openen: bestand ontbreekt of is ontoegankelijk.</string>
     <string name="toast_no_app_to_open">Geen compatibele app geïnstalleerd om %1$s te openen.</string>
     <string name="chooser_open_file">%1$s openen</string>
-    <string name="toast_unable_to_open_error">Kan %1$s niet openen: %2$s</string>
+    <string name="toast_unable_to_open_error">Kan %1$s niet openen</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Controleren op updates…</string>
     <string name="about_check_updates_cd">Controleren op updates</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch is up-to-date (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Kan niet controleren op updates. Probeer het later opnieuw.</string>
+    <string name="update_toast_install_permission_needed">Sta KaiHatch eerst toe updates te installeren</string>
+    <string name="update_toast_installer_error">Kan het installatieprogramma niet openen</string>
     <string name="update_dialog_title">Bijwerken naar %1$s</string>
     <string name="update_dialog_you_have">Je hebt %1$s</string>
     <string name="update_dialog_whats_new">Nieuw</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Installeren</string>
     <string name="update_action_open_settings">Instellingen openen</string>
     <string name="update_action_retry">Opnieuw</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">App-updates</string>
+    <string name="update_notif_channel_desc">Nieuwe versies, downloads en installaties</string>
+    <string name="update_notif_available_title">KaiHatch %1$s is beschikbaar</string>
+    <string name="update_notif_available_body">Je hebt %1$s.</string>
+    <string name="update_notif_downloading_title">KaiHatch %1$s downloaden</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s is klaar om te installeren</string>
+    <string name="update_notif_ready_body">Gedownload en gecontroleerd.</string>
+    <string name="update_notif_failed_title">Kan de update niet downloaden</string>
+    <string name="update_notif_starting">Starten…</string>
+    <string name="update_failed_offline">Geen internetverbinding. Tik om het opnieuw te proberen.</string>
+    <string name="update_failed_unsafe">De download kwam niet door de veiligheidscontrole en is daarom verwijderd.</string>
+    <string name="update_failed_other">Er ging iets mis.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d bestand</item>
         <item quantity="other">%1$d bestanden</item>

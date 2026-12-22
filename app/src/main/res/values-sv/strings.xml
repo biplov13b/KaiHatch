@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Extrahera</string>
     <string name="shortcut_extract_long">Extrahera arkiv</string>
     <string name="shortcut_extract_disabled">Extrahering är inte tillgänglig</string>
-    <string name="shortcut_labs_short">Labb</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Labb är inte tillgängligt</string>
     <string name="shortcut_settings_short">Inställningar</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norska (bokmål) (nb)</string>
     <string name="language_finnish">Finska</string>
     <string name="language_finnish_subtitle">Finska (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Språk</string>
     <string name="language_picker_title">Appspråk</string>
     <string name="language_picker_search_placeholder">Sök språk…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Skapa en ZIP, 7Z, TAR eller TAR.GZ av dina filer.</string>
     <string name="explorer_header_title">Utforskare</string>
     <string name="explorer_header_subtitle_default">Inspektera mappar, förhandsgranska filer och extrahera bara det du behöver</string>
-    <string name="explorer_empty_title">Inget arkiv inläst</string>
     <string name="explorer_empty_subtitle">Öppna en ZIP, 7Z, APK, TAR eller TAR.GZ för att se innehållet och bara packa upp det du behöver.</string>
     <string name="history_header_title">Sparkonto</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Kom igång</string>
     <string name="onboarding_step_count">%1$d av %2$d</string>
     <string name="action_share">Dela</string>
-    <string name="cd_selected">Vald</string>
-    <string name="cd_not_selected">Inte vald</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Stoppa uppackningen?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnostik</string>
     <string name="dialog_diagnostics_default_archive">Arkiv</string>
     <string name="dialog_diagnostics_journal_header">Händelselogg · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Inga händelser har loggats för den här sessionen ännu.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostik</string>
-    <string name="dialog_diagnostics_copied_toast">Diagnostiklogg kopierad till urklipp</string>
 
     <string name="sheet_preview_close_cd">Stäng förhandsvisning</string>
     <string name="sheet_preview_open_in_explorer">Öppna i Utforskaren</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Vald mapp: %1$s</string>
     <string name="settings_toast_folder_removed">Mappbehörighet borttagen</string>
 
-    <string name="settings_toast_system_settings_error">Kunde inte öppna systeminställningar</string>
 
-    <string name="settings_inplace_title">Smart In-Place-uppackning</string>
-    <string name="settings_inplace_subtitle">Återvinner lagringsutrymme allt eftersom varje fil extraheras</string>
     <string name="settings_spacelab_subtitle">Se hur uppackning på plats fungerar</string>
     <string name="settings_temp_cache_title">Tillfällig förhandsvisningscache</string>
     <string name="settings_temp_cache_subtitle">Rensa tillfälliga filer som skapas vid förhandsvisning inuti arkiv</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Tillstånd att använda, kopiera, modifiera och/eller distribuera denna programvara för valfritt ändamål med eller utan avgift beviljas härmed.\n\nPROGRAMVARAN TILLHANDAHÅLLS \"I BEFINTLIGT SKICK\" OCH UPPHOVSMANNEN FRÅNSÄGER SIG ALLA GARANTIER AVSEENDE DENNA PROGRAMVARA INKLUSIVE ALLA UNDERFÖRSTÅDDA GARANTIER OM SÄLJBARHET OCH LÄMPLIGHET. UNDER INGA OMSTÄNDIGHETER SKA UPPHOVSMANNEN HÅLLAS ANSVARIG FÖR NÅGRA SÄRSKILDA, DIREKTA, INDIREKTA ELLER FÖLJDSKADOR ELLER NÅGRA SKADOR ÖVERHUVUDTAGET TILL FÖLJD AV FÖRLUST AV ANVÄNDNING, DATA ELLER VINST, OAVSETT OM DET SKER GENOM AVTAL, FÖRSUMLIGHET ELLER ANNAN SKADESTÅNDSGRUNDANDE HANDLING, SOM UPPSTÅR UR ELLER I SAMBAND MED ANVÄNDNINGEN ELLER PRESTANDAN HOS DENNA PROGRAMVARA.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR-arkiv</string>
-    <string name="format_label_apk">APK-paket (ZIP)</string>
-    <string name="format_label_tar">TAR (Blocktrunkerbar)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip-ström)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Flerdelad Split ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Slutför ombyggnad av Central Directory på plats (%1$d poster)</string>
     <string name="extract_restore_pending_title">Arkivåterställning pågår</string>
     <string name="extract_recovery_unavailable_title">Återställning inte tillgänglig</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Slutför avbruten post och bygg sedan om ZIP på plats (%1$d poster kvar)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">en fil avbröts. Återställningen slutför den och bygger sedan om ZIP-filen med de %1$d filer som är kvar.</string>
     <string name="extract_restore_pending_hint">Arkivåterställningen avbröts — slutför den för att bygga om en giltig ZIP innan du packar upp igen.</string>
     <string name="extract_recovery_saf_limitation_note">Slå på Åtkomst till alla filer i Inställningar så att KaiHatch kan återställa nästa gång.</string>
     <string name="extract_selected_archive_meta">%1$d filer · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Bläddra i arkivets innehåll</string>
     <string name="extract_password_set">Lösenord angivet</string>
     <string name="extract_password_label">Lösenord</string>
-    <string name="extract_toast_integrity_verified">Arkivets CRC32- och huvudintegritet verifierad</string>
-    <string name="extract_open_logs_cd">Öppna loggar</string>
     <string name="extract_logs_count">Loggar (%1$d)</string>
     <string name="extract_logs_label">Loggar</string>
     <string name="extract_decryption_password_label">Lösenord för arkivdekryptering</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Telefonens utrymme tog slut</string>
     <string name="extract_out_of_space_retry">Frigör utrymme och försök igen.</string>
     <string name="extract_out_of_space_resume">Frigör utrymme och tryck på ”Återuppta In-Place-extrahering”.</string>
-    <string name="extract_error_view_logs_cd">Visa loggar och diagnostik</string>
     <string name="extract_error_full_diagnostics">Fullständig diagnostik</string>
     <string name="extract_error_clipboard_label">KaiHatch-extraheringsloggar</string>
     <string name="extract_error_copied_toast">Diagnostikloggar kopierade till urklipp</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Bygger om Central Directory &amp; EOCD på plats</string>
     <string name="extract_hud_worker_notif_subtitle">Fortsätter om du lämnar appen</string>
     <string name="extract_hud_preparing">Förbereder...</string>
-    <string name="extract_hud_prefix_finalizing">SLUTFÖR</string>
-    <string name="extract_hud_prefix_pausing">PAUSAR</string>
-    <string name="extract_hud_prefix_paused">PAUSAD</string>
     <string name="extract_hud_crc_err">En fils kontrollsumma stämmer inte</string>
     <string name="extract_hud_file_position">fil %1$d av %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s frigjort hittills</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Lagringsjämförelse</string>
-    <string name="storage_gauge_badge_live">Realtid</string>
     <string name="storage_gauge_badge_estimated">Beräknad</string>
     <string name="storage_gauge_standard_peak">Standardtopp</string>
     <string name="storage_gauge_inplace_peak">In-Place-topp</string>
     <string name="storage_gauge_fits_notice">Standardextrahering överskrider ledigt utrymme — In-Place får plats!</string>
-    <string name="storage_gauge_saved_live">Sparad topplagring</string>
     <string name="storage_gauge_saved_estimated">Beräknad sparad topplagring</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% lägre topplagringsanvändning än standardextrahering.</string>
     <string name="storage_gauge_standard_intact_format">Standardextrahering behåller källarkivet intakt (kräver %1$s som mest).</string>
     <string name="storage_gauge_archive_size">Arkivstorlek</string>
     <string name="storage_gauge_extracted_size">Extraherad storlek</string>
-    <string name="storage_gauge_live_disk_usage">Diskanvändning i realtid</string>
-    <string name="storage_gauge_live_disk_meta">Arkiv %1$s • Utdata %2$s</string>
-    <string name="storage_planner_title">Lagringsplan</string>
     <string name="storage_planner_standard_additional">Standard +Krävs</string>
     <string name="storage_planner_inplace_additional">På plats +Krävs</string>
     <string name="storage_planner_temp_working">Tillfälligt arbetsutrymme</string>
     <string name="storage_planner_safety_reserve">Säkerhetsreserv</string>
     <string name="storage_planner_destination_free">Ledigt på mål</string>
     <string name="storage_planner_unknown_saf">Okänt (SAF)</string>
-    <string name="storage_planner_unsupported">Endast standard</string>
-    <string name="storage_planner_badge_fits">Får plats säkert</string>
-    <string name="storage_planner_badge_hatch_recommended">Får plats på plats</string>
-    <string name="storage_planner_badge_insufficient">Otillräckligt utrymme</string>
-    <string name="storage_planner_badge_unknown_saf">Okänd kapacitet</string>
-    <string name="storage_planner_badge_approximate">Ungefärlig</string>
+    <string name="storage_planner_unsupported">Inte tillgängligt</string>
     <string name="extract_insufficient_storage_both_title">Otillräckligt lagringsutrymme för extrahering</string>
     <string name="extract_insufficient_storage_both_body">Behöver %1$s till plus en reserv på %2$s; %3$s ledigt. Frigör utrymme eller välj en annan mapp.</string>
     <string name="extract_unknown_saf_capacity_title">SAF-lagringskapacitet okänd</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Misslyckades</string>
     <string name="verify_see_logs">Visa loggar</string>
     <string name="verify_checking">Kontrollerar…</string>
-    <string name="verify_badge_cancelled">Avbruten</string>
-    <string name="verify_badge_source_modified">Källan har ändrats</string>
-    <string name="verify_running_entries_format">%1$d / %2$d poster</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O-konsol</string>
-    <string name="journal_terminal_subtitle_active">Aktivitetslogg i realtid</string>
-    <string name="journal_terminal_subtitle_idle">Aktivitets- och lagringslogg</string>
+    <string name="journal_terminal_title">Aktivitetslogg</string>
     <string name="journal_terminal_collapse_cd">Fäll ihop konsol</string>
     <string name="journal_terminal_expand_cd">Expandera konsol</string>
-    <string name="journal_terminal_collapse">Fäll ihop</string>
-    <string name="journal_terminal_expand">Expandera</string>
-    <string name="journal_terminal_empty">&gt; Redo\n&gt; Välj ett arkiv för att börja packa upp.</string>
+    <string name="journal_terminal_empty">Inget loggat än.</string>
+    <string name="action_copy">Kopiera</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Format</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Prova</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch-motorn är aktiv</string>
-    <string name="notif_worker_default_title">KaiHatch-arkivmotor</string>
-    <string name="notif_default_subtitle">Bearbetar arkiv...</string>
-    <string name="notif_channel_progress_name">Extraherings- och komprimeringsaviseringar</string>
-    <string name="notif_channel_progress_desc">Förloppsaviseringar för extrahering och komprimering med liveuppdateringar</string>
-    <string name="notif_channel_completion_name">Slutförda arkivuppgifter</string>
-    <string name="notif_channel_completion_desc">Aviseringsmeddelanden när arkivåtgärder slutförs och rapport om totalt sparat utrymme</string>
-    <string name="notif_remaining_size_only">Återstår: %1$s</string>
-    <string name="notif_remaining_eta_size">Återstår: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Förb.</string>
-    <string name="notif_count_one_file">1 fil</string>
-    <string name="notif_count_many_files">%1$d filer</string>
+    <string name="notif_channel_progress_name">Förlopp</string>
+    <string name="notif_channel_progress_desc">När ett arkiv packas upp eller packas</string>
+    <string name="notif_channel_completion_name">Klart och misslyckat</string>
+    <string name="notif_channel_completion_desc">När uppackning eller packning avslutas</string>
     <string name="notif_extracting_title">Extraherar %1$s</string>
     <string name="notif_extracted_title">Extraherade %1$s</string>
-    <string name="notif_archiving_title">Arkiverar %1$s</string>
-    <string name="notif_archived_title">Arkiverade %1$s</string>
-    <string name="notif_pausing_title">Pausar extrahering...</string>
-    <string name="notif_pausing_detail">Slutför aktuellt atomärt steg • %1$s återstår</string>
-    <string name="notif_paused_title">Extrahering pausad</string>
-    <string name="notif_paused_detail">Pausad vid %1$d%% • %2$s återstår</string>
-    <string name="error_inspect_archive_failed">Kunde inte inspektera arkivet \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Kunde inte känna igen arkivstrukturen i \'%1$s\'. Format som stöds: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Kunde inte inspektera \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Pausar %1$s</string>
+    <string name="notif_pausing_detail">Slutför den aktuella delen…</string>
+    <string name="notif_paused_title">Pausad: %1$s</string>
+    <string name="notif_paused_detail">%1$s klart · %2$s kvar. Öppna KaiHatch för att fortsätta.</string>
+    <string name="notif_working_title">KaiHatch arbetar</string>
+    <string name="notif_preparing">Förbereder…</string>
+    <string name="notif_packing_title">Packar %1$s</string>
+    <string name="notif_packed_title">%1$s har skapats</string>
+    <string name="notif_unpack_failed_title">Kunde inte packa upp %1$s</string>
+    <string name="notif_pack_failed_title">Kunde inte skapa %1$s</string>
+    <string name="notif_finishing_detail">Bygger om %1$s med filerna som är kvar</string>
+    <string name="notif_file_position">Fil %1$d av %2$d</string>
+    <string name="notif_to_go">%1$s kvar</string>
+    <string name="notif_percent_done">%1$s klart</string>
+    <string name="notif_time_under_minute">mindre än en minut kvar</string>
+    <string name="notif_time_minutes">cirka %1$d min kvar</string>
+    <string name="notif_time_hours">cirka %1$d tim %2$d min kvar</string>
+    <string name="open_failed_title">Det går inte att öppna %1$s</string>
+    <string name="open_failed_not_archive">Det är inte ett arkiv som KaiHatch kan läsa. Appen öppnar ZIP, 7Z, APK, TAR och TAR.GZ.</string>
+    <string name="open_failed_damaged">Arkivet verkar skadat eller ofullständigt. Försök hämta eller kopiera det igen.</string>
     <string name="error_selected_file_fallback">Vald fil</string>
     <string name="toast_file_not_found">Filen hittades inte</string>
-    <string name="toast_unable_to_share">Kunde inte dela filen: %1$s</string>
+    <string name="toast_unable_to_share">Kunde inte dela filen</string>
     <string name="toast_unable_to_open_missing">Kunde inte öppna %1$s: filen saknas eller är oåtkomlig.</string>
     <string name="toast_no_app_to_open">Ingen kompatibel app installerad för att öppna %1$s.</string>
     <string name="chooser_open_file">Öppna %1$s</string>
-    <string name="toast_unable_to_open_error">Kunde inte öppna %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Kunde inte öppna %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Söker efter uppdateringar…</string>
     <string name="about_check_updates_cd">Sök efter uppdateringar</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch är uppdaterad (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Det gick inte att söka efter uppdateringar. Försök igen senare.</string>
+    <string name="update_toast_install_permission_needed">Tillåt först KaiHatch att installera uppdateringar</string>
+    <string name="update_toast_installer_error">Det gick inte att öppna installationsprogrammet</string>
     <string name="update_dialog_title">Uppdatera till %1$s</string>
     <string name="update_dialog_you_have">Du har %1$s</string>
     <string name="update_dialog_whats_new">Nyheter</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Installera</string>
     <string name="update_action_open_settings">Öppna inställningar</string>
     <string name="update_action_retry">Försök igen</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Appuppdateringar</string>
+    <string name="update_notif_channel_desc">Nya versioner, hämtningar och installationer</string>
+    <string name="update_notif_available_title">KaiHatch %1$s är tillgänglig</string>
+    <string name="update_notif_available_body">Du har %1$s.</string>
+    <string name="update_notif_downloading_title">Hämtar KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s är redo att installeras</string>
+    <string name="update_notif_ready_body">Hämtad och kontrollerad.</string>
+    <string name="update_notif_failed_title">Det gick inte att hämta uppdateringen</string>
+    <string name="update_notif_starting">Startar…</string>
+    <string name="update_failed_offline">Ingen internetanslutning. Tryck för att försöka igen.</string>
+    <string name="update_failed_unsafe">Hämtningen klarade inte säkerhetskontrollen och togs därför bort.</string>
+    <string name="update_failed_other">Något gick fel.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d fil</item>
         <item quantity="other">%1$d filer</item>

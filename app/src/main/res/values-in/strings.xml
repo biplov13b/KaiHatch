@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Ekstrak</string>
     <string name="shortcut_extract_long">Ekstrak Arsip</string>
     <string name="shortcut_extract_disabled">Ekstrak tidak tersedia</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Lab tidak tersedia</string>
     <string name="shortcut_settings_short">Setelan</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norwegia Bokmål (nb)</string>
     <string name="language_finnish">Finlandia</string>
     <string name="language_finnish_subtitle">Finlandia (fi)</string>
-    <string name="language_auto_badge">OTOMATIS</string>
     <string name="settings_language_title">Bahasa</string>
     <string name="language_picker_title">Bahasa Aplikasi</string>
     <string name="language_picker_search_placeholder">Cari bahasa…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Buat ZIP, 7Z, TAR, atau TAR.GZ dari file Anda.</string>
     <string name="explorer_header_title">Penjelajah</string>
     <string name="explorer_header_subtitle_default">Periksa folder, pratinjau file, dan ekstrak hanya yang Anda butuhkan</string>
-    <string name="explorer_empty_title">Belum Ada Arsip Dimuat</string>
     <string name="explorer_empty_subtitle">Buka ZIP, 7Z, APK, TAR, atau TAR.GZ untuk melihat isinya dan ekstrak hanya yang Anda perlukan.</string>
     <string name="history_header_title">Catatan Penghematan</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Mulai</string>
     <string name="onboarding_step_count">%1$d dari %2$d</string>
     <string name="action_share">Bagikan</string>
-    <string name="cd_selected">Dipilih</string>
-    <string name="cd_not_selected">Tidak dipilih</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Hentikan pembongkaran?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnostik</string>
     <string name="dialog_diagnostics_default_archive">Arsip</string>
     <string name="dialog_diagnostics_journal_header">Log peristiwa · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Belum ada peristiwa yang dicatat untuk sesi ini.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostik KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Log diagnostik disalin ke papan klip</string>
 
     <string name="sheet_preview_close_cd">Tutup pratinjau</string>
     <string name="sheet_preview_open_in_explorer">Buka di Penjelajah</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Folder dipilih: %1$s</string>
     <string name="settings_toast_folder_removed">Izin folder dihapus</string>
 
-    <string name="settings_toast_system_settings_error">Tidak dapat membuka setelan sistem</string>
 
-    <string name="settings_inplace_title">Ekstraksi Di Tempat Cerdas</string>
-    <string name="settings_inplace_subtitle">Memulihkan ruang penyimpanan setiap kali file selesai diekstrak</string>
     <string name="settings_spacelab_subtitle">Lihat cara kerja pembongkaran di tempat</string>
     <string name="settings_temp_cache_title">Cache Pratinjau Sementara</string>
     <string name="settings_temp_cache_subtitle">Bersihkan file sementara yang dibuat saat melihat pratinjau di dalam arsip</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Arsip RAR</string>
-    <string name="format_label_apk">Paket APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Dapat Dipotong Blok)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Aliran Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">ZIP Terpisah Multi-Bagian</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Selesaikan pembangunan ulang Central Directory di tempat (%1$d entri)</string>
     <string name="extract_restore_pending_title">Pemulihan Arsip Tertunda</string>
     <string name="extract_recovery_unavailable_title">Pemulihan Tidak Tersedia</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Selesaikan entri terputus, lalu bangun ulang ZIP (%1$d entri tersisa)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">satu file terpotong. Pemulihan akan menyelesaikannya, lalu menyusun ulang ZIP dengan %1$d file yang tersisa.</string>
     <string name="extract_restore_pending_hint">Pemulihan arsip terputus — selesaikan untuk membangun ulang ZIP yang valid sebelum mengekstrak lagi.</string>
     <string name="extract_recovery_saf_limitation_note">Aktifkan Akses Semua File di Setelan agar KaiHatch dapat memulihkannya lain kali.</string>
     <string name="extract_selected_archive_meta">%1$d file · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Jelajahi isi arsip</string>
     <string name="extract_password_set">Kata Sandi Diatur</string>
     <string name="extract_password_label">Kata Sandi</string>
-    <string name="extract_toast_integrity_verified">Integritas CRC32 &amp; header arsip terverifikasi</string>
-    <string name="extract_open_logs_cd">Buka Log</string>
     <string name="extract_logs_count">Log (%1$d)</string>
     <string name="extract_logs_label">Log</string>
     <string name="extract_decryption_password_label">Kata Sandi Dekripsi Arsip</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Ruang ponsel Anda habis</string>
     <string name="extract_out_of_space_retry">Kosongkan ruang lalu coba lagi.</string>
     <string name="extract_out_of_space_resume">Kosongkan ruang, lalu ketuk “Lanjutkan Ekstraksi Di Tempat”.</string>
-    <string name="extract_error_view_logs_cd">Lihat Log &amp; Diagnostik</string>
     <string name="extract_error_full_diagnostics">Diagnostik Lengkap</string>
     <string name="extract_error_clipboard_label">Log Ekstraksi KaiHatch</string>
     <string name="extract_error_copied_toast">Log diagnostik disalin ke papan klip</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Membangun ulang Central Directory &amp; EOCD di tempat</string>
     <string name="extract_hud_worker_notif_subtitle">Tetap berjalan jika Anda keluar dari aplikasi</string>
     <string name="extract_hud_preparing">Menyiapkan...</string>
-    <string name="extract_hud_prefix_finalizing">MENYELESAIKAN</string>
-    <string name="extract_hud_prefix_pausing">MENJEDA</string>
-    <string name="extract_hud_prefix_paused">DIJEDA</string>
     <string name="extract_hud_crc_err">Checksum sebuah file tidak cocok</string>
     <string name="extract_hud_file_position">file %1$d dari %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s dibebaskan sejauh ini</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Perbandingan penyimpanan</string>
-    <string name="storage_gauge_badge_live">Langsung</string>
     <string name="storage_gauge_badge_estimated">Perkiraan</string>
     <string name="storage_gauge_standard_peak">Puncak standar</string>
     <string name="storage_gauge_inplace_peak">Puncak di tempat</string>
     <string name="storage_gauge_fits_notice">Ekstraksi standar melebihi ruang kosong — Ekstraksi Di Tempat muat!</string>
-    <string name="storage_gauge_saved_live">Penyimpanan puncak dihemat</string>
     <string name="storage_gauge_saved_estimated">Perkiraan penyimpanan puncak dihemat</string>
-    <string name="storage_gauge_lower_peak_format">Penggunaan penyimpanan puncak %1$d%% lebih rendah daripada ekstraksi standar.</string>
     <string name="storage_gauge_standard_intact_format">Ekstraksi standar menjaga arsip sumber tetap utuh (memerlukan puncak %1$s).</string>
     <string name="storage_gauge_archive_size">Ukuran arsip</string>
     <string name="storage_gauge_extracted_size">Ukuran diekstrak</string>
-    <string name="storage_gauge_live_disk_usage">Penggunaan disk langsung</string>
-    <string name="storage_gauge_live_disk_meta">Arsip %1$s • Keluaran %2$s</string>
-    <string name="storage_planner_title">Rencana Penyimpanan</string>
     <string name="storage_planner_standard_additional">Standar +Diperlukan</string>
     <string name="storage_planner_inplace_additional">Di Tempat +Diperlukan</string>
     <string name="storage_planner_temp_working">Ruang kerja sementara</string>
     <string name="storage_planner_safety_reserve">Cadangan keamanan</string>
     <string name="storage_planner_destination_free">Kosong di tujuan</string>
     <string name="storage_planner_unknown_saf">Tidak diketahui (SAF)</string>
-    <string name="storage_planner_unsupported">Hanya standar</string>
-    <string name="storage_planner_badge_fits">Muat dengan aman</string>
-    <string name="storage_planner_badge_hatch_recommended">Muat di tempat</string>
-    <string name="storage_planner_badge_insufficient">Ruang tidak cukup</string>
-    <string name="storage_planner_badge_unknown_saf">Kapasitas tidak diketahui</string>
-    <string name="storage_planner_badge_approximate">Perkiraan</string>
+    <string name="storage_planner_unsupported">Tidak tersedia</string>
     <string name="extract_insufficient_storage_both_title">Penyimpanan Tidak Cukup untuk Ekstraksi</string>
     <string name="extract_insufficient_storage_both_body">Perlu %1$s lagi ditambah cadangan %2$s; tersedia %3$s. Kosongkan ruang atau pilih folder lain.</string>
     <string name="extract_unknown_saf_capacity_title">Kapasitas Penyimpanan SAF Tidak Diketahui</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Gagal</string>
     <string name="verify_see_logs">Lihat log</string>
     <string name="verify_checking">Memeriksa…</string>
-    <string name="verify_badge_cancelled">Dibatalkan</string>
-    <string name="verify_badge_source_modified">Sumber Dimodifikasi</string>
-    <string name="verify_running_entries_format">%1$d / %2$d entri</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Konsol I/O</string>
-    <string name="journal_terminal_subtitle_active">Log aktivitas langsung</string>
-    <string name="journal_terminal_subtitle_idle">Log aktivitas &amp; penyimpanan</string>
+    <string name="journal_terminal_title">Log aktivitas</string>
     <string name="journal_terminal_collapse_cd">Ciutkan konsol</string>
     <string name="journal_terminal_expand_cd">Bentangkan konsol</string>
-    <string name="journal_terminal_collapse">Ciutkan</string>
-    <string name="journal_terminal_expand">Bentangkan</string>
-    <string name="journal_terminal_empty">&gt; Siap\n&gt; Pilih arsip untuk mulai mengekstrak.</string>
+    <string name="journal_terminal_empty">Belum ada catatan.</string>
+    <string name="action_copy">Salin</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Format</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Coba</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Mesin KaiHatch Aktif</string>
-    <string name="notif_worker_default_title">Mesin Arsip KaiHatch</string>
-    <string name="notif_default_subtitle">Memproses arsip...</string>
-    <string name="notif_channel_progress_name">Notifikasi Ekstraksi &amp; Kompresi</string>
-    <string name="notif_channel_progress_desc">Notifikasi progres ekstraksi dan kompresi dengan Pembaruan Langsung</string>
-    <string name="notif_channel_completion_name">Tugas Arsip Selesai</string>
-    <string name="notif_channel_completion_desc">Memberi tahu saat operasi arsip selesai dan melaporkan total penyimpanan yang dihemat</string>
-    <string name="notif_remaining_size_only">Tersisa: %1$s</string>
-    <string name="notif_remaining_eta_size">Tersisa: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Siap</string>
-    <string name="notif_count_one_file">1 file</string>
-    <string name="notif_count_many_files">%1$d file</string>
+    <string name="notif_channel_progress_name">Progres</string>
+    <string name="notif_channel_progress_desc">Saat arsip sedang diekstrak atau dikemas</string>
+    <string name="notif_channel_completion_name">Selesai dan gagal</string>
+    <string name="notif_channel_completion_desc">Saat ekstraksi atau pengemasan berakhir</string>
     <string name="notif_extracting_title">Mengekstrak %1$s</string>
     <string name="notif_extracted_title">%1$s diekstrak</string>
-    <string name="notif_archiving_title">Mengarsipkan %1$s</string>
-    <string name="notif_archived_title">%1$s diarsipkan</string>
-    <string name="notif_pausing_title">Menjeda ekstraksi...</string>
-    <string name="notif_pausing_detail">Menyelesaikan langkah atomik saat ini • %1$s tersisa</string>
-    <string name="notif_paused_title">Ekstraksi dijeda</string>
-    <string name="notif_paused_detail">Dijeda pada %1$d%% • %2$s tersisa</string>
-    <string name="error_inspect_archive_failed">Gagal memeriksa arsip \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Tidak dapat mengenali struktur arsip di \'%1$s\'. Format yang didukung: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Gagal memeriksa \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Menjeda %1$s</string>
+    <string name="notif_pausing_detail">Menyelesaikan bagian saat ini…</string>
+    <string name="notif_paused_title">Dijeda: %1$s</string>
+    <string name="notif_paused_detail">%1$s selesai · sisa %2$s. Buka KaiHatch untuk melanjutkan.</string>
+    <string name="notif_working_title">KaiHatch sedang bekerja</string>
+    <string name="notif_preparing">Menyiapkan…</string>
+    <string name="notif_packing_title">Mengemas %1$s</string>
+    <string name="notif_packed_title">%1$s dibuat</string>
+    <string name="notif_unpack_failed_title">Tidak dapat mengekstrak %1$s</string>
+    <string name="notif_pack_failed_title">Tidak dapat membuat %1$s</string>
+    <string name="notif_finishing_detail">Menyusun ulang %1$s dengan file yang tersisa</string>
+    <string name="notif_file_position">File %1$d dari %2$d</string>
+    <string name="notif_to_go">sisa %1$s</string>
+    <string name="notif_percent_done">%1$s selesai</string>
+    <string name="notif_time_under_minute">sisa kurang dari satu menit</string>
+    <string name="notif_time_minutes">sisa sekitar %1$d mnt</string>
+    <string name="notif_time_hours">sisa sekitar %1$d jam %2$d mnt</string>
+    <string name="open_failed_title">Tidak dapat membuka %1$s</string>
+    <string name="open_failed_not_archive">Ini bukan arsip yang dapat dibaca KaiHatch. KaiHatch membuka ZIP, 7Z, APK, TAR, dan TAR.GZ.</string>
+    <string name="open_failed_damaged">Arsip tampak rusak atau tidak lengkap. Coba unduh atau salin lagi.</string>
     <string name="error_selected_file_fallback">File yang dipilih</string>
     <string name="toast_file_not_found">File tidak ditemukan</string>
-    <string name="toast_unable_to_share">Tidak dapat membagikan file: %1$s</string>
+    <string name="toast_unable_to_share">Tidak dapat membagikan file</string>
     <string name="toast_unable_to_open_missing">Tidak dapat membuka %1$s: file hilang atau tidak dapat diakses.</string>
     <string name="toast_no_app_to_open">Tidak ada aplikasi kompatibel yang terinstal untuk membuka %1$s.</string>
     <string name="chooser_open_file">Buka %1$s</string>
-    <string name="toast_unable_to_open_error">Tidak dapat membuka %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Tidak dapat membuka %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Memeriksa pembaruan…</string>
     <string name="about_check_updates_cd">Periksa pembaruan</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch sudah versi terbaru (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Tidak dapat memeriksa pembaruan. Coba lagi nanti.</string>
+    <string name="update_toast_install_permission_needed">Izinkan KaiHatch memasang pembaruan terlebih dahulu</string>
+    <string name="update_toast_installer_error">Tidak dapat membuka penginstal</string>
     <string name="update_dialog_title">Perbarui ke %1$s</string>
     <string name="update_dialog_you_have">Anda memiliki %1$s</string>
     <string name="update_dialog_whats_new">Yang baru</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Pasang</string>
     <string name="update_action_open_settings">Buka setelan</string>
     <string name="update_action_retry">Coba lagi</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Pembaruan aplikasi</string>
+    <string name="update_notif_channel_desc">Versi baru, unduhan, dan pemasangan</string>
+    <string name="update_notif_available_title">KaiHatch %1$s tersedia</string>
+    <string name="update_notif_available_body">Anda memiliki %1$s.</string>
+    <string name="update_notif_downloading_title">Mengunduh KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s siap dipasang</string>
+    <string name="update_notif_ready_body">Sudah diunduh dan diperiksa.</string>
+    <string name="update_notif_failed_title">Tidak dapat mengunduh pembaruan</string>
+    <string name="update_notif_starting">Memulai…</string>
+    <string name="update_failed_offline">Tidak ada koneksi internet. Ketuk untuk mencoba lagi.</string>
+    <string name="update_failed_unsafe">Unduhan tidak lolos pemeriksaan keamanan, jadi dihapus.</string>
+    <string name="update_failed_other">Terjadi masalah.</string>
     <plurals name="file_count">
         <item quantity="other">%1$d file</item>
     </plurals>

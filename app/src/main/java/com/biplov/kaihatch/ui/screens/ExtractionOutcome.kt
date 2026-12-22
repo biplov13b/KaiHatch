@@ -6,6 +6,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.model.ArchiveOpenFailure
 import com.biplov.kaihatch.model.ExtractionProgress
 
 /** What stopping, or running out of space, does to the archive. */
@@ -95,3 +96,11 @@ internal fun endedSummary(progress: ExtractionProgress, hasResumeCard: Boolean):
     }
     return listOfNotNull(files, archive).joinToString(" ")
 }
+
+/** The plain explanation for an archive that didn't open, or null when the reported reason is the best one. */
+internal val ArchiveOpenFailure.messageRes: Int?
+    get() = when (this) {
+        ArchiveOpenFailure.NOT_AN_ARCHIVE -> R.string.open_failed_not_archive
+        ArchiveOpenFailure.DAMAGED -> R.string.open_failed_damaged
+        ArchiveOpenFailure.OTHER -> null
+    }

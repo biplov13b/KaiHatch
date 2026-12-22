@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Udpak</string>
     <string name="shortcut_extract_long">Udpak arkiv</string>
     <string name="shortcut_extract_disabled">Udpakning er ikke tilgængelig</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Lab er ikke tilgængeligt</string>
     <string name="shortcut_settings_short">Indstillinger</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norsk bokmål (nb)</string>
     <string name="language_finnish">Finsk</string>
     <string name="language_finnish_subtitle">Finsk (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Sprog</string>
     <string name="language_picker_title">Appsprog</string>
     <string name="language_picker_search_placeholder">Søg efter sprog…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Lav en ZIP, 7Z, TAR eller TAR.GZ af dine filer.</string>
     <string name="explorer_header_title">Stifinder</string>
     <string name="explorer_header_subtitle_default">Inspicer mapper, forhåndsvis filer, og udpak kun det, du har brug for</string>
-    <string name="explorer_empty_title">Intet arkiv indlæst</string>
     <string name="explorer_empty_subtitle">Åbn en ZIP, 7Z, APK, TAR eller TAR.GZ for at se indholdet og kun udpakke det, du skal bruge.</string>
     <string name="history_header_title">Sparebog</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Kom i gang</string>
     <string name="onboarding_step_count">%1$d af %2$d</string>
     <string name="action_share">Del</string>
-    <string name="cd_selected">Valgt</string>
-    <string name="cd_not_selected">Ikke valgt</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Stop udpakningen?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnosticering</string>
     <string name="dialog_diagnostics_default_archive">Arkiv</string>
     <string name="dialog_diagnostics_journal_header">Hændelseslog · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Der er endnu ikke logget nogen hændelser for denne session.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostik</string>
-    <string name="dialog_diagnostics_copied_toast">Diagnostiklog kopieret til udklipsholder</string>
 
     <string name="sheet_preview_close_cd">Luk forhåndsvisning</string>
     <string name="sheet_preview_open_in_explorer">Åbn i Stifinder</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Mappe valgt: %1$s</string>
     <string name="settings_toast_folder_removed">Mappetilladelse fjernet</string>
 
-    <string name="settings_toast_system_settings_error">Kunne ikke åbne systemindstillinger</string>
 
-    <string name="settings_inplace_title">Smart In-Place-udpakning</string>
-    <string name="settings_inplace_subtitle">Frigør lagerplads, efterhånden som hver fil udpakkes</string>
     <string name="settings_spacelab_subtitle">Se, hvordan udpakning på stedet fungerer</string>
     <string name="settings_temp_cache_title">Midlertidig forhåndsvisningscache</string>
     <string name="settings_temp_cache_subtitle">Ryd midlertidige filer, der oprettes ved forhåndsvisning inde i arkiver</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Tilladelse til at bruge, kopiere, ændre og/eller distribuere denne software til ethvert formål med eller uden gebyr gives hermed.\n\nSOFTWAREN LEVERES \"SOM DEN ER\", OG FORFATTEREN FRASKRIVER SIG ALLE GARANTIER VEDRØRENDE DENNE SOFTWARE, HERUNDER ALLE UNDERFORSTÅEDE GARANTIER OM SALGBARHED OG EGNETHED. FORFATTEREN ER UNDER INGEN OMSTÆNDIGHEDER ANSVARLIG FOR SÆRLIGE, DIREKTE, INDIREKTE ELLER FØLGESKADER ELLER NOGEN SOM HELST SKADER SOM FØLGE AF TAB AF BRUG, DATA ELLER FORTJENESTE, UANSET OM DET ER I EN KONTRAKTSHANDLING, UAGTSOMHED ELLER ANDEN SKADEVOLDENDE HANDLING, DER OPSTÅR AF ELLER I FORBINDELSE MED BRUGEN ELLER YDELSEN AF DENNE SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR-arkiv</string>
-    <string name="format_label_apk">APK-pakke (ZIP)</string>
-    <string name="format_label_tar">TAR (Bloktrunkerbar)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip-strøm)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Delt Split ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Fuldfør genopbygning af Central Directory på stedet (%1$d poster)</string>
     <string name="extract_restore_pending_title">Arkivgendannelse afventer</string>
     <string name="extract_recovery_unavailable_title">Gendannelse utilgængelig</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Afslut afbrudt post, og genopbyg ZIP på stedet (%1$d poster tilbage)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">én fil blev afbrudt. Gendannelsen gør den færdig og genopbygger så ZIP-filen med de %1$d resterende filer.</string>
     <string name="extract_restore_pending_hint">Arkivgendannelse blev afbrudt — fuldfør den for at genopbygge en gyldig ZIP før ny udpakning.</string>
     <string name="extract_recovery_saf_limitation_note">Slå Adgang til alle filer til i Indstillinger, så KaiHatch kan gendanne næste gang.</string>
     <string name="extract_selected_archive_meta">%1$d filer · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Gennemse arkivindhold</string>
     <string name="extract_password_set">Adgangskode angivet</string>
     <string name="extract_password_label">Adgangskode</string>
-    <string name="extract_toast_integrity_verified">Arkivets CRC32- og headerintegritet bekræftet</string>
-    <string name="extract_open_logs_cd">Åbn logfiler</string>
     <string name="extract_logs_count">Logfiler (%1$d)</string>
     <string name="extract_logs_label">Logfiler</string>
     <string name="extract_decryption_password_label">Adgangskode til arkivdekryptering</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Din telefon løb tør for plads</string>
     <string name="extract_out_of_space_retry">Frigør plads, og prøv igen.</string>
     <string name="extract_out_of_space_resume">Frigør plads, og tryk på “Genoptag In-Place-udpakning”.</string>
-    <string name="extract_error_view_logs_cd">Se logfiler og diagnostik</string>
     <string name="extract_error_full_diagnostics">Fuld diagnostik</string>
     <string name="extract_error_clipboard_label">KaiHatch-udpakningslogfiler</string>
     <string name="extract_error_copied_toast">Diagnostiklogfiler kopieret til udklipsholder</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Genopbygger Central Directory &amp; EOCD på stedet</string>
     <string name="extract_hud_worker_notif_subtitle">Fortsætter, hvis du forlader appen</string>
     <string name="extract_hud_preparing">Forbereder...</string>
-    <string name="extract_hud_prefix_finalizing">FÆRDIGGØR</string>
-    <string name="extract_hud_prefix_pausing">SÆTTER PÅ PAUSE</string>
-    <string name="extract_hud_prefix_paused">PÅ PAUSE</string>
     <string name="extract_hud_crc_err">En fil bestod ikke kontrolsummen</string>
     <string name="extract_hud_file_position">fil %1$d af %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s frigjort indtil nu</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Lagersammenligning</string>
-    <string name="storage_gauge_badge_live">Realtid</string>
     <string name="storage_gauge_badge_estimated">Anslået</string>
     <string name="storage_gauge_standard_peak">Standardspids</string>
     <string name="storage_gauge_inplace_peak">In-Place-spids</string>
     <string name="storage_gauge_fits_notice">Standardudpakning overstiger ledig plads — In-Place har plads!</string>
-    <string name="storage_gauge_saved_live">Spidslager sparet</string>
     <string name="storage_gauge_saved_estimated">Anslået spidslager sparet</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% lavere spidsforbrug af lagerplads end standardudpakning.</string>
     <string name="storage_gauge_standard_intact_format">Standardudpakning beholder kildearkivet intakt (kræver maks. %1$s).</string>
     <string name="storage_gauge_archive_size">Arkivstørrelse</string>
     <string name="storage_gauge_extracted_size">Udpakket størrelse</string>
-    <string name="storage_gauge_live_disk_usage">Diskforbrug i realtid</string>
-    <string name="storage_gauge_live_disk_meta">Arkiv %1$s • Output %2$s</string>
-    <string name="storage_planner_title">Lagerplan</string>
     <string name="storage_planner_standard_additional">Standard +Påkrævet</string>
     <string name="storage_planner_inplace_additional">På stedet +Påkrævet</string>
     <string name="storage_planner_temp_working">Midlertidig arbejdsplads</string>
     <string name="storage_planner_safety_reserve">Sikkerhedsreserve</string>
     <string name="storage_planner_destination_free">Ledig på destination</string>
     <string name="storage_planner_unknown_saf">Ukendt (SAF)</string>
-    <string name="storage_planner_unsupported">Kun standard</string>
-    <string name="storage_planner_badge_fits">Kan være der sikkert</string>
-    <string name="storage_planner_badge_hatch_recommended">Kan være der på stedet</string>
-    <string name="storage_planner_badge_insufficient">Utilstrækkelig plads</string>
-    <string name="storage_planner_badge_unknown_saf">Ukendt kapacitet</string>
-    <string name="storage_planner_badge_approximate">Omtrentlig</string>
+    <string name="storage_planner_unsupported">Ikke muligt</string>
     <string name="extract_insufficient_storage_both_title">Utilstrækkelig lagerplads til udpakning</string>
     <string name="extract_insufficient_storage_both_body">Kræver %1$s mere plus en reserve på %2$s; %3$s ledig. Frigør plads, eller vælg en anden mappe.</string>
     <string name="extract_unknown_saf_capacity_title">SAF-lagerkapacitet ukendt</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Mislykkedes</string>
     <string name="verify_see_logs">Se logfiler</string>
     <string name="verify_checking">Kontrollerer…</string>
-    <string name="verify_badge_cancelled">Annulleret</string>
-    <string name="verify_badge_source_modified">Kilde ændret</string>
-    <string name="verify_running_entries_format">%1$d / %2$d poster</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O-konsol</string>
-    <string name="journal_terminal_subtitle_active">Aktivitetslog i realtid</string>
-    <string name="journal_terminal_subtitle_idle">Aktivitets- og lagerlog</string>
+    <string name="journal_terminal_title">Aktivitetslog</string>
     <string name="journal_terminal_collapse_cd">Skjul konsol</string>
     <string name="journal_terminal_expand_cd">Udvid konsol</string>
-    <string name="journal_terminal_collapse">Skjul</string>
-    <string name="journal_terminal_expand">Udvid</string>
-    <string name="journal_terminal_empty">&gt; Klar\n&gt; Vælg et arkiv for at starte udpakning.</string>
+    <string name="journal_terminal_empty">Intet logget endnu.</string>
+    <string name="action_copy">Kopiér</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Format</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Prøv det</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch-motor er aktiv</string>
-    <string name="notif_worker_default_title">KaiHatch-arkivmotor</string>
-    <string name="notif_default_subtitle">Behandler arkiv...</string>
-    <string name="notif_channel_progress_name">Udpaknings- og komprimeringsnotifikationer</string>
-    <string name="notif_channel_progress_desc">Notifikationer om udpaknings- og komprimeringsfremskridt med liveopdateringer</string>
-    <string name="notif_channel_completion_name">Fuldførte arkivopgaver</string>
-    <string name="notif_channel_completion_desc">Advarsler, når arkivhandlinger afsluttes, og rapport om samlet sparet lagerplads</string>
-    <string name="notif_remaining_size_only">Tilbage: %1$s</string>
-    <string name="notif_remaining_eta_size">Tilbage: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Forb.</string>
-    <string name="notif_count_one_file">1 fil</string>
-    <string name="notif_count_many_files">%1$d filer</string>
+    <string name="notif_channel_progress_name">Status</string>
+    <string name="notif_channel_progress_desc">Mens et arkiv udpakkes eller pakkes</string>
+    <string name="notif_channel_completion_name">Færdig og mislykket</string>
+    <string name="notif_channel_completion_desc">Når udpakning eller pakning slutter</string>
     <string name="notif_extracting_title">Udpakker %1$s</string>
     <string name="notif_extracted_title">Udpakkede %1$s</string>
-    <string name="notif_archiving_title">Arkiverer %1$s</string>
-    <string name="notif_archived_title">Arkiverede %1$s</string>
-    <string name="notif_pausing_title">Sætter udpakning på pause...</string>
-    <string name="notif_pausing_detail">Fuldfører aktuelt atomart trin • %1$s tilbage</string>
-    <string name="notif_paused_title">Udpakning sat på pause</string>
-    <string name="notif_paused_detail">Sat på pause ved %1$d%% • %2$s tilbage</string>
-    <string name="error_inspect_archive_failed">Kunne ikke inspicere arkivet \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Kunne ikke genkende arkivstrukturen i \'%1$s\'. Understøttede formater: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Kunne ikke inspicere \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Sætter %1$s på pause</string>
+    <string name="notif_pausing_detail">Gør den aktuelle del færdig…</string>
+    <string name="notif_paused_title">På pause: %1$s</string>
+    <string name="notif_paused_detail">%1$s færdig · %2$s tilbage. Åbn KaiHatch for at fortsætte.</string>
+    <string name="notif_working_title">KaiHatch arbejder</string>
+    <string name="notif_preparing">Forbereder…</string>
+    <string name="notif_packing_title">Pakker %1$s</string>
+    <string name="notif_packed_title">%1$s er oprettet</string>
+    <string name="notif_unpack_failed_title">Kunne ikke udpakke %1$s</string>
+    <string name="notif_pack_failed_title">Kunne ikke oprette %1$s</string>
+    <string name="notif_finishing_detail">Genopbygger %1$s med de resterende filer</string>
+    <string name="notif_file_position">Fil %1$d af %2$d</string>
+    <string name="notif_to_go">%1$s tilbage</string>
+    <string name="notif_percent_done">%1$s færdig</string>
+    <string name="notif_time_under_minute">under et minut tilbage</string>
+    <string name="notif_time_minutes">ca. %1$d min tilbage</string>
+    <string name="notif_time_hours">ca. %1$d t %2$d min tilbage</string>
+    <string name="open_failed_title">Kan ikke åbne %1$s</string>
+    <string name="open_failed_not_archive">Det er ikke et arkiv, KaiHatch kan læse. Den åbner ZIP, 7Z, APK, TAR og TAR.GZ.</string>
+    <string name="open_failed_damaged">Arkivet ser beskadiget eller ufuldstændigt ud. Prøv at downloade eller kopiere det igen.</string>
     <string name="error_selected_file_fallback">Valgt fil</string>
     <string name="toast_file_not_found">Filen blev ikke fundet</string>
-    <string name="toast_unable_to_share">Kunne ikke dele filen: %1$s</string>
+    <string name="toast_unable_to_share">Kunne ikke dele filen</string>
     <string name="toast_unable_to_open_missing">Kunne ikke åbne %1$s: filen mangler eller er utilgængelig.</string>
     <string name="toast_no_app_to_open">Ingen kompatibel app installeret til at åbne %1$s.</string>
     <string name="chooser_open_file">Åbn %1$s</string>
-    <string name="toast_unable_to_open_error">Kunne ikke åbne %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Kunne ikke åbne %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Søger efter opdateringer…</string>
     <string name="about_check_updates_cd">Søg efter opdateringer</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch er opdateret (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Kunne ikke søge efter opdateringer. Prøv igen senere.</string>
+    <string name="update_toast_install_permission_needed">Tillad først KaiHatch at installere opdateringer</string>
+    <string name="update_toast_installer_error">Installationsprogrammet kunne ikke åbnes</string>
     <string name="update_dialog_title">Opdater til %1$s</string>
     <string name="update_dialog_you_have">Du har %1$s</string>
     <string name="update_dialog_whats_new">Nyheder</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Installer</string>
     <string name="update_action_open_settings">Åbn indstillinger</string>
     <string name="update_action_retry">Prøv igen</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Appopdateringer</string>
+    <string name="update_notif_channel_desc">Nye versioner, downloads og installationer</string>
+    <string name="update_notif_available_title">KaiHatch %1$s er tilgængelig</string>
+    <string name="update_notif_available_body">Du har %1$s.</string>
+    <string name="update_notif_downloading_title">Downloader KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s er klar til installation</string>
+    <string name="update_notif_ready_body">Downloadet og kontrolleret.</string>
+    <string name="update_notif_failed_title">Opdateringen kunne ikke downloades</string>
+    <string name="update_notif_starting">Starter…</string>
+    <string name="update_failed_offline">Ingen internetforbindelse. Tryk for at prøve igen.</string>
+    <string name="update_failed_unsafe">Downloadet bestod ikke sikkerhedskontrollen, så det blev slettet.</string>
+    <string name="update_failed_other">Noget gik galt.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d fil</item>
         <item quantity="other">%1$d filer</item>

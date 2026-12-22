@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">展開</string>
     <string name="shortcut_extract_long">アーカイブを展開</string>
     <string name="shortcut_extract_disabled">展開は利用できません</string>
-    <string name="shortcut_labs_short">ラボ</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">ラボは利用できません</string>
     <string name="shortcut_settings_short">設定</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">ノルウェー語（ブークモール） (nb)</string>
     <string name="language_finnish">フィンランド語</string>
     <string name="language_finnish_subtitle">フィンランド語 (fi)</string>
-    <string name="language_auto_badge">自動</string>
     <string name="settings_language_title">言語</string>
     <string name="language_picker_title">アプリの言語</string>
     <string name="language_picker_search_placeholder">言語を検索…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">ファイルから ZIP、7Z、TAR、TAR.GZ を作成します。</string>
     <string name="explorer_header_title">エクスプローラー</string>
     <string name="explorer_header_subtitle_default">フォルダの検査、ファイルのプレビュー、必要なものだけを展開</string>
-    <string name="explorer_empty_title">アーカイブが読み込まれていません</string>
     <string name="explorer_empty_subtitle">ZIP、7Z、APK、TAR、TAR.GZ を開いて中身を確認し、必要なものだけを取り出せます。</string>
     <string name="history_header_title">節約台帳</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">始める</string>
     <string name="onboarding_step_count">%1$d / %2$d</string>
     <string name="action_share">共有</string>
-    <string name="cd_selected">選択済み</string>
-    <string name="cd_not_selected">未選択</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">展開を停止しますか？</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">診断</string>
     <string name="dialog_diagnostics_default_archive">アーカイブ</string>
     <string name="dialog_diagnostics_journal_header">イベントログ · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">このセッションのイベントはまだ記録されていません。</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch 診断</string>
-    <string name="dialog_diagnostics_copied_toast">診断ログをクリップボードにコピーしました</string>
 
     <string name="sheet_preview_close_cd">プレビューを閉じる</string>
     <string name="sheet_preview_open_in_explorer">エクスプローラーで開く</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">フォルダが選択されました: %1$s</string>
     <string name="settings_toast_folder_removed">フォルダ権限を解除しました</string>
 
-    <string name="settings_toast_system_settings_error">システム設定を開けません</string>
 
-    <string name="settings_inplace_title">スマート・インプレース展開</string>
-    <string name="settings_inplace_subtitle">各ファイルが展開されるたびにストレージ容量を回収します</string>
     <string name="settings_spacelab_subtitle">その場での展開の仕組みを見る</string>
     <string name="settings_temp_cache_title">一時プレビューキャッシュ</string>
     <string name="settings_temp_cache_subtitle">アーカイブ内のプレビュー時に作成された一時ファイルを消去します</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR アーカイブ</string>
-    <string name="format_label_apk">APK パッケージ (ZIP)</string>
-    <string name="format_label_tar">TAR (ブロック切り詰め可能)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip ストリーム)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">分割マルチパート ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">元のファイル内でセントラルディレクトリの再構築を完了（%1$d エントリ）</string>
     <string name="extract_restore_pending_title">アーカイブ復元が保留中</string>
     <string name="extract_recovery_unavailable_title">復元できません</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">中断エントリを完了してからZIPを再構築（残り %1$d 件）</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">1 つのファイルが途中で切れています。復元するとそのファイルを完了し、残りの %1$d 個のファイルで ZIP を再構築します。</string>
     <string name="extract_restore_pending_hint">アーカイブの復元が中断されました — 再度展開する前に復元を完了して有効なZIPを再構築してください。</string>
     <string name="extract_recovery_saf_limitation_note">設定で「すべてのファイルへのアクセス」をオンにすると、次回から KaiHatch が復旧できます。</string>
     <string name="extract_selected_archive_meta">%1$d ファイル · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">アーカイブの内容を参照</string>
     <string name="extract_password_set">パスワード設定済み</string>
     <string name="extract_password_label">パスワード</string>
-    <string name="extract_toast_integrity_verified">アーカイブの CRC32 とヘッダーの整合性を確認しました</string>
-    <string name="extract_open_logs_cd">ログを開く</string>
     <string name="extract_logs_count">ログ (%1$d)</string>
     <string name="extract_logs_label">ログ</string>
     <string name="extract_decryption_password_label">アーカイブ復号パスワード</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">スマートフォンの空き容量がなくなりました</string>
     <string name="extract_out_of_space_retry">空き容量を増やして、もう一度お試しください。</string>
     <string name="extract_out_of_space_resume">空き容量を増やしてから「インプレース展開を再開」をタップしてください。</string>
-    <string name="extract_error_view_logs_cd">ログと診断を表示</string>
     <string name="extract_error_full_diagnostics">詳細診断</string>
     <string name="extract_error_clipboard_label">KaiHatch 展開ログ</string>
     <string name="extract_error_copied_toast">診断ログをクリップボードにコピーしました</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">元のファイル内でセントラルディレクトリと EOCD を再構築中</string>
     <string name="extract_hud_worker_notif_subtitle">アプリを離れても続行します</string>
     <string name="extract_hud_preparing">準備中...</string>
-    <string name="extract_hud_prefix_finalizing">確定中</string>
-    <string name="extract_hud_prefix_pausing">一時停止中</string>
-    <string name="extract_hud_prefix_paused">一時停止</string>
     <string name="extract_hud_crc_err">チェックサムが一致しないファイルがあります</string>
     <string name="extract_hud_file_position">ファイル %1$d/%2$d</string>
     <string name="extract_hud_freed_so_far">これまでに %1$s を解放</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">ストレージ比較</string>
-    <string name="storage_gauge_badge_live">ライブ</string>
     <string name="storage_gauge_badge_estimated">推定</string>
     <string name="storage_gauge_standard_peak">標準ピーク</string>
     <string name="storage_gauge_inplace_peak">インプレースピーク</string>
     <string name="storage_gauge_fits_notice">標準展開は空き容量を超えますが、インプレースなら収まります！</string>
-    <string name="storage_gauge_saved_live">節約されたピークストレージ</string>
     <string name="storage_gauge_saved_estimated">推定節約ピークストレージ</string>
-    <string name="storage_gauge_lower_peak_format">標準展開よりもピーク時のストレージ使用量を %1$d%% 削減。</string>
     <string name="storage_gauge_standard_intact_format">標準展開では元のアーカイブがそのまま保持されます（ピーク時 %1$s 必要）。</string>
     <string name="storage_gauge_archive_size">アーカイブサイズ</string>
     <string name="storage_gauge_extracted_size">展開後のサイズ</string>
-    <string name="storage_gauge_live_disk_usage">ライブディスク使用量</string>
-    <string name="storage_gauge_live_disk_meta">アーカイブ %1$s • 出力 %2$s</string>
-    <string name="storage_planner_title">ストレージプラン</string>
     <string name="storage_planner_standard_additional">標準 +必要</string>
     <string name="storage_planner_inplace_additional">インプレース +必要</string>
     <string name="storage_planner_temp_working">一時作業領域</string>
     <string name="storage_planner_safety_reserve">安全リザーブ</string>
     <string name="storage_planner_destination_free">保存先の空き容量</string>
     <string name="storage_planner_unknown_saf">不明 (SAF)</string>
-    <string name="storage_planner_unsupported">標準のみ</string>
-    <string name="storage_planner_badge_fits">安全に収まります</string>
-    <string name="storage_planner_badge_hatch_recommended">インプレースで収まります</string>
-    <string name="storage_planner_badge_insufficient">空き容量不足</string>
-    <string name="storage_planner_badge_unknown_saf">容量不明</string>
-    <string name="storage_planner_badge_approximate">概算</string>
+    <string name="storage_planner_unsupported">利用できません</string>
     <string name="extract_insufficient_storage_both_title">展開に十分な空き容量がありません</string>
     <string name="extract_insufficient_storage_both_body">あと %1$s と予備 %2$s が必要です（空き %3$s）。空き容量を増やすか、別のフォルダを選択してください。</string>
     <string name="extract_unknown_saf_capacity_title">SAF ストレージ容量が不明です</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">失敗</string>
     <string name="verify_see_logs">ログを見る</string>
     <string name="verify_checking">確認中…</string>
-    <string name="verify_badge_cancelled">キャンセル済み</string>
-    <string name="verify_badge_source_modified">ソースが変更されました</string>
-    <string name="verify_running_entries_format">%1$d / %2$d エントリ</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O コンソール</string>
-    <string name="journal_terminal_subtitle_active">ライブアクティビティログ</string>
-    <string name="journal_terminal_subtitle_idle">アクティビティとストレージのログ</string>
+    <string name="journal_terminal_title">アクティビティログ</string>
     <string name="journal_terminal_collapse_cd">コンソールを折りたたむ</string>
     <string name="journal_terminal_expand_cd">コンソールを展開する</string>
-    <string name="journal_terminal_collapse">折りたたむ</string>
-    <string name="journal_terminal_expand">展開する</string>
-    <string name="journal_terminal_empty">&gt; 準備完了\n&gt; 展開を開始するアーカイブを選択してください。</string>
+    <string name="journal_terminal_empty">まだ記録はありません。</string>
+    <string name="action_copy">コピー</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">形式</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">試してみる</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch エンジン稼働中</string>
-    <string name="notif_worker_default_title">KaiHatch アーカイブエンジン</string>
-    <string name="notif_default_subtitle">アーカイブを処理しています...</string>
-    <string name="notif_channel_progress_name">展開と圧縮の通知</string>
-    <string name="notif_channel_progress_desc">ライブアップデート付きの展開および圧縮の進行状況通知</string>
-    <string name="notif_channel_completion_name">完了したアーカイブタスク</string>
-    <string name="notif_channel_completion_desc">アーカイブ操作の完了時に通知し、節約された合計ストレージを報告します</string>
-    <string name="notif_remaining_size_only">残り: %1$s</string>
-    <string name="notif_remaining_eta_size">残り: %1$s • %2$s</string>
-    <string name="notif_chip_prep">準備</string>
-    <string name="notif_count_one_file">1 ファイル</string>
-    <string name="notif_count_many_files">%1$d ファイル</string>
+    <string name="notif_channel_progress_name">進行状況</string>
+    <string name="notif_channel_progress_desc">アーカイブの展開中または圧縮中</string>
+    <string name="notif_channel_completion_name">完了と失敗</string>
+    <string name="notif_channel_completion_desc">展開または圧縮が終わったとき</string>
     <string name="notif_extracting_title">%1$s を展開中</string>
     <string name="notif_extracted_title">%1$s を展開しました</string>
-    <string name="notif_archiving_title">%1$s を圧縮中</string>
-    <string name="notif_archived_title">%1$s を圧縮しました</string>
-    <string name="notif_pausing_title">展開を一時停止中...</string>
-    <string name="notif_pausing_detail">現在のアトミックステップを完了中 • 残り %1$s</string>
-    <string name="notif_paused_title">展開を一時停止しました</string>
-    <string name="notif_paused_detail">%1$d%% で一時停止 • 残り %2$s</string>
-    <string name="error_inspect_archive_failed">アーカイブ \'%1$s\' の検査に失敗しました: %2$s</string>
-    <string name="error_unrecognized_archive">\'%1$s\' のアーカイブ構造を認識できませんでした。対応形式: .zip, .7z, .apk, .tar, .tar.gz。</string>
-    <string name="error_inspect_uri_failed">\'%1$s\' の検査に失敗しました: %2$s</string>
+    <string name="notif_pausing_title">%1$s を一時停止中</string>
+    <string name="notif_pausing_detail">現在の部分を完了しています…</string>
+    <string name="notif_paused_title">一時停止: %1$s</string>
+    <string name="notif_paused_detail">%1$s 完了 · 残り %2$s。再開するには KaiHatch を開いてください。</string>
+    <string name="notif_working_title">KaiHatch が動作中です</string>
+    <string name="notif_preparing">準備中…</string>
+    <string name="notif_packing_title">%1$s を圧縮中</string>
+    <string name="notif_packed_title">%1$s を作成しました</string>
+    <string name="notif_unpack_failed_title">%1$s を展開できませんでした</string>
+    <string name="notif_pack_failed_title">%1$s を作成できませんでした</string>
+    <string name="notif_finishing_detail">残りのファイルで %1$s を再構築中</string>
+    <string name="notif_file_position">ファイル %1$d/%2$d</string>
+    <string name="notif_to_go">残り %1$s</string>
+    <string name="notif_percent_done">%1$s 完了</string>
+    <string name="notif_time_under_minute">残り 1 分未満</string>
+    <string name="notif_time_minutes">残り約 %1$d 分</string>
+    <string name="notif_time_hours">残り約 %1$d 時間 %2$d 分</string>
+    <string name="open_failed_title">%1$s を開けません</string>
+    <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、APK、TAR、TAR.GZ を開けます。</string>
+    <string name="open_failed_damaged">アーカイブが破損しているか不完全なようです。もう一度ダウンロードまたはコピーしてください。</string>
     <string name="error_selected_file_fallback">選択されたファイル</string>
     <string name="toast_file_not_found">ファイルが見つかりません</string>
-    <string name="toast_unable_to_share">ファイルを共有できません: %1$s</string>
+    <string name="toast_unable_to_share">ファイルを共有できません</string>
     <string name="toast_unable_to_open_missing">%1$s を開けません: ファイルが存在しないかアクセスできません。</string>
     <string name="toast_no_app_to_open">%1$s を開くための互換アプリがインストールされていません。</string>
     <string name="chooser_open_file">%1$s を開く</string>
-    <string name="toast_unable_to_open_error">%1$s を開けません: %2$s</string>
+    <string name="toast_unable_to_open_error">%1$s を開けません</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">アップデートを確認中…</string>
     <string name="about_check_updates_cd">アップデートを確認</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch は最新です (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">アップデートを確認できませんでした。後でもう一度お試しください。</string>
+    <string name="update_toast_install_permission_needed">先に KaiHatch によるアップデートのインストールを許可してください</string>
+    <string name="update_toast_installer_error">インストーラーを開けませんでした</string>
     <string name="update_dialog_title">%1$s に更新</string>
     <string name="update_dialog_you_have">現在 %1$s</string>
     <string name="update_dialog_whats_new">新機能</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">インストール</string>
     <string name="update_action_open_settings">設定を開く</string>
     <string name="update_action_retry">再試行</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">アプリの更新</string>
+    <string name="update_notif_channel_desc">新しいバージョン、ダウンロード、インストール</string>
+    <string name="update_notif_available_title">KaiHatch %1$s を利用できます</string>
+    <string name="update_notif_available_body">現在のバージョンは %1$s です。</string>
+    <string name="update_notif_downloading_title">KaiHatch %1$s をダウンロード中</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s をインストールできます</string>
+    <string name="update_notif_ready_body">ダウンロードと確認が完了しました。</string>
+    <string name="update_notif_failed_title">アップデートをダウンロードできませんでした</string>
+    <string name="update_notif_starting">開始しています…</string>
+    <string name="update_failed_offline">インターネットに接続されていません。タップして再試行してください。</string>
+    <string name="update_failed_unsafe">ダウンロードしたファイルは安全性の確認に合格しなかったため、削除しました。</string>
+    <string name="update_failed_other">問題が発生しました。</string>
     <plurals name="file_count">
         <item quantity="other">%1$d ファイル</item>
     </plurals>

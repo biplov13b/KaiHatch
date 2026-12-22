@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">แตกไฟล์</string>
     <string name="shortcut_extract_long">แตกไฟล์อาร์ไคฟ์</string>
     <string name="shortcut_extract_disabled">ไม่พร้อมใช้งานการแตกไฟล์</string>
-    <string name="shortcut_labs_short">แล็บ</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">ไม่พร้อมใช้งานแล็บ</string>
     <string name="shortcut_settings_short">การตั้งค่า</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">นอร์เวย์ (บุคมอล) (nb)</string>
     <string name="language_finnish">ฟินแลนด์</string>
     <string name="language_finnish_subtitle">ฟินแลนด์ (fi)</string>
-    <string name="language_auto_badge">อัตโนมัติ</string>
     <string name="settings_language_title">ภาษา</string>
     <string name="language_picker_title">ภาษาของแอป</string>
     <string name="language_picker_search_placeholder">ค้นหาภาษา…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">สร้าง ZIP, 7Z, TAR หรือ TAR.GZ จากไฟล์ของคุณ</string>
     <string name="explorer_header_title">ตัวสำรวจไฟล์</string>
     <string name="explorer_header_subtitle_default">ตรวจสอบโฟลเดอร์ ดูตัวอย่างไฟล์ และแตกเฉพาะสิ่งที่คุณต้องการ</string>
-    <string name="explorer_empty_title">ยังไม่ได้โหลดไฟล์อาร์ไคฟ์</string>
     <string name="explorer_empty_subtitle">เปิด ZIP, 7Z, APK, TAR หรือ TAR.GZ เพื่อดูข้างในและแตกเฉพาะไฟล์ที่ต้องการ</string>
     <string name="history_header_title">สมุดบันทึกการประหยัดพื้นที่</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">เริ่มต้นใช้งาน</string>
     <string name="onboarding_step_count">%1$d จาก %2$d</string>
     <string name="action_share">แชร์</string>
-    <string name="cd_selected">เลือกอยู่</string>
-    <string name="cd_not_selected">ไม่ได้เลือก</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">หยุดแตกไฟล์หรือไม่</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">การวินิจฉัย</string>
     <string name="dialog_diagnostics_default_archive">อาร์ไคฟ์</string>
     <string name="dialog_diagnostics_journal_header">บันทึกเหตุการณ์ · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">ยังไม่มีเหตุการณ์ที่บันทึกไว้สำหรับเซสชันนี้</string>
     <string name="dialog_diagnostics_clipboard_label">การวินิจฉัย KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">คัดลอกบันทึกการวินิจฉัยไปยังคลิปบอร์ดแล้ว</string>
 
     <string name="sheet_preview_close_cd">ปิดตัวอย่าง</string>
     <string name="sheet_preview_open_in_explorer">เปิดในตัวสำรวจไฟล์</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">เลือกโฟลเดอร์แล้ว: %1$s</string>
     <string name="settings_toast_folder_removed">นำสิทธิ์โฟลเดอร์ออกแล้ว</string>
 
-    <string name="settings_toast_system_settings_error">ไม่สามารถเปิดการตั้งค่าระบบได้</string>
 
-    <string name="settings_inplace_title">การแตกไฟล์ในที่เดียวอัจฉริยะ</string>
-    <string name="settings_inplace_subtitle">เรียกคืนพื้นที่จัดเก็บทันทีที่แตกไฟล์แต่ละไฟล์เสร็จ</string>
     <string name="settings_spacelab_subtitle">ดูวิธีการทำงานของการแตกไฟล์ในที่เดิม</string>
     <string name="settings_temp_cache_title">แคชดูตัวอย่างชั่วคราว</string>
     <string name="settings_temp_cache_subtitle">ล้างไฟล์ชั่วคราวที่สร้างขึ้นเมื่อดูตัวอย่างไฟล์ภายในอาร์ไคฟ์</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">อาร์ไคฟ์ RAR</string>
-    <string name="format_label_apk">แพ็กเกจ APK (ZIP)</string>
-    <string name="format_label_tar">TAR (ตัดทอนระดับบล็อกได้)</string>
-    <string name="format_label_tar_gz">TAR.GZ (สตรีม Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">ZIP แบบแบ่งหลายส่วน</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">สร้าง Central Directory ขึ้นใหม่ในไฟล์เดิมให้เสร็จสิ้น (%1$d รายการ)</string>
     <string name="extract_restore_pending_title">รอดำเนินการกู้คืนไฟล์บีบอัด</string>
     <string name="extract_recovery_unavailable_title">ไม่สามารถกู้คืนได้</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">ดำเนินการรายการที่ขัดจังหวะให้เสร็จ จากนั้นสร้าง ZIP ใหม่ในไฟล์เดิม (เหลือ %1$d รายการ)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">มีหนึ่งไฟล์ถูกตัดกลางคัน การกู้คืนจะทำไฟล์นั้นให้เสร็จ แล้วสร้าง ZIP ใหม่จากไฟล์ที่เหลือ %1$d ไฟล์</string>
     <string name="extract_restore_pending_hint">การกู้คืนไฟล์บีบอัดถูกขัดจังหวะ — ดำเนินการให้เสร็จเพื่อสร้าง ZIP ที่สมบูรณ์ก่อนแตกไฟล์อีกครั้ง</string>
     <string name="extract_recovery_saf_limitation_note">เปิดการเข้าถึงไฟล์ทั้งหมดในการตั้งค่า เพื่อให้ KaiHatch กู้คืนได้ในครั้งถัดไป</string>
     <string name="extract_selected_archive_meta">%1$d ไฟล์ · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">เรียกดูเนื้อหาในอาร์ไคฟ์</string>
     <string name="extract_password_set">ตั้งรหัสผ่านแล้ว</string>
     <string name="extract_password_label">รหัสผ่าน</string>
-    <string name="extract_toast_integrity_verified">ตรวจสอบความถูกต้องของ CRC32 และส่วนหัวของอาร์ไคฟ์แล้ว</string>
-    <string name="extract_open_logs_cd">เปิดบันทึก</string>
     <string name="extract_logs_count">บันทึก (%1$d)</string>
     <string name="extract_logs_label">บันทึก</string>
     <string name="extract_decryption_password_label">รหัสผ่านถอดรหัสอาร์ไคฟ์</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">พื้นที่ในโทรศัพท์หมด</string>
     <string name="extract_out_of_space_retry">เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
     <string name="extract_out_of_space_resume">เพิ่มพื้นที่ว่าง แล้วแตะ “ดำเนินการแตกไฟล์ในที่เดียวต่อ”</string>
-    <string name="extract_error_view_logs_cd">ดูบันทึกและการวินิจฉัย</string>
     <string name="extract_error_full_diagnostics">การวินิจฉัยแบบเต็ม</string>
     <string name="extract_error_clipboard_label">บันทึกการแตกไฟล์ KaiHatch</string>
     <string name="extract_error_copied_toast">คัดลอกบันทึกการวินิจฉัยไปยังคลิปบอร์ดแล้ว</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">กำลังสร้าง Central Directory &amp; EOCD ขึ้นใหม่ในไฟล์เดิม</string>
     <string name="extract_hud_worker_notif_subtitle">ทำงานต่อแม้คุณออกจากแอป</string>
     <string name="extract_hud_preparing">กำลังเตรียมการ...</string>
-    <string name="extract_hud_prefix_finalizing">กำลังเสร็จสิ้น</string>
-    <string name="extract_hud_prefix_pausing">กำลังพัก</string>
-    <string name="extract_hud_prefix_paused">หยุดชั่วคราว</string>
     <string name="extract_hud_crc_err">มีไฟล์ที่ค่าตรวจสอบไม่ตรงกัน</string>
     <string name="extract_hud_file_position">ไฟล์ที่ %1$d จาก %2$d</string>
     <string name="extract_hud_freed_so_far">คืนพื้นที่แล้ว %1$s</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">การเปรียบเทียบพื้นที่จัดเก็บ</string>
-    <string name="storage_gauge_badge_live">สด</string>
     <string name="storage_gauge_badge_estimated">ประมาณการ</string>
     <string name="storage_gauge_standard_peak">สูงสุดแบบมาตรฐาน</string>
     <string name="storage_gauge_inplace_peak">สูงสุดแบบในที่เดียว</string>
     <string name="storage_gauge_fits_notice">แบบมาตรฐานใช้พื้นที่เกินที่ว่างอยู่ — แบบในที่เดียวเพียงพอ!</string>
-    <string name="storage_gauge_saved_live">พื้นที่จัดเก็บสูงสุดที่ประหยัดได้</string>
     <string name="storage_gauge_saved_estimated">พื้นที่จัดเก็บสูงสุดที่คาดว่าจะประหยัดได้</string>
-    <string name="storage_gauge_lower_peak_format">ใช้พื้นที่จัดเก็บสูงสุดลดลง %1$d%% เมื่อเทียบกับการแตกไฟล์มาตรฐาน</string>
     <string name="storage_gauge_standard_intact_format">การแตกไฟล์มาตรฐานจะเก็บไฟล์อาร์ไคฟ์ต้นฉบับไว้ตามเดิม (ต้องใช้พื้นที่สูงสุด %1$s)</string>
     <string name="storage_gauge_archive_size">ขนาดอาร์ไคฟ์</string>
     <string name="storage_gauge_extracted_size">ขนาดเมื่อแตกไฟล์</string>
-    <string name="storage_gauge_live_disk_usage">การใช้พื้นที่ดิสก์แบบสด</string>
-    <string name="storage_gauge_live_disk_meta">อาร์ไคฟ์ %1$s • เอาต์พุต %2$s</string>
-    <string name="storage_planner_title">แผนพื้นที่จัดเก็บ</string>
     <string name="storage_planner_standard_additional">มาตรฐาน +ต้องการ</string>
     <string name="storage_planner_inplace_additional">ในที่เดียว +ต้องการ</string>
     <string name="storage_planner_temp_working">พื้นที่ทำงานชั่วคราว</string>
     <string name="storage_planner_safety_reserve">พื้นที่สำรองปลอดภัย</string>
     <string name="storage_planner_destination_free">พื้นที่ว่างปลายทาง</string>
     <string name="storage_planner_unknown_saf">ไม่ทราบ (SAF)</string>
-    <string name="storage_planner_unsupported">มาตรฐานเท่านั้น</string>
-    <string name="storage_planner_badge_fits">พอดีอย่างปลอดภัย</string>
-    <string name="storage_planner_badge_hatch_recommended">พอดีแบบในที่เดียว</string>
-    <string name="storage_planner_badge_insufficient">พื้นที่ไม่เพียงพอ</string>
-    <string name="storage_planner_badge_unknown_saf">ไม่ทราบความจุ</string>
-    <string name="storage_planner_badge_approximate">โดยประมาณ</string>
+    <string name="storage_planner_unsupported">ใช้ไม่ได้</string>
     <string name="extract_insufficient_storage_both_title">พื้นที่จัดเก็บไม่เพียงพอสำหรับการแตกไฟล์</string>
     <string name="extract_insufficient_storage_both_body">ต้องการอีก %1$s และพื้นที่สำรอง %2$s ว่างอยู่ %3$s โปรดเพิ่มพื้นที่ว่างหรือเลือกโฟลเดอร์อื่น</string>
     <string name="extract_unknown_saf_capacity_title">ไม่ทราบความจุพื้นที่จัดเก็บ SAF</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">ล้มเหลว</string>
     <string name="verify_see_logs">ดูบันทึก</string>
     <string name="verify_checking">กำลังตรวจสอบ…</string>
-    <string name="verify_badge_cancelled">ยกเลิกแล้ว</string>
-    <string name="verify_badge_source_modified">ต้นฉบับถูกแก้ไข</string>
-    <string name="verify_running_entries_format">%1$d / %2$d รายการ</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">คอนโซล I/O</string>
-    <string name="journal_terminal_subtitle_active">บันทึกกิจกรรมแบบสด</string>
-    <string name="journal_terminal_subtitle_idle">บันทึกกิจกรรมและพื้นที่จัดเก็บ</string>
+    <string name="journal_terminal_title">บันทึกกิจกรรม</string>
     <string name="journal_terminal_collapse_cd">ยุบคอนโซล</string>
     <string name="journal_terminal_expand_cd">ขยายคอนโซล</string>
-    <string name="journal_terminal_collapse">ยุบ</string>
-    <string name="journal_terminal_expand">ขยาย</string>
-    <string name="journal_terminal_empty">&gt; พร้อมทำงาน\n&gt; เลือกไฟล์อาร์ไคฟ์เพื่อเริ่มการแตกไฟล์</string>
+    <string name="journal_terminal_empty">ยังไม่มีบันทึก</string>
+    <string name="action_copy">คัดลอก</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">รูปแบบ</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">ลองใช้</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">เอนจิน KaiHatch ทำงานอยู่</string>
-    <string name="notif_worker_default_title">เอนจินอาร์ไคฟ์ KaiHatch</string>
-    <string name="notif_default_subtitle">กำลังประมวลผลอาร์ไคฟ์...</string>
-    <string name="notif_channel_progress_name">การแจ้งเตือนการแตกไฟล์และการบีบอัด</string>
-    <string name="notif_channel_progress_desc">การแจ้งเตือนความคืบหน้าการแตกไฟล์และการบีบอัดพร้อมการอัปเดตสด</string>
-    <string name="notif_channel_completion_name">งานอาร์ไคฟ์ที่เสร็จสมบูรณ์</string>
-    <string name="notif_channel_completion_desc">แจ้งเตือนเมื่อการทำงานกับอาร์ไคฟ์เสร็จสิ้นและรายงานพื้นที่จัดเก็บทั้งหมดที่ประหยัดได้</string>
-    <string name="notif_remaining_size_only">คงเหลือ: %1$s</string>
-    <string name="notif_remaining_eta_size">คงเหลือ: %1$s • %2$s</string>
-    <string name="notif_chip_prep">เตรียม</string>
-    <string name="notif_count_one_file">1 ไฟล์</string>
-    <string name="notif_count_many_files">%1$d ไฟล์</string>
+    <string name="notif_channel_progress_name">ความคืบหน้า</string>
+    <string name="notif_channel_progress_desc">ขณะแตกไฟล์หรือบีบอัดไฟล์</string>
+    <string name="notif_channel_completion_name">เสร็จสิ้นและล้มเหลว</string>
+    <string name="notif_channel_completion_desc">เมื่อการแตกไฟล์หรือบีบอัดสิ้นสุด</string>
     <string name="notif_extracting_title">กำลังแตกไฟล์ %1$s</string>
     <string name="notif_extracted_title">แตกไฟล์ %1$s แล้ว</string>
-    <string name="notif_archiving_title">กำลังบีบอัด %1$s</string>
-    <string name="notif_archived_title">บีบอัด %1$s แล้ว</string>
-    <string name="notif_pausing_title">กำลังหยุดการแตกไฟล์ชั่วคราว...</string>
-    <string name="notif_pausing_detail">กำลังดำเนินการขั้นตอนปัจจุบันให้เสร็จ • เหลืออีก %1$s</string>
-    <string name="notif_paused_title">หยุดการแตกไฟล์ชั่วคราวแล้ว</string>
-    <string name="notif_paused_detail">หยุดชั่วคราวที่ %1$d%% • เหลืออีก %2$s</string>
-    <string name="error_inspect_archive_failed">ไม่สามารถตรวจสอบอาร์ไคฟ์ \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">ไม่รู้จักโครงสร้างอาร์ไคฟ์ใน \'%1$s\' รูปแบบที่รองรับ: .zip, .7z, .apk, .tar, .tar.gz</string>
-    <string name="error_inspect_uri_failed">ไม่สามารถตรวจสอบ \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">กำลังหยุด %1$s ชั่วคราว</string>
+    <string name="notif_pausing_detail">กำลังทำส่วนปัจจุบันให้เสร็จ…</string>
+    <string name="notif_paused_title">หยุดชั่วคราว: %1$s</string>
+    <string name="notif_paused_detail">เสร็จแล้ว %1$s · เหลือ %2$s เปิด KaiHatch เพื่อทำต่อ</string>
+    <string name="notif_working_title">KaiHatch กำลังทำงาน</string>
+    <string name="notif_preparing">กำลังเตรียม…</string>
+    <string name="notif_packing_title">กำลังบีบอัด %1$s</string>
+    <string name="notif_packed_title">สร้าง %1$s แล้ว</string>
+    <string name="notif_unpack_failed_title">แตกไฟล์ %1$s ไม่ได้</string>
+    <string name="notif_pack_failed_title">สร้าง %1$s ไม่ได้</string>
+    <string name="notif_finishing_detail">กำลังสร้าง %1$s ใหม่จากไฟล์ที่เหลือ</string>
+    <string name="notif_file_position">ไฟล์ %1$d จาก %2$d</string>
+    <string name="notif_to_go">เหลือ %1$s</string>
+    <string name="notif_percent_done">เสร็จแล้ว %1$s</string>
+    <string name="notif_time_under_minute">เหลือไม่ถึงหนึ่งนาที</string>
+    <string name="notif_time_minutes">เหลือประมาณ %1$d นาที</string>
+    <string name="notif_time_hours">เหลือประมาณ %1$d ชม. %2$d นาที</string>
+    <string name="open_failed_title">เปิด %1$s ไม่ได้</string>
+    <string name="open_failed_not_archive">ไฟล์นี้ไม่ใช่ไฟล์บีบอัดที่ KaiHatch อ่านได้ แอปเปิด ZIP, 7Z, APK, TAR และ TAR.GZ</string>
+    <string name="open_failed_damaged">ไฟล์บีบอัดอาจเสียหายหรือไม่สมบูรณ์ ลองดาวน์โหลดหรือคัดลอกใหม่อีกครั้ง</string>
     <string name="error_selected_file_fallback">ไฟล์ที่เลือก</string>
     <string name="toast_file_not_found">ไม่พบไฟล์</string>
-    <string name="toast_unable_to_share">ไม่สามารถแชร์ไฟล์: %1$s</string>
+    <string name="toast_unable_to_share">ไม่สามารถแชร์ไฟล์</string>
     <string name="toast_unable_to_open_missing">ไม่สามารถเปิด %1$s: ไม่มีไฟล์หรือเข้าถึงไม่ได้</string>
     <string name="toast_no_app_to_open">ไม่ได้ติดตั้งแอปที่รองรับสำหรับการเปิด %1$s</string>
     <string name="chooser_open_file">เปิด %1$s</string>
-    <string name="toast_unable_to_open_error">ไม่สามารถเปิด %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">ไม่สามารถเปิด %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">กำลังตรวจหาการอัปเดต…</string>
     <string name="about_check_updates_cd">ตรวจหาการอัปเดต</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch เป็นเวอร์ชันล่าสุดแล้ว (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">ตรวจหาอัปเดตไม่ได้ ลองอีกครั้งในภายหลัง</string>
+    <string name="update_toast_install_permission_needed">อนุญาตให้ KaiHatch ติดตั้งอัปเดตก่อน</string>
+    <string name="update_toast_installer_error">เปิดตัวติดตั้งไม่ได้</string>
     <string name="update_dialog_title">อัปเดตเป็น %1$s</string>
     <string name="update_dialog_you_have">คุณใช้ %1$s</string>
     <string name="update_dialog_whats_new">มีอะไรใหม่</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">ติดตั้ง</string>
     <string name="update_action_open_settings">เปิดการตั้งค่า</string>
     <string name="update_action_retry">ลองอีกครั้ง</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">การอัปเดตแอป</string>
+    <string name="update_notif_channel_desc">เวอร์ชันใหม่ การดาวน์โหลด และการติดตั้ง</string>
+    <string name="update_notif_available_title">มี KaiHatch %1$s แล้ว</string>
+    <string name="update_notif_available_body">คุณใช้ %1$s อยู่</string>
+    <string name="update_notif_downloading_title">กำลังดาวน์โหลด KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s พร้อมติดตั้งแล้ว</string>
+    <string name="update_notif_ready_body">ดาวน์โหลดและตรวจสอบแล้ว</string>
+    <string name="update_notif_failed_title">ดาวน์โหลดอัปเดตไม่ได้</string>
+    <string name="update_notif_starting">กำลังเริ่ม…</string>
+    <string name="update_failed_offline">ไม่มีการเชื่อมต่ออินเทอร์เน็ต แตะเพื่อลองอีกครั้ง</string>
+    <string name="update_failed_unsafe">ไฟล์ที่ดาวน์โหลดไม่ผ่านการตรวจสอบความปลอดภัย จึงถูกลบแล้ว</string>
+    <string name="update_failed_other">เกิดข้อผิดพลาดบางอย่าง</string>
     <plurals name="file_count">
         <item quantity="other">%1$d ไฟล์</item>
     </plurals>

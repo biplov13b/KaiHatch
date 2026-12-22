@@ -1688,8 +1688,6 @@ fun HatchExtractScreen(
                     StorageGauge(
                         archiveBytes = summary.fileSizeBytes,
                         uncompressedBytes = summary.uncompressedSizeBytes,
-                        currentArchiveOnDisk = summary.fileSizeBytes,
-                        extractedOnDisk = 0L,
                         isHatchMode = isHatchMode,
                         deviceFreeBytes = summary.deviceFreeSpace,
                         hatchPeakOverrideBytes = summary.hatchPeakSpaceRequired,
@@ -2146,7 +2144,6 @@ private fun StandbyJournalConsoleSection(
 ) {
     JournalTerminal(
         logs = consoleLogsState.value,
-        isActive = false,
         onExpandedChange = { expanded ->
             if (!expanded) onDismiss()
         },
@@ -2427,7 +2424,6 @@ private fun ExtractionMethodCard(
 @Composable
 private fun LogsDisclosure(
     logs: List<String>,
-    isActive: Boolean,
     onClearLogs: () -> Unit
 ) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
@@ -2444,7 +2440,6 @@ private fun LogsDisclosure(
     ) {
         JournalTerminal(
             logs = logs,
-            isActive = isActive,
             defaultExpanded = true,
             onExpandedChange = { expanded -> if (!expanded) isOpen = false },
             onClearLogs = onClearLogs,
@@ -2548,7 +2543,6 @@ private fun IdleExpandedJournalConsole(
     ) {
         JournalTerminal(
             logs = consoleLogsState.value,
-            isActive = false,
             defaultExpanded = true,
             onExpandedChange = { expanded ->
                 if (!expanded) onDismiss()
@@ -2653,9 +2647,12 @@ private fun ExtractionErrorCard(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(
-                            if (progress.isOutOfSpace) R.string.extract_out_of_space_title else R.string.extract_error_title
-                        ),
+                        text = when {
+                            progress.openFailure != null ->
+                                stringResource(R.string.open_failed_title, progress.archiveName)
+                            progress.isOutOfSpace -> stringResource(R.string.extract_out_of_space_title)
+                            else -> stringResource(R.string.extract_error_title)
+                        },
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -2670,7 +2667,7 @@ private fun ExtractionErrorCard(
                                 }
                             )
                         } else {
-                            progress.errorMessage
+                            progress.openFailure?.messageRes?.let { stringResource(it) } ?: progress.errorMessage
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2942,7 +2939,6 @@ private fun LiveExtractionHudCard(
             Spacer(modifier = Modifier.height(4.dp))
             LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
-                isActive = true,
                 onClearLogs = onClearLogs
             )
         }
@@ -3028,7 +3024,6 @@ private fun ExtractionCompletedCard(
 
             LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
-                isActive = false,
                 onClearLogs = onClearLogs
             )
         }
@@ -3445,9 +3440,8 @@ fun DiagnosticLogDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                val emptyJournalMsg = stringResource(R.string.dialog_diagnostics_journal_empty)
                 JournalTerminal(
-                    logs = if (effectiveLogs.isEmpty()) listOf(emptyJournalMsg) else effectiveLogs,
+                    logs = effectiveLogs,
                     onClearLogs = onClearLogs,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -3472,7 +3466,7 @@ fun DiagnosticLogDialog(
                             )
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.dialog_diagnostics_copied_toast),
+                                context.getString(R.string.extract_error_copied_toast),
                                 Toast.LENGTH_SHORT
                             ).show()
                         },

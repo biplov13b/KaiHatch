@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Извлечь</string>
     <string name="shortcut_extract_long">Извлечь архив</string>
     <string name="shortcut_extract_disabled">Извлечение недоступно</string>
-    <string name="shortcut_labs_short">Лаб</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Space Lab недоступна</string>
     <string name="shortcut_settings_short">Настройки</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Норвежский (букмол) (nb)</string>
     <string name="language_finnish">Финский</string>
     <string name="language_finnish_subtitle">Финский (fi)</string>
-    <string name="language_auto_badge">АВТО</string>
     <string name="settings_language_title">Язык</string>
     <string name="language_picker_title">Язык приложения</string>
     <string name="language_picker_search_placeholder">Поиск языков…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Создайте ZIP, 7Z, TAR или TAR.GZ из своих файлов.</string>
     <string name="explorer_header_title">Проводник</string>
     <string name="explorer_header_subtitle_default">Просматривайте папки, открывайте предпросмотр файлов и извлекайте только нужное</string>
-    <string name="explorer_empty_title">Архив не загружен</string>
     <string name="explorer_empty_subtitle">Откройте ZIP, 7Z, APK, TAR или TAR.GZ, чтобы посмотреть содержимое и извлечь только нужное.</string>
     <string name="history_header_title">Журнал экономии</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Начать</string>
     <string name="onboarding_step_count">%1$d из %2$d</string>
     <string name="action_share">Поделиться</string>
-    <string name="cd_selected">Выбрано</string>
-    <string name="cd_not_selected">Не выбрано</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Остановить распаковку?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Диагностика</string>
     <string name="dialog_diagnostics_default_archive">Архив</string>
     <string name="dialog_diagnostics_journal_header">Журнал событий · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Для этой сессии пока нет записей о событиях.</string>
     <string name="dialog_diagnostics_clipboard_label">Диагностика KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Журнал диагностики скопирован в буфер обмена</string>
 
     <string name="sheet_preview_close_cd">Закрыть предпросмотр</string>
     <string name="sheet_preview_open_in_explorer">Открыть в Проводнике</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Выбрана папка: %1$s</string>
     <string name="settings_toast_folder_removed">Разрешение для папки удалено</string>
 
-    <string name="settings_toast_system_settings_error">Не удалось открыть системные настройки</string>
 
-    <string name="settings_inplace_title">Умная распаковка на месте (In-Place)</string>
-    <string name="settings_inplace_subtitle">Освобождает место в памяти по мере извлечения каждого файла</string>
     <string name="settings_spacelab_subtitle">Как работает распаковка на месте</string>
     <string name="settings_temp_cache_title">Временный кэш предпросмотра</string>
     <string name="settings_temp_cache_subtitle">Очистить временные файлы, созданные при просмотре содержимого архивов</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Архив RAR</string>
-    <string name="format_label_apk">Пакет APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Поблочно усекаемый)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Поток Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Многотомный архив ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Завершить пересборку Central Directory на месте (записей: %1$d)</string>
     <string name="extract_restore_pending_title">Ожидается восстановление архива</string>
     <string name="extract_recovery_unavailable_title">Восстановление недоступно</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Завершить прерванную запись, затем пересобрать ZIP на месте (осталось записей: %1$d)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">один файл оборвался. Восстановление завершит его, а затем пересоберёт ZIP из оставшихся файлов (%1$d).</string>
     <string name="extract_restore_pending_hint">Восстановление архива было прервано — завершите его, чтобы пересобрать корректный ZIP перед повторной распаковкой.</string>
     <string name="extract_recovery_saf_limitation_note">Включите доступ ко всем файлам в Настройках, чтобы в следующий раз KaiHatch смог восстановить данные.</string>
     <string name="extract_selected_archive_meta">Файлов: %1$d · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Просмотреть содержимое архива</string>
     <string name="extract_password_set">Пароль задан</string>
     <string name="extract_password_label">Пароль</string>
-    <string name="extract_toast_integrity_verified">Целостность CRC32 и заголовков архива подтверждена</string>
-    <string name="extract_open_logs_cd">Открыть журнал</string>
     <string name="extract_logs_count">Журнал (%1$d)</string>
     <string name="extract_logs_label">Журнал</string>
     <string name="extract_decryption_password_label">Пароль расшифровки архива</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">На телефоне закончилось место</string>
     <string name="extract_out_of_space_retry">Освободите место и попробуйте снова.</string>
     <string name="extract_out_of_space_resume">Освободите место и нажмите «Возобновить распаковку на месте».</string>
-    <string name="extract_error_view_logs_cd">Просмотреть журнал и диагностику</string>
     <string name="extract_error_full_diagnostics">Полная диагностика</string>
     <string name="extract_error_clipboard_label">Журнал распаковки KaiHatch</string>
     <string name="extract_error_copied_toast">Журнал диагностики скопирован в буфер обмена</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Пересборка Central Directory и EOCD на месте</string>
     <string name="extract_hud_worker_notif_subtitle">Продолжится, если выйти из приложения</string>
     <string name="extract_hud_preparing">Подготовка...</string>
-    <string name="extract_hud_prefix_finalizing">ЗАВЕРШЕНИЕ</string>
-    <string name="extract_hud_prefix_pausing">ПАУЗА…</string>
-    <string name="extract_hud_prefix_paused">ПАУЗА</string>
     <string name="extract_hud_crc_err">Контрольная сумма одного из файлов не совпала</string>
     <string name="extract_hud_file_position">файл %1$d из %2$d</string>
     <string name="extract_hud_freed_so_far">пока освобождено %1$s</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Сравнение расхода памяти</string>
-    <string name="storage_gauge_badge_live">В реальном времени</string>
     <string name="storage_gauge_badge_estimated">Оценка</string>
     <string name="storage_gauge_standard_peak">Стандартный пик</string>
     <string name="storage_gauge_inplace_peak">Пик In-Place</string>
     <string name="storage_gauge_fits_notice">Стандартная распаковка превышает свободное место — In-Place поместится!</string>
-    <string name="storage_gauge_saved_live">Сэкономлено памяти в пике</string>
     <string name="storage_gauge_saved_estimated">Ожидаемая экономия в пике</string>
-    <string name="storage_gauge_lower_peak_format">На %1$d%% меньший пиковый расход памяти по сравнению со стандартной распаковкой.</string>
     <string name="storage_gauge_standard_intact_format">Стандартная распаковка сохраняет исходный архив (требуется %1$s в пике).</string>
     <string name="storage_gauge_archive_size">Размер архива</string>
     <string name="storage_gauge_extracted_size">Размер после распаковки</string>
-    <string name="storage_gauge_live_disk_usage">Текущее использование диска</string>
-    <string name="storage_gauge_live_disk_meta">Архив %1$s • Вывод %2$s</string>
-    <string name="storage_planner_title">План памяти</string>
     <string name="storage_planner_standard_additional">Обычный +Требуется</string>
     <string name="storage_planner_inplace_additional">На месте +Требуется</string>
     <string name="storage_planner_temp_working">Временная рабочая область</string>
     <string name="storage_planner_safety_reserve">Резерв безопасности</string>
     <string name="storage_planner_destination_free">Свободно в месте назначения</string>
     <string name="storage_planner_unknown_saf">Неизвестно (SAF)</string>
-    <string name="storage_planner_unsupported">Только обычный</string>
-    <string name="storage_planner_badge_fits">Поместится безопасно</string>
-    <string name="storage_planner_badge_hatch_recommended">Поместится на месте</string>
-    <string name="storage_planner_badge_insufficient">Недостаточно места</string>
-    <string name="storage_planner_badge_unknown_saf">Объём неизвестен</string>
-    <string name="storage_planner_badge_approximate">Приблизительно</string>
+    <string name="storage_planner_unsupported">Недоступно</string>
     <string name="extract_insufficient_storage_both_title">Недостаточно памяти для распаковки</string>
     <string name="extract_insufficient_storage_both_body">Нужно ещё %1$s и резерв %2$s; свободно %3$s. Освободите место или выберите другую папку.</string>
     <string name="extract_unknown_saf_capacity_title">Объём хранилища SAF неизвестен</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Ошибка</string>
     <string name="verify_see_logs">Открыть журнал</string>
     <string name="verify_checking">Проверка…</string>
-    <string name="verify_badge_cancelled">Отменено</string>
-    <string name="verify_badge_source_modified">Источник изменён</string>
-    <string name="verify_running_entries_format">%1$d / %2$d записей</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Консоль ввода-вывода</string>
-    <string name="journal_terminal_subtitle_active">Журнал активности в реальном времени</string>
-    <string name="journal_terminal_subtitle_idle">Журнал активности и памяти</string>
+    <string name="journal_terminal_title">Журнал активности</string>
     <string name="journal_terminal_collapse_cd">Свернуть консоль</string>
     <string name="journal_terminal_expand_cd">Развернуть консоль</string>
-    <string name="journal_terminal_collapse">Свернуть</string>
-    <string name="journal_terminal_expand">Развернуть</string>
-    <string name="journal_terminal_empty">&gt; Готово\n&gt; Выберите архив, чтобы начать распаковку.</string>
+    <string name="journal_terminal_empty">Записей пока нет.</string>
+    <string name="action_copy">Копировать</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Формат</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Попробовать</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Движок KaiHatch активен</string>
-    <string name="notif_worker_default_title">Архивный движок KaiHatch</string>
-    <string name="notif_default_subtitle">Обработка архива...</string>
-    <string name="notif_channel_progress_name">Уведомления о распаковке и сжатии</string>
-    <string name="notif_channel_progress_desc">Уведомления о прогрессе распаковки и сжатия с обновлениями в реальном времени</string>
-    <string name="notif_channel_completion_name">Завершённые задачи с архивами</string>
-    <string name="notif_channel_completion_desc">Оповещает о завершении операций с архивами и показывает объём сэкономленной памяти</string>
-    <string name="notif_remaining_size_only">Осталось: %1$s</string>
-    <string name="notif_remaining_eta_size">Осталось: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Подг.</string>
-    <string name="notif_count_one_file">1 файл</string>
-    <string name="notif_count_many_files">Файлов: %1$d</string>
+    <string name="notif_channel_progress_name">Ход работы</string>
+    <string name="notif_channel_progress_desc">Во время распаковки или упаковки архива</string>
+    <string name="notif_channel_completion_name">Завершение и ошибки</string>
+    <string name="notif_channel_completion_desc">Когда распаковка или упаковка заканчивается</string>
     <string name="notif_extracting_title">Распаковка %1$s</string>
     <string name="notif_extracted_title">Распаковано: %1$s</string>
-    <string name="notif_archiving_title">Архивация %1$s</string>
-    <string name="notif_archived_title">Упаковано: %1$s</string>
-    <string name="notif_pausing_title">Приостановка распаковки...</string>
-    <string name="notif_pausing_detail">Завершение текущего атомарного шага • осталось %1$s</string>
-    <string name="notif_paused_title">Распаковка приостановлена</string>
-    <string name="notif_paused_detail">Пауза на %1$d%% • осталось %2$s</string>
-    <string name="error_inspect_archive_failed">Не удалось проанализировать архив \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Не удалось распознать структуру архива в \'%1$s\'. Поддерживаемые форматы: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Не удалось проанализировать \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Приостановка: %1$s</string>
+    <string name="notif_pausing_detail">Завершается текущая часть…</string>
+    <string name="notif_paused_title">Пауза: %1$s</string>
+    <string name="notif_paused_detail">Готово %1$s · осталось %2$s. Откройте KaiHatch, чтобы продолжить.</string>
+    <string name="notif_working_title">KaiHatch работает</string>
+    <string name="notif_preparing">Подготовка…</string>
+    <string name="notif_packing_title">Упаковка %1$s</string>
+    <string name="notif_packed_title">Создано: %1$s</string>
+    <string name="notif_unpack_failed_title">Не удалось распаковать %1$s</string>
+    <string name="notif_pack_failed_title">Не удалось создать %1$s</string>
+    <string name="notif_finishing_detail">%1$s пересобирается из оставшихся файлов</string>
+    <string name="notif_file_position">Файл %1$d из %2$d</string>
+    <string name="notif_to_go">осталось %1$s</string>
+    <string name="notif_percent_done">готово %1$s</string>
+    <string name="notif_time_under_minute">осталось меньше минуты</string>
+    <string name="notif_time_minutes">осталось около %1$d мин</string>
+    <string name="notif_time_hours">осталось около %1$d ч %2$d мин</string>
+    <string name="open_failed_title">Не удаётся открыть %1$s</string>
+    <string name="open_failed_not_archive">Это не архив, который KaiHatch может прочитать. Поддерживаются ZIP, 7Z, APK, TAR и TAR.GZ.</string>
+    <string name="open_failed_damaged">Архив повреждён или неполный. Попробуйте загрузить или скопировать его снова.</string>
     <string name="error_selected_file_fallback">Выбранный файл</string>
     <string name="toast_file_not_found">Файл не найден</string>
-    <string name="toast_unable_to_share">Не удалось поделиться файлом: %1$s</string>
+    <string name="toast_unable_to_share">Не удалось поделиться файлом</string>
     <string name="toast_unable_to_open_missing">Не удалось открыть %1$s: файл отсутствует или недоступен.</string>
     <string name="toast_no_app_to_open">Нет совместимого приложения для открытия %1$s.</string>
     <string name="chooser_open_file">Открыть %1$s</string>
-    <string name="toast_unable_to_open_error">Не удалось открыть %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Не удалось открыть %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Проверка обновлений…</string>
     <string name="about_check_updates_cd">Проверить обновления</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch обновлён (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Не удалось проверить обновления. Повторите попытку позже.</string>
+    <string name="update_toast_install_permission_needed">Сначала разрешите KaiHatch устанавливать обновления</string>
+    <string name="update_toast_installer_error">Не удалось открыть установщик</string>
     <string name="update_dialog_title">Обновить до %1$s</string>
     <string name="update_dialog_you_have">У вас %1$s</string>
     <string name="update_dialog_whats_new">Что нового</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Установить</string>
     <string name="update_action_open_settings">Открыть настройки</string>
     <string name="update_action_retry">Повторить</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Обновления приложения</string>
+    <string name="update_notif_channel_desc">Новые версии, загрузка и установка</string>
+    <string name="update_notif_available_title">Доступен KaiHatch %1$s</string>
+    <string name="update_notif_available_body">У вас версия %1$s.</string>
+    <string name="update_notif_downloading_title">Загрузка KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s готов к установке</string>
+    <string name="update_notif_ready_body">Загружено и проверено.</string>
+    <string name="update_notif_failed_title">Не удалось загрузить обновление</string>
+    <string name="update_notif_starting">Запуск…</string>
+    <string name="update_failed_offline">Нет подключения к интернету. Нажмите, чтобы повторить.</string>
+    <string name="update_failed_unsafe">Загруженный файл не прошёл проверку безопасности и был удалён.</string>
+    <string name="update_failed_other">Что-то пошло не так.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d файл</item>
         <item quantity="few">%1$d файла</item>

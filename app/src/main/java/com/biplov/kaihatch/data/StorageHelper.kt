@@ -1067,7 +1067,7 @@ object StorageHelper {
         } catch (e: Exception) {
             Toast.makeText(
                 context,
-                context.getString(R.string.toast_unable_to_share, e.localizedMessage ?: ""),
+                context.getString(R.string.toast_unable_to_share),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -1216,11 +1216,7 @@ object StorageHelper {
         } catch (e: Exception) {
             Toast.makeText(
                 context,
-                context.getString(
-                    R.string.toast_unable_to_open_error,
-                    fileName,
-                    e.localizedMessage ?: "unknown error"
-                ),
+                context.getString(R.string.toast_unable_to_open_error, fileName),
                 Toast.LENGTH_SHORT
             ).show()
             false

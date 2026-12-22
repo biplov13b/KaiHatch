@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Εξαγωγή</string>
     <string name="shortcut_extract_long">Εξαγωγή αρχείου</string>
     <string name="shortcut_extract_disabled">Η εξαγωγή δεν είναι διαθέσιμη</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Το Space Lab δεν είναι διαθέσιμο</string>
     <string name="shortcut_settings_short">Ρυθμίσεις</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Νορβηγικά (Μποκμάλ) (nb)</string>
     <string name="language_finnish">Φινλανδικά</string>
     <string name="language_finnish_subtitle">Φινλανδικά (fi)</string>
-    <string name="language_auto_badge">ΑΥΤΟΜ.</string>
     <string name="settings_language_title">Γλώσσα</string>
     <string name="language_picker_title">Γλώσσα εφαρμογής</string>
     <string name="language_picker_search_placeholder">Αναζήτηση γλωσσών…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Φτιάξτε ZIP, 7Z, TAR ή TAR.GZ από τα αρχεία σας.</string>
     <string name="explorer_header_title">Εξερευνητής</string>
     <string name="explorer_header_subtitle_default">Επιθεωρήστε φακέλους, κάντε προεπισκόπηση αρχείων και εξαγάγετε μόνο όσα χρειάζεστε</string>
-    <string name="explorer_empty_title">Δεν φορτώθηκε αρχείο</string>
     <string name="explorer_empty_subtitle">Ανοίξτε ZIP, 7Z, APK, TAR ή TAR.GZ για να δείτε το περιεχόμενο και να εξαγάγετε μόνο ό,τι χρειάζεστε.</string>
     <string name="history_header_title">Μητρώο Εξοικονόμησης</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Ξεκινήστε</string>
     <string name="onboarding_step_count">%1$d από %2$d</string>
     <string name="action_share">Κοινοποίηση</string>
-    <string name="cd_selected">Επιλεγμένο</string>
-    <string name="cd_not_selected">Μη επιλεγμένο</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Διακοπή αποσυμπίεσης;</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Διαγνωστικά</string>
     <string name="dialog_diagnostics_default_archive">Αρχείο</string>
     <string name="dialog_diagnostics_journal_header">Αρχείο συμβάντων · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Δεν έχουν καταγραφεί ακόμη συμβάντα για αυτήν τη συνεδρία.</string>
     <string name="dialog_diagnostics_clipboard_label">Διαγνωστικά KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Το αρχείο καταγραφής αντιγράφηκε στο πρόχειρο</string>
 
     <string name="sheet_preview_close_cd">Κλείσιμο προεπισκόπησης</string>
     <string name="sheet_preview_open_in_explorer">Άνοιγμα στον Εξερευνητή</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Επιλέχθηκε φάκελος: %1$s</string>
     <string name="settings_toast_folder_removed">Η άδεια φακέλου αφαιρέθηκε</string>
 
-    <string name="settings_toast_system_settings_error">Αδυναμία ανοίγματος ρυθμίσεων συστήματος</string>
 
-    <string name="settings_inplace_title">Έξυπνη Επιτόπια Εξαγωγή (In-Place)</string>
-    <string name="settings_inplace_subtitle">Ανακτά χώρο αποθήκευσης καθώς εξάγεται κάθε αρχείο</string>
     <string name="settings_spacelab_subtitle">Δείτε πώς λειτουργεί η επιτόπου αποσυμπίεση</string>
     <string name="settings_temp_cache_title">Προσωρινή Μνήμη Προεπισκόπησης</string>
     <string name="settings_temp_cache_subtitle">Εκκαθάριση προσωρινών αρχείων που δημιουργούνται κατά την προεπισκόπηση εντός αρχείων</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Αρχείο RAR</string>
-    <string name="format_label_apk">Πακέτο APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Περικοπή ανά μπλοκ)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Ροή Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Διαιρεμένο ZIP Πολλών Μερών</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Ολοκλήρωση επαναδόμησης Central Directory επιτόπου (%1$d καταχωρίσεις)</string>
     <string name="extract_restore_pending_title">Επαναφορά αρχείου σε εκκρεμότητα</string>
     <string name="extract_recovery_unavailable_title">Μη διαθέσιμη ανάκτηση</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Ολοκλήρωση διακοπείσας καταχώρισης και επαναδόμηση ZIP (%1$d απομένουν)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">ένα αρχείο διακόπηκε. Η επαναφορά το ολοκληρώνει και μετά αναδομεί το ZIP με τα %1$d αρχεία που απομένουν.</string>
     <string name="extract_restore_pending_hint">Η επαναφορά του αρχείου διακόπηκε — ολοκληρώστε τη για να δημιουργηθεί έγκυρο ZIP πριν τη νέα αποσυμπίεση.</string>
     <string name="extract_recovery_saf_limitation_note">Ενεργοποιήστε την πρόσβαση σε όλα τα αρχεία στις Ρυθμίσεις, ώστε το KaiHatch να μπορεί να ανακτήσει την επόμενη φορά.</string>
     <string name="extract_selected_archive_meta">%1$d αρχεία · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Περιήγηση στα περιεχόμενα του αρχείου</string>
     <string name="extract_password_set">Ορίστηκε κωδικός</string>
     <string name="extract_password_label">Κωδικός</string>
-    <string name="extract_toast_integrity_verified">Η ακεραιότητα CRC32 &amp; κεφαλίδας του αρχείου επαληθεύτηκε</string>
-    <string name="extract_open_logs_cd">Άνοιγμα καταγραφών</string>
     <string name="extract_logs_count">Καταγραφές (%1$d)</string>
     <string name="extract_logs_label">Καταγραφές</string>
     <string name="extract_decryption_password_label">Κωδικός αποκρυπτογράφησης αρχείου</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Ο χώρος στο τηλέφωνό σας εξαντλήθηκε</string>
     <string name="extract_out_of_space_retry">Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
     <string name="extract_out_of_space_resume">Ελευθερώστε χώρο και πατήστε «Συνέχιση Επιτόπιας Εξαγωγής».</string>
-    <string name="extract_error_view_logs_cd">Προβολή καταγραφών &amp; διαγνωστικών</string>
     <string name="extract_error_full_diagnostics">Πλήρη διαγνωστικά</string>
     <string name="extract_error_clipboard_label">Καταγραφές εξαγωγής KaiHatch</string>
     <string name="extract_error_copied_toast">Οι διαγνωστικές καταγραφές αντιγράφηκαν στο πρόχειρο</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Επαναδόμηση Central Directory &amp; EOCD επιτόπου</string>
     <string name="extract_hud_worker_notif_subtitle">Συνεχίζεται αν βγείτε από την εφαρμογή</string>
     <string name="extract_hud_preparing">Προετοιμασία...</string>
-    <string name="extract_hud_prefix_finalizing">ΟΛΟΚΛΗΡΩΣΗ</string>
-    <string name="extract_hud_prefix_pausing">ΠΑΥΣΗ…</string>
-    <string name="extract_hud_prefix_paused">ΣΕ ΠΑΥΣΗ</string>
     <string name="extract_hud_crc_err">Ένα αρχείο απέτυχε στον έλεγχο αθροίσματος</string>
     <string name="extract_hud_file_position">αρχείο %1$d από %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s ελευθερώθηκαν ως τώρα</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Σύγκριση αποθηκευτικού χώρου</string>
-    <string name="storage_gauge_badge_live">Ζωντανά</string>
     <string name="storage_gauge_badge_estimated">Εκτίμηση</string>
     <string name="storage_gauge_standard_peak">Τυπική αιχμή</string>
     <string name="storage_gauge_inplace_peak">Αιχμή In-Place</string>
     <string name="storage_gauge_fits_notice">Η τυπική εξαγωγή υπερβαίνει τον ελεύθερο χώρο — το In-Place χωράει!</string>
-    <string name="storage_gauge_saved_live">Εξοικονόμηση χώρου αιχμής</string>
     <string name="storage_gauge_saved_estimated">Εκτιμώμενη εξοικονόμηση χώρου αιχμής</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% χαμηλότερη χρήση χώρου αιχμής σε σχέση με την τυπική εξαγωγή.</string>
     <string name="storage_gauge_standard_intact_format">Η τυπική εξαγωγή διατηρεί ανέπαφο το αρχείο προέλευσης (απαιτεί %1$s αιχμή).</string>
     <string name="storage_gauge_archive_size">Μέγεθος αρχείου</string>
     <string name="storage_gauge_extracted_size">Μέγεθος μετά την εξαγωγή</string>
-    <string name="storage_gauge_live_disk_usage">Ζωντανή χρήση δίσκου</string>
-    <string name="storage_gauge_live_disk_meta">Αρχείο %1$s • Έξοδος %2$s</string>
-    <string name="storage_planner_title">Πλάνο αποθήκευσης</string>
     <string name="storage_planner_standard_additional">Τυπικό +Απαιτούμενο</string>
     <string name="storage_planner_inplace_additional">Επιτόπου +Απαιτούμενο</string>
     <string name="storage_planner_temp_working">Προσωρινός χώρος εργασίας</string>
     <string name="storage_planner_safety_reserve">Αποθεματικό ασφαλείας</string>
     <string name="storage_planner_destination_free">Ελεύθερο στον προορισμό</string>
     <string name="storage_planner_unknown_saf">Άγνωστο (SAF)</string>
-    <string name="storage_planner_unsupported">Μόνο τυπικό</string>
-    <string name="storage_planner_badge_fits">Χωράει με ασφάλεια</string>
-    <string name="storage_planner_badge_hatch_recommended">Χωράει επιτόπου</string>
-    <string name="storage_planner_badge_insufficient">Ανεπαρκής χώρος</string>
-    <string name="storage_planner_badge_unknown_saf">Άγνωστη χωρητικότητα</string>
-    <string name="storage_planner_badge_approximate">Κατά προσέγγιση</string>
+    <string name="storage_planner_unsupported">Μη διαθέσιμο</string>
     <string name="extract_insufficient_storage_both_title">Ανεπαρκής χώρος για εξαγωγή</string>
     <string name="extract_insufficient_storage_both_body">Χρειάζονται ακόμη %1$s και απόθεμα %2$s· ελεύθερα %3$s. Ελευθερώστε χώρο ή επιλέξτε άλλον φάκελο.</string>
     <string name="extract_unknown_saf_capacity_title">Άγνωστη χωρητικότητα αποθήκευσης SAF</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Απέτυχε</string>
     <string name="verify_see_logs">Προβολή αρχείων καταγραφής</string>
     <string name="verify_checking">Γίνεται έλεγχος…</string>
-    <string name="verify_badge_cancelled">Ακυρώθηκε</string>
-    <string name="verify_badge_source_modified">Η πηγή τροποποιήθηκε</string>
-    <string name="verify_running_entries_format">%1$d / %2$d καταχωρίσεις</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Κονσόλα I/O</string>
-    <string name="journal_terminal_subtitle_active">Ζωντανό αρχείο δραστηριότητας</string>
-    <string name="journal_terminal_subtitle_idle">Αρχείο δραστηριότητας &amp; χώρου</string>
+    <string name="journal_terminal_title">Αρχείο δραστηριότητας</string>
     <string name="journal_terminal_collapse_cd">Σύμπτυξη κονσόλας</string>
     <string name="journal_terminal_expand_cd">Ανάπτυξη κονσόλας</string>
-    <string name="journal_terminal_collapse">Σύμπτυξη</string>
-    <string name="journal_terminal_expand">Ανάπτυξη</string>
-    <string name="journal_terminal_empty">&gt; Έτοιμο\n&gt; Επιλέξτε ένα αρχείο για να ξεκινήσει η εξαγωγή.</string>
+    <string name="journal_terminal_empty">Δεν υπάρχουν καταγραφές ακόμη.</string>
+    <string name="action_copy">Αντιγραφή</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Μορφή</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Δοκιμάστε το</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Μηχανή KaiHatch Ενεργή</string>
-    <string name="notif_worker_default_title">Μηχανή Αρχείων KaiHatch</string>
-    <string name="notif_default_subtitle">Επεξεργασία αρχείου...</string>
-    <string name="notif_channel_progress_name">Ειδοποιήσεις Εξαγωγής &amp; Συμπίεσης</string>
-    <string name="notif_channel_progress_desc">Ειδοποιήσεις προόδου εξαγωγής και συμπίεσης με ζωντανές ενημερώσεις</string>
-    <string name="notif_channel_completion_name">Ολοκληρωμένες Εργασίες Αρχείων</string>
-    <string name="notif_channel_completion_desc">Ειδοποιεί όταν ολοκληρώνονται οι εργασίες και αναφέρει τον συνολικό χώρο που εξοικονομήθηκε</string>
-    <string name="notif_remaining_size_only">Απομένουν: %1$s</string>
-    <string name="notif_remaining_eta_size">Απομένουν: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Προετ.</string>
-    <string name="notif_count_one_file">1 αρχείο</string>
-    <string name="notif_count_many_files">%1$d αρχεία</string>
+    <string name="notif_channel_progress_name">Πρόοδος</string>
+    <string name="notif_channel_progress_desc">Κατά την εξαγωγή ή τη συμπίεση ενός αρχείου</string>
+    <string name="notif_channel_completion_name">Ολοκλήρωση και αποτυχία</string>
+    <string name="notif_channel_completion_desc">Όταν τελειώσει η εξαγωγή ή η συμπίεση</string>
     <string name="notif_extracting_title">Εξαγωγή %1$s</string>
     <string name="notif_extracted_title">Εξήχθη %1$s</string>
-    <string name="notif_archiving_title">Αρχειοθέτηση %1$s</string>
-    <string name="notif_archived_title">Αρχειοθετήθηκε %1$s</string>
-    <string name="notif_pausing_title">Παύση εξαγωγής...</string>
-    <string name="notif_pausing_detail">Ολοκλήρωση τρέχοντος ατομικού βήματος • %1$s απομένουν</string>
-    <string name="notif_paused_title">Η εξαγωγή τέθηκε σε παύση</string>
-    <string name="notif_paused_detail">Σε παύση στο %1$d%% • %2$s απομένουν</string>
-    <string name="error_inspect_archive_failed">Αποτυχία επιθεώρησης του αρχείου \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Δεν ήταν δυνατή η αναγνώριση της δομής του αρχείου στο \'%1$s\'. Υποστηριζόμενες μορφές: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Αποτυχία επιθεώρησης του \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Παύση: %1$s</string>
+    <string name="notif_pausing_detail">Ολοκληρώνεται το τρέχον τμήμα…</string>
+    <string name="notif_paused_title">Σε παύση: %1$s</string>
+    <string name="notif_paused_detail">Ολοκληρώθηκε %1$s · απομένουν %2$s. Ανοίξτε το KaiHatch για συνέχεια.</string>
+    <string name="notif_working_title">Το KaiHatch εργάζεται</string>
+    <string name="notif_preparing">Προετοιμασία…</string>
+    <string name="notif_packing_title">Συμπίεση: %1$s</string>
+    <string name="notif_packed_title">Δημιουργήθηκε: %1$s</string>
+    <string name="notif_unpack_failed_title">Δεν ήταν δυνατή η εξαγωγή του %1$s</string>
+    <string name="notif_pack_failed_title">Δεν ήταν δυνατή η δημιουργία του %1$s</string>
+    <string name="notif_finishing_detail">Αναδόμηση του %1$s με τα αρχεία που απομένουν</string>
+    <string name="notif_file_position">Αρχείο %1$d από %2$d</string>
+    <string name="notif_to_go">απομένουν %1$s</string>
+    <string name="notif_percent_done">ολοκληρώθηκε %1$s</string>
+    <string name="notif_time_under_minute">απομένει λιγότερο από ένα λεπτό</string>
+    <string name="notif_time_minutes">απομένουν περίπου %1$d λ.</string>
+    <string name="notif_time_hours">απομένουν περίπου %1$d ώ. %2$d λ.</string>
+    <string name="open_failed_title">Δεν ανοίγει το %1$s</string>
+    <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, APK, TAR και TAR.GZ.</string>
+    <string name="open_failed_damaged">Το αρχείο φαίνεται κατεστραμμένο ή ελλιπές. Δοκιμάστε να το κατεβάσετε ή να το αντιγράψετε ξανά.</string>
     <string name="error_selected_file_fallback">Επιλεγμένο αρχείο</string>
     <string name="toast_file_not_found">Το αρχείο δεν βρέθηκε</string>
-    <string name="toast_unable_to_share">Αδυναμία κοινοποίησης αρχείου: %1$s</string>
+    <string name="toast_unable_to_share">Αδυναμία κοινοποίησης αρχείου</string>
     <string name="toast_unable_to_open_missing">Αδυναμία ανοίγματος του %1$s: το αρχείο λείπει ή δεν είναι προσβάσιμο.</string>
     <string name="toast_no_app_to_open">Δεν υπάρχει εγκατεστημένη συμβατή εφαρμογή για το άνοιγμα του %1$s.</string>
     <string name="chooser_open_file">Άνοιγμα %1$s</string>
-    <string name="toast_unable_to_open_error">Αδυναμία ανοίγματος του %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Αδυναμία ανοίγματος του %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Έλεγχος για ενημερώσεις…</string>
     <string name="about_check_updates_cd">Έλεγχος για ενημερώσεις</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">Το KaiHatch είναι ενημερωμένο (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Δοκιμάστε αργότερα.</string>
+    <string name="update_toast_install_permission_needed">Επιτρέψτε πρώτα στο KaiHatch να εγκαθιστά ενημερώσεις</string>
+    <string name="update_toast_installer_error">Δεν ήταν δυνατό το άνοιγμα του προγράμματος εγκατάστασης</string>
     <string name="update_dialog_title">Ενημέρωση σε %1$s</string>
     <string name="update_dialog_you_have">Έχετε %1$s</string>
     <string name="update_dialog_whats_new">Τι νέο υπάρχει</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Εγκατάσταση</string>
     <string name="update_action_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="update_action_retry">Επανάληψη</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Ενημερώσεις εφαρμογής</string>
+    <string name="update_notif_channel_desc">Νέες εκδόσεις, λήψεις και εγκαταστάσεις</string>
+    <string name="update_notif_available_title">Το KaiHatch %1$s είναι διαθέσιμο</string>
+    <string name="update_notif_available_body">Έχετε την έκδοση %1$s.</string>
+    <string name="update_notif_downloading_title">Λήψη του KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">Το KaiHatch %1$s είναι έτοιμο για εγκατάσταση</string>
+    <string name="update_notif_ready_body">Έγινε λήψη και έλεγχος.</string>
+    <string name="update_notif_failed_title">Δεν ήταν δυνατή η λήψη της ενημέρωσης</string>
+    <string name="update_notif_starting">Έναρξη…</string>
+    <string name="update_failed_offline">Δεν υπάρχει σύνδεση στο διαδίκτυο. Πατήστε για νέα προσπάθεια.</string>
+    <string name="update_failed_unsafe">Η λήψη δεν πέρασε τον έλεγχο ασφαλείας, γι\' αυτό διαγράφηκε.</string>
+    <string name="update_failed_other">Κάτι πήγε στραβά.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d αρχείο</item>
         <item quantity="other">%1$d αρχεία</item>

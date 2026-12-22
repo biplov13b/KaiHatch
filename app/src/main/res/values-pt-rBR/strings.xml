@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Extrair</string>
     <string name="shortcut_extract_long">Extrair arquivo</string>
     <string name="shortcut_extract_disabled">Extração indisponível</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Space Lab indisponível</string>
     <string name="shortcut_settings_short">Configurações</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norueguês Bokmål (nb)</string>
     <string name="language_finnish">Finlandês</string>
     <string name="language_finnish_subtitle">Finlandês (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Idioma</string>
     <string name="language_picker_title">Idioma do aplicativo</string>
     <string name="language_picker_search_placeholder">Pesquisar idiomas…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Crie um ZIP, 7Z, TAR ou TAR.GZ com seus arquivos.</string>
     <string name="explorer_header_title">Explorador</string>
     <string name="explorer_header_subtitle_default">Inspecione pastas, visualize arquivos e extraia apenas o que você precisa</string>
-    <string name="explorer_empty_title">Nenhum arquivo carregado</string>
     <string name="explorer_empty_subtitle">Abra um ZIP, 7Z, APK, TAR ou TAR.GZ para ver o conteúdo e extrair só o que precisar.</string>
     <string name="history_header_title">Registro de Economia</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Começar</string>
     <string name="onboarding_step_count">%1$d de %2$d</string>
     <string name="action_share">Compartilhar</string>
-    <string name="cd_selected">Selecionado</string>
-    <string name="cd_not_selected">Não selecionado</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Parar a descompactação?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnóstico</string>
     <string name="dialog_diagnostics_default_archive">Pacote</string>
     <string name="dialog_diagnostics_journal_header">Registro de eventos · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Nenhum evento registrado para esta sessão ainda.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnóstico KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Registro de diagnóstico copiado para a área de transferência</string>
 
     <string name="sheet_preview_close_cd">Fechar prévia</string>
     <string name="sheet_preview_open_in_explorer">Abrir no Explorador</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Pasta selecionada: %1$s</string>
     <string name="settings_toast_folder_removed">Permissão da pasta removida</string>
 
-    <string name="settings_toast_system_settings_error">Não foi possível abrir as configurações do sistema</string>
 
-    <string name="settings_inplace_title">Descompactação In-Place Inteligente</string>
-    <string name="settings_inplace_subtitle">Recupera espaço de armazenamento à medida que cada arquivo é extraído</string>
     <string name="settings_spacelab_subtitle">Veja como funciona a descompactação no local</string>
     <string name="settings_temp_cache_title">Cache Temporário de Prévia</string>
     <string name="settings_temp_cache_subtitle">Limpar arquivos temporários criados ao visualizar itens dentro de pacotes</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Pacote RAR</string>
-    <string name="format_label_apk">Pacote APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Truncável em blocos)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Fluxo Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">ZIP Dividido em Múltiplas Partes</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Finalizar reconstrução do Central Directory In-Place (%1$d entradas)</string>
     <string name="extract_restore_pending_title">Restauração de arquivo pendente</string>
     <string name="extract_recovery_unavailable_title">Recuperação indisponível</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Finalizar entrada interrompida e reconstruir ZIP (%1$d restantes)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">um arquivo foi cortado. A restauração o conclui e depois reconstrói o ZIP com os %1$d arquivos restantes.</string>
     <string name="extract_restore_pending_hint">A restauração do arquivo foi interrompida — conclua-a para reconstruir um ZIP válido antes de extrair novamente.</string>
     <string name="extract_recovery_saf_limitation_note">Ative o acesso a todos os arquivos nas Configurações para que o KaiHatch possa se recuperar da próxima vez.</string>
     <string name="extract_selected_archive_meta">%1$d arquivos · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Explorar conteúdo do pacote</string>
     <string name="extract_password_set">Senha definida</string>
     <string name="extract_password_label">Senha</string>
-    <string name="extract_toast_integrity_verified">Integridade CRC32 e cabeçalho do pacote verificados</string>
-    <string name="extract_open_logs_cd">Abrir registros</string>
     <string name="extract_logs_count">Registros (%1$d)</string>
     <string name="extract_logs_label">Registros</string>
     <string name="extract_decryption_password_label">Senha de descriptografia do pacote</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Seu telefone ficou sem espaço</string>
     <string name="extract_out_of_space_retry">Libere espaço e tente novamente.</string>
     <string name="extract_out_of_space_resume">Libere espaço e toque em “Retomar Extração In-Place”.</string>
-    <string name="extract_error_view_logs_cd">Ver registros e diagnóstico</string>
     <string name="extract_error_full_diagnostics">Diagnóstico completo</string>
     <string name="extract_error_clipboard_label">Registros de Extração do KaiHatch</string>
     <string name="extract_error_copied_toast">Registros de diagnóstico copiados para a área de transferência</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Reconstruindo Central Directory e EOCD In-Place</string>
     <string name="extract_hud_worker_notif_subtitle">Continua se você sair do app</string>
     <string name="extract_hud_preparing">Preparando...</string>
-    <string name="extract_hud_prefix_finalizing">FINALIZANDO</string>
-    <string name="extract_hud_prefix_pausing">PAUSANDO</string>
-    <string name="extract_hud_prefix_paused">PAUSADO</string>
     <string name="extract_hud_crc_err">A soma de verificação de um arquivo não confere</string>
     <string name="extract_hud_file_position">arquivo %1$d de %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s liberados até agora</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Comparação de armazenamento</string>
-    <string name="storage_gauge_badge_live">Ao vivo</string>
     <string name="storage_gauge_badge_estimated">Estimado</string>
     <string name="storage_gauge_standard_peak">Pico padrão</string>
     <string name="storage_gauge_inplace_peak">Pico In-Place</string>
     <string name="storage_gauge_fits_notice">A extração padrão excede o espaço livre — o modo In-Place cabe!</string>
-    <string name="storage_gauge_saved_live">Espaço de pico economizado</string>
     <string name="storage_gauge_saved_estimated">Economia estimada de espaço de pico</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% menos uso máximo de armazenamento do que a extração padrão.</string>
     <string name="storage_gauge_standard_intact_format">A extração padrão mantém o pacote de origem intacto (requer %1$s de pico).</string>
     <string name="storage_gauge_archive_size">Tamanho do pacote</string>
     <string name="storage_gauge_extracted_size">Tamanho extraído</string>
-    <string name="storage_gauge_live_disk_usage">Uso do disco em tempo real</string>
-    <string name="storage_gauge_live_disk_meta">Pacote %1$s • Saída %2$s</string>
-    <string name="storage_planner_title">Plano de Armazenamento</string>
     <string name="storage_planner_standard_additional">Padrão +Necessário</string>
     <string name="storage_planner_inplace_additional">In-Place +Necessário</string>
     <string name="storage_planner_temp_working">Espaço temporário de trabalho</string>
     <string name="storage_planner_safety_reserve">Reserva de segurança</string>
     <string name="storage_planner_destination_free">Livre no destino</string>
     <string name="storage_planner_unknown_saf">Desconhecido (SAF)</string>
-    <string name="storage_planner_unsupported">Apenas padrão</string>
-    <string name="storage_planner_badge_fits">Cabe com segurança</string>
-    <string name="storage_planner_badge_hatch_recommended">Cabe In-Place</string>
-    <string name="storage_planner_badge_insufficient">Espaço insuficiente</string>
-    <string name="storage_planner_badge_unknown_saf">Capacidade desconhecida</string>
-    <string name="storage_planner_badge_approximate">Aproximado</string>
+    <string name="storage_planner_unsupported">Não disponível</string>
     <string name="extract_insufficient_storage_both_title">Armazenamento insuficiente para extração</string>
     <string name="extract_insufficient_storage_both_body">Precisa de mais %1$s e uma reserva de %2$s; %3$s livres. Libere espaço ou escolha outra pasta.</string>
     <string name="extract_unknown_saf_capacity_title">Capacidade de armazenamento SAF desconhecida</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Falhou</string>
     <string name="verify_see_logs">Ver registros</string>
     <string name="verify_checking">Verificando…</string>
-    <string name="verify_badge_cancelled">Cancelado</string>
-    <string name="verify_badge_source_modified">Origem modificada</string>
-    <string name="verify_running_entries_format">%1$d / %2$d entradas</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Console de E/S</string>
-    <string name="journal_terminal_subtitle_active">Registro de atividade ao vivo</string>
-    <string name="journal_terminal_subtitle_idle">Registro de atividade e armazenamento</string>
+    <string name="journal_terminal_title">Registro de atividade</string>
     <string name="journal_terminal_collapse_cd">Recolher console</string>
     <string name="journal_terminal_expand_cd">Expandir console</string>
-    <string name="journal_terminal_collapse">Recolher</string>
-    <string name="journal_terminal_expand">Expandir</string>
-    <string name="journal_terminal_empty">&gt; Pronto\n&gt; Selecione um pacote para iniciar a descompactação.</string>
+    <string name="journal_terminal_empty">Nada registrado ainda.</string>
+    <string name="action_copy">Copiar</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Formato</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Experimente</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Motor KaiHatch Ativo</string>
-    <string name="notif_worker_default_title">Motor de Pacotes KaiHatch</string>
-    <string name="notif_default_subtitle">Processando pacote...</string>
-    <string name="notif_channel_progress_name">Notificações de Extração e Compactação</string>
-    <string name="notif_channel_progress_desc">Notificações de progresso de extração e compactação com atualizações em tempo real</string>
-    <string name="notif_channel_completion_name">Tarefas de Pacote Concluídas</string>
-    <string name="notif_channel_completion_desc">Alerta quando as operações terminam e informa o espaço total economizado</string>
-    <string name="notif_remaining_size_only">Restante: %1$s</string>
-    <string name="notif_remaining_eta_size">Restante: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Prep</string>
-    <string name="notif_count_one_file">1 arquivo</string>
-    <string name="notif_count_many_files">%1$d arquivos</string>
+    <string name="notif_channel_progress_name">Progresso</string>
+    <string name="notif_channel_progress_desc">Enquanto um pacote é descompactado ou compactado</string>
+    <string name="notif_channel_completion_name">Concluídos e com falha</string>
+    <string name="notif_channel_completion_desc">Quando a descompactação ou compactação termina</string>
     <string name="notif_extracting_title">Extraindo %1$s</string>
     <string name="notif_extracted_title">%1$s extraído</string>
-    <string name="notif_archiving_title">Compactando %1$s</string>
-    <string name="notif_archived_title">%1$s compactado</string>
-    <string name="notif_pausing_title">Pausando extração...</string>
-    <string name="notif_pausing_detail">Concluindo etapa atômica atual • %1$s restantes</string>
-    <string name="notif_paused_title">Extração pausada</string>
-    <string name="notif_paused_detail">Pausado em %1$d%% • %2$s restantes</string>
-    <string name="error_inspect_archive_failed">Falha ao inspecionar o pacote \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Não foi possível reconhecer a estrutura do pacote em \'%1$s\'. Formatos suportados: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Falha ao inspecionar \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Pausando %1$s</string>
+    <string name="notif_pausing_detail">Concluindo a parte atual…</string>
+    <string name="notif_paused_title">Em pausa: %1$s</string>
+    <string name="notif_paused_detail">%1$s concluído · faltam %2$s. Abra o KaiHatch para retomar.</string>
+    <string name="notif_working_title">O KaiHatch está trabalhando</string>
+    <string name="notif_preparing">Preparando…</string>
+    <string name="notif_packing_title">Compactando %1$s</string>
+    <string name="notif_packed_title">%1$s criado</string>
+    <string name="notif_unpack_failed_title">Não foi possível descompactar %1$s</string>
+    <string name="notif_pack_failed_title">Não foi possível criar %1$s</string>
+    <string name="notif_finishing_detail">Reconstruindo %1$s com os arquivos restantes</string>
+    <string name="notif_file_position">Arquivo %1$d de %2$d</string>
+    <string name="notif_to_go">faltam %1$s</string>
+    <string name="notif_percent_done">%1$s concluído</string>
+    <string name="notif_time_under_minute">falta menos de um minuto</string>
+    <string name="notif_time_minutes">faltam cerca de %1$d min</string>
+    <string name="notif_time_hours">faltam cerca de %1$d h %2$d min</string>
+    <string name="open_failed_title">Não foi possível abrir %1$s</string>
+    <string name="open_failed_not_archive">O KaiHatch não consegue ler este arquivo. Ele abre ZIP, 7Z, APK, TAR e TAR.GZ.</string>
+    <string name="open_failed_damaged">O pacote parece danificado ou incompleto. Tente baixar ou copiar de novo.</string>
     <string name="error_selected_file_fallback">Arquivo selecionado</string>
     <string name="toast_file_not_found">Arquivo não encontrado</string>
-    <string name="toast_unable_to_share">Não foi possível compartilhar o arquivo: %1$s</string>
+    <string name="toast_unable_to_share">Não foi possível compartilhar o arquivo</string>
     <string name="toast_unable_to_open_missing">Não foi possível abrir %1$s: o arquivo está ausente ou inacessível.</string>
     <string name="toast_no_app_to_open">Nenhum aplicativo compatível instalado para abrir %1$s.</string>
     <string name="chooser_open_file">Abrir %1$s</string>
-    <string name="toast_unable_to_open_error">Não foi possível abrir %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Não foi possível abrir %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Buscando atualizações…</string>
     <string name="about_check_updates_cd">Buscar atualizações</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">O KaiHatch está atualizado (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Não foi possível buscar atualizações. Tente mais tarde.</string>
+    <string name="update_toast_install_permission_needed">Primeiro permita que o KaiHatch instale atualizações</string>
+    <string name="update_toast_installer_error">Não foi possível abrir o instalador</string>
     <string name="update_dialog_title">Atualizar para %1$s</string>
     <string name="update_dialog_you_have">Você tem a %1$s</string>
     <string name="update_dialog_whats_new">Novidades</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Instalar</string>
     <string name="update_action_open_settings">Abrir configurações</string>
     <string name="update_action_retry">Tentar novamente</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Atualizações do app</string>
+    <string name="update_notif_channel_desc">Novas versões, downloads e instalações</string>
+    <string name="update_notif_available_title">O KaiHatch %1$s está disponível</string>
+    <string name="update_notif_available_body">Você tem a %1$s.</string>
+    <string name="update_notif_downloading_title">Baixando o KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">O KaiHatch %1$s está pronto para instalar</string>
+    <string name="update_notif_ready_body">Baixado e verificado.</string>
+    <string name="update_notif_failed_title">Não foi possível baixar a atualização</string>
+    <string name="update_notif_starting">Iniciando…</string>
+    <string name="update_failed_offline">Sem conexão com a internet. Toque para tentar de novo.</string>
+    <string name="update_failed_unsafe">O download não passou na verificação de segurança e foi excluído.</string>
+    <string name="update_failed_other">Algo deu errado.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d arquivo</item>
         <item quantity="many">%1$d de arquivos</item>

@@ -439,13 +439,13 @@ enum class ArchiveFormat(
     val extension: String,
     @StringRes val labelResId: Int
 ) {
-    ZIP("ZIP / ZIP64", "zip", R.string.format_label_zip),
-    SEVEN_Z("7Z (7-Zip LZMA2)", "7z", R.string.format_label_7z),
-    RAR("RAR Archive", "rar", R.string.format_label_rar),
-    APK("APK Package (ZIP)", "apk", R.string.format_label_apk),
-    TAR("TAR (Block-Truncatable)", "tar", R.string.format_label_tar),
-    TAR_GZ("TAR.GZ (Gzip Stream)", "tar.gz", R.string.format_label_tar_gz),
-    SPLIT_ZIP("Multi-Part Split ZIP", "zip.001", R.string.format_label_split_zip)
+    ZIP("ZIP", "zip", R.string.format_label_zip),
+    SEVEN_Z("7Z", "7z", R.string.format_label_7z),
+    RAR("RAR", "rar", R.string.format_label_rar),
+    APK("APK", "apk", R.string.format_label_apk),
+    TAR("TAR", "tar", R.string.format_label_tar),
+    TAR_GZ("TAR.GZ", "tar.gz", R.string.format_label_tar_gz),
+    SPLIT_ZIP("Split ZIP", "zip.001", R.string.format_label_split_zip)
 }
 
 @Immutable
@@ -617,6 +617,14 @@ data class ArchiveVerificationState(
     }
 }
 
+enum class ArchiveOpenFailure {
+    NOT_AN_ARCHIVE,
+    DAMAGED,
+
+    /** Something else went wrong. The reported reason says what. */
+    OTHER
+}
+
 @Immutable
 data class ExtractionProgress(
     val archiveName: String = "",
@@ -644,7 +652,9 @@ data class ExtractionProgress(
     val elapsedTimeMs: Long = 0L,
     val isPauseSupported: Boolean = true,
     /** True once Stop has rebuilt a working archive from the files that were left. */
-    val isArchiveRebuilt: Boolean = false
+    val isArchiveRebuilt: Boolean = false,
+    /** Set when the archive couldn't be opened at all, so nothing was unpacked. */
+    val openFailure: ArchiveOpenFailure? = null
 ) {
     /** False as soon as unpacking in place has removed anything from the archive. */
     val isArchiveUnchanged: Boolean

@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">解压</string>
     <string name="shortcut_extract_long">解压压缩包</string>
     <string name="shortcut_extract_disabled">解压不可用</string>
-    <string name="shortcut_labs_short">实验室</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">实验室不可用</string>
     <string name="shortcut_settings_short">设置</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">挪威语（博克马尔语） (nb)</string>
     <string name="language_finnish">芬兰语</string>
     <string name="language_finnish_subtitle">芬兰语 (fi)</string>
-    <string name="language_auto_badge">自动</string>
     <string name="settings_language_title">语言</string>
     <string name="language_picker_title">应用语言</string>
     <string name="language_picker_search_placeholder">搜索语言…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">将您的文件打包为 ZIP、7Z、TAR 或 TAR.GZ。</string>
     <string name="explorer_header_title">资源管理器</string>
     <string name="explorer_header_subtitle_default">检查文件夹、预览文件，并只提取您需要的内容</string>
-    <string name="explorer_empty_title">未加载压缩包</string>
     <string name="explorer_empty_subtitle">打开 ZIP、7Z、APK、TAR 或 TAR.GZ 查看内容，只解压您需要的文件。</string>
     <string name="history_header_title">空间节省账本</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">开始使用</string>
     <string name="onboarding_step_count">%1$d / %2$d</string>
     <string name="action_share">分享</string>
-    <string name="cd_selected">已选择</string>
-    <string name="cd_not_selected">未选择</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">停止解压？</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">诊断</string>
     <string name="dialog_diagnostics_default_archive">压缩包</string>
     <string name="dialog_diagnostics_journal_header">事件日志 · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">本次会话尚无记录的事件。</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch 诊断</string>
-    <string name="dialog_diagnostics_copied_toast">诊断日志已复制到剪贴板</string>
 
     <string name="sheet_preview_close_cd">关闭预览</string>
     <string name="sheet_preview_open_in_explorer">在资源管理器中打开</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">已选择文件夹：%1$s</string>
     <string name="settings_toast_folder_removed">已移除文件夹权限</string>
 
-    <string name="settings_toast_system_settings_error">无法打开系统设置</string>
 
-    <string name="settings_inplace_title">智能原位解压</string>
-    <string name="settings_inplace_subtitle">每解压一个文件即刻回收对应的存储空间</string>
     <string name="settings_spacelab_subtitle">了解就地解压的工作原理</string>
     <string name="settings_temp_cache_title">临时预览缓存</string>
     <string name="settings_temp_cache_subtitle">清理预览压缩包内部文件时创建的临时文件</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR 压缩包</string>
-    <string name="format_label_apk">APK 安装包 (ZIP)</string>
-    <string name="format_label_tar">TAR (支持块截断)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip 流)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">分卷 ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">原位完成中央目录重建（%1$d 项）</string>
     <string name="extract_restore_pending_title">压缩包恢复待完成</string>
     <string name="extract_recovery_unavailable_title">无法恢复</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">先完成中断的条目，再原位重建 ZIP（剩余 %1$d 项）</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">有一个文件中断了。恢复会先完成它，再用剩余的 %1$d 个文件重建 ZIP。</string>
     <string name="extract_restore_pending_hint">压缩包恢复过程已中断 — 请先完成恢复以重建有效 ZIP，然后再重新解压。</string>
     <string name="extract_recovery_saf_limitation_note">请在设置中开启所有文件访问权限，以便 KaiHatch 下次能够恢复。</string>
     <string name="extract_selected_archive_meta">%1$d 个文件 · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">浏览压缩包内容</string>
     <string name="extract_password_set">已设密码</string>
     <string name="extract_password_label">密码</string>
-    <string name="extract_toast_integrity_verified">压缩包 CRC32 与头部完整性已验证</string>
-    <string name="extract_open_logs_cd">打开日志</string>
     <string name="extract_logs_count">日志 (%1$d)</string>
     <string name="extract_logs_label">日志</string>
     <string name="extract_decryption_password_label">压缩包解密密码</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">手机存储空间已用完</string>
     <string name="extract_out_of_space_retry">请释放空间后重试。</string>
     <string name="extract_out_of_space_resume">请释放空间，然后点按“继续原位解压”。</string>
-    <string name="extract_error_view_logs_cd">查看日志与诊断</string>
     <string name="extract_error_full_diagnostics">完整诊断</string>
     <string name="extract_error_clipboard_label">KaiHatch 解压日志</string>
     <string name="extract_error_copied_toast">诊断日志已复制到剪贴板</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">正在原位重建中央目录与 EOCD</string>
     <string name="extract_hud_worker_notif_subtitle">离开应用后仍会继续</string>
     <string name="extract_hud_preparing">正在准备...</string>
-    <string name="extract_hud_prefix_finalizing">正在完成</string>
-    <string name="extract_hud_prefix_pausing">正在暂停</string>
-    <string name="extract_hud_prefix_paused">已暂停</string>
     <string name="extract_hud_crc_err">有文件校验和不匹配</string>
     <string name="extract_hud_file_position">第 %1$d 个文件，共 %2$d 个</string>
     <string name="extract_hud_freed_so_far">目前已释放 %1$s</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">存储空间对比</string>
-    <string name="storage_gauge_badge_live">实时</string>
     <string name="storage_gauge_badge_estimated">预估</string>
     <string name="storage_gauge_standard_peak">标准解压峰值</string>
     <string name="storage_gauge_inplace_peak">原位解压峰值</string>
     <string name="storage_gauge_fits_notice">标准解压超出可用空间 — 原位解压可轻松容纳！</string>
-    <string name="storage_gauge_saved_live">已节省峰值空间</string>
     <string name="storage_gauge_saved_estimated">预计节省峰值空间</string>
-    <string name="storage_gauge_lower_peak_format">比标准解压降低 %1$d%% 的峰值存储占用。</string>
     <string name="storage_gauge_standard_intact_format">标准解压会完整保留源压缩包（峰值需要 %1$s）。</string>
     <string name="storage_gauge_archive_size">压缩包大小</string>
     <string name="storage_gauge_extracted_size">解压后大小</string>
-    <string name="storage_gauge_live_disk_usage">实时磁盘占用</string>
-    <string name="storage_gauge_live_disk_meta">压缩包 %1$s • 输出 %2$s</string>
-    <string name="storage_planner_title">存储规划</string>
     <string name="storage_planner_standard_additional">标准 +所需</string>
     <string name="storage_planner_inplace_additional">原位 +所需</string>
     <string name="storage_planner_temp_working">临时工作空间</string>
     <string name="storage_planner_safety_reserve">安全预留</string>
     <string name="storage_planner_destination_free">目标位置可用空间</string>
     <string name="storage_planner_unknown_saf">未知 (SAF)</string>
-    <string name="storage_planner_unsupported">仅支持标准</string>
-    <string name="storage_planner_badge_fits">空间充足</string>
-    <string name="storage_planner_badge_hatch_recommended">原位可容纳</string>
-    <string name="storage_planner_badge_insufficient">空间不足</string>
-    <string name="storage_planner_badge_unknown_saf">容量未知</string>
-    <string name="storage_planner_badge_approximate">估算值</string>
+    <string name="storage_planner_unsupported">不可用</string>
     <string name="extract_insufficient_storage_both_title">存储空间不足，无法解压</string>
     <string name="extract_insufficient_storage_both_body">还需 %1$s 以及 %2$s 预留空间；可用 %3$s。请释放空间或选择其他文件夹。</string>
     <string name="extract_unknown_saf_capacity_title">SAF 存储容量未知</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">失败</string>
     <string name="verify_see_logs">查看日志</string>
     <string name="verify_checking">正在检查…</string>
-    <string name="verify_badge_cancelled">已取消</string>
-    <string name="verify_badge_source_modified">源文件已修改</string>
-    <string name="verify_running_entries_format">%1$d / %2$d 项</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O 控制台</string>
-    <string name="journal_terminal_subtitle_active">实时活动日志</string>
-    <string name="journal_terminal_subtitle_idle">活动与存储日志</string>
+    <string name="journal_terminal_title">活动日志</string>
     <string name="journal_terminal_collapse_cd">收起控制台</string>
     <string name="journal_terminal_expand_cd">展开控制台</string>
-    <string name="journal_terminal_collapse">收起</string>
-    <string name="journal_terminal_expand">展开</string>
-    <string name="journal_terminal_empty">&gt; 就绪\n&gt; 请选择一个压缩包开始解压。</string>
+    <string name="journal_terminal_empty">暂无记录。</string>
+    <string name="action_copy">复制</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">格式</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">试一试</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch 引擎运行中</string>
-    <string name="notif_worker_default_title">KaiHatch 归档引擎</string>
-    <string name="notif_default_subtitle">正在处理压缩包...</string>
-    <string name="notif_channel_progress_name">解压与压缩通知</string>
-    <string name="notif_channel_progress_desc">支持实时更新的解压与压缩进度通知</string>
-    <string name="notif_channel_completion_name">已完成的归档任务</string>
-    <string name="notif_channel_completion_desc">在归档操作完成时发出提醒并报告累计节省的存储空间</string>
-    <string name="notif_remaining_size_only">剩余：%1$s</string>
-    <string name="notif_remaining_eta_size">剩余：%1$s • %2$s</string>
-    <string name="notif_chip_prep">准备</string>
-    <string name="notif_count_one_file">1 个文件</string>
-    <string name="notif_count_many_files">%1$d 个文件</string>
+    <string name="notif_channel_progress_name">进度</string>
+    <string name="notif_channel_progress_desc">解压或压缩文件时</string>
+    <string name="notif_channel_completion_name">完成和失败</string>
+    <string name="notif_channel_completion_desc">解压或压缩结束时</string>
     <string name="notif_extracting_title">正在解压 %1$s</string>
     <string name="notif_extracted_title">已解压 %1$s</string>
-    <string name="notif_archiving_title">正在压缩 %1$s</string>
-    <string name="notif_archived_title">已压缩 %1$s</string>
-    <string name="notif_pausing_title">正在暂停解压...</string>
-    <string name="notif_pausing_detail">正在完成当前原子步骤 • 剩余 %1$s</string>
-    <string name="notif_paused_title">解压已暂停</string>
-    <string name="notif_paused_detail">已暂停于 %1$d%% • 剩余 %2$s</string>
-    <string name="error_inspect_archive_failed">无法检查压缩包“%1$s”：%2$s</string>
-    <string name="error_unrecognized_archive">无法识别“%1$s”中的压缩包结构。支持的格式：.zip, .7z, .apk, .tar, .tar.gz。</string>
-    <string name="error_inspect_uri_failed">无法检查“%1$s”：%2$s</string>
+    <string name="notif_pausing_title">正在暂停 %1$s</string>
+    <string name="notif_pausing_detail">正在完成当前部分…</string>
+    <string name="notif_paused_title">已暂停：%1$s</string>
+    <string name="notif_paused_detail">已完成 %1$s · 剩余 %2$s。打开 KaiHatch 继续。</string>
+    <string name="notif_working_title">KaiHatch 正在运行</string>
+    <string name="notif_preparing">正在准备…</string>
+    <string name="notif_packing_title">正在压缩 %1$s</string>
+    <string name="notif_packed_title">已创建 %1$s</string>
+    <string name="notif_unpack_failed_title">无法解压 %1$s</string>
+    <string name="notif_pack_failed_title">无法创建 %1$s</string>
+    <string name="notif_finishing_detail">正在用剩余文件重建 %1$s</string>
+    <string name="notif_file_position">第 %1$d 个文件，共 %2$d 个</string>
+    <string name="notif_to_go">剩余 %1$s</string>
+    <string name="notif_percent_done">已完成 %1$s</string>
+    <string name="notif_time_under_minute">剩余不到一分钟</string>
+    <string name="notif_time_minutes">剩余约 %1$d 分钟</string>
+    <string name="notif_time_hours">剩余约 %1$d 小时 %2$d 分钟</string>
+    <string name="open_failed_title">无法打开 %1$s</string>
+    <string name="open_failed_not_archive">这不是 KaiHatch 能读取的压缩包。支持 ZIP、7Z、APK、TAR 和 TAR.GZ。</string>
+    <string name="open_failed_damaged">压缩包似乎已损坏或不完整。请重新下载或复制。</string>
     <string name="error_selected_file_fallback">所选文件</string>
     <string name="toast_file_not_found">未找到文件</string>
-    <string name="toast_unable_to_share">无法分享文件：%1$s</string>
+    <string name="toast_unable_to_share">无法分享文件</string>
     <string name="toast_unable_to_open_missing">无法打开 %1$s：文件缺失或无法访问。</string>
     <string name="toast_no_app_to_open">未安装可打开 %1$s 的兼容应用。</string>
     <string name="chooser_open_file">打开 %1$s</string>
-    <string name="toast_unable_to_open_error">无法打开 %1$s：%2$s</string>
+    <string name="toast_unable_to_open_error">无法打开 %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">正在检查更新…</string>
     <string name="about_check_updates_cd">检查更新</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch 已是最新版本 (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">无法检查更新，请稍后再试。</string>
+    <string name="update_toast_install_permission_needed">请先允许 KaiHatch 安装更新</string>
+    <string name="update_toast_installer_error">无法打开安装程序</string>
     <string name="update_dialog_title">更新到 %1$s</string>
     <string name="update_dialog_you_have">当前版本 %1$s</string>
     <string name="update_dialog_whats_new">新功能</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">安装</string>
     <string name="update_action_open_settings">打开设置</string>
     <string name="update_action_retry">重试</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">应用更新</string>
+    <string name="update_notif_channel_desc">新版本、下载和安装</string>
+    <string name="update_notif_available_title">KaiHatch %1$s 可用</string>
+    <string name="update_notif_available_body">当前版本为 %1$s。</string>
+    <string name="update_notif_downloading_title">正在下载 KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s 已可安装</string>
+    <string name="update_notif_ready_body">已下载并检查。</string>
+    <string name="update_notif_failed_title">无法下载更新</string>
+    <string name="update_notif_starting">正在开始…</string>
+    <string name="update_failed_offline">没有网络连接。点按重试。</string>
+    <string name="update_failed_unsafe">下载的文件未通过安全检查，已被删除。</string>
+    <string name="update_failed_other">出了点问题。</string>
     <plurals name="file_count">
         <item quantity="other">%1$d 个文件</item>
     </plurals>

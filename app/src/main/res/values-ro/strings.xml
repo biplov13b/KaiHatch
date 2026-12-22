@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Extrage</string>
     <string name="shortcut_extract_long">Extrage arhiva</string>
     <string name="shortcut_extract_disabled">Extragerea nu este disponibilă</string>
-    <string name="shortcut_labs_short">Lab</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Space Lab nu este disponibil</string>
     <string name="shortcut_settings_short">Setări</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norvegiană bokmål (nb)</string>
     <string name="language_finnish">Finlandeză</string>
     <string name="language_finnish_subtitle">Finlandeză (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Limbă</string>
     <string name="language_picker_title">Limba aplicației</string>
     <string name="language_picker_search_placeholder">Caută limbi…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Creează un ZIP, 7Z, TAR sau TAR.GZ din fișierele tale.</string>
     <string name="explorer_header_title">Explorator</string>
     <string name="explorer_header_subtitle_default">Inspectează dosare, previzualizează fișiere și extrage doar ceea ce ai nevoie</string>
-    <string name="explorer_empty_title">Nicio arhivă încărcată</string>
     <string name="explorer_empty_subtitle">Deschide un ZIP, 7Z, APK, TAR sau TAR.GZ ca să vezi conținutul și să extragi doar ce ai nevoie.</string>
     <string name="history_header_title">Registru de Economii</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Începe</string>
     <string name="onboarding_step_count">%1$d din %2$d</string>
     <string name="action_share">Distribuie</string>
-    <string name="cd_selected">Selectat</string>
-    <string name="cd_not_selected">Neselectat</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Oprești dezarhivarea?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnosticare</string>
     <string name="dialog_diagnostics_default_archive">Arhivă</string>
     <string name="dialog_diagnostics_journal_header">Jurnal de evenimente · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Niciun eveniment înregistrat pentru această sesiune încă.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnosticare KaiHatch</string>
-    <string name="dialog_diagnostics_copied_toast">Jurnalul de diagnosticare a fost copiat în clipboard</string>
 
     <string name="sheet_preview_close_cd">Închide previzualizarea</string>
     <string name="sheet_preview_open_in_explorer">Deschide în Explorator</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Dosar selectat: %1$s</string>
     <string name="settings_toast_folder_removed">Permisiunea pentru dosar a fost eliminată</string>
 
-    <string name="settings_toast_system_settings_error">Nu s-au putut deschide setările sistemului</string>
 
-    <string name="settings_inplace_title">Dezarhivare Inteligentă In-Place</string>
-    <string name="settings_inplace_subtitle">Recuperează spațiu de stocare pe măsură ce fiecare fișier este extras</string>
     <string name="settings_spacelab_subtitle">Vezi cum funcționează dezarhivarea pe loc</string>
     <string name="settings_temp_cache_title">Cache Temporar de Previzualizare</string>
     <string name="settings_temp_cache_subtitle">Șterge fișierele temporare create la previzualizarea fișierelor din arhive</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">Arhivă RAR</string>
-    <string name="format_label_apk">Pachet APK (ZIP)</string>
-    <string name="format_label_tar">TAR (Trunchiabil pe blocuri)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Flux Gzip)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">ZIP Divizat în Mai Multe Părți</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Finalizează reconstruirea Central Directory pe loc (%1$d intrări)</string>
     <string name="extract_restore_pending_title">Restaurare arhivă în așteptare</string>
     <string name="extract_recovery_unavailable_title">Recuperare indisponibilă</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Finalizează intrarea întreruptă și reconstruiește ZIP (%1$d rămase)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">un fișier a fost întrerupt. Restaurarea îl termină, apoi reconstruiește ZIP-ul cu fișierele rămase (%1$d).</string>
     <string name="extract_restore_pending_hint">Restaurarea arhivei a fost întreruptă — finalizeaz-o pentru a reconstrui un ZIP valid înainte de o nouă extragere.</string>
     <string name="extract_recovery_saf_limitation_note">Activează accesul la toate fișierele în Setări, pentru ca KaiHatch să poată recupera data viitoare.</string>
     <string name="extract_selected_archive_meta">%1$d fișiere · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Explorează conținutul arhivei</string>
     <string name="extract_password_set">Parolă setată</string>
     <string name="extract_password_label">Parolă</string>
-    <string name="extract_toast_integrity_verified">Integritatea CRC32 și a antetului arhivei a fost verificată</string>
-    <string name="extract_open_logs_cd">Deschide jurnalele</string>
     <string name="extract_logs_count">Jurnale (%1$d)</string>
     <string name="extract_logs_label">Jurnale</string>
     <string name="extract_decryption_password_label">Parolă de decriptare a arhivei</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Telefonul a rămas fără spațiu</string>
     <string name="extract_out_of_space_retry">Eliberează spațiu și încearcă din nou.</string>
     <string name="extract_out_of_space_resume">Eliberează spațiu, apoi atinge „Reia Extragerea In-Place”.</string>
-    <string name="extract_error_view_logs_cd">Vezi jurnalele și diagnosticarea</string>
     <string name="extract_error_full_diagnostics">Diagnosticare completă</string>
     <string name="extract_error_clipboard_label">Jurnale de extragere KaiHatch</string>
     <string name="extract_error_copied_toast">Jurnalele de diagnosticare au fost copiate în clipboard</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Se reconstruiește Central Directory și EOCD pe loc</string>
     <string name="extract_hud_worker_notif_subtitle">Continuă dacă părăsești aplicația</string>
     <string name="extract_hud_preparing">Se pregătește...</string>
-    <string name="extract_hud_prefix_finalizing">SE FINALIZEAZĂ</string>
-    <string name="extract_hud_prefix_pausing">SE PUNE ÎN PAUZĂ</string>
-    <string name="extract_hud_prefix_paused">ÎN PAUZĂ</string>
     <string name="extract_hud_crc_err">Suma de control a unui fișier nu corespunde</string>
     <string name="extract_hud_file_position">fișierul %1$d din %2$d</string>
     <string name="extract_hud_freed_so_far">%1$s eliberați până acum</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Comparație stocare</string>
-    <string name="storage_gauge_badge_live">Live</string>
     <string name="storage_gauge_badge_estimated">Estimat</string>
     <string name="storage_gauge_standard_peak">Vârf standard</string>
     <string name="storage_gauge_inplace_peak">Vârf In-Place</string>
     <string name="storage_gauge_fits_notice">Extragerea standard depășește spațiul liber — In-Place încape!</string>
-    <string name="storage_gauge_saved_live">Spațiu de vârf economisit</string>
     <string name="storage_gauge_saved_estimated">Economie estimată de spațiu de vârf</string>
-    <string name="storage_gauge_lower_peak_format">Utilizare de stocare la vârf cu %1$d%% mai mică decât extragerea standard.</string>
     <string name="storage_gauge_standard_intact_format">Extragerea standard păstrează arhiva sursă intactă (necesită %1$s la vârf).</string>
     <string name="storage_gauge_archive_size">Dimensiune arhivă</string>
     <string name="storage_gauge_extracted_size">Dimensiune extrasă</string>
-    <string name="storage_gauge_live_disk_usage">Utilizare disc în timp real</string>
-    <string name="storage_gauge_live_disk_meta">Arhivă %1$s • Ieșire %2$s</string>
-    <string name="storage_planner_title">Plan de stocare</string>
     <string name="storage_planner_standard_additional">Standard +Necesar</string>
     <string name="storage_planner_inplace_additional">Pe loc +Necesar</string>
     <string name="storage_planner_temp_working">Spațiu de lucru temporar</string>
     <string name="storage_planner_safety_reserve">Rezervă de siguranță</string>
     <string name="storage_planner_destination_free">Liber la destinație</string>
     <string name="storage_planner_unknown_saf">Necunoscut (SAF)</string>
-    <string name="storage_planner_unsupported">Doar standard</string>
-    <string name="storage_planner_badge_fits">Încape în siguranță</string>
-    <string name="storage_planner_badge_hatch_recommended">Încape pe loc</string>
-    <string name="storage_planner_badge_insufficient">Spațiu insuficient</string>
-    <string name="storage_planner_badge_unknown_saf">Capacitate necunoscută</string>
-    <string name="storage_planner_badge_approximate">Aproximativ</string>
+    <string name="storage_planner_unsupported">Indisponibil</string>
     <string name="extract_insufficient_storage_both_title">Stocare insuficientă pentru extragere</string>
     <string name="extract_insufficient_storage_both_body">Mai este nevoie de %1$s plus o rezervă de %2$s; %3$s liberi. Eliberează spațiu sau alege alt folder.</string>
     <string name="extract_unknown_saf_capacity_title">Capacitate de stocare SAF necunoscută</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Eșuat</string>
     <string name="verify_see_logs">Vezi jurnalele</string>
     <string name="verify_checking">Se verifică…</string>
-    <string name="verify_badge_cancelled">Anulat</string>
-    <string name="verify_badge_source_modified">Sursă modificată</string>
-    <string name="verify_running_entries_format">%1$d / %2$d intrări</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">Consolă I/O</string>
-    <string name="journal_terminal_subtitle_active">Jurnal de activitate live</string>
-    <string name="journal_terminal_subtitle_idle">Jurnal de activitate și stocare</string>
+    <string name="journal_terminal_title">Jurnal de activitate</string>
     <string name="journal_terminal_collapse_cd">Restrânge consola</string>
     <string name="journal_terminal_expand_cd">Extinde consola</string>
-    <string name="journal_terminal_collapse">Restrânge</string>
-    <string name="journal_terminal_expand">Extinde</string>
-    <string name="journal_terminal_empty">&gt; Pregătit\n&gt; Selectează o arhivă pentru a începe dezarhivarea.</string>
+    <string name="journal_terminal_empty">Nimic înregistrat încă.</string>
+    <string name="action_copy">Copiază</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Format</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Încearcă</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">Motorul KaiHatch este activ</string>
-    <string name="notif_worker_default_title">Motorul de Arhive KaiHatch</string>
-    <string name="notif_default_subtitle">Se procesează arhiva...</string>
-    <string name="notif_channel_progress_name">Notificări de Extragere și Comprimare</string>
-    <string name="notif_channel_progress_desc">Notificări privind progresul extragerii și comprimării cu actualizări în timp real</string>
-    <string name="notif_channel_completion_name">Sarcini de Arhivă Finalizate</string>
-    <string name="notif_channel_completion_desc">Alertează când operațiunile de arhivare se termină și raportează spațiul total economisit</string>
-    <string name="notif_remaining_size_only">Rămas: %1$s</string>
-    <string name="notif_remaining_eta_size">Rămas: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Preg.</string>
-    <string name="notif_count_one_file">1 fișier</string>
-    <string name="notif_count_many_files">%1$d fișiere</string>
+    <string name="notif_channel_progress_name">Progres</string>
+    <string name="notif_channel_progress_desc">În timp ce o arhivă este dezarhivată sau împachetată</string>
+    <string name="notif_channel_completion_name">Finalizate și eșuate</string>
+    <string name="notif_channel_completion_desc">Când dezarhivarea sau împachetarea se încheie</string>
     <string name="notif_extracting_title">Se extrage %1$s</string>
     <string name="notif_extracted_title">S-a extras %1$s</string>
-    <string name="notif_archiving_title">Se arhivează %1$s</string>
-    <string name="notif_archived_title">S-a arhivat %1$s</string>
-    <string name="notif_pausing_title">Se pune în pauză extragerea...</string>
-    <string name="notif_pausing_detail">Se finalizează pasul atomic curent • %1$s rămas</string>
-    <string name="notif_paused_title">Extragere în pauză</string>
-    <string name="notif_paused_detail">În pauză la %1$d%% • %2$s rămas</string>
-    <string name="error_inspect_archive_failed">Nu s-a putut inspecta arhiva \'%1$s\': %2$s</string>
-    <string name="error_unrecognized_archive">Nu s-a putut recunoaște structura arhivei în \'%1$s\'. Formate acceptate: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Nu s-a putut inspecta \'%1$s\': %2$s</string>
+    <string name="notif_pausing_title">Se pune în pauză %1$s</string>
+    <string name="notif_pausing_detail">Se termină partea curentă…</string>
+    <string name="notif_paused_title">În pauză: %1$s</string>
+    <string name="notif_paused_detail">%1$s gata · mai sunt %2$s. Deschide KaiHatch pentru a relua.</string>
+    <string name="notif_working_title">KaiHatch lucrează</string>
+    <string name="notif_preparing">Se pregătește…</string>
+    <string name="notif_packing_title">Se împachetează %1$s</string>
+    <string name="notif_packed_title">%1$s a fost creat</string>
+    <string name="notif_unpack_failed_title">Nu s-a putut dezarhiva %1$s</string>
+    <string name="notif_pack_failed_title">Nu s-a putut crea %1$s</string>
+    <string name="notif_finishing_detail">Se reconstruiește %1$s cu fișierele rămase</string>
+    <string name="notif_file_position">Fișierul %1$d din %2$d</string>
+    <string name="notif_to_go">mai sunt %1$s</string>
+    <string name="notif_percent_done">%1$s gata</string>
+    <string name="notif_time_under_minute">mai puțin de un minut rămas</string>
+    <string name="notif_time_minutes">aproximativ %1$d min rămase</string>
+    <string name="notif_time_hours">aproximativ %1$d h %2$d min rămase</string>
+    <string name="open_failed_title">Nu se poate deschide %1$s</string>
+    <string name="open_failed_not_archive">Nu este o arhivă pe care KaiHatch o poate citi. Deschide ZIP, 7Z, APK, TAR și TAR.GZ.</string>
+    <string name="open_failed_damaged">Arhiva pare deteriorată sau incompletă. Încearcă să o descarci sau să o copiezi din nou.</string>
     <string name="error_selected_file_fallback">Fișierul selectat</string>
     <string name="toast_file_not_found">Fișierul nu a fost găsit</string>
-    <string name="toast_unable_to_share">Nu se poate distribui fișierul: %1$s</string>
+    <string name="toast_unable_to_share">Nu se poate distribui fișierul</string>
     <string name="toast_unable_to_open_missing">Nu se poate deschide %1$s: fișierul lipsește sau este inaccesibil.</string>
     <string name="toast_no_app_to_open">Nicio aplicație compatibilă instalată pentru a deschide %1$s.</string>
     <string name="chooser_open_file">Deschide %1$s</string>
-    <string name="toast_unable_to_open_error">Nu se poate deschide %1$s: %2$s</string>
+    <string name="toast_unable_to_open_error">Nu se poate deschide %1$s</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Se caută actualizări…</string>
     <string name="about_check_updates_cd">Caută actualizări</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch este actualizat (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Nu s-au putut căuta actualizări. Încearcă mai târziu.</string>
+    <string name="update_toast_install_permission_needed">Permite mai întâi ca KaiHatch să instaleze actualizări</string>
+    <string name="update_toast_installer_error">Programul de instalare nu a putut fi deschis</string>
     <string name="update_dialog_title">Actualizează la %1$s</string>
     <string name="update_dialog_you_have">Ai %1$s</string>
     <string name="update_dialog_whats_new">Noutăți</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Instalează</string>
     <string name="update_action_open_settings">Deschide setările</string>
     <string name="update_action_retry">Reîncearcă</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Actualizări ale aplicației</string>
+    <string name="update_notif_channel_desc">Versiuni noi, descărcări și instalări</string>
+    <string name="update_notif_available_title">KaiHatch %1$s este disponibil</string>
+    <string name="update_notif_available_body">Ai versiunea %1$s.</string>
+    <string name="update_notif_downloading_title">Se descarcă KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s este gata de instalare</string>
+    <string name="update_notif_ready_body">Descărcat și verificat.</string>
+    <string name="update_notif_failed_title">Actualizarea nu a putut fi descărcată</string>
+    <string name="update_notif_starting">Se pornește…</string>
+    <string name="update_failed_offline">Fără conexiune la internet. Atinge pentru a încerca din nou.</string>
+    <string name="update_failed_unsafe">Descărcarea nu a trecut verificarea de siguranță, așa că a fost ștearsă.</string>
+    <string name="update_failed_other">Ceva nu a mers bine.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d fișier</item>
         <item quantity="few">%1$d fișiere</item>

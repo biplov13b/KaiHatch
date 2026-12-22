@@ -22,12 +22,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.model.AppAccentPalette
@@ -366,6 +368,7 @@ fun KaiHatchTheme(
             view.layoutDirection = androidLayoutDir
             view.context.findActivity()?.window?.let { window ->
                 window.decorView.layoutDirection = androidLayoutDir
+                window.setBackgroundDrawable(colorScheme.background.toArgb().toDrawable())
                 applySystemBarAppearance(window, view, useDarkSystemBarIcons)
             }
         }

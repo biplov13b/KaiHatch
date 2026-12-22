@@ -3,7 +3,7 @@
     <string name="shortcut_extract_short">Pura</string>
     <string name="shortcut_extract_long">Pura arkisto</string>
     <string name="shortcut_extract_disabled">Purkaminen ei ole käytettävissä</string>
-    <string name="shortcut_labs_short">Labra</string>
+    <string name="shortcut_labs_short">Space Lab</string>
     <string name="shortcut_labs_long">Space Lab</string>
     <string name="shortcut_labs_disabled">Labra ei ole käytettävissä</string>
     <string name="shortcut_settings_short">Asetukset</string>
@@ -77,7 +77,6 @@
     <string name="language_norwegian_bokmal_subtitle">Norja (bokmål) (nb)</string>
     <string name="language_finnish">Suomi</string>
     <string name="language_finnish_subtitle">Suomi (fi)</string>
-    <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Kieli</string>
     <string name="language_picker_title">Sovelluksen kieli</string>
     <string name="language_picker_search_placeholder">Hae kieliä…</string>
@@ -134,7 +133,6 @@
     <string name="compress_header_subtitle">Tee tiedostoistasi ZIP, 7Z, TAR tai TAR.GZ.</string>
     <string name="explorer_header_title">Selailu</string>
     <string name="explorer_header_subtitle_default">Tutki kansioita, esikatsele tiedostoja ja pura vain tarvitsemasi</string>
-    <string name="explorer_empty_title">Arkistoa ei ole ladattu</string>
     <string name="explorer_empty_subtitle">Avaa ZIP, 7Z, APK, TAR tai TAR.GZ, katso sisälle ja pura vain tarvitsemasi.</string>
     <string name="history_header_title">Säästökirjanpito</string>
     <string name="spacelab_header_title">Space Lab</string>
@@ -150,8 +148,6 @@
     <string name="action_get_started">Aloita</string>
     <string name="onboarding_step_count">%1$d/%2$d</string>
     <string name="action_share">Jaa</string>
-    <string name="cd_selected">Valittu</string>
-    <string name="cd_not_selected">Ei valittu</string>
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Lopetetaanko purkaminen?</string>
@@ -180,9 +176,7 @@
     <string name="dialog_diagnostics_title">Diagnostiikka</string>
     <string name="dialog_diagnostics_default_archive">Arkisto</string>
     <string name="dialog_diagnostics_journal_header">Tapahtumaloki · %1$d</string>
-    <string name="dialog_diagnostics_journal_empty">Tälle istunnolle ei ole vielä kirjattu tapahtumia.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostiikka</string>
-    <string name="dialog_diagnostics_copied_toast">Diagnostiikkaloki kopioitu leikepöydälle</string>
 
     <string name="sheet_preview_close_cd">Sulje esikatselu</string>
     <string name="sheet_preview_open_in_explorer">Avaa Selailussa</string>
@@ -264,10 +258,7 @@
     <string name="settings_toast_folder_selected">Valittu kansio: %1$s</string>
     <string name="settings_toast_folder_removed">Kansion käyttöoikeus poistettu</string>
 
-    <string name="settings_toast_system_settings_error">Järjestelmäasetuksia ei voitu avata</string>
 
-    <string name="settings_inplace_title">Älykäs In-Place-purkaminen</string>
-    <string name="settings_inplace_subtitle">Vapauttaa tallennustilaa jokaisen tiedoston purkamisen yhteydessä</string>
     <string name="settings_spacelab_subtitle">Katso, miten paikallaan purkaminen toimii</string>
     <string name="settings_temp_cache_title">Väliaikainen esikatseluvälimuisti</string>
     <string name="settings_temp_cache_subtitle">Tyhjennä arkistojen sisällön esikatselussa luodut väliaikaiset tiedostot</string>
@@ -310,12 +301,12 @@
     <string name="licenses_0bsd_body">Täten myönnetään lupa käyttää, kopioida, muokata ja/tai jakaa tätä ohjelmistoa mihin tahansa tarkoitukseen maksua vastaan tai maksutta.\n\nOHJELMISTO TOIMITETAAN \"SELLAISENAAN\" JA TEKIJÄ SANOUTUU IRTI KAIKISTA TÄHÄN OHJELMISTOON LIITTYVISTÄ TAKUISTA MUKAAN LUKIEN KAIKKI OLETETUT TAKUUT KAUPALLISESTA HYÖDYNNETTÄVYYDESTÄ JA SOPIVUUDESTA TIETTYYN TARKOITUKSEEN. TEKIJÄ EI MISSÄÄN TAPAUKSESSA OLE VASTUUSSA MISTÄÄN ERITYISISTÄ, SUORISTA, EPÄSUORISTA TAI VÄLILLISISTÄ VAHINGOISTA TAI MISTÄÄN VAHINGOISTA, JOTKA JOHTUVAT KÄYTÖN, TIETOJEN TAI VOITTOJEN MENETYKSESTÄ, OLIPA KYSEESSÄ SOPIMUSKANNE, HUOLIMATTOMUUS TAI MUU VAHINGONKORVAUSOIKEUDELLINEN TOIMI, JOKA AIHEUTUU TÄMÄN OHJELMISTON KÄYTÖSTÄ TAI SUORITUSKYVYSTÄ TAI LIITTYY SIIHEN.</string>
 
     <!-- Archive Formats -->
-    <string name="format_label_zip">ZIP / ZIP64</string>
-    <string name="format_label_7z">7Z (7-Zip LZMA2)</string>
-    <string name="format_label_rar">RAR-arkisto</string>
-    <string name="format_label_apk">APK-paketti (ZIP)</string>
-    <string name="format_label_tar">TAR (Lohkokatkaistava)</string>
-    <string name="format_label_tar_gz">TAR.GZ (Gzip-virta)</string>
+    <string name="format_label_zip">ZIP</string>
+    <string name="format_label_7z">7Z</string>
+    <string name="format_label_rar">RAR</string>
+    <string name="format_label_apk">APK</string>
+    <string name="format_label_tar">TAR</string>
+    <string name="format_label_tar_gz">TAR.GZ</string>
     <string name="format_label_split_zip">Moniosainen jaettu ZIP</string>
 
     <!-- Unpack (HatchExtractScreen) -->
@@ -330,7 +321,7 @@
     <string name="extract_restore_retry_subtitle">Viimeistele Central Directoryn uudelleenrakennus paikallaan (%1$d kohdetta)</string>
     <string name="extract_restore_pending_title">Arkiston palautus kesken</string>
     <string name="extract_recovery_unavailable_title">Palautus ei käytettävissä</string>
-    <string name="extract_restore_finish_entry_then_zip_subtitle">Viimeistele keskeytynyt kohde ja rakenna ZIP uudelleen (%1$d jäljellä)</string>
+    <string name="extract_restore_finish_entry_then_zip_subtitle">yksi tiedosto katkesi. Palautus viimeistelee sen ja kokoaa sitten ZIP-tiedoston jäljellä olevista %1$d tiedostosta.</string>
     <string name="extract_restore_pending_hint">Arkiston palautus keskeytyi — suorita se loppuun kelvollisen ZIP-arkiston muodostamiseksi ennen uutta purkua.</string>
     <string name="extract_recovery_saf_limitation_note">Ota kaikkien tiedostojen käyttöoikeus käyttöön Asetuksissa, jotta KaiHatch voi palautua ensi kerralla.</string>
     <string name="extract_selected_archive_meta">%1$d tiedostoa · %2$s · %3$s</string>
@@ -339,8 +330,6 @@
     <string name="extract_browse_contents">Selaa arkiston sisältöä</string>
     <string name="extract_password_set">Salasana asetettu</string>
     <string name="extract_password_label">Salasana</string>
-    <string name="extract_toast_integrity_verified">Arkiston CRC32- ja otsikkoeheys vahvistettu</string>
-    <string name="extract_open_logs_cd">Avaa lokit</string>
     <string name="extract_logs_count">Lokit (%1$d)</string>
     <string name="extract_logs_label">Lokit</string>
     <string name="extract_decryption_password_label">Arkiston salauksen purkusalasana</string>
@@ -380,7 +369,6 @@
     <string name="extract_out_of_space_title">Puhelimen tila loppui</string>
     <string name="extract_out_of_space_retry">Vapauta tilaa ja yritä uudelleen.</string>
     <string name="extract_out_of_space_resume">Vapauta tilaa ja napauta ”Jatka In-Place-purkamista”.</string>
-    <string name="extract_error_view_logs_cd">Näytä lokit ja diagnostiikka</string>
     <string name="extract_error_full_diagnostics">Täysi diagnostiikka</string>
     <string name="extract_error_clipboard_label">KaiHatch-purkulokit</string>
     <string name="extract_error_copied_toast">Diagnostiikkalokit kopioitu leikepöydälle</string>
@@ -395,9 +383,6 @@
     <string name="extract_hud_finalizing_subtitle">Rakennetaan Central Directory &amp; EOCD uudelleen paikallaan</string>
     <string name="extract_hud_worker_notif_subtitle">Jatkuu, vaikka poistut sovelluksesta</string>
     <string name="extract_hud_preparing">Valmistellaan...</string>
-    <string name="extract_hud_prefix_finalizing">VIIMEISTELLÄÄN</string>
-    <string name="extract_hud_prefix_pausing">KESKEYTETÄÄN</string>
-    <string name="extract_hud_prefix_paused">KESKEYTETTY</string>
     <string name="extract_hud_crc_err">Tiedoston tarkistussumma ei täsmää</string>
     <string name="extract_hud_file_position">tiedosto %1$d/%2$d</string>
     <string name="extract_hud_freed_so_far">%1$s vapautettu tähän mennessä</string>
@@ -430,32 +415,21 @@
 
     <!-- StorageGauge -->
     <string name="storage_gauge_title">Tallennustilan vertailu</string>
-    <string name="storage_gauge_badge_live">Reaaliaikainen</string>
     <string name="storage_gauge_badge_estimated">Arvioitu</string>
     <string name="storage_gauge_standard_peak">Tavallinen huippu</string>
     <string name="storage_gauge_inplace_peak">In-Place-huippu</string>
     <string name="storage_gauge_fits_notice">Tavallinen purkaminen ylittää vapaan tilan — In-Place mahtuu!</string>
-    <string name="storage_gauge_saved_live">Säästetty huipputila</string>
     <string name="storage_gauge_saved_estimated">Arvioitu säästetty huipputila</string>
-    <string name="storage_gauge_lower_peak_format">%1$d%% pienempi tallennustilan huippukäyttö kuin tavallisessa purkamisessa.</string>
     <string name="storage_gauge_standard_intact_format">Tavallinen purkaminen säilyttää lähdearkiston ehjänä (vaatii enimmillään %1$s).</string>
     <string name="storage_gauge_archive_size">Arkiston koko</string>
     <string name="storage_gauge_extracted_size">Purettu koko</string>
-    <string name="storage_gauge_live_disk_usage">Reaaliaikainen levynkäyttö</string>
-    <string name="storage_gauge_live_disk_meta">Arkisto %1$s • Tulos %2$s</string>
-    <string name="storage_planner_title">Tallennustilasuunnitelma</string>
     <string name="storage_planner_standard_additional">Tavallinen +Tarvitaan</string>
     <string name="storage_planner_inplace_additional">Paikallaan +Tarvitaan</string>
     <string name="storage_planner_temp_working">Väliaikainen työtila</string>
     <string name="storage_planner_safety_reserve">Turvavaranto</string>
     <string name="storage_planner_destination_free">Vapaana kohteessa</string>
     <string name="storage_planner_unknown_saf">Tuntematon (SAF)</string>
-    <string name="storage_planner_unsupported">Vain tavallinen</string>
-    <string name="storage_planner_badge_fits">Mahtuu turvallisesti</string>
-    <string name="storage_planner_badge_hatch_recommended">Mahtuu paikallaan</string>
-    <string name="storage_planner_badge_insufficient">Tila ei riitä</string>
-    <string name="storage_planner_badge_unknown_saf">Kapasiteetti tuntematon</string>
-    <string name="storage_planner_badge_approximate">Arvio</string>
+    <string name="storage_planner_unsupported">Ei saatavilla</string>
     <string name="extract_insufficient_storage_both_title">Tallennustila ei riitä purkamiseen</string>
     <string name="extract_insufficient_storage_both_body">Tarvitsee vielä %1$s ja %2$s varalle; vapaana %3$s. Vapauta tilaa tai valitse toinen kansio.</string>
     <string name="extract_unknown_saf_capacity_title">SAF-tallennuskapasiteetti tuntematon</string>
@@ -473,19 +447,13 @@
     <string name="verify_badge_failed">Epäonnistui</string>
     <string name="verify_see_logs">Näytä lokit</string>
     <string name="verify_checking">Tarkistetaan…</string>
-    <string name="verify_badge_cancelled">Peruutettu</string>
-    <string name="verify_badge_source_modified">Lähde muokattu</string>
-    <string name="verify_running_entries_format">%1$d / %2$d kohdetta</string>
 
     <!-- JournalTerminal -->
-    <string name="journal_terminal_title">I/O-konsoli</string>
-    <string name="journal_terminal_subtitle_active">Reaaliaikainen toimintoloki</string>
-    <string name="journal_terminal_subtitle_idle">Toiminto- ja tallennusloki</string>
+    <string name="journal_terminal_title">Toimintoloki</string>
     <string name="journal_terminal_collapse_cd">Pienennä konsoli</string>
     <string name="journal_terminal_expand_cd">Laajenna konsoli</string>
-    <string name="journal_terminal_collapse">Pienennä</string>
-    <string name="journal_terminal_expand">Laajenna</string>
-    <string name="journal_terminal_empty">&gt; Valmis\n&gt; Valitse arkisto aloittaaksesi purkamisen.</string>
+    <string name="journal_terminal_empty">Ei vielä lokimerkintöjä.</string>
+    <string name="action_copy">Kopioi</string>
 
     <!-- Pack Studio (CompressScreen) -->
     <string name="compress_container_format_label">Muoto</string>
@@ -610,36 +578,39 @@
     <string name="spacelab_try_title">Kokeile</string>
 
     <!-- Notifications, Worker & Errors -->
-    <string name="notif_service_default_title">KaiHatch-moottori aktiivinen</string>
-    <string name="notif_worker_default_title">KaiHatch-arkistomoottori</string>
-    <string name="notif_default_subtitle">Käsitellään arkistoa...</string>
-    <string name="notif_channel_progress_name">Purku- ja pakkausilmoitukset</string>
-    <string name="notif_channel_progress_desc">Purkamisen ja pakkaamisen edistymisilmoitukset reaaliaikaisilla päivityksillä</string>
-    <string name="notif_channel_completion_name">Valmistuneet arkistotehtävät</string>
-    <string name="notif_channel_completion_desc">Ilmoittaa arkistotoimintojen valmistumisesta ja raportoi säästetyn kokonaistilan</string>
-    <string name="notif_remaining_size_only">Jäljellä: %1$s</string>
-    <string name="notif_remaining_eta_size">Jäljellä: %1$s • %2$s</string>
-    <string name="notif_chip_prep">Valm.</string>
-    <string name="notif_count_one_file">1 tiedosto</string>
-    <string name="notif_count_many_files">%1$d tiedostoa</string>
+    <string name="notif_channel_progress_name">Edistyminen</string>
+    <string name="notif_channel_progress_desc">Kun arkistoa puretaan tai pakataan</string>
+    <string name="notif_channel_completion_name">Valmiit ja epäonnistuneet</string>
+    <string name="notif_channel_completion_desc">Kun purku tai pakkaus päättyy</string>
     <string name="notif_extracting_title">Puretaan %1$s</string>
     <string name="notif_extracted_title">Purettu %1$s</string>
-    <string name="notif_archiving_title">Arkistoidaan %1$s</string>
-    <string name="notif_archived_title">Arkistoitu %1$s</string>
-    <string name="notif_pausing_title">Keskeytetään purkaminen...</string>
-    <string name="notif_pausing_detail">Viimeistellään nykyistä atomista vaihetta • %1$s jäljellä</string>
-    <string name="notif_paused_title">Purkaminen keskeytetty</string>
-    <string name="notif_paused_detail">Keskeytetty kohdassa %1$d%% • %2$s jäljellä</string>
-    <string name="error_inspect_archive_failed">Arkiston \'%1$s\' tutkiminen epäonnistui: %2$s</string>
-    <string name="error_unrecognized_archive">Tiedoston \'%1$s\' arkistorakennetta ei tunnistettu. Tuetut muodot: .zip, .7z, .apk, .tar, .tar.gz.</string>
-    <string name="error_inspect_uri_failed">Kohteen \'%1$s\' tutkiminen epäonnistui: %2$s</string>
+    <string name="notif_pausing_title">Keskeytetään %1$s</string>
+    <string name="notif_pausing_detail">Viimeistellään nykyistä osaa…</string>
+    <string name="notif_paused_title">Keskeytetty: %1$s</string>
+    <string name="notif_paused_detail">%1$s valmiina · %2$s jäljellä. Jatka avaamalla KaiHatch.</string>
+    <string name="notif_working_title">KaiHatch toimii</string>
+    <string name="notif_preparing">Valmistellaan…</string>
+    <string name="notif_packing_title">Pakataan %1$s</string>
+    <string name="notif_packed_title">%1$s luotu</string>
+    <string name="notif_unpack_failed_title">Arkiston %1$s purku epäonnistui</string>
+    <string name="notif_pack_failed_title">Arkiston %1$s luonti epäonnistui</string>
+    <string name="notif_finishing_detail">Kootaan %1$s uudelleen jäljellä olevista tiedostoista</string>
+    <string name="notif_file_position">Tiedosto %1$d/%2$d</string>
+    <string name="notif_to_go">%1$s jäljellä</string>
+    <string name="notif_percent_done">%1$s valmiina</string>
+    <string name="notif_time_under_minute">alle minuutti jäljellä</string>
+    <string name="notif_time_minutes">noin %1$d min jäljellä</string>
+    <string name="notif_time_hours">noin %1$d t %2$d min jäljellä</string>
+    <string name="open_failed_title">Kohdetta %1$s ei voi avata</string>
+    <string name="open_failed_not_archive">KaiHatch ei osaa lukea tätä tiedostoa. Se avaa ZIP-, 7Z-, APK-, TAR- ja TAR.GZ-arkistot.</string>
+    <string name="open_failed_damaged">Arkisto näyttää vioittuneelta tai puutteelliselta. Lataa tai kopioi se uudelleen.</string>
     <string name="error_selected_file_fallback">Valittu tiedosto</string>
     <string name="toast_file_not_found">Tiedostoa ei löytynyt</string>
-    <string name="toast_unable_to_share">Tiedostoa ei voitu jakaa: %1$s</string>
+    <string name="toast_unable_to_share">Tiedostoa ei voitu jakaa</string>
     <string name="toast_unable_to_open_missing">Kohdetta %1$s ei voitu avata: tiedosto puuttuu tai siihen ei ole pääsyä.</string>
     <string name="toast_no_app_to_open">Kohteen %1$s avaamiseen yhteensopivaa sovellusta ei ole asennettu.</string>
     <string name="chooser_open_file">Avaa %1$s</string>
-    <string name="toast_unable_to_open_error">Kohdetta %1$s ei voitu avata: %2$s</string>
+    <string name="toast_unable_to_open_error">Kohdetta %1$s ei voitu avata</string>
 
 
 
@@ -649,12 +620,11 @@
     <string name="about_check_updates_checking">Tarkistetaan päivityksiä…</string>
     <string name="about_check_updates_cd">Tarkista päivitykset</string>
     <string name="update_toast_checking">Checking for updates…</string>
-    <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
+    <string name="update_toast_up_to_date">KaiHatch on ajan tasalla (%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
-    <string name="update_toast_check_failed">Unable to check for updates right now</string>
-    <string name="update_toast_reusing_cache">Using verified cached update</string>
-    <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
-    <string name="update_toast_installer_error">Could not open Android package installer</string>
+    <string name="update_toast_check_failed">Päivityksiä ei voitu tarkistaa. Yritä myöhemmin uudelleen.</string>
+    <string name="update_toast_install_permission_needed">Salli ensin KaiHatchin asentaa päivityksiä</string>
+    <string name="update_toast_installer_error">Asennusohjelmaa ei voitu avata</string>
     <string name="update_dialog_title">Päivitä versioon %1$s</string>
     <string name="update_dialog_you_have">Sinulla on %1$s</string>
     <string name="update_dialog_whats_new">Uutta</string>
@@ -674,15 +644,18 @@
     <string name="update_action_install">Asenna</string>
     <string name="update_action_open_settings">Avaa asetukset</string>
     <string name="update_action_retry">Yritä uudelleen</string>
-    <string name="update_notif_channel_name">App Updates</string>
-    <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
-    <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
-    <string name="update_notif_available_body">Tap Download to fetch and verify the official update in the background.</string>
-    <string name="update_notif_downloading_title">Downloading KaiHatch v%1$s</string>
-    <string name="update_notif_downloading_percent">%1$d%% downloaded</string>
-    <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
-    <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
-    <string name="update_notif_failed_title">Update download failed</string>
+    <string name="update_notif_channel_name">Sovelluspäivitykset</string>
+    <string name="update_notif_channel_desc">Uudet versiot, lataukset ja asennukset</string>
+    <string name="update_notif_available_title">KaiHatch %1$s on saatavilla</string>
+    <string name="update_notif_available_body">Sinulla on %1$s.</string>
+    <string name="update_notif_downloading_title">Ladataan KaiHatch %1$s</string>
+    <string name="update_notif_ready_title">KaiHatch %1$s on valmis asennettavaksi</string>
+    <string name="update_notif_ready_body">Ladattu ja tarkistettu.</string>
+    <string name="update_notif_failed_title">Päivitystä ei voitu ladata</string>
+    <string name="update_notif_starting">Aloitetaan…</string>
+    <string name="update_failed_offline">Ei internetyhteyttä. Yritä uudelleen napauttamalla.</string>
+    <string name="update_failed_unsafe">Lataus ei läpäissyt turvatarkistusta, joten se poistettiin.</string>
+    <string name="update_failed_other">Jokin meni vikaan.</string>
     <plurals name="file_count">
         <item quantity="one">%1$d tiedosto</item>
         <item quantity="other">%1$d tiedostoa</item>
