@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finn (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Nyelv</string>
-    <string name="settings_language_subtitle">Válassza ki az alkalmazás kívánt megjelenítési nyelvét</string>
     <string name="language_picker_title">Alkalmazás nyelve</string>
     <string name="language_picker_search_placeholder">Nyelvek keresése…</string>
     <string name="language_picker_empty">Nincs találat erre: „%1$s”</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Megnyitás</string>
-    <string name="action_demo">Demó</string>
     <string name="action_clear">Törlés</string>
     <string name="action_pause">Szünet</string>
     <string name="action_resume">Folytatás</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Vizsgáljon meg mappákat, tekintsen meg fájlokat, és csak azt bontsa ki, amire szüksége van</string>
     <string name="explorer_empty_title">Nincs betöltve archívum</string>
     <string name="explorer_empty_subtitle">Nyisson meg egy ZIP, 7Z, APK, TAR vagy TAR.GZ fájlt, nézzen bele, és csak azt csomagolja ki, amire szüksége van.</string>
-    <string name="history_header_badge">MEGTAKARÍTOTT TÁRHELY</string>
     <string name="history_header_title">Megtakarítási napló</string>
-    <string name="history_header_subtitle">Kövesse nyomon a kibontott archívumokat és a megtakarított teljes tárhelyet</string>
-    <string name="history_total_reclaimed_label">ÖSSZESEN FELSZABADÍTOTT LEMEZTERÜLET</string>
-    <string name="history_total_reclaimed_subtitle">Megtakarítva a felesleges duplikált másolatoktól a KaiHatch helyben történő (In-Place) kibontásával</string>
-    <string name="history_operation_ledger_title">Műveleti napló</string>
-    <string name="spacelab_header_badge">TÁRHELY-BENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Elemezze a szabad helyet és tesztelje a zero-copy kibontási sebességet</string>
-    <string name="spacelab_storage_overview_title">Eszköztárhely áttekintése</string>
-    <string name="spacelab_storage_overview_subtitle">Valós idejű elérhető és foglalt lemezterület</string>
+    <string name="spacelab_header_subtitle">Nézze meg, hogyan szabadít fel helyet a helyben kicsomagolás, és próbálja ki egy mintán</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Mégse</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Beállítások</string>
-    <string name="settings_subtitle">Szabja testre a témát, a kiemelőszíneket, a tárhelyhozzáférést és a kibontási alapértelmezéseket</string>
-    <string name="settings_section_appearance">Megjelenés és működés</string>
+    <string name="settings_reset_dialog_title">Visszaállítja a tevékenységet és a megtakarítást?</string>
+    <string name="settings_remove_folder_body">A KaiHatch legközelebb újra mappát kér. A(z) %1$s fájljai a helyükön maradnak.</string>
+    <string name="settings_remove_folder_title">Eltávolítja a mentett mappát?</string>
+    <string name="settings_folder_active_caption">Nagy archívumok kicsomagolása ide, külön kérdés nélkül</string>
+    <string name="settings_permission_on">Be</string>
+    <string name="settings_all_files_access_subtitle">Nem kötelező. Gyorsabb, biztonságosabb folytatás a belső tárhelyen és a Letöltésekben</string>
+    <string name="settings_section_other">Egyéb</string>
+    <string name="settings_section_appearance">Megjelenés</string>
     <string name="settings_theme_mode_title">Téma mód</string>
-    <string name="settings_theme_mode_subtitle">Váltás a sötét, világos vagy automatikus rendszermegjelenés között</string>
     <string name="settings_accent_color_title">Kiemelőszín</string>
-    <string name="settings_accent_color_subtitle">Válasszon egy kifejező kiemelőszínt, amely minden képernyőn megjelenik</string>
-    <string name="settings_blur_title">Progresszív alsó és felső elmosás</string>
+    <string name="settings_blur_title">Elmosás a sávok mögött</string>
     <string name="settings_blur_subtitle">Finoman elmossa a lebegő navigációs sáv és az állapotsor mögött gördülő tartalmat</string>
     <string name="settings_swipe_tabs_title">Lapozás a fülek között</string>
-    <string name="settings_swipe_tabs_subtitle">Folyamatos vízszintes lapozás engedélyezése mind az 5 fő munkaterület-fül között</string>
+    <string name="settings_swipe_tabs_subtitle">Csúsztasson balra vagy jobbra a 4 lap közötti váltáshoz</string>
 
-    <string name="settings_section_permissions">Engedélyek és rendszerhozzáférés</string>
+    <string name="settings_section_permissions">Engedélyek</string>
     <string name="settings_notifications_title">Értesítések</string>
-    <string name="settings_notifications_enabled_subtitle">Aktív • Koppintson a rendszer értesítési beállításainak kezeléséhez</string>
-    <string name="settings_notifications_disabled_subtitle">Értesítések engedélyezése a kibontási és tömörítési feladatokhoz</string>
-    <string name="settings_notifications_enabled_cd">Értesítések engedélyezve</string>
-    <string name="settings_notifications_open_cd">Értesítési beállítások megnyitása</string>
+    <string name="settings_notifications_disabled_subtitle">Állapot kicsomagolás és becsomagolás közben</string>
     <string name="settings_notifications_allow">Engedélyezés</string>
     <string name="settings_toast_notifications_enabled">Értesítések engedélyezve</string>
     <string name="settings_toast_notifications_declined">Értesítési engedély elutasítva</string>
     <string name="settings_toast_notifications_open_error">Nem sikerült megnyitni az értesítési beállításokat</string>
 
     <string name="settings_all_files_access_title">Hozzáférés az összes fájlhoz</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktív • Ellenőrzött közvetlen helyi elérés a belső tárhelyhez és a Letöltésekhez</string>
-    <string name="settings_all_files_access_disabled_subtitle">Opcionális Android 11+ rendszeren • Közvetlen POSIX-hozzáférést biztosít a gyorsabb, megbízhatóbb folytatáshoz és helyreállításhoz</string>
     <string name="settings_all_files_access_allow">Engedélyezés</string>
 
     <string name="settings_folder_access_title">Állandó mappahozzáférés</string>
-    <string name="settings_folder_access_active_subtitle">A zero-copy mappaengedély aktív, és az alkalmazás újraindítása után is megmarad.</string>
     <string name="settings_folder_access_inactive_subtitle">Adjon meg egyszer egy mappát a 4 GB+ méretű ZIP, APK és .7z archívumok másolás nélküli kibontásához.</string>
-    <string name="settings_folder_active_badge">AKTÍV</string>
-    <string name="settings_folder_selected_label">KIVÁLASZTOTT MAPPA</string>
-    <string name="settings_folder_change">Mappa módosítása</string>
     <string name="settings_folder_remove">Eltávolítás</string>
-    <string name="settings_folder_grant">Mappahozzáférés megadása</string>
     <string name="settings_toast_folder_selected">Kiválasztott mappa: %1$s</string>
     <string name="settings_toast_folder_removed">Mappaengedély eltávolítva</string>
 
     <string name="settings_toast_system_settings_error">Nem sikerült megnyitni a rendszerbeállításokat</string>
 
-    <string name="settings_section_unpacking">Space Lab és egyéb</string>
     <string name="settings_inplace_title">Intelligens helyben történő (In-Place) kibontás</string>
     <string name="settings_inplace_subtitle">Tárhelyet szabadít fel minden egyes fájl kibontásakor</string>
-    <string name="settings_spacelab_title">Space Lab és szintetikus benchmark</string>
-    <string name="settings_spacelab_subtitle">Szintetikus archívumok generálása és a zero-copy ftruncate() tesztelése</string>
-    <string name="settings_spacelab_open_button">Lab megnyitása</string>
+    <string name="settings_spacelab_subtitle">Így működik a helyben kicsomagolás</string>
     <string name="settings_temp_cache_title">Ideiglenes előnézeti gyorsítótár</string>
     <string name="settings_temp_cache_subtitle">Az archívumok belsejének előnézetekor létrehozott ideiglenes fájlok törlése</string>
     <string name="settings_temp_cache_clean_button">Tisztítás</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Fájl előnézete</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Még nincs műveleti előzmény</string>
-    <string name="history_empty_subtitle">Bontson ki vagy tömörítsen archívumokat, hogy itt lássa az ellenőrzött bejegyzéseket.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Tömörítve</string>
-    <string name="history_badge_standard">🛡️ Biztonságos kibontás</string>
-    <string name="history_record_meta">%1$s • %2$d elem • %3$dms</string>
-    <string name="history_saved_badge">+%1$s megtakarítva</string>
-    <string name="history_success_cd">Sikeres</string>
+    <string name="history_empty_title">Még nincs itt semmi</string>
+    <string name="history_clear_body">Ez törli az összes bejegyzést (%1$d) és a megtakarított %2$s összesítőt. A fájljai és archívumai érintetlenek maradnak. Ez nem vonható vissza.</string>
+    <string name="history_clear_title">Törli az előzményeket?</string>
+    <string name="history_clear_action">Előzmények törlése</string>
+    <string name="history_size_smaller">%1$s megtakarítás</string>
+    <string name="history_size_freed">%1$s felszabadítva</string>
+    <string name="history_type_extracted">Kicsomagolva</string>
+    <string name="history_type_packed">Becsomagolva</string>
+    <string name="history_type_in_place">Helyben kicsomagolva</string>
+    <string name="history_earlier">Korábban</string>
+    <string name="history_yesterday">Tegnap</string>
+    <string name="history_today">Ma</string>
+    <string name="history_total_caption">felszabadítva helyben kicsomagolással · %1$s</string>
+    <string name="history_empty_subtitle">Itt jelennek meg a kicsomagolt és becsomagolt archívumok, a felszabadított hellyel együtt.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Foglalt hely</string>
-    <string name="spacelab_bento_available">Elérhető</string>
-    <string name="spacelab_bento_total_capacity">Teljes kapacitás</string>
-    <string name="spacelab_how_it_works_title">Hogyan működik a helyben történő csonkolás</string>
-    <string name="spacelab_how_it_works_count">5 LÉPÉS</string>
-    <string name="spacelab_step1_title">64 bites központi könyvtár-letapogatás</string>
-    <string name="spacelab_step1_desc">Indexeli az összes fájleltolást és ZIP64 extra mezőt kicsomagolás nélkül.</string>
-    <string name="spacelab_step2_title">Összeomlásbiztos .hatchstate napló</string>
-    <string name="spacelab_step2_desc">Atomi módon menti a központi könyvtártáblát az archívumbájtok módosítása előtt.</string>
-    <string name="spacelab_step3_title">Fordított kibontás hátulról előre</string>
-    <string name="spacelab_step3_desc">A legmagasabb bájtoltólástól visszafelé haladva bont ki a fájl eleje felé.</string>
-    <string name="spacelab_step4_title">CRC-32 ellenőrző kapu</string>
-    <string name="spacelab_step4_desc">Csonkolás előtt minden kibontott fájlon ellenőrzi az ellenőrzőösszeg sértetlenségét.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Azonnal zsugorítja az archívum fájlleíróját, élőben felszabadítva a lemezblokkokat!</string>
-    <string name="spacelab_benchmark_title">Benchmark-archívumok generálása</string>
-    <string name="spacelab_benchmark_badge">ÉLŐ DEMÓ</string>
-    <string name="spacelab_pkg_3mb_title">Mini demó (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Gyors tesztcsomag szöveges naplókkal és konfigurációval</string>
-    <string name="spacelab_pkg_10mb_title">Játékelemek csomag (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Textúrák, PCM hang és metaadat-adatbázis</string>
-    <string name="spacelab_pkg_25mb_title">Nehéz benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Nagy adatcsomag változatos tömöríthetőséggel</string>
+    <string name="spacelab_how_it_works_title">Így működik a helyben kicsomagolás</string>
+    <string name="spacelab_step1_title">Beolvassa az archívum indexét</string>
+    <string name="spacelab_step1_desc">Minden fájlt megtalál anélkül, hogy bármit kicsomagolna.</string>
+    <string name="spacelab_step2_title">Először menti az állapotot</string>
+    <string name="spacelab_step2_desc">Ha a telefon újraindul, a kicsomagolás onnan folytatódik, ahol abbamaradt.</string>
+    <string name="spacelab_step3_title">A végéről indul</string>
+    <string name="spacelab_step3_desc">Az archívum utolsó fájljával kezdi, és visszafelé halad.</string>
+    <string name="spacelab_step4_title">Minden fájlt ellenőriz</string>
+    <string name="spacelab_step4_desc">Ellenőrző összeg igazol minden fájlt, mielőtt bármi törlődne.</string>
+    <string name="spacelab_step5_title">Közben zsugorítja az archívumot</string>
+    <string name="spacelab_step5_desc">A kicsomagolt rész levágásra kerül, így kicsomagolás közben nő a szabad hely.</string>
     <string name="spacelab_create_button">Létrehozás</string>
+    <string name="spacelab_error_other">A mintát nem sikerült létrehozni.</string>
+    <string name="spacelab_error_space">Nem sikerült: nincs elég szabad hely.</string>
+    <string name="spacelab_creating">Létrehozás…</string>
+    <string name="spacelab_sample_name">Mintaarchívum, %1$s</string>
+    <string name="spacelab_total">Összesen %1$s</string>
+    <string name="spacelab_used">%1$s foglalt</string>
+    <string name="spacelab_free">szabad</string>
+    <string name="spacelab_try_help">Minta ZIP-et készít naplókkal, képpel, hanggal és adatfájlokkal, majd megnyitja kicsomagolásra. Ugyanaz a méret újra létrehozva lecseréli.</string>
+    <string name="spacelab_try_title">Próbálja ki</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch motor aktív</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Nem nyitható meg a(z) %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Téma, színek, nyelv és vezérlők</string>
-    <string name="settings_section_permissions_subtitle">Értesítések és tárhely-hozzáférés</string>
-    <string name="settings_section_unpacking_subtitle">Sebességtesztek, gyorsítótár és törlés</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Frissítések keresése</string>
+    <string name="about_check_updates_subtitle">%1$s verzió · a GitHub-kiadásokból</string>
+    <string name="about_check_updates_checking">Frissítések keresése…</string>
+    <string name="about_check_updates_cd">Frissítések keresése</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Újra</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d elem</item>
         <item quantity="other">%1$d elem</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archívum</item>
+        <item quantity="other">%1$d archívum</item>
     </plurals>
 </resources>

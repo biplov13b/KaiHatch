@@ -89,6 +89,8 @@ enum class ScreenTab {
     SETTINGS
 }
 
+data class LabSampleError(val sizeMb: Int, val outOfSpace: Boolean)
+
 @Stable
 class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -274,6 +276,14 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
     // Space Lab State
     private val _labGenerating = MutableStateFlow(false)
     val labGenerating: StateFlow<Boolean> = _labGenerating.asStateFlow()
+
+    /** Size of the Space Lab sample being created, if any. */
+    private val _labGeneratingSizeMb = MutableStateFlow<Int?>(null)
+    val labGeneratingSizeMb: StateFlow<Int?> = _labGeneratingSizeMb.asStateFlow()
+
+    /** The last Space Lab sample that could not be created. */
+    private val _labError = MutableStateFlow<LabSampleError?>(null)
+    val labError: StateFlow<LabSampleError?> = _labError.asStateFlow()
 
     private val _availableArchives = MutableStateFlow<List<File>>(emptyList())
     val availableArchives: StateFlow<List<File>> = _availableArchives.asStateFlow()
@@ -2815,14 +2825,26 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
     // Space Lab Actions
     fun generateTestPackage(sizeMb: Int) {
+        if (_labGenerating.value) return
+        _labGenerating.value = true
+        _labGeneratingSizeMb.value = sizeMb
+        _labError.value = null
         viewModelScope.launch {
-            _labGenerating.value = true
             val app = getApplication<Application>()
-            val generatedFile = withContext(Dispatchers.IO) {
-                val sampleDir = StorageHelper.getSampleArchivesDir(app)
-                SpaceLabEngine.generateTestArchive(sampleDir, sizeMb)
+            val generatedFile = try {
+                withContext(Dispatchers.IO) {
+                    SpaceLabEngine.generateTestArchive(StorageHelper.getSampleArchivesDir(app), sizeMb)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                refreshStorage()
+                _labError.value = LabSampleError(sizeMb, outOfSpace = SpaceLabEngine.isOutOfSpace(e))
+                return@launch
+            } finally {
+                _labGenerating.value = false
+                _labGeneratingSizeMb.value = null
             }
-            _labGenerating.value = false
             refreshStorage()
             refreshLocalFiles()
             selectArchive(generatedFile)

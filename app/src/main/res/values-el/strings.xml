@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Φινλανδικά (fi)</string>
     <string name="language_auto_badge">ΑΥΤΟΜ.</string>
     <string name="settings_language_title">Γλώσσα</string>
-    <string name="settings_language_subtitle">Επιλέξτε την προτιμώμενη γλώσσα εμφάνισης της εφαρμογής</string>
     <string name="language_picker_title">Γλώσσα εφαρμογής</string>
     <string name="language_picker_search_placeholder">Αναζήτηση γλωσσών…</string>
     <string name="language_picker_empty">Καμία γλώσσα δεν ταιριάζει με «%1$s»</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Άνοιγμα</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Εκκαθάριση</string>
     <string name="action_pause">Παύση</string>
     <string name="action_resume">Συνέχιση</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Επιθεωρήστε φακέλους, κάντε προεπισκόπηση αρχείων και εξαγάγετε μόνο όσα χρειάζεστε</string>
     <string name="explorer_empty_title">Δεν φορτώθηκε αρχείο</string>
     <string name="explorer_empty_subtitle">Ανοίξτε ZIP, 7Z, APK, TAR ή TAR.GZ για να δείτε το περιεχόμενο και να εξαγάγετε μόνο ό,τι χρειάζεστε.</string>
-    <string name="history_header_badge">ΕΞΟΙΚΟΝΟΜΗΣΗ ΧΩΡΟΥ</string>
     <string name="history_header_title">Μητρώο Εξοικονόμησης</string>
-    <string name="history_header_subtitle">Παρακολουθήστε τα εξαγόμενα αρχεία και τον συνολικό αποθηκευτικό χώρο που εξοικονομήθηκε</string>
-    <string name="history_total_reclaimed_label">ΣΥΝΟΛΙΚΟΣ ΑΝΑΚΤΗΜΕΝΟΣ ΧΩΡΟΣ ΔΙΣΚΟΥ</string>
-    <string name="history_total_reclaimed_subtitle">Εξοικονομήθηκε από περιττά διπλότυπα μέσω της επιτόπιας εξαγωγής In-Place του KaiHatch</string>
-    <string name="history_operation_ledger_title">Μητρώο Εργασιών</string>
-    <string name="spacelab_header_badge">ΔΟΚΙΜΗ ΑΠΟΘΗΚΕΥΣΗΣ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Αναλύστε τον ελεύθερο χώρο και δοκιμάστε την ταχύτητα εξαγωγής zero-copy</string>
-    <string name="spacelab_storage_overview_title">Επισκόπηση χώρου συσκευής</string>
-    <string name="spacelab_storage_overview_subtitle">Διαθέσιμος και χρησιμοποιούμενος χώρος δίσκου σε πραγματικό χρόνο</string>
+    <string name="spacelab_header_subtitle">Δείτε πώς η επιτόπου αποσυμπίεση ελευθερώνει χώρο και δοκιμάστε τη σε ένα δείγμα</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Ακύρωση</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Ρυθμίσεις</string>
-    <string name="settings_subtitle">Προσαρμόστε θέμα, χρώματα έμφασης, πρόσβαση αποθήκευσης και προεπιλογές εξαγωγής</string>
-    <string name="settings_section_appearance">Εμφάνιση &amp; Συμπεριφορά</string>
+    <string name="settings_reset_dialog_title">Επαναφορά δραστηριότητας και εξοικονόμησης;</string>
+    <string name="settings_remove_folder_body">Το KaiHatch θα ζητήσει ξανά φάκελο την επόμενη φορά. Τα αρχεία στο %1$s μένουν στη θέση τους.</string>
+    <string name="settings_remove_folder_title">Κατάργηση αποθηκευμένου φακέλου;</string>
+    <string name="settings_folder_active_caption">Αποσυμπίεση μεγάλων αρχείων εδώ χωρίς ερώτηση κάθε φορά</string>
+    <string name="settings_permission_on">Ενεργό</string>
+    <string name="settings_all_files_access_subtitle">Προαιρετικό. Ταχύτερη, ασφαλέστερη συνέχιση στον εσωτερικό χώρο και στις Λήψεις</string>
+    <string name="settings_section_other">Άλλα</string>
+    <string name="settings_section_appearance">Εμφάνιση</string>
     <string name="settings_theme_mode_title">Λειτουργία Θέματος</string>
-    <string name="settings_theme_mode_subtitle">Εναλλαγή μεταξύ σκούρας, φωτεινής ή αυτόματης εμφάνισης συστήματος</string>
     <string name="settings_accent_color_title">Χρώμα Έμφασης</string>
-    <string name="settings_accent_color_subtitle">Επιλέξτε ένα εκφραστικό χρώμα έμφασης κοινό σε κάθε οθόνη</string>
-    <string name="settings_blur_title">Προοδευτικό Θόλωμα Πάνω &amp; Κάτω</string>
+    <string name="settings_blur_title">Θάμπωμα πίσω από τις μπάρες</string>
     <string name="settings_blur_subtitle">Θολώνει ομαλά το περιεχόμενο που κυλά πίσω από την αιωρούμενη γραμμή πλοήγησης και τη γραμμή κατάστασης</string>
     <string name="settings_swipe_tabs_title">Σύρσιμο μεταξύ Καρτελών</string>
-    <string name="settings_swipe_tabs_subtitle">Επιτρέψτε την ομαλή οριζόντια κύλιση μεταξύ και των 5 κύριων καρτελών</string>
+    <string name="settings_swipe_tabs_subtitle">Σύρετε αριστερά ή δεξιά για μετακίνηση στις 4 καρτέλες</string>
 
-    <string name="settings_section_permissions">Άδειες &amp; Πρόσβαση συστήματος</string>
+    <string name="settings_section_permissions">Άδειες</string>
     <string name="settings_notifications_title">Ειδοποιήσεις</string>
-    <string name="settings_notifications_enabled_subtitle">Ενεργές • Πατήστε για διαχείριση στις ρυθμίσεις συστήματος</string>
-    <string name="settings_notifications_disabled_subtitle">Επιτρέψτε ειδοποιήσεις για εργασίες εξαγωγής και συμπίεσης</string>
-    <string name="settings_notifications_enabled_cd">Ειδοποιήσεις ενεργές</string>
-    <string name="settings_notifications_open_cd">Άνοιγμα ρυθμίσεων ειδοποιήσεων</string>
+    <string name="settings_notifications_disabled_subtitle">Πρόοδος κατά την αποσυμπίεση και τη συμπίεση</string>
     <string name="settings_notifications_allow">Επιτρέψτε</string>
     <string name="settings_toast_notifications_enabled">Οι ειδοποιήσεις ενεργοποιήθηκαν</string>
     <string name="settings_toast_notifications_declined">Η άδεια ειδοποιήσεων απορρίφθηκε</string>
     <string name="settings_toast_notifications_open_error">Αδυναμία ανοίγματος ρυθμίσεων ειδοποιήσεων</string>
 
     <string name="settings_all_files_access_title">Πρόσβαση σε όλα τα αρχεία</string>
-    <string name="settings_all_files_access_enabled_subtitle">Ενεργό • Επαληθευμένη άμεση πρόσβαση για εσωτερικό χώρο και Λήψεις</string>
-    <string name="settings_all_files_access_disabled_subtitle">Προαιρετικό για Android 11+ • Επιτρέπει άμεση πρόσβαση POSIX για ταχύτερη και αξιόπιστη συνέχιση &amp; επαναφορά</string>
     <string name="settings_all_files_access_allow">Αποδοχή</string>
 
     <string name="settings_folder_access_title">Μόνιμη Πρόσβαση Φακέλου</string>
-    <string name="settings_folder_access_active_subtitle">Η άδεια φακέλου zero-copy είναι ενεργή και διατηρείται μετά την επανεκκίνηση.</string>
     <string name="settings_folder_access_inactive_subtitle">Εξουσιοδοτήστε έναν φάκελο μία φορά για εξαγωγή zero-copy αρχείων ZIP, APK και .7z άνω των 4 GB.</string>
-    <string name="settings_folder_active_badge">ΕΝΕΡΓΟ</string>
-    <string name="settings_folder_selected_label">ΕΠΙΛΕΓΜΕΝΟΣ ΦΑΚΕΛΟΣ</string>
-    <string name="settings_folder_change">Αλλαγή φακέλου</string>
     <string name="settings_folder_remove">Αφαίρεση</string>
-    <string name="settings_folder_grant">Χορήγηση πρόσβασης φακέλου</string>
     <string name="settings_toast_folder_selected">Επιλέχθηκε φάκελος: %1$s</string>
     <string name="settings_toast_folder_removed">Η άδεια φακέλου αφαιρέθηκε</string>
 
     <string name="settings_toast_system_settings_error">Αδυναμία ανοίγματος ρυθμίσεων συστήματος</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Διάφορα</string>
     <string name="settings_inplace_title">Έξυπνη Επιτόπια Εξαγωγή (In-Place)</string>
     <string name="settings_inplace_subtitle">Ανακτά χώρο αποθήκευσης καθώς εξάγεται κάθε αρχείο</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Συνθετικό Benchmark</string>
-    <string name="settings_spacelab_subtitle">Δημιουργήστε συνθετικά αρχεία και δοκιμάστε το zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Άνοιγμα Lab</string>
+    <string name="settings_spacelab_subtitle">Δείτε πώς λειτουργεί η επιτόπου αποσυμπίεση</string>
     <string name="settings_temp_cache_title">Προσωρινή Μνήμη Προεπισκόπησης</string>
     <string name="settings_temp_cache_subtitle">Εκκαθάριση προσωρινών αρχείων που δημιουργούνται κατά την προεπισκόπηση εντός αρχείων</string>
     <string name="settings_temp_cache_clean_button">Εκκαθάριση</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Προεπισκόπηση αρχείου</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Δεν υπάρχει ακόμη ιστορικό εργασιών</string>
-    <string name="history_empty_subtitle">Εξαγάγετε ή συμπιέστε αρχεία για να δείτε επαληθευμένες εγγραφές εδώ.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Συμπιεσμένο</string>
-    <string name="history_badge_standard">🛡️ Ασφαλής Εξαγωγή</string>
-    <string name="history_record_meta">%1$s • %2$d στοιχεία • %3$dms</string>
-    <string name="history_saved_badge">+%1$s εξοικονομήθηκαν</string>
-    <string name="history_success_cd">Επιτυχία</string>
+    <string name="history_empty_title">Τίποτα εδώ ακόμη</string>
+    <string name="history_clear_body">Θα διαγραφούν όλες οι εγγραφές (%1$d) και το σύνολο χώρου %2$s που εξοικονομήθηκε. Τα αρχεία σας δεν επηρεάζονται. Δεν μπορεί να αναιρεθεί.</string>
+    <string name="history_clear_title">Διαγραφή ιστορικού;</string>
+    <string name="history_clear_action">Διαγραφή ιστορικού</string>
+    <string name="history_size_smaller">%1$s μικρότερο</string>
+    <string name="history_size_freed">Ελευθερώθηκαν %1$s</string>
+    <string name="history_type_extracted">Εξαγωγή</string>
+    <string name="history_type_packed">Συμπίεση</string>
+    <string name="history_type_in_place">Εξαγωγή επί τόπου</string>
+    <string name="history_earlier">Παλαιότερα</string>
+    <string name="history_yesterday">Χθες</string>
+    <string name="history_today">Σήμερα</string>
+    <string name="history_total_caption">ελευθερώθηκαν με επιτόπου αποσυμπίεση · %1$s</string>
+    <string name="history_empty_subtitle">Εδώ εμφανίζονται τα αρχεία που αποσυμπιέζετε ή συμπιέζετε, με τον χώρο που ελευθέρωσε το καθένα.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Χρησιμοποιημένος χώρος</string>
-    <string name="spacelab_bento_available">Διαθέσιμος</string>
-    <string name="spacelab_bento_total_capacity">Συνολική χωρητικότητα</string>
-    <string name="spacelab_how_it_works_title">Πώς λειτουργεί η επιτόπια περικοπή (In-Place)</string>
-    <string name="spacelab_how_it_works_count">5 ΒΗΜΑΤΑ</string>
-    <string name="spacelab_step1_title">Σάρωση 64-Bit Κεντρικού Καταλόγου</string>
-    <string name="spacelab_step1_desc">Ευρετηριάζει όλες τις μετατοπίσεις αρχείων &amp; τα πεδία ZIP64 χωρίς αποσυμπίεση.</string>
-    <string name="spacelab_step2_title">Ασφαλές ημερολόγιο .hatchstate</string>
-    <string name="spacelab_step2_desc">Αποθηκεύει ατομικά τον πίνακα Κεντρικού Καταλόγου πριν αγγίξει τα byte του αρχείου.</string>
-    <string name="spacelab_step3_title">Αντίστροφη Εξαγωγή από το Τέλος προς την Αρχή</string>
-    <string name="spacelab_step3_desc">Εξάγει από την υψηλότερη μετατόπιση byte προς την αρχή του αρχείου.</string>
-    <string name="spacelab_step4_title">Πύλη Επαλήθευσης CRC-32</string>
-    <string name="spacelab_step4_desc">Επαληθεύει την ακεραιότητα του αθροίσματος ελέγχου σε κάθε αρχείο πριν την περικοπή.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Συρρικνώνει αμέσως τον περιγραφέα αρχείου, ελευθερώνοντας μπλοκ δίσκου ζωντανά!</string>
-    <string name="spacelab_benchmark_title">Δημιουργία Αρχείων Benchmark</string>
-    <string name="spacelab_benchmark_badge">ΖΩΝΤΑΝΟ DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Γρήγορο πακέτο δοκιμής με αρχεία καταγραφής &amp; ρυθμίσεις</string>
-    <string name="spacelab_pkg_10mb_title">Πακέτο Πόρων Παιχνιδιού (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Υφές, ήχος PCM &amp; βάση δεδομένων μεταδεδομένων</string>
-    <string name="spacelab_pkg_25mb_title">Βαρύ Benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Μεγάλο ωφέλιμο φορτίο με υψηλή διακύμανση συμπίεσης</string>
+    <string name="spacelab_how_it_works_title">Πώς λειτουργεί η επιτόπου αποσυμπίεση</string>
+    <string name="spacelab_step1_title">Διαβάζει το ευρετήριο</string>
+    <string name="spacelab_step1_desc">Βρίσκει κάθε αρχείο χωρίς να αποσυμπιέσει τίποτα.</string>
+    <string name="spacelab_step2_title">Αποθηκεύει πρώτα την πρόοδο</string>
+    <string name="spacelab_step2_desc">Αν επανεκκινηθεί το τηλέφωνο, η αποσυμπίεση συνεχίζει από εκεί που σταμάτησε.</string>
+    <string name="spacelab_step3_title">Αποσυμπιέζει από το τέλος</string>
+    <string name="spacelab_step3_desc">Ξεκινά από το τελευταίο αρχείο και προχωρά προς τα πίσω.</string>
+    <string name="spacelab_step4_title">Ελέγχει κάθε αρχείο</string>
+    <string name="spacelab_step4_desc">Ένα άθροισμα ελέγχου επιβεβαιώνει κάθε αρχείο πριν αφαιρεθεί οτιδήποτε.</string>
+    <string name="spacelab_step5_title">Μικραίνει το συμπιεσμένο αρχείο σταδιακά</string>
+    <string name="spacelab_step5_desc">Το μέρος που αποσυμπιέστηκε αφαιρείται, οπότε ο ελεύθερος χώρος αυξάνεται στην πορεία.</string>
     <string name="spacelab_create_button">Δημιουργία</string>
+    <string name="spacelab_error_other">Δεν ήταν δυνατή η δημιουργία του δείγματος.</string>
+    <string name="spacelab_error_space">Δεν δημιουργήθηκε: ανεπαρκής ελεύθερος χώρος.</string>
+    <string name="spacelab_creating">Δημιουργία…</string>
+    <string name="spacelab_sample_name">Δείγμα, %1$s</string>
+    <string name="spacelab_total">%1$s συνολικά</string>
+    <string name="spacelab_used">%1$s σε χρήση</string>
+    <string name="spacelab_free">ελεύθερα</string>
+    <string name="spacelab_try_help">Δημιουργεί ένα δείγμα ZIP με αρχεία καταγραφής, εικόνα, ήχο και δεδομένα και το ανοίγει για αποσυμπίεση. Αν δημιουργήσετε ξανά το ίδιο μέγεθος, αντικαθίσταται.</string>
+    <string name="spacelab_try_title">Δοκιμάστε το</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Μηχανή KaiHatch Ενεργή</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Αδυναμία ανοίγματος του %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Θέμα, αποχρώσεις, γλώσσα &amp; έλεγχοι</string>
-    <string name="settings_section_permissions_subtitle">Ειδοποιήσεις &amp; πρόσβαση αποθηκευτικού χώρου</string>
-    <string name="settings_section_unpacking_subtitle">Δοκιμές, προσωρινή μνήμη &amp; επαναφορά</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Έλεγχος για ενημερώσεις</string>
+    <string name="about_check_updates_subtitle">Έκδοση %1$s · από τις εκδόσεις στο GitHub</string>
+    <string name="about_check_updates_checking">Έλεγχος για ενημερώσεις…</string>
+    <string name="about_check_updates_cd">Έλεγχος για ενημερώσεις</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Επανάληψη</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d στοιχείο</item>
         <item quantity="other">%1$d στοιχεία</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
     </plurals>
 </resources>

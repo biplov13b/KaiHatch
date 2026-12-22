@@ -57,7 +57,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
@@ -984,12 +983,9 @@ private fun HatchFloatingActionOverlay(
                     onPickExplorerArchive = onPickExplorerArchive
                 )
 
-                ScreenTab.SPACE_LAB -> SpaceLabTabFabs(viewModel = viewModel)
+                ScreenTab.SPACE_LAB -> Unit
 
-                ScreenTab.HISTORY -> HistoryTabFabs(
-                    viewModel = viewModel,
-                    onPickArchive = onPickArchive
-                )
+                ScreenTab.HISTORY -> HistoryTabFabs(onPickArchive = onPickArchive)
 
                 ScreenTab.SETTINGS -> Unit
             }
@@ -1059,55 +1055,18 @@ private fun ExplorerTabFabs(
 }
 
 @Composable
-private fun SpaceLabTabFabs(viewModel: HatchViewModel) {
-    val labGenerating by viewModel.labGenerating.collectAsStateWithLifecycle()
+private fun HistoryTabFabs(onPickArchive: () -> Unit) {
     val view = LocalView.current
-
-    if (!labGenerating) {
-        ExpressiveActionTile(
-            icon = Icons.Default.Science,
-            label = stringResource(R.string.action_demo),
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            onClick = {
-                HapticUtil.confirm(view)
-                viewModel.generateTestPackage(3)
-            }
-        )
-    }
-}
-
-@Composable
-private fun HistoryTabFabs(
-    viewModel: HatchViewModel,
-    onPickArchive: () -> Unit
-) {
-    val historyRecords by viewModel.historyRepo.records.collectAsStateWithLifecycle()
-    val view = LocalView.current
-
-    if (historyRecords.isNotEmpty()) {
-        ExpressiveActionTile(
-            icon = Icons.Default.DeleteSweep,
-            label = stringResource(R.string.action_clear),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            onClick = {
-                HapticUtil.heavy(view)
-                viewModel.historyRepo.clearHistory()
-            }
-        )
-    } else {
-        ExpressiveActionTile(
-            icon = Icons.Default.Folder,
-            label = stringResource(R.string.action_open),
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            onClick = {
-                HapticUtil.click(view)
-                onPickArchive()
-            }
-        )
-    }
+    ExpressiveActionTile(
+        icon = Icons.Default.Folder,
+        label = stringResource(R.string.action_open),
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        onClick = {
+            HapticUtil.click(view)
+            onPickArchive()
+        }
+    )
 }
 
 @Composable

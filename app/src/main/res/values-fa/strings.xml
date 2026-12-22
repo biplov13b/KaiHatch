@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">فنلاندی (fi)</string>
     <string name="language_auto_badge">خودکار</string>
     <string name="settings_language_title">زبان</string>
-    <string name="settings_language_subtitle">زبان نمایش دلخواه برنامه را انتخاب کنید</string>
     <string name="language_picker_title">زبان برنامه</string>
     <string name="language_picker_search_placeholder">جستجوی زبان‌ها…</string>
     <string name="language_picker_empty">زبانی مطابق «%1$s» پیدا نشد</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">باز کردن</string>
-    <string name="action_demo">دمو</string>
     <string name="action_clear">پاک کردن</string>
     <string name="action_pause">مکث</string>
     <string name="action_resume">ادامه</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">پوشه‌ها را بررسی کنید، فایل‌ها را پیش‌نمایش دهید و فقط آنچه نیاز دارید استخراج کنید</string>
     <string name="explorer_empty_title">هیچ آرشیوی بارگذاری نشده است</string>
     <string name="explorer_empty_subtitle">یک ZIP، ‏7Z، ‏APK، ‏TAR یا TAR.GZ باز کنید تا داخل آن را ببینید و فقط آنچه نیاز دارید استخراج کنید.</string>
-    <string name="history_header_badge">فضای ذخیره‌شده</string>
     <string name="history_header_title">دفتر صرفه‌جویی</string>
-    <string name="history_header_subtitle">آرشیوهای بازشده و مجموع فضای ذخیره‌سازی صرفه‌جویی‌شده را دنبال کنید</string>
-    <string name="history_total_reclaimed_label">مجموع فضای دیسک بازیابی‌شده</string>
-    <string name="history_total_reclaimed_subtitle">صرفه‌جویی‌شده از نسخه‌های تکراری اضافی از طریق استخراج درجای KaiHatch</string>
-    <string name="history_operation_ledger_title">دفتر عملیات</string>
-    <string name="spacelab_header_badge">بنچمارک حافظه</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">فضای خالی را تحلیل کنید و سرعت باز کردن بدون کپی را بسنجید</string>
-    <string name="spacelab_storage_overview_title">نمای کلی حافظه دستگاه</string>
-    <string name="spacelab_storage_overview_subtitle">فضای در دسترس و استفاده‌شده دیسک به‌صورت زنده</string>
+    <string name="spacelab_header_subtitle">ببینید باز کردن در محل چگونه فضا آزاد می‌کند و آن را روی یک نمونه امتحان کنید</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">لغو</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">تنظیمات</string>
-    <string name="settings_subtitle">پوسته، رنگ‌های تأکیدی، دسترسی به حافظه و پیش‌فرض‌های باز کردن را سفارشی کنید</string>
-    <string name="settings_section_appearance">ظاهر و عملکرد</string>
+    <string name="settings_reset_dialog_title">فعالیت و صرفه‌جویی بازنشانی شود؟</string>
+    <string name="settings_remove_folder_body">KaiHatch دفعه بعد دوباره پوشه می‌خواهد. فایل‌های %1$s سر جای خود می‌مانند.</string>
+    <string name="settings_remove_folder_title">پوشه ذخیره‌شده حذف شود؟</string>
+    <string name="settings_folder_active_caption">باز کردن آرشیوهای بزرگ در اینجا بدون پرسش هر بار</string>
+    <string name="settings_permission_on">روشن</string>
+    <string name="settings_all_files_access_subtitle">اختیاری. ادامه سریع‌تر و ایمن‌تر در حافظه داخلی و دانلودها</string>
+    <string name="settings_section_other">سایر</string>
+    <string name="settings_section_appearance">ظاهر</string>
     <string name="settings_theme_mode_title">حالت پوسته</string>
-    <string name="settings_theme_mode_subtitle">تغییر بین ظاهر تیره، روشن یا خودکار سیستم</string>
     <string name="settings_accent_color_title">رنگ تأکیدی</string>
-    <string name="settings_accent_color_subtitle">یک رنگ تأکیدی چشم‌نواز مشترک در تمام صفحه‌ها انتخاب کنید</string>
-    <string name="settings_blur_title">تاری تدریجی بالا و پایین</string>
+    <string name="settings_blur_title">محو کردن پشت نوارها</string>
     <string name="settings_blur_subtitle">محتوای در حال پیمایش پشت نوار ناوبری شناور و نوار وضعیت را به‌نرمی تار می‌کند</string>
     <string name="settings_swipe_tabs_title">کشیدن صفحه بین زبانه‌ها</string>
-    <string name="settings_swipe_tabs_subtitle">امکان کشیدن افقی روان بین هر ۵ زبانه اصلی محیط کار</string>
+    <string name="settings_swipe_tabs_subtitle">برای جابه‌جایی بین ۴ زبانه به چپ یا راست بکشید</string>
 
-    <string name="settings_section_permissions">مجوزها و دسترسی به سیستم</string>
+    <string name="settings_section_permissions">مجوزها</string>
     <string name="settings_notifications_title">اعلان‌ها</string>
-    <string name="settings_notifications_enabled_subtitle">فعال • برای مدیریت در تنظیمات اعلان سیستم ضربه بزنید</string>
-    <string name="settings_notifications_disabled_subtitle">اجازه دادن به اعلان‌ها برای کارهای استخراج و فشرده‌سازی</string>
-    <string name="settings_notifications_enabled_cd">اعلان‌ها فعال شد</string>
-    <string name="settings_notifications_open_cd">باز کردن تنظیمات اعلان</string>
+    <string name="settings_notifications_disabled_subtitle">پیشرفت هنگام باز کردن و فشرده‌سازی</string>
     <string name="settings_notifications_allow">اجازه دادن</string>
     <string name="settings_toast_notifications_enabled">اعلان‌ها فعال شدند</string>
     <string name="settings_toast_notifications_declined">مجوز اعلان رد شد</string>
     <string name="settings_toast_notifications_open_error">باز کردن تنظیمات اعلان امکان‌پذیر نیست</string>
 
     <string name="settings_all_files_access_title">دسترسی به همه فایل‌ها</string>
-    <string name="settings_all_files_access_enabled_subtitle">فعال • دسترسی مستقیم تاییدشده به حافظه داخلی و دانلودها</string>
-    <string name="settings_all_files_access_disabled_subtitle">اختیاری برای Android 11+ • دسترسی مستقیم POSIX را برای ادامه و بازیابی سریع‌تر و مطمئن‌تر فعال می‌کند</string>
     <string name="settings_all_files_access_allow">مجاز کردن</string>
 
     <string name="settings_folder_access_title">دسترسی دائمی به پوشه</string>
-    <string name="settings_folder_access_active_subtitle">مجوز پوشه بدون کپی فعال است و پس از راه‌اندازی مجدد برنامه حفظ می‌شود.</string>
     <string name="settings_folder_access_inactive_subtitle">یک بار دسترسی به پوشه بدهید تا آرشیوهای +4GB از نوع ZIP، APK و .7z بدون کپی باز شوند.</string>
-    <string name="settings_folder_active_badge">فعال</string>
-    <string name="settings_folder_selected_label">پوشه انتخاب‌شده</string>
-    <string name="settings_folder_change">تغییر پوشه</string>
     <string name="settings_folder_remove">حذف</string>
-    <string name="settings_folder_grant">اعطای دسترسی به پوشه</string>
     <string name="settings_toast_folder_selected">پوشه انتخاب شد: %1$s</string>
     <string name="settings_toast_folder_removed">مجوز پوشه حذف شد</string>
 
     <string name="settings_toast_system_settings_error">باز کردن تنظیمات سیستم امکان‌پذیر نیست</string>
 
-    <string name="settings_section_unpacking">آزمایشگاه فضا و متفرقه</string>
     <string name="settings_inplace_title">باز کردن هوشمند درجا</string>
     <string name="settings_inplace_subtitle">با استخراج هر فایل، فضای ذخیره‌سازی را بازپس می‌گیرد</string>
-    <string name="settings_spacelab_title">Space Lab و بنچمارک مصنوعی</string>
-    <string name="settings_spacelab_subtitle">تولید آرشیوهای مصنوعی و سنجش عملکرد ftruncate() بدون کپی</string>
-    <string name="settings_spacelab_open_button">باز کردن آزمایشگاه</string>
+    <string name="settings_spacelab_subtitle">ببینید باز کردن در محل چگونه کار می‌کند</string>
     <string name="settings_temp_cache_title">حافظه پنهان موقت پیش‌نمایش</string>
     <string name="settings_temp_cache_subtitle">پاک کردن فایل‌های موقت ایجادشده هنگام پیش‌نمایش درون آرشیوها</string>
     <string name="settings_temp_cache_clean_button">پاک‌سازی</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">پیش‌نمایش فایل</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">هنوز تاریخچه عملیاتی وجود ندارد</string>
-    <string name="history_empty_subtitle">آرشیوها را باز یا فشرده کنید تا سوابق تأییدشده را اینجا ببینید.</string>
-    <string name="history_badge_hatch">⚡ Hatch درجا</string>
-    <string name="history_badge_compress">🗜️ فشرده‌شده</string>
-    <string name="history_badge_standard">🛡️ استخراج امن</string>
-    <string name="history_record_meta">%1$s • %2$d مورد • %3$dms</string>
-    <string name="history_saved_badge">+%1$s صرفه‌جویی شد</string>
-    <string name="history_success_cd">موفق</string>
+    <string name="history_empty_title">هنوز چیزی اینجا نیست</string>
+    <string name="history_clear_body">همه سوابق (%1$d) و مجموع فضای صرفه‌جویی‌شده %2$s حذف می‌شود. به فایل‌ها و آرشیوهای شما دست زده نمی‌شود. این کار قابل بازگشت نیست.</string>
+    <string name="history_clear_title">تاریخچه پاک شود؟</string>
+    <string name="history_clear_action">پاک کردن تاریخچه</string>
+    <string name="history_size_smaller">%1$s کوچک‌تر</string>
+    <string name="history_size_freed">%1$s آزاد شد</string>
+    <string name="history_type_extracted">استخراج شد</string>
+    <string name="history_type_packed">فشرده شد</string>
+    <string name="history_type_in_place">استخراج در محل</string>
+    <string name="history_earlier">پیش‌تر</string>
+    <string name="history_yesterday">دیروز</string>
+    <string name="history_today">امروز</string>
+    <string name="history_total_caption">آزادشده با باز کردن در محل · %1$s</string>
+    <string name="history_empty_subtitle">آرشیوهایی که باز یا فشرده می‌کنید، همراه با فضای آزادشده هرکدام، اینجا نمایش داده می‌شوند.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">فضای استفاده‌شده</string>
-    <string name="spacelab_bento_available">در دسترس</string>
-    <string name="spacelab_bento_total_capacity">ظرفیت کل</string>
-    <string name="spacelab_how_it_works_title">برش درجا چگونه کار می‌کند</string>
-    <string name="spacelab_how_it_works_count">5 مرحله</string>
-    <string name="spacelab_step1_title">اسکن فهرست مرکزی ۶۴ بیتی</string>
-    <string name="spacelab_step1_desc">تمام آفست‌های فایل و فیلدهای اضافی ZIP64 را بدون باز کردن فشرده‌سازی فهرست می‌کند.</string>
-    <string name="spacelab_step2_title">ژورنال مقاوم در برابر کرش .hatchstate</string>
-    <string name="spacelab_step2_desc">جدول فهرست مرکزی را پیش از دست زدن به بایت‌های آرشیو به‌صورت اتمی ذخیره می‌کند.</string>
-    <string name="spacelab_step3_title">استخراج معکوس از انتها به ابتدا</string>
-    <string name="spacelab_step3_desc">از بالاترین آفست بایت به سمت ابتدای فایل استخراج می‌کند.</string>
-    <string name="spacelab_step4_title">دروازه تأیید CRC-32</string>
-    <string name="spacelab_step4_desc">یکپارچگی چک‌سام هر فایل استخراج‌شده را پیش از برش بررسی می‌کند.</string>
-    <string name="spacelab_step5_title">تابع Linux ftruncate() بدون کپی</string>
-    <string name="spacelab_step5_desc">توصیف‌گر فایل آرشیو را فوراً کوچک می‌کند و بلوک‌های دیسک را به‌صورت زنده آزاد می‌سازد!</string>
-    <string name="spacelab_benchmark_title">تولید آرشیوهای بنچمارک</string>
-    <string name="spacelab_benchmark_badge">دموی زنده</string>
-    <string name="spacelab_pkg_3mb_title">دموی کوچک (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">بسته آزمایشی سریع شامل گزارش‌های متنی و تنظیمات</string>
-    <string name="spacelab_pkg_10mb_title">بسته دارایی‌های بازی (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">بافت‌ها، صدای PCM و پایگاه داده متادیتا</string>
-    <string name="spacelab_pkg_25mb_title">بنچمارک سنگین (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">حجم داده بزرگ با تنوع فشرده‌سازی بالا</string>
+    <string name="spacelab_how_it_works_title">باز کردن در محل چگونه کار می‌کند</string>
+    <string name="spacelab_step1_title">فهرست آرشیو را می‌خواند</string>
+    <string name="spacelab_step1_desc">همه فایل‌ها را بدون باز کردن چیزی پیدا می‌کند.</string>
+    <string name="spacelab_step2_title">ابتدا پیشرفت را ذخیره می‌کند</string>
+    <string name="spacelab_step2_desc">اگر گوشی دوباره راه‌اندازی شود، کار از همان‌جا که مانده ادامه می‌یابد.</string>
+    <string name="spacelab_step3_title">از انتها باز می‌کند</string>
+    <string name="spacelab_step3_desc">از آخرین فایل آرشیو شروع می‌کند و به عقب برمی‌گردد.</string>
+    <string name="spacelab_step4_title">هر فایل را بررسی می‌کند</string>
+    <string name="spacelab_step4_desc">پیش از حذف هر چیزی، جمع‌آزما درستی هر فایل را تأیید می‌کند.</string>
+    <string name="spacelab_step5_title">آرشیو را همزمان کوچک می‌کند</string>
+    <string name="spacelab_step5_desc">بخش بازشده بریده می‌شود، پس فضای آزاد حین کار بیشتر می‌شود.</string>
     <string name="spacelab_create_button">ایجاد</string>
+    <string name="spacelab_error_other">ساخت نمونه ممکن نشد.</string>
+    <string name="spacelab_error_space">ساخته نشد: فضای آزاد کافی نیست.</string>
+    <string name="spacelab_creating">در حال ساخت…</string>
+    <string name="spacelab_sample_name">آرشیو نمونه، %1$s</string>
+    <string name="spacelab_total">%1$s در کل</string>
+    <string name="spacelab_used">%1$s استفاده‌شده</string>
+    <string name="spacelab_free">آزاد</string>
+    <string name="spacelab_try_help">یک ZIP نمونه با گزارش‌ها، تصویر، صدا و فایل‌های داده می‌سازد و آن را برای باز کردن می‌گشاید. ساخت دوباره همان اندازه، جایگزین قبلی می‌شود.</string>
+    <string name="spacelab_try_title">امتحان کنید</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">موتور KaiHatch فعال است</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">باز کردن %1$s امکان‌پذیر نیست: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">تم، رنگ‌های تاکیدی، زبان و کنترل‌ها</string>
-    <string name="settings_section_permissions_subtitle">اعلان‌ها و دسترسی به حافظه</string>
-    <string name="settings_section_unpacking_subtitle">بنچمارک‌ها، حافظه پنهان و بازنشانی</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">بررسی به‌روزرسانی</string>
+    <string name="about_check_updates_subtitle">نسخه %1$s · از انتشارهای GitHub</string>
+    <string name="about_check_updates_checking">در حال بررسی به‌روزرسانی…</string>
+    <string name="about_check_updates_cd">بررسی به‌روزرسانی</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">تلاش دوباره</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d مورد</item>
         <item quantity="other">%1$d مورد</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d آرشیو</item>
+        <item quantity="other">%1$d آرشیو</item>
     </plurals>
 </resources>

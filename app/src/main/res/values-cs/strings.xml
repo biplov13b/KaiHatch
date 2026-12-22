@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finština (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Jazyk</string>
-    <string name="settings_language_subtitle">Vyberte preferovaný jazyk zobrazení aplikace</string>
     <string name="language_picker_title">Jazyk aplikace</string>
     <string name="language_picker_search_placeholder">Hledat jazyky…</string>
     <string name="language_picker_empty">Hledání „%1$s“ neodpovídá žádný jazyk</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Otevřít</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Vyčistit</string>
     <string name="action_pause">Pauza</string>
     <string name="action_resume">Pokračovat</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Prohlížejte složky, zobrazujte náhledy souborů a rozbalujte jen to, co potřebujete</string>
     <string name="explorer_empty_title">Žádný archiv není načten</string>
     <string name="explorer_empty_subtitle">Otevřete ZIP, 7Z, APK, TAR nebo TAR.GZ, podívejte se dovnitř a rozbalte jen to, co potřebujete.</string>
-    <string name="history_header_badge">UŠETŘENÉ MÍSTO</string>
     <string name="history_header_title">Přehled úspor</string>
-    <string name="history_header_subtitle">Sledujte rozbalené archivy a celkově ušetřené místo v úložišti</string>
-    <string name="history_total_reclaimed_label">CELKEM UVOLNĚNÉ MÍSTO NA DISKU</string>
-    <string name="history_total_reclaimed_subtitle">Ušetřeno před zbytečnými duplicitními kopiemi díky rozbalování na místě KaiHatch</string>
-    <string name="history_operation_ledger_title">Deník operací</string>
-    <string name="spacelab_header_badge">TEST ÚLOŽIŠTĚ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analyzujte volné místo a otestujte rychlost rozbalování zero-copy</string>
-    <string name="spacelab_storage_overview_title">Přehled úložiště zařízení</string>
-    <string name="spacelab_storage_overview_subtitle">Dostupné a využité místo na disku v reálném čase</string>
+    <string name="spacelab_header_subtitle">Podívejte se, jak rozbalování na místě uvolňuje místo, a vyzkoušejte ho na ukázce</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Zrušit</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Nastavení</string>
-    <string name="settings_subtitle">Přizpůsobte si motiv, barvy zvýraznění, přístup k úložišti a výchozí chování při rozbalování</string>
-    <string name="settings_section_appearance">Vzhled a chování</string>
+    <string name="settings_reset_dialog_title">Resetovat aktivitu a úspory?</string>
+    <string name="settings_remove_folder_body">KaiHatch se příště na složku znovu zeptá. Soubory ve složce %1$s zůstanou na místě.</string>
+    <string name="settings_remove_folder_title">Odebrat uloženou složku?</string>
+    <string name="settings_folder_active_caption">Rozbalovat sem velké archivy bez opakovaného dotazu</string>
+    <string name="settings_permission_on">Zapnuto</string>
+    <string name="settings_all_files_access_subtitle">Volitelné. Rychlejší a bezpečnější pokračování v interním úložišti a Stažených</string>
+    <string name="settings_section_other">Ostatní</string>
+    <string name="settings_section_appearance">Vzhled</string>
     <string name="settings_theme_mode_title">Režim motivu</string>
-    <string name="settings_theme_mode_subtitle">Přepínejte mezi tmavým, světlým nebo automatickým systémovým vzhledem</string>
     <string name="settings_accent_color_title">Barva zvýraznění</string>
-    <string name="settings_accent_color_subtitle">Vyberte výraznou barvu zvýraznění sdílenou napříč všemi obrazovkami</string>
-    <string name="settings_blur_title">Plynulé rozostření nahoře a dole</string>
+    <string name="settings_blur_title">Rozostření za lištami</string>
     <string name="settings_blur_subtitle">Jemně rozostří posouvaný obsah za plovoucí navigační lištou a stavovým řádkem</string>
     <string name="settings_swipe_tabs_title">Přejíždění mezi kartami</string>
-    <string name="settings_swipe_tabs_subtitle">Povolit plynulé vodorovné přejíždění mezi všemi 5 hlavními kartami</string>
+    <string name="settings_swipe_tabs_subtitle">Přejetím doleva nebo doprava přepínáte mezi 4 kartami</string>
 
-    <string name="settings_section_permissions">Oprávnění a přístup k systému</string>
+    <string name="settings_section_permissions">Oprávnění</string>
     <string name="settings_notifications_title">Oznámení</string>
-    <string name="settings_notifications_enabled_subtitle">Aktivní • Klepnutím upravíte v systémovém nastavení oznámení</string>
-    <string name="settings_notifications_disabled_subtitle">Povolit oznámení pro úlohy rozbalování a komprese</string>
-    <string name="settings_notifications_enabled_cd">Oznámení zapnuta</string>
-    <string name="settings_notifications_open_cd">Otevřít nastavení oznámení</string>
+    <string name="settings_notifications_disabled_subtitle">Průběh rozbalování a balení</string>
     <string name="settings_notifications_allow">Povolit</string>
     <string name="settings_toast_notifications_enabled">Oznámení zapnuta</string>
     <string name="settings_toast_notifications_declined">Oprávnění k oznámením zamítnuto</string>
     <string name="settings_toast_notifications_open_error">Nelze otevřít nastavení oznámení</string>
 
     <string name="settings_all_files_access_title">Přístup ke všem souborům</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktivní • Ověřený přímý přístup k internímu úložišti a Staženým souborům</string>
-    <string name="settings_all_files_access_disabled_subtitle">Volitelné pro Android 11+ • Umožňuje přímý POSIX přístup pro rychlejší a spolehlivější obnovení a opravu</string>
     <string name="settings_all_files_access_allow">Povolit</string>
 
     <string name="settings_folder_access_title">Trvalý přístup ke složce</string>
-    <string name="settings_folder_access_active_subtitle">Oprávnění zero-copy ke složce je aktivní a zůstává uloženo i po restartu aplikace.</string>
     <string name="settings_folder_access_inactive_subtitle">Udělte jednou přístup ke složce pro rozbalování archivů ZIP, APK a .7z nad 4 GB bez kopírování.</string>
-    <string name="settings_folder_active_badge">AKTIVNÍ</string>
-    <string name="settings_folder_selected_label">VYBRANÁ SLOŽKA</string>
-    <string name="settings_folder_change">Změnit složku</string>
     <string name="settings_folder_remove">Odebrat</string>
-    <string name="settings_folder_grant">Udělit přístup ke složce</string>
     <string name="settings_toast_folder_selected">Vybraná složka: %1$s</string>
     <string name="settings_toast_folder_removed">Oprávnění ke složce odebráno</string>
 
     <string name="settings_toast_system_settings_error">Nelze otevřít systémové nastavení</string>
 
-    <string name="settings_section_unpacking">Space Lab a různé</string>
     <string name="settings_inplace_title">Chytré rozbalování na místě (In-Place)</string>
     <string name="settings_inplace_subtitle">Uvolňuje místo v úložišti souběžně s každým rozbaleným souborem</string>
-    <string name="settings_spacelab_title">Space Lab a syntetický benchmark</string>
-    <string name="settings_spacelab_subtitle">Generujte syntetické archivy a testujte zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Otevřít Lab</string>
+    <string name="settings_spacelab_subtitle">Jak funguje rozbalování na místě</string>
     <string name="settings_temp_cache_title">Dočasná mezipaměť náhledů</string>
     <string name="settings_temp_cache_subtitle">Vymazat dočasné soubory vytvořené při prohlížení obsahu archivů</string>
     <string name="settings_temp_cache_clean_button">Vyčistit</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Náhled souboru</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Zatím žádná historie operací</string>
-    <string name="history_empty_subtitle">Rozbalujte nebo komprimujte archivy, abyste zde viděli ověřené záznamy.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Zkomprimováno</string>
-    <string name="history_badge_standard">🛡️ Bezpečné rozbalení</string>
-    <string name="history_record_meta">%1$s • %2$d položek • %3$dms</string>
-    <string name="history_saved_badge">+%1$s ušetřeno</string>
-    <string name="history_success_cd">Úspěch</string>
+    <string name="history_empty_title">Zatím tu nic není</string>
+    <string name="history_clear_body">Smažou se všechny záznamy (%1$d) i celková úspora %2$s. Vašich souborů a archivů se to nedotkne. Tuto akci nelze vrátit.</string>
+    <string name="history_clear_title">Vymazat historii?</string>
+    <string name="history_clear_action">Vymazat historii</string>
+    <string name="history_size_smaller">o %1$s menší</string>
+    <string name="history_size_freed">uvolněno %1$s</string>
+    <string name="history_type_extracted">Rozbaleno</string>
+    <string name="history_type_packed">Zabaleno</string>
+    <string name="history_type_in_place">Rozbaleno na místě</string>
+    <string name="history_earlier">Dříve</string>
+    <string name="history_yesterday">Včera</string>
+    <string name="history_today">Dnes</string>
+    <string name="history_total_caption">uvolněno rozbalením na místě · %1$s</string>
+    <string name="history_empty_subtitle">Zde se zobrazí archivy, které rozbalíte nebo zabalíte, a místo, které každý z nich uvolnil.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Využité místo</string>
-    <string name="spacelab_bento_available">Dostupné</string>
-    <string name="spacelab_bento_total_capacity">Celková kapacita</string>
-    <string name="spacelab_how_it_works_title">Jak funguje zkracování na místě (In-Place)</string>
-    <string name="spacelab_how_it_works_count">5 KROKŮ</string>
-    <string name="spacelab_step1_title">64bitové skenování centrálního adresáře</string>
-    <string name="spacelab_step1_desc">Indexuje všechny offsety souborů a extra pole ZIP64 bez dekomprese.</string>
-    <string name="spacelab_step2_title">Odolný žurnál .hatchstate</string>
-    <string name="spacelab_step2_desc">Atomicky ukládá tabulku centrálního adresáře před úpravou bajtů archivu.</string>
-    <string name="spacelab_step3_title">Zpětné rozbalování od konce k začátku</string>
-    <string name="spacelab_step3_desc">Rozbaluje od nejvyššího bajtového offsetu směrem k začátku souboru.</string>
-    <string name="spacelab_step4_title">Ověřovací brána CRC-32</string>
-    <string name="spacelab_step4_desc">Ověřuje integritu kontrolního součtu každého rozbaleného souboru před zkrácením.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Okamžitě zmenšuje deskriptor souboru archivu a živě uvolňuje bloky disku!</string>
-    <string name="spacelab_benchmark_title">Generovat testovací archivy</string>
-    <string name="spacelab_benchmark_badge">ŽIVÉ DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Rychlý testovací balíček s textovými protokoly a konfigurací</string>
-    <string name="spacelab_pkg_10mb_title">Balíček herních dat (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Textury, zvuk PCM a databáze metadat</string>
-    <string name="spacelab_pkg_25mb_title">Náročný benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Velký datový balík s vysokou proměnlivostí komprese</string>
+    <string name="spacelab_how_it_works_title">Jak funguje rozbalování na místě</string>
+    <string name="spacelab_step1_title">Přečte index archivu</string>
+    <string name="spacelab_step1_desc">Najde všechny soubory, aniž by cokoli rozbalil.</string>
+    <string name="spacelab_step2_title">Nejdřív uloží průběh</string>
+    <string name="spacelab_step2_desc">Pokud se telefon restartuje, rozbalování naváže tam, kde skončilo.</string>
+    <string name="spacelab_step3_title">Rozbaluje od konce</string>
+    <string name="spacelab_step3_desc">Začne posledním souborem v archivu a postupuje zpět.</string>
+    <string name="spacelab_step4_title">Zkontroluje každý soubor</string>
+    <string name="spacelab_step4_desc">Kontrolní součet potvrdí každý soubor, než se cokoli odstraní.</string>
+    <string name="spacelab_step5_title">Průběžně zmenšuje archiv</string>
+    <string name="spacelab_step5_desc">Rozbalená část se odřízne, takže volného místa během rozbalování přibývá.</string>
     <string name="spacelab_create_button">Vytvořit</string>
+    <string name="spacelab_error_other">Ukázku se nepodařilo vytvořit.</string>
+    <string name="spacelab_error_space">Nelze vytvořit: nedostatek volného místa.</string>
+    <string name="spacelab_creating">Vytváření…</string>
+    <string name="spacelab_sample_name">Ukázkový archiv, %1$s</string>
+    <string name="spacelab_total">Celkem %1$s</string>
+    <string name="spacelab_used">Využito %1$s</string>
+    <string name="spacelab_free">volných</string>
+    <string name="spacelab_try_help">Vytvoří ukázkový ZIP s protokoly, obrázkem, zvukem a datovými soubory a otevře ho k rozbalení. Opětovné vytvoření stejné velikosti ho nahradí.</string>
+    <string name="spacelab_try_title">Vyzkoušejte to</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Jádro KaiHatch aktivní</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Nelze otevřít %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Motiv, akcenty, jazyk a ovládání</string>
-    <string name="settings_section_permissions_subtitle">Oznámení a přístup k úložišti</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarky, mezipaměť a reset</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Zkontrolovat aktualizace</string>
+    <string name="about_check_updates_subtitle">Verze %1$s · z vydání na GitHubu</string>
+    <string name="about_check_updates_checking">Kontrola aktualizací…</string>
+    <string name="about_check_updates_cd">Zkontrolovat aktualizace</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Zkusit znovu</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -693,5 +674,11 @@
         <item quantity="few">%1$d položky</item>
         <item quantity="many">%1$d položky</item>
         <item quantity="other">%1$d položek</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archiv</item>
+        <item quantity="few">%1$d archivy</item>
+        <item quantity="many">%1$d archivu</item>
+        <item quantity="other">%1$d archivů</item>
     </plurals>
 </resources>

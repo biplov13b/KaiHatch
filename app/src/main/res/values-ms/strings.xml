@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finland (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Bahasa</string>
-    <string name="settings_language_subtitle">Pilih bahasa paparan aplikasi pilihan anda</string>
     <string name="language_picker_title">Bahasa Aplikasi</string>
     <string name="language_picker_search_placeholder">Cari bahasa…</string>
     <string name="language_picker_empty">Tiada bahasa sepadan dengan \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Buka</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Kosongkan</string>
     <string name="action_pause">Jeda</string>
     <string name="action_resume">Sambung</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Periksa folder, pratonton fail dan ekstrak hanya perkara yang anda perlukan</string>
     <string name="explorer_empty_title">Tiada Arkib Dimuatkan</string>
     <string name="explorer_empty_subtitle">Buka ZIP, 7Z, APK, TAR atau TAR.GZ untuk melihat isinya dan ekstrak hanya yang anda perlukan.</string>
-    <string name="history_header_badge">STORAN DIJIMATKAN</string>
     <string name="history_header_title">Lejar Penjimatan</string>
-    <string name="history_header_subtitle">Jejaki arkib yang diekstrak dan jumlah ruang storan yang dijimatkan</string>
-    <string name="history_total_reclaimed_label">JUMLAH RUANG CAKERA DITUNTUT SEMULA</string>
-    <string name="history_total_reclaimed_subtitle">Dijimatkan daripada salinan pendua berlebihan melalui Pengekstrakan Di Tempat KaiHatch</string>
-    <string name="history_operation_ledger_title">Lejar Operasi</string>
-    <string name="spacelab_header_badge">PENANDA ARAS STORAN</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analisis ruang kosong dan uji kelajuan pengekstrakan sifar-salinan</string>
-    <string name="spacelab_storage_overview_title">Gambaran Keseluruhan Storan Peranti</string>
-    <string name="spacelab_storage_overview_subtitle">Ruang cakera tersedia dan digunakan secara langsung</string>
+    <string name="spacelab_header_subtitle">Lihat cara pembukaan di tempat membebaskan ruang, dan cuba dengan sampel</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Batal</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Tetapan</string>
-    <string name="settings_subtitle">Sesuaikan tema, warna aksen, akses storan dan lalai pengekstrakan anda</string>
-    <string name="settings_section_appearance">Paparan &amp; Tingkah Laku</string>
+    <string name="settings_reset_dialog_title">Tetapkan semula aktiviti dan penjimatan?</string>
+    <string name="settings_remove_folder_body">KaiHatch akan meminta folder lagi lain kali. Fail dalam %1$s kekal di tempatnya.</string>
+    <string name="settings_remove_folder_title">Buang folder yang disimpan?</string>
+    <string name="settings_folder_active_caption">Buka arkib besar di sini tanpa bertanya setiap kali</string>
+    <string name="settings_permission_on">Hidup</string>
+    <string name="settings_all_files_access_subtitle">Pilihan. Sambung semula lebih pantas dan selamat pada storan dalaman dan Muat Turun</string>
+    <string name="settings_section_other">Lain-lain</string>
+    <string name="settings_section_appearance">Penampilan</string>
     <string name="settings_theme_mode_title">Mod Tema</string>
-    <string name="settings_theme_mode_subtitle">Tukar antara penampilan gelap, cerah atau sistem automatik</string>
     <string name="settings_accent_color_title">Warna Aksen</string>
-    <string name="settings_accent_color_subtitle">Pilih warna aksen ekspresif yang dikongsi merentasi setiap skrin</string>
-    <string name="settings_blur_title">Kabur Progresif Atas &amp; Bawah</string>
+    <string name="settings_blur_title">Kabur di belakang bar</string>
     <string name="settings_blur_subtitle">Mengaburkan kandungan yang menatal di belakang bar navigasi terapung dan bar status dengan lancar</string>
     <string name="settings_swipe_tabs_title">Leret Antara Tab</string>
-    <string name="settings_swipe_tabs_subtitle">Benarkan leretan mendatar yang lancar merentasi semua tab ruang kerja utama</string>
+    <string name="settings_swipe_tabs_subtitle">Leret ke kiri atau kanan untuk beralih antara 4 tab</string>
 
-    <string name="settings_section_permissions">Kebenaran &amp; Akses Sistem</string>
+    <string name="settings_section_permissions">Kebenaran</string>
     <string name="settings_notifications_title">Pemberitahuan</string>
-    <string name="settings_notifications_enabled_subtitle">Aktif • Ketik untuk mengurus dalam tetapan pemberitahuan sistem</string>
-    <string name="settings_notifications_disabled_subtitle">Benarkan pemberitahuan untuk tugas pengekstrakan dan pemampatan</string>
-    <string name="settings_notifications_enabled_cd">Pemberitahuan Didayakan</string>
-    <string name="settings_notifications_open_cd">Buka Tetapan Pemberitahuan</string>
+    <string name="settings_notifications_disabled_subtitle">Kemajuan semasa membuka dan memadatkan</string>
     <string name="settings_notifications_allow">Benarkan</string>
     <string name="settings_toast_notifications_enabled">Pemberitahuan didayakan</string>
     <string name="settings_toast_notifications_declined">Kebenaran pemberitahuan ditolak</string>
     <string name="settings_toast_notifications_open_error">Tidak dapat membuka tetapan pemberitahuan</string>
 
     <string name="settings_all_files_access_title">Akses Semua Fail</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktif • Akses storan tempatan langsung disahkan untuk storan dalaman dan Muat Turun</string>
-    <string name="settings_all_files_access_disabled_subtitle">Pilihan untuk Android 11+ • Mengaktifkan akses POSIX langsung untuk Sambung &amp; Pulih yang lebih pantas dan boleh dipercayai</string>
     <string name="settings_all_files_access_allow">Benarkan</string>
 
     <string name="settings_folder_access_title">Akses Folder Kekal</string>
-    <string name="settings_folder_access_active_subtitle">Kebenaran folder sifar-salinan adalah aktif dan disimpan merentasi mulakan semula aplikasi.</string>
     <string name="settings_folder_access_inactive_subtitle">Berikan kebenaran folder sekali untuk pengekstrakan sifar-salinan arkib ZIP, APK dan .7z bersaiz 4GB+.</string>
-    <string name="settings_folder_active_badge">AKTIF</string>
-    <string name="settings_folder_selected_label">FOLDER DIPILIH</string>
-    <string name="settings_folder_change">Tukar Folder</string>
     <string name="settings_folder_remove">Alih Keluar</string>
-    <string name="settings_folder_grant">Berikan Akses Folder</string>
     <string name="settings_toast_folder_selected">Folder dipilih: %1$s</string>
     <string name="settings_toast_folder_removed">Kebenaran folder dialih keluar</string>
 
     <string name="settings_toast_system_settings_error">Tidak dapat membuka tetapan sistem</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Pelbagai</string>
     <string name="settings_inplace_title">Pengekstrakan Di Tempat Pintar</string>
     <string name="settings_inplace_subtitle">Menuntut semula ruang storan apabila setiap fail diekstrak</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Penanda Aras Sintetik</string>
-    <string name="settings_spacelab_subtitle">Jana arkib sintetik dan uji penanda aras ftruncate() sifar-salinan</string>
-    <string name="settings_spacelab_open_button">Buka Makmal</string>
+    <string name="settings_spacelab_subtitle">Lihat cara pembukaan di tempat berfungsi</string>
     <string name="settings_temp_cache_title">Cache Pratonton Sementara</string>
     <string name="settings_temp_cache_subtitle">Kosongkan fail sementara yang dicipta semasa melihat pratonton di dalam arkib</string>
     <string name="settings_temp_cache_clean_button">Bersihkan</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Pratonton fail</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Tiada sejarah operasi lagi</string>
-    <string name="history_empty_subtitle">Ekstrak atau mampatkan arkib untuk melihat rekod yang disahkan di sini.</string>
-    <string name="history_badge_hatch">⚡ Hatch Di Tempat</string>
-    <string name="history_badge_compress">🗜️ Termampat</string>
-    <string name="history_badge_standard">🛡️ Ekstrak Selamat</string>
-    <string name="history_record_meta">%1$s • %2$d item • %3$dms</string>
-    <string name="history_saved_badge">+%1$s dijimatkan</string>
-    <string name="history_success_cd">Berjaya</string>
+    <string name="history_empty_title">Belum ada apa-apa di sini</string>
+    <string name="history_clear_body">Ini memadamkan semua rekod (%1$d) dan jumlah penjimatan %2$s. Fail dan arkib anda tidak disentuh. Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="history_clear_title">Kosongkan sejarah?</string>
+    <string name="history_clear_action">Kosongkan sejarah</string>
+    <string name="history_size_smaller">%1$s lebih kecil</string>
+    <string name="history_size_freed">%1$s dibebaskan</string>
+    <string name="history_type_extracted">Diekstrak</string>
+    <string name="history_type_packed">Dipadatkan</string>
+    <string name="history_type_in_place">Diekstrak di tempat</string>
+    <string name="history_earlier">Lebih awal</string>
+    <string name="history_yesterday">Semalam</string>
+    <string name="history_today">Hari ini</string>
+    <string name="history_total_caption">dibebaskan dengan membuka di tempat · %1$s</string>
+    <string name="history_empty_subtitle">Arkib yang anda buka atau padatkan muncul di sini, bersama ruang yang dibebaskan oleh setiap satu.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Ruang Digunakan</string>
-    <string name="spacelab_bento_available">Tersedia</string>
-    <string name="spacelab_bento_total_capacity">Jumlah Kapasiti</string>
-    <string name="spacelab_how_it_works_title">Cara Pemotongan Di Tempat Berfungsi</string>
-    <string name="spacelab_how_it_works_count">5 LANGKAH</string>
-    <string name="spacelab_step1_title">Imbasan Direktori Pusat 64-Bit</string>
-    <string name="spacelab_step1_desc">Mengindeks semua ofset fail &amp; medan tambahan ZIP64 tanpa penyahmampatan.</string>
-    <string name="spacelab_step2_title">Jurnal .hatchstate Kalis Runtuh</string>
-    <string name="spacelab_step2_desc">Menyimpan jadual Direktori Pusat secara atomik sebelum menyentuh bait arkib.</string>
-    <string name="spacelab_step3_title">Pengekstrakan Songsang Belakang-ke-Depan</string>
-    <string name="spacelab_step3_desc">Mengekstrak daripada ofset bait tertinggi ke arah permulaan fail.</string>
-    <string name="spacelab_step4_title">Get Pengesahan CRC-32</string>
-    <string name="spacelab_step4_desc">Mengesahkan integriti hasil tambah semak pada setiap fail yang diekstrak sebelum pemotongan.</string>
-    <string name="spacelab_step5_title">Linux ftruncate() Sifar-Salinan</string>
-    <string name="spacelab_step5_desc">Mengecilkan pemerihal fail arkib serta-merta, membebaskan blok cakera secara langsung!</string>
-    <string name="spacelab_benchmark_title">Jana Arkib Penanda Aras</string>
-    <string name="spacelab_benchmark_badge">DEMO LANGSUNG</string>
-    <string name="spacelab_pkg_3mb_title">Demo Mini (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Pakej ujian pantas dengan log teks &amp; konfigurasi</string>
-    <string name="spacelab_pkg_10mb_title">Pek Aset Permainan (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Tekstur, audio PCM &amp; pangkalan data metadata</string>
-    <string name="spacelab_pkg_25mb_title">Penanda Aras Berat (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Muatan besar dengan varians pemampatan tinggi</string>
+    <string name="spacelab_how_it_works_title">Cara pembukaan di tempat berfungsi</string>
+    <string name="spacelab_step1_title">Membaca indeks arkib</string>
+    <string name="spacelab_step1_desc">Mencari setiap fail tanpa membuka apa-apa.</string>
+    <string name="spacelab_step2_title">Menyimpan kemajuan dahulu</string>
+    <string name="spacelab_step2_desc">Jika telefon dimulakan semula, pembukaan bersambung dari tempat ia berhenti.</string>
+    <string name="spacelab_step3_title">Membuka dari hujung</string>
+    <string name="spacelab_step3_desc">Bermula dengan fail terakhir dalam arkib dan bergerak ke belakang.</string>
+    <string name="spacelab_step4_title">Menyemak setiap fail</string>
+    <string name="spacelab_step4_desc">Checksum mengesahkan setiap fail sebelum apa-apa dibuang.</string>
+    <string name="spacelab_step5_title">Mengecilkan arkib sambil berjalan</string>
+    <string name="spacelab_step5_desc">Bahagian yang telah dibuka dipotong, jadi ruang kosong bertambah semasa proses.</string>
     <string name="spacelab_create_button">Cipta</string>
+    <string name="spacelab_error_other">Sampel tidak dapat dicipta.</string>
+    <string name="spacelab_error_space">Tidak dapat dicipta: ruang kosong tidak mencukupi.</string>
+    <string name="spacelab_creating">Mencipta…</string>
+    <string name="spacelab_sample_name">Arkib sampel, %1$s</string>
+    <string name="spacelab_total">%1$s jumlah</string>
+    <string name="spacelab_used">%1$s digunakan</string>
+    <string name="spacelab_free">kosong</string>
+    <string name="spacelab_try_help">Mencipta ZIP sampel dengan log, imej, audio dan fail data, kemudian membukanya untuk diekstrak. Mencipta saiz yang sama sekali lagi akan menggantikannya.</string>
+    <string name="spacelab_try_title">Cuba</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Enjin KaiHatch Aktif</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Tidak dapat membuka %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, aksen, bahasa &amp; kawalan</string>
-    <string name="settings_section_permissions_subtitle">Pemberitahuan &amp; akses storan</string>
-    <string name="settings_section_unpacking_subtitle">Tanda aras, cache &amp; tetapkan semula</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Semak kemas kini</string>
+    <string name="about_check_updates_subtitle">Versi %1$s · daripada keluaran GitHub</string>
+    <string name="about_check_updates_checking">Menyemak kemas kini…</string>
+    <string name="about_check_updates_cd">Semak kemas kini</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Cuba lagi</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">%1$d item</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">%1$d arkib</item>
     </plurals>
 </resources>

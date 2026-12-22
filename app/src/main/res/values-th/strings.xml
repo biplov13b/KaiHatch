@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">ฟินแลนด์ (fi)</string>
     <string name="language_auto_badge">อัตโนมัติ</string>
     <string name="settings_language_title">ภาษา</string>
-    <string name="settings_language_subtitle">เลือกภาษาที่ใช้แสดงผลในแอปที่คุณต้องการ</string>
     <string name="language_picker_title">ภาษาของแอป</string>
     <string name="language_picker_search_placeholder">ค้นหาภาษา…</string>
     <string name="language_picker_empty">ไม่มีภาษาที่ตรงกับ \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">เปิด</string>
-    <string name="action_demo">เดโม</string>
     <string name="action_clear">ล้าง</string>
     <string name="action_pause">หยุดชั่วคราว</string>
     <string name="action_resume">ทำต่อ</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">ตรวจสอบโฟลเดอร์ ดูตัวอย่างไฟล์ และแตกเฉพาะสิ่งที่คุณต้องการ</string>
     <string name="explorer_empty_title">ยังไม่ได้โหลดไฟล์อาร์ไคฟ์</string>
     <string name="explorer_empty_subtitle">เปิด ZIP, 7Z, APK, TAR หรือ TAR.GZ เพื่อดูข้างในและแตกเฉพาะไฟล์ที่ต้องการ</string>
-    <string name="history_header_badge">พื้นที่ที่ประหยัดได้</string>
     <string name="history_header_title">สมุดบันทึกการประหยัดพื้นที่</string>
-    <string name="history_header_subtitle">ติดตามไฟล์อาร์ไคฟ์ที่แตกแล้วและพื้นที่จัดเก็บทั้งหมดที่ประหยัดได้</string>
-    <string name="history_total_reclaimed_label">พื้นที่ดิสก์ทั้งหมดที่เรียกคืนได้</string>
-    <string name="history_total_reclaimed_subtitle">ประหยัดจากสำเนาซ้ำซ้อนด้วยการแตกไฟล์ในที่เดียวของ KaiHatch</string>
-    <string name="history_operation_ledger_title">บันทึกการทำงาน</string>
-    <string name="spacelab_header_badge">ทดสอบประสิทธิภาพพื้นที่จัดเก็บ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">วิเคราะห์พื้นที่ว่างและทดสอบความเร็วการแตกไฟล์แบบ Zero-Copy</string>
-    <string name="spacelab_storage_overview_title">ภาพรวมพื้นที่จัดเก็บของอุปกรณ์</string>
-    <string name="spacelab_storage_overview_subtitle">พื้นที่ดิสก์ที่ว่างและใช้ไปแบบเรียลไทม์</string>
+    <string name="spacelab_header_subtitle">ดูว่าการแตกไฟล์ในที่เดิมช่วยคืนพื้นที่อย่างไร แล้วลองกับไฟล์ตัวอย่าง</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">ยกเลิก</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">การตั้งค่า</string>
-    <string name="settings_subtitle">ปรับแต่งธีม สีเน้น การเข้าถึงพื้นที่จัดเก็บ และค่าเริ่มต้นในการแตกไฟล์</string>
-    <string name="settings_section_appearance">รูปลักษณ์และพฤติกรรม</string>
+    <string name="settings_reset_dialog_title">รีเซ็ตกิจกรรมและพื้นที่ที่ประหยัดไหม</string>
+    <string name="settings_remove_folder_body">KaiHatch จะขอโฟลเดอร์อีกครั้งในครั้งถัดไป ไฟล์ใน %1$s จะยังอยู่ที่เดิม</string>
+    <string name="settings_remove_folder_title">นำโฟลเดอร์ที่บันทึกไว้ออกไหม</string>
+    <string name="settings_folder_active_caption">แตกไฟล์อาร์ไคฟ์ขนาดใหญ่ที่นี่โดยไม่ต้องถามทุกครั้ง</string>
+    <string name="settings_permission_on">เปิด</string>
+    <string name="settings_all_files_access_subtitle">ไม่บังคับ ทำงานต่อได้เร็วและปลอดภัยขึ้นในที่จัดเก็บข้อมูลภายในและดาวน์โหลด</string>
+    <string name="settings_section_other">อื่นๆ</string>
+    <string name="settings_section_appearance">ลักษณะที่ปรากฏ</string>
     <string name="settings_theme_mode_title">โหมดธีม</string>
-    <string name="settings_theme_mode_subtitle">สลับระหว่างโหมดมืด โหมดสว่าง หรือตามระบบอัตโนมัติ</string>
     <string name="settings_accent_color_title">สีเน้น</string>
-    <string name="settings_accent_color_subtitle">เลือกสีเน้นที่โดดเด่นเพื่อใช้ร่วมกันในทุกหน้าจอ</string>
-    <string name="settings_blur_title">เอฟเฟกต์เบลอไล่ระดับด้านบนและด้านล่าง</string>
+    <string name="settings_blur_title">เบลอหลังแถบ</string>
     <string name="settings_blur_subtitle">เบลอเนื้อหาที่เลื่อนอยู่ด้านหลังแถบนำทางแบบลอยและแถบสถานะอย่างนุ่มนวล</string>
     <string name="settings_swipe_tabs_title">ปัดเพื่อเปลี่ยนแท็บ</string>
-    <string name="settings_swipe_tabs_subtitle">อนุญาตให้ปัดแนวนอนอย่างลื่นไหลระหว่างแท็บพื้นที่ทำงานหลักทั้งหมด</string>
+    <string name="settings_swipe_tabs_subtitle">ปัดซ้ายหรือขวาเพื่อสลับระหว่าง 4 แท็บ</string>
 
-    <string name="settings_section_permissions">สิทธิ์และการเข้าถึงระบบ</string>
+    <string name="settings_section_permissions">สิทธิ์</string>
     <string name="settings_notifications_title">การแจ้งเตือน</string>
-    <string name="settings_notifications_enabled_subtitle">ทำงานอยู่ • แตะเพื่อจัดการในการตั้งค่าการแจ้งเตือนของระบบ</string>
-    <string name="settings_notifications_disabled_subtitle">อนุญาตการแจ้งเตือนสำหรับงานแตกไฟล์และบีบอัดไฟล์</string>
-    <string name="settings_notifications_enabled_cd">เปิดใช้งานการแจ้งเตือนแล้ว</string>
-    <string name="settings_notifications_open_cd">เปิดการตั้งค่าการแจ้งเตือน</string>
+    <string name="settings_notifications_disabled_subtitle">ความคืบหน้าขณะแตกไฟล์และบีบอัด</string>
     <string name="settings_notifications_allow">อนุญาต</string>
     <string name="settings_toast_notifications_enabled">เปิดใช้งานการแจ้งเตือนแล้ว</string>
     <string name="settings_toast_notifications_declined">ปฏิเสธสิทธิ์การแจ้งเตือนแล้ว</string>
     <string name="settings_toast_notifications_open_error">ไม่สามารถเปิดการตั้งค่าการแจ้งเตือนได้</string>
 
     <string name="settings_all_files_access_title">การเข้าถึงไฟล์ทั้งหมด</string>
-    <string name="settings_all_files_access_enabled_subtitle">เปิดใช้งานอยู่ • เปิดใช้การเข้าถึงพื้นที่เก็บข้อมูลในเครื่องโดยตรงที่ตรวจสอบแล้วสำหรับที่เก็บข้อมูลภายในและดาวน์โหลด</string>
-    <string name="settings_all_files_access_disabled_subtitle">ไม่บังคับสำหรับ Android 11+ • เปิดใช้การเข้าถึง POSIX โดยตรงเพื่อให้ทำต่อและกู้คืนได้เร็วและเสถียรยิ่งขึ้น</string>
     <string name="settings_all_files_access_allow">อนุญาต</string>
 
     <string name="settings_folder_access_title">การเข้าถึงโฟลเดอร์ถาวร</string>
-    <string name="settings_folder_access_active_subtitle">สิทธิ์โฟลเดอร์แบบ Zero-Copy ทำงานอยู่และถูกบันทึกไว้แม้ปิดเปิดแอปใหม่</string>
     <string name="settings_folder_access_inactive_subtitle">อนุญาตโฟลเดอร์เพียงครั้งเดียวเพื่อแตกไฟล์ ZIP, APK และ .7z ขนาด 4GB+ แบบ Zero-Copy</string>
-    <string name="settings_folder_active_badge">ทำงานอยู่</string>
-    <string name="settings_folder_selected_label">โฟลเดอร์ที่เลือก</string>
-    <string name="settings_folder_change">เปลี่ยนโฟลเดอร์</string>
     <string name="settings_folder_remove">นำออก</string>
-    <string name="settings_folder_grant">อนุญาตการเข้าถึงโฟลเดอร์</string>
     <string name="settings_toast_folder_selected">เลือกโฟลเดอร์แล้ว: %1$s</string>
     <string name="settings_toast_folder_removed">นำสิทธิ์โฟลเดอร์ออกแล้ว</string>
 
     <string name="settings_toast_system_settings_error">ไม่สามารถเปิดการตั้งค่าระบบได้</string>
 
-    <string name="settings_section_unpacking">Space Lab และอื่นๆ</string>
     <string name="settings_inplace_title">การแตกไฟล์ในที่เดียวอัจฉริยะ</string>
     <string name="settings_inplace_subtitle">เรียกคืนพื้นที่จัดเก็บทันทีที่แตกไฟล์แต่ละไฟล์เสร็จ</string>
-    <string name="settings_spacelab_title">Space Lab และการทดสอบสังเคราะห์</string>
-    <string name="settings_spacelab_subtitle">สร้างไฟล์อาร์ไคฟ์จำลองและทดสอบความเร็ว ftruncate() แบบ Zero-Copy</string>
-    <string name="settings_spacelab_open_button">เปิดแล็บ</string>
+    <string name="settings_spacelab_subtitle">ดูวิธีการทำงานของการแตกไฟล์ในที่เดิม</string>
     <string name="settings_temp_cache_title">แคชดูตัวอย่างชั่วคราว</string>
     <string name="settings_temp_cache_subtitle">ล้างไฟล์ชั่วคราวที่สร้างขึ้นเมื่อดูตัวอย่างไฟล์ภายในอาร์ไคฟ์</string>
     <string name="settings_temp_cache_clean_button">ล้าง</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">ดูตัวอย่างไฟล์</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">ยังไม่มีประวัติการทำงาน</string>
-    <string name="history_empty_subtitle">แตกไฟล์หรือบีบอัดอาร์ไคฟ์เพื่อดูบันทึกที่ตรวจสอบแล้วที่นี่</string>
-    <string name="history_badge_hatch">⚡ Hatch ในที่เดียว</string>
-    <string name="history_badge_compress">🗜️ บีบอัดแล้ว</string>
-    <string name="history_badge_standard">🛡️ แตกไฟล์ปลอดภัย</string>
-    <string name="history_record_meta">%1$s • %2$d รายการ • %3$dms</string>
-    <string name="history_saved_badge">ประหยัดได้ +%1$s</string>
-    <string name="history_success_cd">สำเร็จ</string>
+    <string name="history_empty_title">ยังไม่มีอะไรที่นี่</string>
+    <string name="history_clear_body">การดำเนินการนี้จะลบบันทึกทั้งหมด (%1$d) และยอดรวมพื้นที่ที่ประหยัดได้ %2$s ไฟล์และอาร์ไคฟ์ของคุณจะไม่ถูกแตะต้อง และไม่สามารถเลิกทำได้</string>
+    <string name="history_clear_title">ล้างประวัติไหม</string>
+    <string name="history_clear_action">ล้างประวัติ</string>
+    <string name="history_size_smaller">เล็กลง %1$s</string>
+    <string name="history_size_freed">ได้พื้นที่คืน %1$s</string>
+    <string name="history_type_extracted">แตกไฟล์แล้ว</string>
+    <string name="history_type_packed">บีบอัดแล้ว</string>
+    <string name="history_type_in_place">แตกไฟล์ในที่เดิม</string>
+    <string name="history_earlier">ก่อนหน้านี้</string>
+    <string name="history_yesterday">เมื่อวาน</string>
+    <string name="history_today">วันนี้</string>
+    <string name="history_total_caption">ที่ได้คืนจากการแตกไฟล์ในที่เดิม · %1$s</string>
+    <string name="history_empty_subtitle">ไฟล์อาร์ไคฟ์ที่คุณแตกหรือบีบอัดจะแสดงที่นี่ พร้อมพื้นที่ที่แต่ละรายการคืนให้</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">พื้นที่ที่ใช้ไป</string>
-    <string name="spacelab_bento_available">พื้นที่ว่าง</string>
-    <string name="spacelab_bento_total_capacity">ความจุทั้งหมด</string>
-    <string name="spacelab_how_it_works_title">การตัดทอนไฟล์ในที่เดียวทำงานอย่างไร</string>
-    <string name="spacelab_how_it_works_count">5 ขั้นตอน</string>
-    <string name="spacelab_step1_title">สแกน Central Directory แบบ 64 บิต</string>
-    <string name="spacelab_step1_desc">ทำดัชนีออฟเซ็ตไฟล์ทั้งหมดและฟิลด์พิเศษของ ZIP64 โดยไม่ต้องคลายการบีบอัด</string>
-    <string name="spacelab_step2_title">บันทึก .hatchstate ที่ปลอดภัยต่อการหยุดทำงาน</string>
-    <string name="spacelab_step2_desc">บันทึกตาราง Central Directory อย่างสมบูรณ์ก่อนเริ่มแก้ไขไบต์ของไฟล์อาร์ไคฟ์</string>
-    <string name="spacelab_step3_title">แตกไฟล์ย้อนกลับจากท้ายมาหน้า</string>
-    <string name="spacelab_step3_desc">แตกไฟล์จากตำแหน่งออฟเซ็ตไบต์สูงสุดย้อนกลับมาทางจุดเริ่มต้นของไฟล์</string>
-    <string name="spacelab_step4_title">ด่านตรวจสอบความถูกต้อง CRC-32</string>
-    <string name="spacelab_step4_desc">ตรวจสอบความสมบูรณ์ของเช็กซัมในทุกไฟล์ที่แตกออกมาก่อนทำการตัดทอนไฟล์</string>
-    <string name="spacelab_step5_title">Linux ftruncate() แบบ Zero-Copy</string>
-    <string name="spacelab_step5_desc">ย่อขนาดตัวชี้ไฟล์อาร์ไคฟ์ทันที เพื่อคืนบล็อกพื้นที่ดิสก์แบบสดๆ!</string>
-    <string name="spacelab_benchmark_title">สร้างไฟล์อาร์ไคฟ์ทดสอบประสิทธิภาพ</string>
-    <string name="spacelab_benchmark_badge">เดโมสด</string>
-    <string name="spacelab_pkg_3mb_title">มินิเดโม (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">แพ็กเกจทดสอบด่วนพร้อมบันทึกข้อความและไฟล์กำหนดค่า</string>
-    <string name="spacelab_pkg_10mb_title">แพ็กแอสเซ็ตเกม (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">เท็กซ์เจอร์ เสียง PCM และฐานข้อมูลเมทาดาทา</string>
-    <string name="spacelab_pkg_25mb_title">การทดสอบขนาดใหญ่ (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">เพย์โหลดขนาดใหญ่ที่มีความหลากหลายของอัตราการบีบอัดสูง</string>
+    <string name="spacelab_how_it_works_title">การแตกไฟล์ในที่เดิมทำงานอย่างไร</string>
+    <string name="spacelab_step1_title">อ่านดัชนีของอาร์ไคฟ์</string>
+    <string name="spacelab_step1_desc">ค้นหาทุกไฟล์โดยไม่แตกไฟล์ใดๆ</string>
+    <string name="spacelab_step2_title">บันทึกความคืบหน้าก่อน</string>
+    <string name="spacelab_step2_desc">หากโทรศัพท์รีสตาร์ท การแตกไฟล์จะทำต่อจากจุดที่หยุด</string>
+    <string name="spacelab_step3_title">แตกไฟล์จากท้าย</string>
+    <string name="spacelab_step3_desc">เริ่มจากไฟล์สุดท้ายในอาร์ไคฟ์แล้วย้อนกลับ</string>
+    <string name="spacelab_step4_title">ตรวจสอบทุกไฟล์</string>
+    <string name="spacelab_step4_desc">เช็คซัมยืนยันทุกไฟล์ก่อนที่จะลบสิ่งใด</string>
+    <string name="spacelab_step5_title">ลดขนาดอาร์ไคฟ์ไปพร้อมกัน</string>
+    <string name="spacelab_step5_desc">ส่วนที่แตกแล้วจะถูกตัดออก พื้นที่ว่างจึงเพิ่มขึ้นระหว่างการแตกไฟล์</string>
     <string name="spacelab_create_button">สร้าง</string>
+    <string name="spacelab_error_other">สร้างตัวอย่างไม่ได้</string>
+    <string name="spacelab_error_space">สร้างไม่ได้: พื้นที่ว่างไม่เพียงพอ</string>
+    <string name="spacelab_creating">กำลังสร้าง…</string>
+    <string name="spacelab_sample_name">อาร์ไคฟ์ตัวอย่าง %1$s</string>
+    <string name="spacelab_total">ทั้งหมด %1$s</string>
+    <string name="spacelab_used">ใช้ไป %1$s</string>
+    <string name="spacelab_free">ว่าง</string>
+    <string name="spacelab_try_help">สร้าง ZIP ตัวอย่างที่มีบันทึก รูปภาพ เสียง และไฟล์ข้อมูล แล้วเปิดเพื่อแตกไฟล์ การสร้างขนาดเดิมอีกครั้งจะแทนที่ของเดิม</string>
+    <string name="spacelab_try_title">ลองใช้</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">เอนจิน KaiHatch ทำงานอยู่</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">ไม่สามารถเปิด %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">ธีม, สีเน้น, ภาษา และการควบคุม</string>
-    <string name="settings_section_permissions_subtitle">การแจ้งเตือนและการเข้าถึงพื้นที่จัดเก็บ</string>
-    <string name="settings_section_unpacking_subtitle">ทดสอบความเร็ว, แคช และรีเซ็ตประวัติ</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">ตรวจหาการอัปเดต</string>
+    <string name="about_check_updates_subtitle">เวอร์ชัน %1$s · จาก GitHub releases</string>
+    <string name="about_check_updates_checking">กำลังตรวจหาการอัปเดต…</string>
+    <string name="about_check_updates_cd">ตรวจหาการอัปเดต</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">ลองอีกครั้ง</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">%1$d รายการ</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">%1$d อาร์ไคฟ์</item>
     </plurals>
 </resources>

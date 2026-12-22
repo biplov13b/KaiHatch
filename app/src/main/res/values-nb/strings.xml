@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finsk (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Språk</string>
-    <string name="settings_language_subtitle">Velg foretrukket visningsspråk for appen</string>
     <string name="language_picker_title">Appspråk</string>
     <string name="language_picker_search_placeholder">Søk etter språk…</string>
     <string name="language_picker_empty">Ingen språk samsvarer med \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Åpne</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Tøm</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Fortsett</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspiser mapper, forhåndsvis filer og pakk bare ut det du trenger</string>
     <string name="explorer_empty_title">Ingen arkiv lastet inn</string>
     <string name="explorer_empty_subtitle">Åpne en ZIP, 7Z, APK, TAR eller TAR.GZ for å se innholdet og bare pakke ut det du trenger.</string>
-    <string name="history_header_badge">SPART LAGRINGSPLASS</string>
     <string name="history_header_title">Sparekonto</string>
-    <string name="history_header_subtitle">Spor utpakkede arkiver og totalt spart lagringsplass</string>
-    <string name="history_total_reclaimed_label">TOTALT FRIGJORT DISKPLASS</string>
-    <string name="history_total_reclaimed_subtitle">Spart fra overflødige duplikatkopier via KaiHatch In-Place-utpakking</string>
-    <string name="history_operation_ledger_title">Operasjonslogg</string>
-    <string name="spacelab_header_badge">LAGRINGSBENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analyser ledig plass og test hastigheten på zero-copy-utpakking</string>
-    <string name="spacelab_storage_overview_title">Oversikt over enhetslagring</string>
-    <string name="spacelab_storage_overview_subtitle">Tilgjengelig og brukt diskplass i sanntid</string>
+    <string name="spacelab_header_subtitle">Se hvordan utpakking på stedet frigjør plass, og prøv det på et eksempel</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Avbryt</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Innstillinger</string>
-    <string name="settings_subtitle">Tilpass tema, aksentfarger, lagringstilgang og standardinnstillinger for utpakking</string>
-    <string name="settings_section_appearance">Utseende og Atferd</string>
+    <string name="settings_reset_dialog_title">Tilbakestille aktivitet og besparelser?</string>
+    <string name="settings_remove_folder_body">KaiHatch spør om en mappe igjen neste gang. Filene i %1$s blir der de er.</string>
+    <string name="settings_remove_folder_title">Fjerne lagret mappe?</string>
+    <string name="settings_folder_active_caption">Pakk ut store arkiver her uten å spørre hver gang</string>
+    <string name="settings_permission_on">På</string>
+    <string name="settings_all_files_access_subtitle">Valgfritt. Raskere og tryggere gjenopptakelse på intern lagring og i Nedlastinger</string>
+    <string name="settings_section_other">Annet</string>
+    <string name="settings_section_appearance">Utseende</string>
     <string name="settings_theme_mode_title">Temamodus</string>
-    <string name="settings_theme_mode_subtitle">Bytt mellom mørkt, lyst eller automatisk systemutseende</string>
     <string name="settings_accent_color_title">Aksentfarge</string>
-    <string name="settings_accent_color_subtitle">Velg en uttrykksfull aksentfarge som deles på tvers av alle skjermer</string>
-    <string name="settings_blur_title">Progressiv uskarphet oppe og nede</string>
+    <string name="settings_blur_title">Uskarphet bak linjer</string>
     <string name="settings_blur_subtitle">Gjør innhold som ruller bak den flytende navigasjonslinjen og statuslinjen jevnt uskarpt</string>
     <string name="settings_swipe_tabs_title">Sveip mellom faner</string>
-    <string name="settings_swipe_tabs_subtitle">Tillat jevn horisontal sveiping på tvers av alle 5 hovedfanene i arbeidsområdet</string>
+    <string name="settings_swipe_tabs_subtitle">Sveip til venstre eller høyre for å bytte mellom de 4 fanene</string>
 
-    <string name="settings_section_permissions">Tillatelser og Systemtilgang</string>
+    <string name="settings_section_permissions">Tillatelser</string>
     <string name="settings_notifications_title">Varsler</string>
-    <string name="settings_notifications_enabled_subtitle">Aktiv • Trykk for å administrere i systemets varslingsinnstillinger</string>
-    <string name="settings_notifications_disabled_subtitle">Tillat varsler for utpakkings- og komprimeringsoppgaver</string>
-    <string name="settings_notifications_enabled_cd">Varsler aktivert</string>
-    <string name="settings_notifications_open_cd">Åpne varslingsinnstillinger</string>
+    <string name="settings_notifications_disabled_subtitle">Fremdrift under utpakking og pakking</string>
     <string name="settings_notifications_allow">Tillat</string>
     <string name="settings_toast_notifications_enabled">Varsler aktivert</string>
     <string name="settings_toast_notifications_declined">Varslingstillatelse avslått</string>
     <string name="settings_toast_notifications_open_error">Kunne ikke åpne varslingsinnstillinger</string>
 
     <string name="settings_all_files_access_title">Tilgang til alle filer</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktiv • Verifisert direkte lokal lagringstilgang for internlagring og Nedlastinger</string>
-    <string name="settings_all_files_access_disabled_subtitle">Valgfritt for Android 11+ • Aktiverer direkte POSIX-tilgang for raskere og mer pålitelig gjenopptakelse og gjenoppretting</string>
     <string name="settings_all_files_access_allow">Tillat</string>
 
     <string name="settings_folder_access_title">Fast mappetilgang</string>
-    <string name="settings_folder_access_active_subtitle">Mappetillatelse for zero-copy er aktiv og lagres mellom omstarter av appen.</string>
     <string name="settings_folder_access_inactive_subtitle">Gi tilgang til en mappe én gang for zero-copy-utpakking av 4GB+ ZIP-, APK- og .7z-arkiver.</string>
-    <string name="settings_folder_active_badge">AKTIV</string>
-    <string name="settings_folder_selected_label">VALGT MAPPE</string>
-    <string name="settings_folder_change">Endre mappe</string>
     <string name="settings_folder_remove">Fjern</string>
-    <string name="settings_folder_grant">Gi mappetilgang</string>
     <string name="settings_toast_folder_selected">Mappe valgt: %1$s</string>
     <string name="settings_toast_folder_removed">Mappetillatelse fjernet</string>
 
     <string name="settings_toast_system_settings_error">Kunne ikke åpne systeminnstillinger</string>
 
-    <string name="settings_section_unpacking">Space Lab og Diverse</string>
     <string name="settings_inplace_title">Smart In-Place-utpakking</string>
     <string name="settings_inplace_subtitle">Gjenvinner lagringsplass etter hvert som hver fil pakkes ut</string>
-    <string name="settings_spacelab_title">Space Lab og syntetisk benchmark</string>
-    <string name="settings_spacelab_subtitle">Generer syntetiske arkiver og ytelsestest zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Åpne Lab</string>
+    <string name="settings_spacelab_subtitle">Se hvordan utpakking på stedet fungerer</string>
     <string name="settings_temp_cache_title">Midlertidig forhåndsvisningsbuffer</string>
     <string name="settings_temp_cache_subtitle">Tøm midlertidige filer som opprettes ved forhåndsvisning inne i arkiver</string>
     <string name="settings_temp_cache_clean_button">Tøm</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Forhåndsvis fil</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Ingen operasjonshistorikk ennå</string>
-    <string name="history_empty_subtitle">Pakk ut eller komprimer arkiver for å se bekreftede oppføringer her.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Komprimert</string>
-    <string name="history_badge_standard">🛡️ Trygg utpakking</string>
-    <string name="history_record_meta">%1$s • %2$d elementer • %3$dms</string>
-    <string name="history_saved_badge">+%1$s spart</string>
-    <string name="history_success_cd">Fullført</string>
+    <string name="history_empty_title">Ingenting her ennå</string>
+    <string name="history_clear_body">Dette sletter alle oppføringer (%1$d) og totalen på %2$s spart plass. Filene og arkivene dine blir ikke berørt. Dette kan ikke angres.</string>
+    <string name="history_clear_title">Tømme loggen?</string>
+    <string name="history_clear_action">Tøm loggen</string>
+    <string name="history_size_smaller">%1$s mindre</string>
+    <string name="history_size_freed">%1$s frigjort</string>
+    <string name="history_type_extracted">Pakket ut</string>
+    <string name="history_type_packed">Pakket</string>
+    <string name="history_type_in_place">Pakket ut på stedet</string>
+    <string name="history_earlier">Tidligere</string>
+    <string name="history_yesterday">I går</string>
+    <string name="history_today">I dag</string>
+    <string name="history_total_caption">frigjort ved utpakking på stedet · %1$s</string>
+    <string name="history_empty_subtitle">Arkiver du pakker ut eller pakker, vises her med plassen hvert av dem frigjorde.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Brukt plass</string>
-    <string name="spacelab_bento_available">Tilgjengelig</string>
-    <string name="spacelab_bento_total_capacity">Total kapasitet</string>
-    <string name="spacelab_how_it_works_title">Slik fungerer In-Place-trunkering</string>
-    <string name="spacelab_how_it_works_count">5 TRINN</string>
-    <string name="spacelab_step1_title">64-biters sentralkatalogskanning</string>
-    <string name="spacelab_step1_desc">Indekserer alle filforskyvninger og ekstra ZIP64-felt uten dekomprimering.</string>
-    <string name="spacelab_step2_title">Krasjsikker .hatchstate-journal</string>
-    <string name="spacelab_step2_desc">Lagrer sentralkatalogtabellen atomært før arkivbytes berøres.</string>
-    <string name="spacelab_step3_title">Omvendt utpakking bakfra og frem</string>
-    <string name="spacelab_step3_desc">Pakker ut fra den høyeste byteforskyvningen mot begynnelsen av filen.</string>
-    <string name="spacelab_step4_title">CRC-32-verifiseringsport</string>
-    <string name="spacelab_step4_desc">Verifiserer kontrollsumintegritet på hver utpakket fil før trunkering.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Krymper arkivets fildeskriptor umiddelbart og frigjør diskblokker i sanntid!</string>
-    <string name="spacelab_benchmark_title">Generer benchmarkarkiver</string>
-    <string name="spacelab_benchmark_badge">SANNTIDSDEMO</string>
-    <string name="spacelab_pkg_3mb_title">Minidemo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Rask testpakke med tekstlogger og konfigurasjon</string>
-    <string name="spacelab_pkg_10mb_title">Spillressurspakke (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Teksturer, PCM-lyd og metadatadatabase</string>
-    <string name="spacelab_pkg_25mb_title">Tungt benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Stor nyttelast med høy kompresjonsvariasjon</string>
+    <string name="spacelab_how_it_works_title">Slik fungerer utpakking på stedet</string>
+    <string name="spacelab_step1_title">Leser arkivets indeks</string>
+    <string name="spacelab_step1_desc">Finner alle filer uten å pakke ut noe.</string>
+    <string name="spacelab_step2_title">Lagrer fremdriften først</string>
+    <string name="spacelab_step2_desc">Hvis telefonen starter på nytt, fortsetter utpakkingen der den stoppet.</string>
+    <string name="spacelab_step3_title">Pakker ut bakfra</string>
+    <string name="spacelab_step3_desc">Starter med den siste filen i arkivet og jobber seg bakover.</string>
+    <string name="spacelab_step4_title">Sjekker hver fil</string>
+    <string name="spacelab_step4_desc">En kontrollsum bekrefter hver fil før noe fjernes.</string>
+    <string name="spacelab_step5_title">Krymper arkivet underveis</string>
+    <string name="spacelab_step5_desc">Den utpakkede delen kuttes av, så ledig plass øker under utpakkingen.</string>
     <string name="spacelab_create_button">Opprett</string>
+    <string name="spacelab_error_other">Kunne ikke opprette eksempelet.</string>
+    <string name="spacelab_error_space">Kunne ikke opprettes: ikke nok ledig plass.</string>
+    <string name="spacelab_creating">Oppretter…</string>
+    <string name="spacelab_sample_name">Eksempelarkiv, %1$s</string>
+    <string name="spacelab_total">%1$s totalt</string>
+    <string name="spacelab_used">%1$s brukt</string>
+    <string name="spacelab_free">ledig</string>
+    <string name="spacelab_try_help">Lager en ZIP-prøve med logger, et bilde, lyd og datafiler, og åpner den for utpakking. Lager du samme størrelse igjen, erstattes den.</string>
+    <string name="spacelab_try_title">Prøv det</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch-motoren er aktiv</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Kunne ikke åpne %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, aksenter, språk og kontroller</string>
-    <string name="settings_section_permissions_subtitle">Varsler og lagringstilgang</string>
-    <string name="settings_section_unpacking_subtitle">Ytelsestester, hurtigbuffer og tilbakestilling</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Se etter oppdateringer</string>
+    <string name="about_check_updates_subtitle">Versjon %1$s · fra GitHub-utgivelser</string>
+    <string name="about_check_updates_checking">Ser etter oppdateringer…</string>
+    <string name="about_check_updates_cd">Se etter oppdateringer</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Prøv igjen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d element</item>
         <item quantity="other">%1$d elementer</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d arkiv</item>
+        <item quantity="other">%1$d arkiver</item>
     </plurals>
 </resources>

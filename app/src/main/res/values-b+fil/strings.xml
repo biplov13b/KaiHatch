@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Pinlandes (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Wika</string>
-    <string name="settings_language_subtitle">Piliin ang gusto mong wika ng display sa app</string>
     <string name="language_picker_title">Wika ng App</string>
     <string name="language_picker_search_placeholder">Maghanap ng wika…</string>
     <string name="language_picker_empty">Walang wikang tumutugma sa \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Buksan</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">I-clear</string>
     <string name="action_pause">I-pause</string>
     <string name="action_resume">Ituloy</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Suriin ang mga folder, i-preview ang mga file, at i-extract lang ang kailangan mo</string>
     <string name="explorer_empty_title">Walang Naka-load na Archive</string>
     <string name="explorer_empty_subtitle">Magbukas ng ZIP, 7Z, APK, TAR o TAR.GZ para tingnan ang laman at i-extract lang ang kailangan mo.</string>
-    <string name="history_header_badge">NATIPID NA STORAGE</string>
     <string name="history_header_title">Savings Ledger</string>
-    <string name="history_header_subtitle">Subaybayan ang mga na-unpack na archive at kabuuang natipid na espasyo sa storage</string>
-    <string name="history_total_reclaimed_label">KABUUANG NABAWING ESPASYO SA DISK</string>
-    <string name="history_total_reclaimed_subtitle">Natipid mula sa mga paulit-ulit na duplicate na kopya sa pamamagitan ng KaiHatch In-Place Unpacking</string>
-    <string name="history_operation_ledger_title">Operation Ledger</string>
-    <string name="spacelab_header_badge">STORAGE BENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Suriin ang libreng espasyo at subukan ang bilis ng zero-copy unpacking</string>
-    <string name="spacelab_storage_overview_title">Pangkalahatang-ideya ng Storage ng Device</string>
-    <string name="spacelab_storage_overview_subtitle">Live na available at nagamit na espasyo sa disk</string>
+    <string name="spacelab_header_subtitle">Tingnan kung paano nagbabakante ng espasyo ang pag-unpack sa mismong lugar, at subukan ito sa sample</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Kanselahin</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Mga Setting</string>
-    <string name="settings_subtitle">I-customize ang iyong tema, mga kulay ng accent, access sa storage, at mga default sa pag-unpack</string>
-    <string name="settings_section_appearance">Hitsura at Pag-uugali</string>
+    <string name="settings_reset_dialog_title">I-reset ang aktibidad at natipid?</string>
+    <string name="settings_remove_folder_body">Hihingi ulit ng folder ang KaiHatch sa susunod. Mananatili ang mga file sa %1$s.</string>
+    <string name="settings_remove_folder_title">Alisin ang naka-save na folder?</string>
+    <string name="settings_folder_active_caption">Mag-unpack ng malalaking archive dito nang hindi nagtatanong bawat beses</string>
+    <string name="settings_permission_on">Naka-on</string>
+    <string name="settings_all_files_access_subtitle">Opsyonal. Mas mabilis at mas ligtas na pagpapatuloy sa internal storage at Downloads</string>
+    <string name="settings_section_other">Iba pa</string>
+    <string name="settings_section_appearance">Hitsura</string>
     <string name="settings_theme_mode_title">Mode ng Tema</string>
-    <string name="settings_theme_mode_subtitle">Lumipat sa pagitan ng madilim, maliwanag, o awtomatikong hitsura ng system</string>
     <string name="settings_accent_color_title">Kulay ng Accent</string>
-    <string name="settings_accent_color_subtitle">Pumili ng masiglang kulay ng accent na ibabahagi sa bawat screen</string>
-    <string name="settings_blur_title">Progresibong Blur sa Ibaba at Itaas</string>
+    <string name="settings_blur_title">Blur sa likod ng mga bar</string>
     <string name="settings_blur_subtitle">Makinis na bina-blur ang content na nag-i-scroll sa likod ng lumulutang na navigation bar at status bar</string>
     <string name="settings_swipe_tabs_title">Mag-swipe sa Pagitan ng Mga Tab</string>
-    <string name="settings_swipe_tabs_subtitle">Payagan ang maayos na pahalang na pag-swipe sa lahat ng 5 pangunahing tab ng workspace</string>
+    <string name="settings_swipe_tabs_subtitle">Mag-swipe pakaliwa o pakanan para lumipat sa 4 na tab</string>
 
-    <string name="settings_section_permissions">Mga Pahintulot at Access sa System</string>
+    <string name="settings_section_permissions">Mga pahintulot</string>
     <string name="settings_notifications_title">Mga Notification</string>
-    <string name="settings_notifications_enabled_subtitle">Aktibo • I-tap para pamahalaan sa mga setting ng notification ng system</string>
-    <string name="settings_notifications_disabled_subtitle">Payagan ang mga notification para sa mga gawain sa pag-extract at pag-compress</string>
-    <string name="settings_notifications_enabled_cd">Naka-enable ang Mga Notification</string>
-    <string name="settings_notifications_open_cd">Buksan ang Mga Setting ng Notification</string>
+    <string name="settings_notifications_disabled_subtitle">Progreso habang nag-a-unpack at nagpa-pack</string>
     <string name="settings_notifications_allow">Payagan</string>
     <string name="settings_toast_notifications_enabled">Na-enable ang mga notification</string>
     <string name="settings_toast_notifications_declined">Tinanggihan ang pahintulot sa notification</string>
     <string name="settings_toast_notifications_open_error">Hindi mabuksan ang mga setting ng notification</string>
 
     <string name="settings_all_files_access_title">Access sa Lahat ng File</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktibo • Pinagana ang napatunayang direktang lokal na access para sa internal storage at Downloads</string>
-    <string name="settings_all_files_access_disabled_subtitle">Opsyonal para sa Android 11+ • Pinapagana ang direktang POSIX access para sa mas mabilis at maaasahang Resume &amp; Restore</string>
     <string name="settings_all_files_access_allow">Payagan</string>
 
     <string name="settings_folder_access_title">Permanenteng Access sa Folder</string>
-    <string name="settings_folder_access_active_subtitle">Aktibo ang pahintulot sa zero-copy folder at naka-save kahit i-restart ang app.</string>
     <string name="settings_folder_access_inactive_subtitle">Magbigay ng pahintulot sa folder nang isang beses para sa zero-copy unpacking ng 4GB+ na ZIP, APK, at .7z archive.</string>
-    <string name="settings_folder_active_badge">AKTIBO</string>
-    <string name="settings_folder_selected_label">NAPILING FOLDER</string>
-    <string name="settings_folder_change">Palitan ang Folder</string>
     <string name="settings_folder_remove">Alisin</string>
-    <string name="settings_folder_grant">Bigyan ng Access sa Folder</string>
     <string name="settings_toast_folder_selected">Napiling folder: %1$s</string>
     <string name="settings_toast_folder_removed">Inalis ang pahintulot sa folder</string>
 
     <string name="settings_toast_system_settings_error">Hindi mabuksan ang mga setting ng system</string>
 
-    <string name="settings_section_unpacking">Space Lab at Iba pa</string>
     <string name="settings_inplace_title">Matalinong In-Place Unpacking</string>
     <string name="settings_inplace_subtitle">Binabawi ang espasyo sa storage habang ini-extract ang bawat file</string>
-    <string name="settings_spacelab_title">Space Lab at Synthetic Benchmark</string>
-    <string name="settings_spacelab_subtitle">Gumawa ng mga synthetic na archive at i-benchmark ang zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Buksan ang Lab</string>
+    <string name="settings_spacelab_subtitle">Tingnan kung paano gumagana ang pag-unpack sa mismong lugar</string>
     <string name="settings_temp_cache_title">Pansamantalang Preview Cache</string>
     <string name="settings_temp_cache_subtitle">I-clear ang mga pansamantalang file na ginawa kapag nagpi-preview sa loob ng mga archive</string>
     <string name="settings_temp_cache_clean_button">Linisin</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">I-preview ang file</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Wala pang history ng operasyon</string>
-    <string name="history_empty_subtitle">Mag-unpack o mag-compress ng mga archive para makita ang mga beripikadong tala dito.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Na-compress</string>
-    <string name="history_badge_standard">🛡️ Ligtas na Extract</string>
-    <string name="history_record_meta">%1$s • %2$d item • %3$dms</string>
-    <string name="history_saved_badge">+%1$s ang natipid</string>
-    <string name="history_success_cd">Tagumpay</string>
+    <string name="history_empty_title">Wala pa rito</string>
+    <string name="history_clear_body">Buburahin nito ang lahat ng record (%1$d) at ang kabuuang natipid na %2$s. Hindi gagalawin ang iyong mga file at archive. Hindi na ito maibabalik.</string>
+    <string name="history_clear_title">I-clear ang history?</string>
+    <string name="history_clear_action">I-clear ang history</string>
+    <string name="history_size_smaller">%1$s na mas maliit</string>
+    <string name="history_size_freed">%1$s ang nabakante</string>
+    <string name="history_type_extracted">Na-extract</string>
+    <string name="history_type_packed">Na-pack</string>
+    <string name="history_type_in_place">Na-extract sa mismong lugar</string>
+    <string name="history_earlier">Mas nauna</string>
+    <string name="history_yesterday">Kahapon</string>
+    <string name="history_today">Ngayon</string>
+    <string name="history_total_caption">nabakante sa pag-unpack sa mismong lugar · %1$s</string>
+    <string name="history_empty_subtitle">Lalabas dito ang mga archive na in-unpack o in-pack mo, kasama ang espasyong nabakante ng bawat isa.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Nagamit na Espasyo</string>
-    <string name="spacelab_bento_available">Available</string>
-    <string name="spacelab_bento_total_capacity">Kabuuang Kapasidad</string>
-    <string name="spacelab_how_it_works_title">Paano Gumagana ang In-Place Truncation</string>
-    <string name="spacelab_how_it_works_count">5 HAKBANG</string>
-    <string name="spacelab_step1_title">64-Bit Central Directory Scan</string>
-    <string name="spacelab_step1_desc">Ini-index ang lahat ng file offset at ZIP64 extra field nang hindi dine-decompress.</string>
-    <string name="spacelab_step2_title">Crash-Safe na .hatchstate Journal</string>
-    <string name="spacelab_step2_desc">Atomikong sine-save ang talahanayan ng Central Directory bago galawin ang mga byte ng archive.</string>
-    <string name="spacelab_step3_title">Baligtad na Back-to-Front Extraction</string>
-    <string name="spacelab_step3_desc">Nag-e-extract mula sa pinakamataas na byte offset papunta sa simula ng file.</string>
-    <string name="spacelab_step4_title">CRC-32 Verification Gate</string>
-    <string name="spacelab_step4_desc">Bineberipika ang integridad ng checksum sa bawat na-extract na file bago ang truncation.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Agad na pinapaliit ang file descriptor ng archive, na nagpapalaya ng mga disk block nang live!</string>
-    <string name="spacelab_benchmark_title">Gumawa ng Mga Benchmark Archive</string>
-    <string name="spacelab_benchmark_badge">LIVE DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Mabilis na test package na may mga text log at config</string>
-    <string name="spacelab_pkg_10mb_title">Game Assets Pack (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Mga texture, PCM audio at metadata database</string>
-    <string name="spacelab_pkg_25mb_title">Mabigat na Benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Malaking payload na may mataas na pagkakaiba-iba sa compression</string>
+    <string name="spacelab_how_it_works_title">Paano gumagana ang pag-unpack sa mismong lugar</string>
+    <string name="spacelab_step1_title">Binabasa ang index ng archive</string>
+    <string name="spacelab_step1_desc">Hinahanap ang bawat file nang walang ina-unpack.</string>
+    <string name="spacelab_step2_title">Sine-save muna ang progreso</string>
+    <string name="spacelab_step2_desc">Kung mag-restart ang telepono, magpapatuloy ang pag-unpack kung saan ito huminto.</string>
+    <string name="spacelab_step3_title">Nag-a-unpack mula sa dulo</string>
+    <string name="spacelab_step3_desc">Nagsisimula sa huling file sa archive at paatras ang takbo.</string>
+    <string name="spacelab_step4_title">Sinusuri ang bawat file</string>
+    <string name="spacelab_step4_desc">Kinukumpirma ng checksum ang bawat file bago may alisin.</string>
+    <string name="spacelab_step5_title">Pinaliliit ang archive habang tumatakbo</string>
+    <string name="spacelab_step5_desc">Pinuputol ang na-unpack na bahagi, kaya lumalaki ang libreng espasyo habang nag-a-unpack.</string>
     <string name="spacelab_create_button">Gumawa</string>
+    <string name="spacelab_error_other">Hindi nagawa ang sample.</string>
+    <string name="spacelab_error_space">Hindi nagawa: kulang ang libreng espasyo.</string>
+    <string name="spacelab_creating">Ginagawa…</string>
+    <string name="spacelab_sample_name">Sample na archive, %1$s</string>
+    <string name="spacelab_total">%1$s sa kabuuan</string>
+    <string name="spacelab_used">%1$s ang gamit</string>
+    <string name="spacelab_free">libre</string>
+    <string name="spacelab_try_help">Gumagawa ng sample na ZIP na may mga log, larawan, audio at data file, saka binubuksan ito para i-unpack. Kapag ginawa ulit ang parehong laki, papalitan ito.</string>
+    <string name="spacelab_try_title">Subukan ito</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Aktibo ang KaiHatch Engine</string>
@@ -640,9 +624,6 @@
     <string name="toast_unable_to_open_error">Hindi mabuksan ang %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, mga accent, wika at mga kontrol</string>
-    <string name="settings_section_permissions_subtitle">Mga notification at access sa storage</string>
-    <string name="settings_section_unpacking_subtitle">Mga benchmark, cache at pag-reset ng history</string>
 
     <!-- Built-in GitHub App Updater -->
     <string name="about_check_updates_title">Maghanap ng Mga Update</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d item</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archive</item>
+        <item quantity="other">%1$d na archive</item>
     </plurals>
 </resources>

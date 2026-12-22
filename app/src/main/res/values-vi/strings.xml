@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Tiếng Phần Lan (fi)</string>
     <string name="language_auto_badge">TỰ ĐỘNG</string>
     <string name="settings_language_title">Ngôn ngữ</string>
-    <string name="settings_language_subtitle">Chọn ngôn ngữ hiển thị ứng dụng ưa thích của bạn</string>
     <string name="language_picker_title">Ngôn ngữ ứng dụng</string>
     <string name="language_picker_search_placeholder">Tìm kiếm ngôn ngữ…</string>
     <string name="language_picker_empty">Không có ngôn ngữ nào khớp với \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Mở</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Xóa</string>
     <string name="action_pause">Tạm dừng</string>
     <string name="action_resume">Tiếp tục</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Kiểm tra thư mục, xem trước tệp và chỉ giải nén những gì bạn cần</string>
     <string name="explorer_empty_title">Chưa tải tệp lưu trữ nào</string>
     <string name="explorer_empty_subtitle">Mở ZIP, 7Z, APK, TAR hoặc TAR.GZ để xem bên trong và chỉ giải nén những gì bạn cần.</string>
-    <string name="history_header_badge">DUNG LƯỢNG ĐÃ TIẾT KIỆM</string>
     <string name="history_header_title">Sổ cái tiết kiệm</string>
-    <string name="history_header_subtitle">Theo dõi các tệp lưu trữ đã giải nén và tổng dung lượng đã tiết kiệm</string>
-    <string name="history_total_reclaimed_label">TỔNG DUNG LƯỢNG ĐĨA ĐÃ THU HỒI</string>
-    <string name="history_total_reclaimed_subtitle">Tiết kiệm khỏi các bản sao trùng lặp dư thừa nhờ Giải nén tại chỗ KaiHatch</string>
-    <string name="history_operation_ledger_title">Nhật ký thao tác</string>
-    <string name="spacelab_header_badge">ĐO HIỆU NĂNG LƯU TRỮ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Phân tích dung lượng trống và kiểm tra tốc độ giải nén không sao chép</string>
-    <string name="spacelab_storage_overview_title">Tổng quan bộ nhớ thiết bị</string>
-    <string name="spacelab_storage_overview_subtitle">Dung lượng đĩa trống và đã dùng theo thời gian thực</string>
+    <string name="spacelab_header_subtitle">Xem cách giải nén tại chỗ giải phóng dung lượng và thử với tệp mẫu</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Hủy</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Cài đặt</string>
-    <string name="settings_subtitle">Tùy chỉnh giao diện, màu nhấn, quyền truy cập bộ nhớ và mặc định giải nén</string>
-    <string name="settings_section_appearance">Giao diện &amp; Hành vi</string>
+    <string name="settings_reset_dialog_title">Đặt lại hoạt động và dung lượng tiết kiệm?</string>
+    <string name="settings_remove_folder_body">Lần tới KaiHatch sẽ yêu cầu chọn lại thư mục. Các tệp trong %1$s vẫn ở nguyên chỗ.</string>
+    <string name="settings_remove_folder_title">Gỡ thư mục đã lưu?</string>
+    <string name="settings_folder_active_caption">Giải nén tệp lưu trữ lớn vào đây mà không cần hỏi mỗi lần</string>
+    <string name="settings_permission_on">Bật</string>
+    <string name="settings_all_files_access_subtitle">Không bắt buộc. Tiếp tục nhanh và an toàn hơn trên bộ nhớ trong và mục Tải xuống</string>
+    <string name="settings_section_other">Khác</string>
+    <string name="settings_section_appearance">Giao diện</string>
     <string name="settings_theme_mode_title">Chế độ chủ đề</string>
-    <string name="settings_theme_mode_subtitle">Chuyển đổi giữa giao diện tối, sáng hoặc tự động theo hệ thống</string>
     <string name="settings_accent_color_title">Màu nhấn</string>
-    <string name="settings_accent_color_subtitle">Chọn màu nhấn sống động dùng chung trên mọi màn hình</string>
-    <string name="settings_blur_title">Làm mờ chuyển tiếp trên &amp; dưới</string>
+    <string name="settings_blur_title">Làm mờ phía sau thanh</string>
     <string name="settings_blur_subtitle">Làm mờ mượt mà nội dung cuộn phía sau thanh điều hướng nổi và thanh trạng thái</string>
     <string name="settings_swipe_tabs_title">Vuốt giữa các tab</string>
-    <string name="settings_swipe_tabs_subtitle">Cho phép vuốt ngang mượt mà qua tất cả các tab không gian làm việc chính</string>
+    <string name="settings_swipe_tabs_subtitle">Vuốt sang trái hoặc phải để chuyển giữa 4 tab</string>
 
-    <string name="settings_section_permissions">Quyền &amp; Quyền truy cập hệ thống</string>
+    <string name="settings_section_permissions">Quyền</string>
     <string name="settings_notifications_title">Thông báo</string>
-    <string name="settings_notifications_enabled_subtitle">Đang bật • Chạm để quản lý trong cài đặt thông báo hệ thống</string>
-    <string name="settings_notifications_disabled_subtitle">Cho phép thông báo đối với các tác vụ giải nén và nén</string>
-    <string name="settings_notifications_enabled_cd">Đã bật thông báo</string>
-    <string name="settings_notifications_open_cd">Mở cài đặt thông báo</string>
+    <string name="settings_notifications_disabled_subtitle">Tiến trình khi giải nén và nén</string>
     <string name="settings_notifications_allow">Cho phép</string>
     <string name="settings_toast_notifications_enabled">Đã bật thông báo</string>
     <string name="settings_toast_notifications_declined">Đã từ chối quyền thông báo</string>
     <string name="settings_toast_notifications_open_error">Không thể mở cài đặt thông báo</string>
 
     <string name="settings_all_files_access_title">Quyền truy cập tất cả tệp</string>
-    <string name="settings_all_files_access_enabled_subtitle">Đang bật • Đã xác minh quyền truy cập cục bộ trực tiếp cho bộ nhớ trong và Tải xuống</string>
-    <string name="settings_all_files_access_disabled_subtitle">Tùy chọn cho Android 11+ • Bật quyền truy cập POSIX trực tiếp giúp Tiếp tục &amp; Khôi phục nhanh và ổn định hơn</string>
     <string name="settings_all_files_access_allow">Cho phép</string>
 
     <string name="settings_folder_access_title">Quyền truy cập thư mục cố định</string>
-    <string name="settings_folder_access_active_subtitle">Quyền thư mục không sao chép đang hoạt động và được lưu qua các lần khởi động lại ứng dụng.</string>
     <string name="settings_folder_access_inactive_subtitle">Cấp quyền thư mục một lần để giải nén không sao chép các tệp ZIP, APK và .7z trên 4GB.</string>
-    <string name="settings_folder_active_badge">ĐANG BẬT</string>
-    <string name="settings_folder_selected_label">THƯ MỤC ĐÃ CHỌN</string>
-    <string name="settings_folder_change">Đổi thư mục</string>
     <string name="settings_folder_remove">Gỡ bỏ</string>
-    <string name="settings_folder_grant">Cấp quyền truy cập thư mục</string>
     <string name="settings_toast_folder_selected">Đã chọn thư mục: %1$s</string>
     <string name="settings_toast_folder_removed">Đã gỡ quyền thư mục</string>
 
     <string name="settings_toast_system_settings_error">Không thể mở cài đặt hệ thống</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Mục khác</string>
     <string name="settings_inplace_title">Giải nén tại chỗ thông minh</string>
     <string name="settings_inplace_subtitle">Thu hồi dung lượng lưu trữ ngay khi từng tệp được giải nén</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Đo hiệu năng tổng hợp</string>
-    <string name="settings_spacelab_subtitle">Tạo tệp lưu trữ thử nghiệm và đo tốc độ ftruncate() không sao chép</string>
-    <string name="settings_spacelab_open_button">Mở Lab</string>
+    <string name="settings_spacelab_subtitle">Xem cách giải nén tại chỗ hoạt động</string>
     <string name="settings_temp_cache_title">Bộ nhớ đệm xem trước tạm thời</string>
     <string name="settings_temp_cache_subtitle">Xóa các tệp tạm được tạo khi xem trước bên trong tệp lưu trữ</string>
     <string name="settings_temp_cache_clean_button">Dọn dẹp</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Xem trước tệp</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Chưa có lịch sử thao tác</string>
-    <string name="history_empty_subtitle">Giải nén hoặc nén tệp lưu trữ để xem các bản ghi đã xác minh tại đây.</string>
-    <string name="history_badge_hatch">⚡ Hatch Tại chỗ</string>
-    <string name="history_badge_compress">🗜️ Đã nén</string>
-    <string name="history_badge_standard">🛡️ Giải nén an toàn</string>
-    <string name="history_record_meta">%1$s • %2$d mục • %3$dms</string>
-    <string name="history_saved_badge">+%1$s đã tiết kiệm</string>
-    <string name="history_success_cd">Thành công</string>
+    <string name="history_empty_title">Chưa có gì ở đây</string>
+    <string name="history_clear_body">Thao tác này xóa mọi bản ghi (%1$d) và tổng dung lượng tiết kiệm %2$s. Tệp và tệp lưu trữ của bạn không bị ảnh hưởng. Không thể hoàn tác.</string>
+    <string name="history_clear_title">Xóa lịch sử?</string>
+    <string name="history_clear_action">Xóa lịch sử</string>
+    <string name="history_size_smaller">Nhỏ hơn %1$s</string>
+    <string name="history_size_freed">Giải phóng %1$s</string>
+    <string name="history_type_extracted">Đã giải nén</string>
+    <string name="history_type_packed">Đã nén</string>
+    <string name="history_type_in_place">Đã giải nén tại chỗ</string>
+    <string name="history_earlier">Trước đó</string>
+    <string name="history_yesterday">Hôm qua</string>
+    <string name="history_today">Hôm nay</string>
+    <string name="history_total_caption">đã giải phóng nhờ giải nén tại chỗ · %1$s</string>
+    <string name="history_empty_subtitle">Các tệp lưu trữ bạn giải nén hoặc nén sẽ hiện ở đây, kèm dung lượng mỗi tệp đã giải phóng.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Đã dùng</string>
-    <string name="spacelab_bento_available">Khả dụng</string>
-    <string name="spacelab_bento_total_capacity">Tổng dung lượng</string>
-    <string name="spacelab_how_it_works_title">Cách thức hoạt động của Cắt bớt tại chỗ</string>
-    <string name="spacelab_how_it_works_count">5 BƯỚC</string>
-    <string name="spacelab_step1_title">Quét Thư mục Trung tâm 64-Bit</string>
-    <string name="spacelab_step1_desc">Lập chỉ mục mọi vị trí byte của tệp &amp; trường mở rộng ZIP64 mà không cần giải nén.</string>
-    <string name="spacelab_step2_title">Nhật ký .hatchstate chống sự cố</string>
-    <string name="spacelab_step2_desc">Lưu trữ nguyên tử bảng Thư mục Trung tâm trước khi can thiệp vào các byte của tệp lưu trữ.</string>
-    <string name="spacelab_step3_title">Giải nén ngược từ cuối lên đầu</string>
-    <string name="spacelab_step3_desc">Giải nén từ vị trí byte cao nhất ngược về phía đầu tệp.</string>
-    <string name="spacelab_step4_title">Cổng xác minh CRC-32</string>
-    <string name="spacelab_step4_desc">Xác minh tính toàn vẹn checksum trên từng tệp đã giải nén trước khi cắt bớt.</string>
-    <string name="spacelab_step5_title">Linux ftruncate() không sao chép</string>
-    <string name="spacelab_step5_desc">Thu nhỏ mô tả tệp lưu trữ ngay lập tức, giải phóng các khối đĩa theo thời gian thực!</string>
-    <string name="spacelab_benchmark_title">Tạo tệp lưu trữ đo hiệu năng</string>
-    <string name="spacelab_benchmark_badge">DEMO TRỰC TIẾP</string>
-    <string name="spacelab_pkg_3mb_title">Demo nhỏ (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Gói kiểm tra nhanh gồm nhật ký văn bản &amp; cấu hình</string>
-    <string name="spacelab_pkg_10mb_title">Gói tài nguyên trò chơi (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Kết cấu, âm thanh PCM &amp; cơ sở dữ liệu siêu dữ liệu</string>
-    <string name="spacelab_pkg_25mb_title">Đo hiệu năng nặng (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Dữ liệu lớn với độ biến thiên tỷ lệ nén cao</string>
+    <string name="spacelab_how_it_works_title">Cách giải nén tại chỗ hoạt động</string>
+    <string name="spacelab_step1_title">Đọc chỉ mục của tệp lưu trữ</string>
+    <string name="spacelab_step1_desc">Tìm mọi tệp mà không giải nén gì.</string>
+    <string name="spacelab_step2_title">Lưu tiến trình trước</string>
+    <string name="spacelab_step2_desc">Nếu điện thoại khởi động lại, việc giải nén tiếp tục từ chỗ đã dừng.</string>
+    <string name="spacelab_step3_title">Giải nén từ cuối</string>
+    <string name="spacelab_step3_desc">Bắt đầu với tệp cuối cùng rồi đi ngược lên.</string>
+    <string name="spacelab_step4_title">Kiểm tra từng tệp</string>
+    <string name="spacelab_step4_desc">Mã kiểm tra xác nhận từng tệp trước khi xóa bất cứ thứ gì.</string>
+    <string name="spacelab_step5_title">Thu nhỏ tệp lưu trữ dần dần</string>
+    <string name="spacelab_step5_desc">Phần đã giải nén được cắt bỏ, nên dung lượng trống tăng lên trong khi giải nén.</string>
     <string name="spacelab_create_button">Tạo</string>
+    <string name="spacelab_error_other">Không tạo được tệp mẫu.</string>
+    <string name="spacelab_error_space">Không tạo được: không đủ dung lượng trống.</string>
+    <string name="spacelab_creating">Đang tạo…</string>
+    <string name="spacelab_sample_name">Tệp mẫu, %1$s</string>
+    <string name="spacelab_total">Tổng %1$s</string>
+    <string name="spacelab_used">Đã dùng %1$s</string>
+    <string name="spacelab_free">trống</string>
+    <string name="spacelab_try_help">Tạo tệp ZIP mẫu gồm nhật ký, hình ảnh, âm thanh và tệp dữ liệu, rồi mở để giải nén. Tạo lại cùng kích thước sẽ thay thế tệp cũ.</string>
+    <string name="spacelab_try_title">Dùng thử</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Công cụ KaiHatch đang hoạt động</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Không thể mở %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Chủ đề, màu nhấn, ngôn ngữ &amp; điều khiển</string>
-    <string name="settings_section_permissions_subtitle">Thông báo &amp; quyền truy cập bộ nhớ</string>
-    <string name="settings_section_unpacking_subtitle">Đo hiệu năng, bộ nhớ đệm &amp; đặt lại</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Kiểm tra cập nhật</string>
+    <string name="about_check_updates_subtitle">Phiên bản %1$s · từ các bản phát hành trên GitHub</string>
+    <string name="about_check_updates_checking">Đang kiểm tra cập nhật…</string>
+    <string name="about_check_updates_cd">Kiểm tra cập nhật</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Thử lại</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">%1$d mục</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">%1$d tệp lưu trữ</item>
     </plurals>
 </resources>

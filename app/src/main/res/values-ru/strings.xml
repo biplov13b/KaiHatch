@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Финский (fi)</string>
     <string name="language_auto_badge">АВТО</string>
     <string name="settings_language_title">Язык</string>
-    <string name="settings_language_subtitle">Выберите предпочтительный язык интерфейса приложения</string>
     <string name="language_picker_title">Язык приложения</string>
     <string name="language_picker_search_placeholder">Поиск языков…</string>
     <string name="language_picker_empty">Нет языков по запросу «%1$s»</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Открыть</string>
-    <string name="action_demo">Демо</string>
     <string name="action_clear">Очистить</string>
     <string name="action_pause">Пауза</string>
     <string name="action_resume">Продолжить</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Просматривайте папки, открывайте предпросмотр файлов и извлекайте только нужное</string>
     <string name="explorer_empty_title">Архив не загружен</string>
     <string name="explorer_empty_subtitle">Откройте ZIP, 7Z, APK, TAR или TAR.GZ, чтобы посмотреть содержимое и извлечь только нужное.</string>
-    <string name="history_header_badge">СЭКОНОМЛЕНО МЕСТА</string>
     <string name="history_header_title">Журнал экономии</string>
-    <string name="history_header_subtitle">Отслеживайте распакованные архивы и общий объём сэкономленной памяти</string>
-    <string name="history_total_reclaimed_label">ВСЕГО ОСВОБОЖДЕНО МЕСТА НА ДИСКЕ</string>
-    <string name="history_total_reclaimed_subtitle">Сэкономлено на лишних дубликатах благодаря распаковке на месте KaiHatch</string>
-    <string name="history_operation_ledger_title">Журнал операций</string>
-    <string name="spacelab_header_badge">ТЕСТ ПАМЯТИ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Анализируйте свободное место и тестируйте скорость распаковки без копирования</string>
-    <string name="spacelab_storage_overview_title">Обзор памяти устройства</string>
-    <string name="spacelab_storage_overview_subtitle">Доступное и занятое место на диске в реальном времени</string>
+    <string name="spacelab_header_subtitle">Узнайте, как распаковка на месте освобождает место, и попробуйте на образце</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Отмена</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>
-    <string name="settings_subtitle">Настройте тему, акцентные цвета, доступ к памяти и параметры распаковки по умолчанию</string>
-    <string name="settings_section_appearance">Внешний вид и поведение</string>
+    <string name="settings_reset_dialog_title">Сбросить активность и экономию?</string>
+    <string name="settings_remove_folder_body">В следующий раз KaiHatch снова попросит выбрать папку. Файлы в %1$s останутся на месте.</string>
+    <string name="settings_remove_folder_title">Убрать сохранённую папку?</string>
+    <string name="settings_folder_active_caption">Распаковывать сюда большие архивы без повторных запросов</string>
+    <string name="settings_permission_on">Вкл.</string>
+    <string name="settings_all_files_access_subtitle">Необязательно. Быстрее и надёжнее возобновление во внутренней памяти и Загрузках</string>
+    <string name="settings_section_other">Прочее</string>
+    <string name="settings_section_appearance">Оформление</string>
     <string name="settings_theme_mode_title">Режим темы</string>
-    <string name="settings_theme_mode_subtitle">Переключение между тёмной, светлой или автоматической системной темой</string>
     <string name="settings_accent_color_title">Акцентный цвет</string>
-    <string name="settings_accent_color_subtitle">Выберите выразительный акцентный цвет для всех экранов приложения</string>
-    <string name="settings_blur_title">Плавное размытие сверху и снизу</string>
+    <string name="settings_blur_title">Размытие за панелями</string>
     <string name="settings_blur_subtitle">Плавно размывает прокручиваемый контент за плавающей панелью навигации и строкой состояния</string>
     <string name="settings_swipe_tabs_title">Свайп между вкладками</string>
-    <string name="settings_swipe_tabs_subtitle">Разрешить плавное горизонтальное переключение между 5 основными вкладками</string>
+    <string name="settings_swipe_tabs_subtitle">Проведите влево или вправо, чтобы переключаться между 4 вкладками</string>
 
-    <string name="settings_section_permissions">Разрешения и системный доступ</string>
+    <string name="settings_section_permissions">Разрешения</string>
     <string name="settings_notifications_title">Уведомления</string>
-    <string name="settings_notifications_enabled_subtitle">Активны • Нажмите для управления в системных настройках</string>
-    <string name="settings_notifications_disabled_subtitle">Разрешить уведомления для задач распаковки и сжатия</string>
-    <string name="settings_notifications_enabled_cd">Уведомления включены</string>
-    <string name="settings_notifications_open_cd">Открыть настройки уведомлений</string>
+    <string name="settings_notifications_disabled_subtitle">Ход распаковки и упаковки</string>
     <string name="settings_notifications_allow">Разрешить</string>
     <string name="settings_toast_notifications_enabled">Уведомления включены</string>
     <string name="settings_toast_notifications_declined">Разрешение на уведомления отклонено</string>
     <string name="settings_toast_notifications_open_error">Не удалось открыть настройки уведомлений</string>
 
     <string name="settings_all_files_access_title">Доступ ко всем файлам</string>
-    <string name="settings_all_files_access_enabled_subtitle">Активно • Подтверждённый прямой локальный доступ для внутренней памяти и Загрузок</string>
-    <string name="settings_all_files_access_disabled_subtitle">Необязательно для Android 11+ • Включает прямой POSIX-доступ для более быстрого и надёжного продолжения и восстановления</string>
     <string name="settings_all_files_access_allow">Разрешить</string>
 
     <string name="settings_folder_access_title">Постоянный доступ к папке</string>
-    <string name="settings_folder_access_active_subtitle">Разрешение для прямого доступа без копирования активно и сохраняется после перезапуска.</string>
     <string name="settings_folder_access_inactive_subtitle">Предоставьте доступ к папке один раз для распаковки архивов ZIP, APK и .7z от 4 ГБ без лишнего копирования.</string>
-    <string name="settings_folder_active_badge">АКТИВЕН</string>
-    <string name="settings_folder_selected_label">ВЫБРАННАЯ ПАПКА</string>
-    <string name="settings_folder_change">Изменить папку</string>
     <string name="settings_folder_remove">Удалить</string>
-    <string name="settings_folder_grant">Предоставить доступ к папке</string>
     <string name="settings_toast_folder_selected">Выбрана папка: %1$s</string>
     <string name="settings_toast_folder_removed">Разрешение для папки удалено</string>
 
     <string name="settings_toast_system_settings_error">Не удалось открыть системные настройки</string>
 
-    <string name="settings_section_unpacking">Space Lab и разное</string>
     <string name="settings_inplace_title">Умная распаковка на месте (In-Place)</string>
     <string name="settings_inplace_subtitle">Освобождает место в памяти по мере извлечения каждого файла</string>
-    <string name="settings_spacelab_title">Space Lab и синтетический бенчмарк</string>
-    <string name="settings_spacelab_subtitle">Создавайте тестовые архивы и проверяйте скорость zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Открыть Лаб</string>
+    <string name="settings_spacelab_subtitle">Как работает распаковка на месте</string>
     <string name="settings_temp_cache_title">Временный кэш предпросмотра</string>
     <string name="settings_temp_cache_subtitle">Очистить временные файлы, созданные при просмотре содержимого архивов</string>
     <string name="settings_temp_cache_clean_button">Очистить</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Предпросмотр файла</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">История операций пока пуста</string>
-    <string name="history_empty_subtitle">Распаковывайте или сжимайте архивы, чтобы видеть здесь подтверждённые записи.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Сжато</string>
-    <string name="history_badge_standard">🛡️ Безопасное извлечение</string>
-    <string name="history_record_meta">%1$s • элементов: %2$d • %3$d мс</string>
-    <string name="history_saved_badge">+%1$s сэкономлено</string>
-    <string name="history_success_cd">Успешно</string>
+    <string name="history_empty_title">Здесь пока пусто</string>
+    <string name="history_clear_body">Будут удалены все записи (%1$d) и общий счётчик экономии %2$s. Ваши файлы и архивы не затрагиваются. Это действие нельзя отменить.</string>
+    <string name="history_clear_title">Очистить историю?</string>
+    <string name="history_clear_action">Очистить историю</string>
+    <string name="history_size_smaller">меньше на %1$s</string>
+    <string name="history_size_freed">освобождено %1$s</string>
+    <string name="history_type_extracted">Извлечено</string>
+    <string name="history_type_packed">Упаковано</string>
+    <string name="history_type_in_place">Извлечено на месте</string>
+    <string name="history_earlier">Ранее</string>
+    <string name="history_yesterday">Вчера</string>
+    <string name="history_today">Сегодня</string>
+    <string name="history_total_caption">освобождено распаковкой на месте · %1$s</string>
+    <string name="history_empty_subtitle">Здесь появятся распакованные и упакованные архивы и место, которое освободил каждый из них.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Занято</string>
-    <string name="spacelab_bento_available">Доступно</string>
-    <string name="spacelab_bento_total_capacity">Общий объём</string>
-    <string name="spacelab_how_it_works_title">Как работает усечение на месте (In-Place)</string>
-    <string name="spacelab_how_it_works_count">5 ШАГОВ</string>
-    <string name="spacelab_step1_title">64-битное сканирование центрального каталога</string>
-    <string name="spacelab_step1_desc">Индексирует все смещения файлов и поля ZIP64 без распаковки данных.</string>
-    <string name="spacelab_step2_title">Отказоустойчивый журнал .hatchstate</string>
-    <string name="spacelab_step2_desc">Атомарно сохраняет таблицу центрального каталога до изменения байтов архива.</string>
-    <string name="spacelab_step3_title">Обратное извлечение с конца к началу</string>
-    <string name="spacelab_step3_desc">Извлекает файлы начиная с наибольшего смещения байтов по направлению к началу файла.</string>
-    <string name="spacelab_step4_title">Контроль целостности CRC-32</string>
-    <string name="spacelab_step4_desc">Проверяет контрольную сумму каждого извлечённого файла перед усечением архива.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Мгновенно уменьшает файловый дескриптор архива, освобождая блоки диска на лету!</string>
-    <string name="spacelab_benchmark_title">Создать тестовые архивы</string>
-    <string name="spacelab_benchmark_badge">ЖИВОЕ ДЕМО</string>
-    <string name="spacelab_pkg_3mb_title">Мини-демо (3 МБ)</string>
-    <string name="spacelab_pkg_3mb_desc">Быстрый тестовый пакет с текстовыми журналами и конфигурацией</string>
-    <string name="spacelab_pkg_10mb_title">Пакет игровых ресурсов (10 МБ)</string>
-    <string name="spacelab_pkg_10mb_desc">Текстуры, аудио PCM и база данных метаданных</string>
-    <string name="spacelab_pkg_25mb_title">Тяжёлый бенчмарк (25 МБ)</string>
-    <string name="spacelab_pkg_25mb_desc">Крупный пакет с высокой вариативностью степени сжатия</string>
+    <string name="spacelab_how_it_works_title">Как работает распаковка на месте</string>
+    <string name="spacelab_step1_title">Читает оглавление архива</string>
+    <string name="spacelab_step1_desc">Находит все файлы, ничего не распаковывая.</string>
+    <string name="spacelab_step2_title">Сначала сохраняет прогресс</string>
+    <string name="spacelab_step2_desc">Если телефон перезагрузится, распаковка продолжится с места остановки.</string>
+    <string name="spacelab_step3_title">Распаковывает с конца</string>
+    <string name="spacelab_step3_desc">Начинает с последнего файла в архиве и движется назад.</string>
+    <string name="spacelab_step4_title">Проверяет каждый файл</string>
+    <string name="spacelab_step4_desc">Контрольная сумма подтверждает каждый файл, прежде чем что-либо удалить.</string>
+    <string name="spacelab_step5_title">Уменьшает архив по ходу дела</string>
+    <string name="spacelab_step5_desc">Распакованная часть отрезается, поэтому свободного места становится больше.</string>
     <string name="spacelab_create_button">Создать</string>
+    <string name="spacelab_error_other">Не удалось создать образец.</string>
+    <string name="spacelab_error_space">Не удалось создать: недостаточно места.</string>
+    <string name="spacelab_creating">Создание…</string>
+    <string name="spacelab_sample_name">Пробный архив, %1$s</string>
+    <string name="spacelab_total">Всего %1$s</string>
+    <string name="spacelab_used">Занято %1$s</string>
+    <string name="spacelab_free">свободно</string>
+    <string name="spacelab_try_help">Создаёт пробный ZIP с журналами, изображением, звуком и данными и открывает его для распаковки. Повторное создание того же размера заменит его.</string>
+    <string name="spacelab_try_title">Попробовать</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Движок KaiHatch активен</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Не удалось открыть %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Тема, акценты, язык и управление</string>
-    <string name="settings_section_permissions_subtitle">Уведомления и доступ к хранилищу</string>
-    <string name="settings_section_unpacking_subtitle">Бенчмарки, кэш и сброс истории</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Проверить обновления</string>
+    <string name="about_check_updates_subtitle">Версия %1$s · из релизов GitHub</string>
+    <string name="about_check_updates_checking">Проверка обновлений…</string>
+    <string name="about_check_updates_cd">Проверить обновления</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Повторить</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -693,5 +674,11 @@
         <item quantity="few">%1$d элемента</item>
         <item quantity="many">%1$d элементов</item>
         <item quantity="other">%1$d элемента</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d архив</item>
+        <item quantity="few">%1$d архива</item>
+        <item quantity="many">%1$d архивов</item>
+        <item quantity="other">%1$d архива</item>
     </plurals>
 </resources>

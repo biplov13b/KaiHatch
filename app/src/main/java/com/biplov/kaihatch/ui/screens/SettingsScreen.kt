@@ -8,61 +8,48 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CleaningServices
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.FolderShared
-import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,19 +60,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.HatchNotificationHelper
@@ -94,30 +79,11 @@ import com.biplov.kaihatch.model.AppAccentPalette
 import com.biplov.kaihatch.model.AppLanguage
 import com.biplov.kaihatch.model.AppThemeMode
 import com.biplov.kaihatch.ui.HatchViewModel
-import com.biplov.kaihatch.ui.components.ExpressiveCloverIcon
-import com.biplov.kaihatch.ui.components.ExpressiveGroupPosition
-import com.biplov.kaihatch.ui.components.ExpressiveGroupedCard
-import com.biplov.kaihatch.ui.components.ExpressiveMotion
-import com.biplov.kaihatch.ui.components.ExpressiveSectionHeader
+import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
 import com.biplov.kaihatch.ui.components.HapticUtil
 import com.biplov.kaihatch.ui.components.LanguagePickerDialog
-import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 
 private val PaletteRows = AppAccentPalette.entries.chunked(2)
-private val SelectedChipShape = RoundedCornerShape(22.dp)
-private val UnselectedChipShape = RoundedCornerShape(14.dp)
-private val PillShape = RoundedCornerShape(50)
-private val FolderCardShape = RoundedCornerShape(16.dp)
-private val FooterCardShape = RoundedCornerShape(26.dp)
-private val BackButtonShape = RoundedCornerShape(16.dp)
-private val AccordionExpandedShape = RoundedCornerShape(
-    topStart = 24.dp,
-    topEnd = 24.dp,
-    bottomStart = 8.dp,
-    bottomEnd = 8.dp
-)
-private val AccordionCollapsedShape = RoundedCornerShape(24.dp)
-private val AccordionIconShape = RoundedCornerShape(13.dp)
 
 @Composable
 fun SettingsScreen(
@@ -140,22 +106,12 @@ fun SettingsScreen(
     val isCheckingForUpdates by viewModel.isCheckingForUpdates.collectAsStateWithLifecycle()
     val isAllFilesAccessSupported = StorageHelper.isAllFilesAccessSupportedOnDevice()
 
-    var appearanceExpanded by rememberSaveable { mutableStateOf(false) }
-    var permissionsExpanded by rememberSaveable { mutableStateOf(false) }
-    var miscExpanded by rememberSaveable { mutableStateOf(false) }
-    var showLanguagePicker by rememberSaveable { mutableStateOf(false) }
+    val historyRecords by viewModel.historyRepo.records.collectAsStateWithLifecycle()
+    val totalReclaimed by viewModel.historyRepo.totalReclaimedBytes.collectAsStateWithLifecycle()
 
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
-    val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
-    val onSecondaryContainer = MaterialTheme.colorScheme.onSecondaryContainer
-    val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
-    val surfaceContainerLow = MaterialTheme.colorScheme.surfaceContainerLow
-    val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHigh
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
+    var showResetDialog by rememberSaveable { mutableStateOf(false) }
+    var showRemoveFolderDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguagePicker by rememberSaveable { mutableStateOf(false) }
 
     val systemDark = isSystemInDarkTheme()
     val isDark = when (themeMode) {
@@ -246,1010 +202,271 @@ fun SettingsScreen(
         }
     }
 
+    val requestNotifications = {
+        if (!notificationsEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            HapticUtil.performUIHaptic(view)
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            openSystemNotificationSettings()
+        }
+    }
+
+    if (showResetDialog) {
+        ClearHistoryDialog(
+            title = stringResource(R.string.settings_reset_dialog_title),
+            confirmLabel = stringResource(R.string.settings_reset_history_button),
+            recordCount = historyRecords.size,
+            totalBytes = totalReclaimed,
+            onConfirm = {
+                showResetDialog = false
+                viewModel.historyRepo.clearHistory()
+                Toast.makeText(context, context.getString(R.string.settings_toast_history_cleared), Toast.LENGTH_SHORT).show()
+            },
+            onDismiss = { showResetDialog = false }
+        )
+    }
+
+    val savedFolder = grantedFolder
+    if (showRemoveFolderDialog && savedFolder != null) {
+        ConfirmRemovalDialog(
+            title = stringResource(R.string.settings_remove_folder_title),
+            body = stringResource(R.string.settings_remove_folder_body, savedFolder.displayName),
+            confirmLabel = stringResource(R.string.settings_folder_remove),
+            confirmTag = "confirm_remove_saf_folder_button",
+            onConfirm = {
+                showRemoveFolderDialog = false
+                viewModel.removeGrantedFolder()
+                Toast.makeText(context, context.getString(R.string.settings_toast_folder_removed), Toast.LENGTH_SHORT).show()
+            },
+            onDismiss = { showRemoveFolderDialog = false }
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp)
-            .padding(top = topInsetPadding + 10.dp, bottom = 140.dp)
-            .testTag("settings_screen"),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(top = topInsetPadding + 12.dp, bottom = 140.dp)
+            .testTag("settings_screen")
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = {
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            viewModel.closeSettings()
-                        },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(BackButtonShape)
-                            .background(primaryContainer, BackButtonShape)
-                            .border(
-                                width = 1.dp,
-                                color = primary.copy(alpha = 0.32f),
-                                shape = BackButtonShape
-                            )
-                            .testTag("close_settings_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
-                            tint = onPrimaryContainer,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+        ExpressiveCleanHeader(title = stringResource(R.string.settings_title))
 
-                    Spacer(modifier = Modifier.width(14.dp))
-
-                    Column {
-                        Text(
-                            text = stringResource(R.string.settings_title),
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = onSurface
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(R.string.settings_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = onSurfaceVariant
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                ExpressiveCloverIcon(
-                    icon = Icons.Default.Palette,
-                    containerColor = primaryContainer,
-                    iconColor = primary,
-                    size = 44.dp
+        SettingsGroup(title = stringResource(R.string.settings_section_appearance)) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_theme_mode_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-            }
-
-        Column(modifier = Modifier.fillMaxWidth()) {
-            ExpressiveSettingsAccordionHeader(
-                icon = Icons.Default.Palette,
-                title = stringResource(R.string.settings_section_appearance),
-                subtitle = stringResource(R.string.settings_section_appearance_subtitle),
-                itemCount = 5,
-                isExpanded = appearanceExpanded,
-                onToggle = { appearanceExpanded = !appearanceExpanded },
-                accentColor = primary,
-                modifier = Modifier.testTag("settings_section_appearance_accordion")
-            )
-
-            AnimatedVisibility(
-                visible = appearanceExpanded,
-                enter = ExpressiveMotion.AccordionEnterTransition,
-                exit = ExpressiveMotion.AccordionExitTransition
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.TOP,
-            containerColor = surfaceContainer
-        ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.DarkMode,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_theme_mode_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_theme_mode_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AppThemeMode.entries.forEach { mode ->
-                            val selected = themeMode == mode
-                            val shape = if (selected) SelectedChipShape else UnselectedChipShape
-                            val bg = if (selected) primary else surfaceContainerLow
-
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clip(shape)
-                                    .background(bg, shape)
-                                    .clickable {
-                                        HapticUtil.performUIHaptic(view)
-                                        viewModel.setThemeMode(mode)
-                                    }
-                                    .padding(vertical = 12.dp)
-                                    .testTag("theme_mode_${mode.name.lowercase()}"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = stringResource(mode.labelResId),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = if (selected) onPrimary else onSurface
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.MIDDLE,
-            containerColor = surfaceContainer
-        ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Palette,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_accent_color_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_accent_color_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PaletteRows.forEach { rowPalettes ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                rowPalettes.forEach { palette ->
-                                    val selected = accentPalette == palette
-                                    val swatchColor = swatchColorFor(palette, isDark, dynamicPrimarySwatch)
-                                    val shape = if (selected) SelectedChipShape else UnselectedChipShape
-                                    val bg = if (selected) primaryContainer else surfaceContainerLow
-
-                                    Row(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .clip(shape)
-                                            .background(bg, shape)
-                                            .clickable {
-                                                HapticUtil.performUIHaptic(view)
-                                                viewModel.setAccentPalette(palette)
-                                            }
-                                            .padding(horizontal = 12.dp, vertical = 11.dp)
-                                            .testTag("accent_option_${palette.name.lowercase()}"),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(22.dp)
-                                                .background(swatchColor, CircleShape)
-                                                .border(1.5.dp, surfaceContainerHigh, CircleShape),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            if (selected) {
-                                                Icon(
-                                                    imageVector = Icons.Default.Check,
-                                                    contentDescription = stringResource(R.string.cd_selected),
-                                                    tint = onPrimary,
-                                                    modifier = Modifier.size(13.dp)
-                                                )
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.width(10.dp))
-                                        Column {
-                                            Text(
-                                                text = stringResource(palette.labelResId),
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = if (selected) onPrimaryContainer else onSurface,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                            Text(
-                                                text = stringResource(palette.subtitleResId),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = onSurfaceVariant,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-        val effectiveAppLanguage = if (appLanguage == AppLanguage.SYSTEM && !isSystemLanguageSupported) {
-            AppLanguage.ENGLISH
-        } else {
-            appLanguage
-        }
-        val languageSubtitle = when (effectiveAppLanguage) {
-            AppLanguage.SYSTEM -> stringResource(R.string.language_system_default)
-            else -> effectiveAppLanguage.nativeName
-        }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.MIDDLE,
-            containerColor = surfaceContainer
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
+                Spacer(modifier = Modifier.height(10.dp))
+                SegmentedChoice(
+                    options = AppThemeMode.entries.map { it to stringResource(it.labelResId) },
+                    selected = themeMode,
+                    label = { it.second },
+                    value = { it.first },
+                    tag = { "theme_mode_${it.first.name.lowercase()}" },
+                    onSelect = {
                         HapticUtil.performUIHaptic(view)
-                        showLanguagePicker = true
+                        viewModel.setThemeMode(it)
                     }
-                    .padding(16.dp)
-                    .testTag("settings_language_selector"),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                )
+            }
+
+            SettingsDivider()
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_accent_color_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                AccentGrid(
+                    selected = accentPalette,
+                    swatchFor = { swatchColorFor(it, isDark, dynamicPrimarySwatch) },
+                    onSelect = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setAccentPalette(it)
+                    }
+                )
+            }
+
+            SettingsDivider()
+            val effectiveAppLanguage = if (appLanguage == AppLanguage.SYSTEM && !isSystemLanguageSupported) {
+                AppLanguage.ENGLISH
+            } else {
+                appLanguage
+            }
+            SettingsRow(
+                icon = Icons.Default.Language,
+                title = stringResource(R.string.settings_language_title),
+                subtitle = when (effectiveAppLanguage) {
+                    AppLanguage.SYSTEM -> stringResource(R.string.language_system_default)
+                    else -> effectiveAppLanguage.nativeName
+                },
+                onClick = {
+                    HapticUtil.performUIHaptic(view)
+                    showLanguagePicker = true
+                },
+                modifier = Modifier.testTag("settings_language_selector")
+            ) { RowChevron() }
+
+            SettingsDivider()
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_blur_title),
+                subtitle = stringResource(R.string.settings_blur_subtitle),
+                checked = isBlurEnabled,
+                onCheckedChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setBlurEnabled(it)
+                },
+                switchTag = "settings_blur_switch"
+            )
+
+            SettingsDivider()
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_swipe_tabs_title),
+                subtitle = stringResource(R.string.settings_swipe_tabs_subtitle),
+                checked = isSwipeTabsEnabled,
+                onCheckedChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setSwipeTabsEnabled(it)
+                },
+                switchTag = "settings_swipe_tabs_switch"
+            )
+        }
+
+        SettingsGroup(title = stringResource(R.string.settings_section_permissions)) {
+            SettingsRow(
+                icon = Icons.Default.Notifications,
+                title = stringResource(R.string.settings_notifications_title),
+                subtitle = stringResource(R.string.settings_notifications_disabled_subtitle),
+                onClick = requestNotifications,
+                modifier = Modifier.testTag("settings_notifications_row")
             ) {
+                PermissionState(
+                    isOn = notificationsEnabled,
+                    allowLabel = stringResource(R.string.settings_notifications_allow),
+                    onAllow = requestNotifications,
+                    allowTag = "settings_grant_notifications_button"
+                )
+            }
+
+            if (isAllFilesAccessSupported) {
+                SettingsDivider()
+                SettingsRow(
+                    icon = Icons.Default.Security,
+                    title = stringResource(R.string.settings_all_files_access_title),
+                    subtitle = stringResource(R.string.settings_all_files_access_subtitle),
+                    onClick = openAllFilesAccessSettings,
+                    modifier = Modifier.testTag("settings_all_files_access_row")
+                ) {
+                    PermissionState(
+                        isOn = allFilesAccessEnabled,
+                        allowLabel = stringResource(R.string.settings_all_files_access_allow),
+                        onAllow = openAllFilesAccessSettings,
+                        allowTag = "settings_grant_all_files_access_button"
+                    )
+                }
+            }
+
+            SettingsDivider()
+            SettingsRow(
+                icon = Icons.Default.Folder,
+                title = stringResource(R.string.settings_folder_access_title),
+                subtitle = savedFolder?.readablePath
+                    ?: stringResource(R.string.settings_folder_access_inactive_subtitle),
+                modifier = Modifier.testTag("settings_granted_folder_card")
+            ) {
+                RowTextAction(
+                    text = stringResource(
+                        if (savedFolder != null) R.string.extract_destination_change else R.string.extract_destination_select_folder
+                    ),
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        folderAccessLauncher.launch(savedFolder?.uri)
+                    },
+                    modifier = Modifier.testTag("settings_grant_saf_folder_button")
+                )
+            }
+            if (savedFolder != null) {
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = RowTextInset, end = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Language,
-                        contentDescription = null,
-                        tint = primary,
-                        modifier = Modifier.size(22.dp)
+                    Text(
+                        text = stringResource(R.string.settings_folder_active_caption),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
                     )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.settings_language_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = onSurface
-                        )
-                        Text(
-                            text = languageSubtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = primary
-                        )
-                    }
+                    RowTextAction(
+                        text = stringResource(R.string.settings_folder_remove),
+                        isDestructive = true,
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            showRemoveFolderDialog = true
+                        },
+                        modifier = Modifier.testTag("settings_remove_saf_folder_button")
+                    )
                 }
+            }
+        }
 
-                Spacer(modifier = Modifier.width(12.dp))
+        SettingsGroup(title = stringResource(R.string.settings_section_other)) {
+            SettingsRow(
+                title = stringResource(R.string.spacelab_header_title),
+                subtitle = stringResource(R.string.settings_spacelab_subtitle),
+                onClick = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.openSpaceLabFromSettings()
+                },
+                modifier = Modifier.testTag("settings_open_space_lab_button")
+            ) { RowChevron() }
 
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = onSurfaceVariant.copy(alpha = 0.7f),
-                    modifier = Modifier.size(20.dp)
+            SettingsDivider()
+            SettingsRow(
+                title = stringResource(R.string.settings_temp_cache_title),
+                subtitle = stringResource(R.string.settings_temp_cache_subtitle)
+            ) {
+                RowTextAction(
+                    text = stringResource(R.string.settings_temp_cache_clean_button),
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.clearTempCache {
+                            Toast.makeText(context, context.getString(R.string.settings_toast_temp_cache_cleared), Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    modifier = Modifier.testTag("clear_temp_cache_button")
+                )
+            }
+
+            SettingsDivider()
+            SettingsRow(
+                title = stringResource(R.string.settings_reset_history_title),
+                subtitle = stringResource(R.string.settings_reset_history_subtitle)
+            ) {
+                RowTextAction(
+                    text = stringResource(R.string.settings_reset_history_button),
+                    isDestructive = true,
+                    enabled = historyRecords.isNotEmpty(),
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        showResetDialog = true
+                    },
+                    modifier = Modifier.testTag("settings_clear_history_button")
                 )
             }
         }
 
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.MIDDLE,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_blur_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_blur_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Switch(
-                        checked = isBlurEnabled,
-                        onCheckedChange = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.setBlurEnabled(it)
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = onPrimary,
-                            checkedTrackColor = primary
-                        ),
-                        modifier = Modifier.testTag("settings_blur_switch")
-                    )
-                }
-            }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.BOTTOM,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Swipe,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_swipe_tabs_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_swipe_tabs_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Switch(
-                        checked = isSwipeTabsEnabled,
-                        onCheckedChange = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.setSwipeTabsEnabled(it)
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = onPrimary,
-                            checkedTrackColor = primary
-                        ),
-                        modifier = Modifier.testTag("settings_swipe_tabs_switch")
-                    )
-                }
-            }
-            }
-        }
-        }
-
-        Column(modifier = Modifier.fillMaxWidth()) {
-            ExpressiveSettingsAccordionHeader(
-                icon = Icons.Default.Security,
-                title = stringResource(R.string.settings_section_permissions),
-                subtitle = stringResource(R.string.settings_section_permissions_subtitle),
-                itemCount = if (isAllFilesAccessSupported) 3 else 2,
-                isExpanded = permissionsExpanded,
-                onToggle = { permissionsExpanded = !permissionsExpanded },
-                accentColor = primary,
-                modifier = Modifier.testTag("settings_section_permissions_accordion")
-            )
-
-            AnimatedVisibility(
-                visible = permissionsExpanded,
-                enter = ExpressiveMotion.AccordionEnterTransition,
-                exit = ExpressiveMotion.AccordionExitTransition
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.TOP,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            if (notificationsEnabled) {
-                                openSystemNotificationSettings()
-                            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                HapticUtil.performUIHaptic(view)
-                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else {
-                                openSystemNotificationSettings()
-                            }
-                        }
-                        .padding(16.dp)
-                        .testTag("settings_notifications_row"),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = if (notificationsEnabled) Icons.Default.NotificationsActive else Icons.Default.Notifications,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(24.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_notifications_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = if (notificationsEnabled)
-                                    stringResource(R.string.settings_notifications_enabled_subtitle)
-                                else
-                                    stringResource(R.string.settings_notifications_disabled_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.width(10.dp))
-
-                    if (notificationsEnabled) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = stringResource(R.string.settings_notifications_enabled_cd),
-                                tint = primary,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = stringResource(R.string.settings_notifications_open_cd),
-                                tint = onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    } else {
-                        Button(
-                            onClick = {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    HapticUtil.performUIHaptic(view)
-                                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                                } else {
-                                    openSystemNotificationSettings()
-                                }
-                            },
-                            shape = PillShape,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = primary,
-                                contentColor = onPrimary
-                            ),
-                            modifier = Modifier.testTag("settings_grant_notifications_button")
-                        ) {
-                            Text(stringResource(R.string.settings_notifications_allow), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
-                        }
-                    }
-                }
-            }
-
-        if (isAllFilesAccessSupported) {
-            ExpressiveGroupedCard(
-                position = ExpressiveGroupPosition.MIDDLE,
-                containerColor = surfaceContainer
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { openAllFilesAccessSettings() }
-                        .padding(16.dp)
-                        .testTag("settings_all_files_access_row"),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Security,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(24.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_all_files_access_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = if (allFilesAccessEnabled) {
-                                    stringResource(R.string.settings_all_files_access_enabled_subtitle)
-                                } else {
-                                    stringResource(R.string.settings_all_files_access_disabled_subtitle)
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.width(10.dp))
-
-                    if (allFilesAccessEnabled) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = stringResource(R.string.settings_all_files_access_title),
-                                tint = primary,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    } else {
-                        Button(
-                            onClick = { openAllFilesAccessSettings() },
-                            shape = PillShape,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = primary,
-                                contentColor = onPrimary
-                            ),
-                            modifier = Modifier.testTag("settings_grant_all_files_access_button")
-                        ) {
-                            Text(
-                                text = stringResource(R.string.settings_all_files_access_allow),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.BOTTOM,
-            containerColor = surfaceContainer
-        ) {
-                val activeFolder = grantedFolder
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.FolderShared,
-                                contentDescription = null,
-                                tint = primary,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.settings_folder_access_title),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = onSurface
-                                )
-                                Text(
-                                    text = if (activeFolder != null) {
-                                        stringResource(R.string.settings_folder_access_active_subtitle)
-                                    } else {
-                                        stringResource(R.string.settings_folder_access_inactive_subtitle)
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = onSurfaceVariant
-                                )
-                            }
-                        }
-
-                        if (activeFolder != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Row(
-                                modifier = Modifier
-                                    .background(primaryContainer, PillShape)
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.CheckCircle,
-                                    contentDescription = null,
-                                    tint = onPrimaryContainer,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = stringResource(R.string.settings_folder_active_badge),
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = onPrimaryContainer,
-                                    fontFamily = JetBrainsMonoFontFamily
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    if (activeFolder != null) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(surfaceContainerHigh, FolderCardShape)
-                                .padding(horizontal = 14.dp, vertical = 12.dp)
-                                .testTag("settings_granted_folder_card")
-                        ) {
-                            Text(
-                                text = stringResource(R.string.settings_folder_selected_label),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = primary,
-                                fontFamily = JetBrainsMonoFontFamily
-                            )
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = activeFolder.displayName,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = onSurface,
-                                modifier = Modifier.testTag("settings_granted_folder_name")
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = activeFolder.readablePath,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant,
-                                fontFamily = JetBrainsMonoFontFamily,
-                                modifier = Modifier.testTag("settings_granted_folder_path")
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Button(
-                                onClick = {
-                                    HapticUtil.performUIHaptic(view)
-                                    folderAccessLauncher.launch(activeFolder.uri)
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("settings_grant_saf_folder_button"),
-                                shape = PillShape,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = secondaryContainer,
-                                    contentColor = onSecondaryContainer
-                                )
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.FolderShared,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.settings_folder_change),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-
-                            Button(
-                                onClick = {
-                                    HapticUtil.performUIHaptic(view)
-                                    viewModel.removeGrantedFolder()
-                                    Toast.makeText(context, context.getString(R.string.settings_toast_folder_removed), Toast.LENGTH_SHORT).show()
-                                },
-                                modifier = Modifier
-                                    .testTag("settings_remove_saf_folder_button"),
-                                shape = PillShape,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.DeleteSweep,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.settings_folder_remove),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                    } else {
-                        Button(
-                            onClick = {
-                                HapticUtil.performUIHaptic(view)
-                                folderAccessLauncher.launch(null)
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("settings_grant_saf_folder_button"),
-                            shape = PillShape,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = secondaryContainer,
-                                contentColor = onSecondaryContainer
-                            )
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.FolderShared,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.settings_folder_grant),
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                        }
-                    }
-                }
-            }
-            }
-        }
-        }
-
-        Column(modifier = Modifier.fillMaxWidth()) {
-            ExpressiveSettingsAccordionHeader(
-                icon = Icons.Default.Science,
-                title = stringResource(R.string.settings_section_unpacking),
-                subtitle = stringResource(R.string.settings_section_unpacking_subtitle),
-                itemCount = 3,
-                isExpanded = miscExpanded,
-                onToggle = { miscExpanded = !miscExpanded },
-                accentColor = primary,
-                modifier = Modifier.testTag("settings_section_misc_accordion")
-            )
-
-            AnimatedVisibility(
-                visible = miscExpanded,
-                enter = ExpressiveMotion.AccordionEnterTransition,
-                exit = ExpressiveMotion.AccordionExitTransition
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.TOP,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Science,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_spacelab_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_spacelab_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.openSpaceLabFromSettings()
-                        },
-                        shape = PillShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = primaryContainer,
-                            contentColor = onPrimaryContainer
-                        ),
-                        modifier = Modifier.testTag("settings_open_space_lab_button")
-                    ) {
-                        Text(stringResource(R.string.settings_spacelab_open_button), style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-            }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.MIDDLE,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.CleaningServices,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_temp_cache_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_temp_cache_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.clearTempCache {
-                                Toast.makeText(context, context.getString(R.string.settings_toast_temp_cache_cleared), Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                        shape = PillShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = surfaceContainerHigh,
-                            contentColor = onSurface
-                        ),
-                        modifier = Modifier.testTag("clear_temp_cache_button")
-                    ) {
-                        Text(stringResource(R.string.settings_temp_cache_clean_button), style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-            }
-
-        ExpressiveGroupedCard(
-            position = ExpressiveGroupPosition.BOTTOM,
-            containerColor = surfaceContainer
-        ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.DeleteSweep,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_reset_history_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_reset_history_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.historyRepo.clearHistory()
-                            Toast.makeText(context, context.getString(R.string.settings_toast_history_cleared), Toast.LENGTH_SHORT).show()
-                        },
-                        shape = PillShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer
-                        ),
-                        modifier = Modifier.testTag("settings_clear_history_button")
-                    ) {
-                        Text(stringResource(R.string.settings_reset_history_button), style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-            }
-            }
-        }
-        }
-
-        Column {
-            Spacer(modifier = Modifier.height(8.dp))
-            SettingsAboutCard(
-                isDark = isDark,
-                isCheckingForUpdates = isCheckingForUpdates,
-                onCheckForUpdates = { viewModel.checkForUpdatesManually() }
-            )
-        }
+        Spacer(modifier = Modifier.height(20.dp))
+        SettingsAboutCard(
+            isDark = isDark,
+            isCheckingForUpdates = isCheckingForUpdates,
+            onCheckForUpdates = { viewModel.checkForUpdatesManually() }
+        )
     }
 
     if (showLanguagePicker) {
@@ -1277,149 +494,228 @@ private fun swatchColorFor(
     AppAccentPalette.AMBER -> if (isDark) Color(0xFFFDE047) else Color(0xFF92400E)
 }
 
+/** Lines up with the text of rows that have an icon. */
+private val RowTextInset = 50.dp
+
 @Composable
-private fun ExpressiveSettingsAccordionHeader(
-    icon: ImageVector,
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    SectionLabel(text = title, modifier = Modifier.padding(top = 20.dp, bottom = 8.dp))
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(content = content)
+    }
+}
+
+@Composable
+private fun SettingsDivider() {
+    HorizontalDivider(
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+        modifier = Modifier.padding(horizontal = 16.dp)
+    )
+}
+
+@Composable
+private fun SettingsRow(
     title: String,
     subtitle: String,
-    itemCount: Int,
-    isExpanded: Boolean,
-    onToggle: () -> Unit,
-    accentColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    onClick: (() -> Unit)? = null,
+    trailing: @Composable RowScope.() -> Unit
 ) {
-    val view = LocalView.current
-    val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
-    val outlineVariant = MaterialTheme.colorScheme.outlineVariant
-
-    val chevronRotationState = animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = ExpressiveMotion.AccordionFloatSpring,
-        label = "accordion_chevron_rotation"
-    )
-
-    val shape = if (isExpanded) AccordionExpandedShape else AccordionCollapsedShape
-
-    Surface(
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = androidx.compose.material3.ripple(),
-                role = Role.Button,
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    onToggle()
-                }
-            ),
-        shape = shape,
-        color = surfaceContainer,
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (isExpanded) accentColor.copy(alpha = 0.45f) else outlineVariant.copy(alpha = 0.28f)
-        )
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .heightIn(min = 64.dp)
+            .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        trailing()
+    }
+}
+
+@Composable
+private fun SettingsSwitchRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    switchTag: String
+) {
+    SettingsRow(title = title, subtitle = subtitle) {
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(end = 8.dp)
+                .testTag(switchTag)
+        )
+    }
+}
+
+@Composable
+private fun RowChevron() {
+    Icon(
+        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .padding(end = 8.dp)
+            .size(22.dp)
+    )
+}
+
+@Composable
+private fun RowTextAction(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isDestructive: Boolean = false,
+    enabled: Boolean = true
+) {
+    TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        colors = ButtonDefaults.textButtonColors(
+            contentColor = if (isDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+        ),
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        modifier = modifier
+            .widthIn(max = 150.dp)
+            .heightIn(min = 48.dp)
+    ) {
+        Text(text = text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+/** "On" with an arrow to the system settings, or a button that asks for the permission. */
+@Composable
+private fun RowScope.PermissionState(isOn: Boolean, allowLabel: String, onAllow: () -> Unit, allowTag: String) {
+    if (isOn) {
+        Text(
+            text = stringResource(R.string.settings_permission_on),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+        RowChevron()
+    } else {
+        RowTextAction(text = allowLabel, onClick = onAllow, modifier = Modifier.testTag(allowTag))
+    }
+}
+
+/** Two columns, or one when a word of the app language would not fit in half the width. */
+@Composable
+private fun AccentGrid(
+    selected: AppAccentPalette,
+    swatchFor: (AppAccentPalette) -> Color,
+    onSelect: (AppAccentPalette) -> Unit
+) {
+    val palettes = PaletteRows.flatten()
+    val titleStyle = MaterialTheme.typography.titleSmall
+    val subtitleStyle = MaterialTheme.typography.bodySmall
+    val words = palettes.flatMap { palette ->
+        stringResource(palette.labelResId).split(' ').map { it to titleStyle } +
+            stringResource(palette.subtitleResId).split(' ').map { it to subtitleStyle }
+    }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val widestWord = remember(words, density) {
+        with(density) { words.maxOf { (word, style) -> measurer.measure(word, style).size.width }.toDp() }
+    }
+
+    BoxWithConstraints {
+        val textWidth = (maxWidth - 4.dp) / 2 - AccentTextInset
+        val rows = if (widestWord > textWidth) palettes.map { listOf(it) } else PaletteRows
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Row(
-                modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(42.dp)
-                        .clip(AccordionIconShape)
-                        .background(
-                            if (isExpanded) accentColor.copy(alpha = 0.20f) else primaryContainer
-                        ),
-                    contentAlignment = Alignment.Center
+            rows.forEach { rowPalettes ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = if (isExpanded) accentColor else onPrimaryContainer,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(13.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = onSurface
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    rowPalettes.forEach { palette ->
+                        AccentOption(
+                            palette = palette,
+                            swatchColor = swatchFor(palette),
+                            isSelected = selected == palette,
+                            onSelect = { onSelect(palette) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
+        }
+    }
+}
 
-            Spacer(modifier = Modifier.width(10.dp))
+/** Space an accent option uses besides its text: padding, color dot and gap. */
+private val AccentTextInset = 52.dp
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(
-                            if (isExpanded) accentColor.copy(alpha = 0.16f) else outlineVariant.copy(alpha = 0.15f)
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = if (isExpanded) accentColor.copy(alpha = 0.35f) else outlineVariant.copy(alpha = 0.3f),
-                            shape = CircleShape
-                        )
-                        .padding(horizontal = 9.dp, vertical = 3.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "$itemCount",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (isExpanded) accentColor else onSurfaceVariant,
-                        fontFamily = JetBrainsMonoFontFamily
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (isExpanded) accentColor.copy(alpha = 0.14f) else Color.Transparent
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = null,
-                        tint = if (isExpanded) accentColor else onSurfaceVariant,
-                        modifier = Modifier
-                            .size(20.dp)
-                            .graphicsLayer { rotationZ = chevronRotationState.value }
-                    )
-                }
-            }
+@Composable
+private fun AccentOption(
+    palette: AppAccentPalette,
+    swatchColor: Color,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .then(if (isSelected) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .testTag("accent_option_${palette.name.lowercase()}"),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(22.dp)
+                .background(swatchColor, CircleShape)
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Column {
+            Text(
+                text = stringResource(palette.labelResId),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = stringResource(palette.subtitleResId),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

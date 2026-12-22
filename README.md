@@ -147,11 +147,11 @@ Japanese · Korean · Chinese (Simplified) · Chinese (Traditional) · Indonesia
   <img src="docs/assets/hatch-mode.webp" alt="Extract, verify, and reclaim archive space" width="680" />
 </p>
 
-1. **Inspect and plan.** Read the archive index, check storage capabilities, and estimate working-space requirements.
+1. **Inspect and plan.** Read the archive index (the central directory in a ZIP), check storage capabilities, and estimate working-space requirements.
 2. **Work backwards.** Process eligible archive entries in reverse physical order, starting near the end of the file.
 3. **Extract and verify.** Write output, check applicable checksums, and sync completed data before reclaiming the corresponding source space.
-4. **Record progress.** Persist recovery checkpoints before destructive changes. Large `STORED`/`DEFLATE` entries use additional bounded/chunked extraction strategies where applicable.
-5. **Reclaim space.** Progressively truncate the source archive as verified work completes.
+4. **Record progress.** Persist recovery checkpoints in a `.hatchstate.json` journal before destructive changes. Large `STORED`/`DEFLATE` entries use additional bounded/chunked extraction strategies where applicable.
+5. **Reclaim space.** Progressively truncate the source archive (`ftruncate()`) as verified work completes.
 
 For recoverable interruptions, KaiHatch validates its saved journal, source archive, and output before presenting **Resume** or **Restore Remaining ZIP**. ZIP restoration rebuilds the remaining archive's directory metadata **without creating a second full archive or recompressing the remaining payloads**.
 

@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finnish (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Language</string>
-    <string name="settings_language_subtitle">Choose your preferred app display language</string>
     <string name="language_picker_title">App language</string>
     <string name="language_picker_search_placeholder">Search languages</string>
     <string name="language_picker_empty">No languages match \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Open</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Clear</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Resume</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspect folders, preview files, and extract only what you need</string>
     <string name="explorer_empty_title">No Archive Loaded</string>
     <string name="explorer_empty_subtitle">Open a ZIP, 7Z, APK, TAR or TAR.GZ to look inside and extract only what you need.</string>
-    <string name="history_header_badge">STORAGE SAVED</string>
     <string name="history_header_title">Savings Ledger</string>
-    <string name="history_header_subtitle">Track unpacked archives and total storage space saved</string>
-    <string name="history_total_reclaimed_label">TOTAL DISK SPACE RECLAIMED</string>
-    <string name="history_total_reclaimed_subtitle">Saved from redundant duplicate copies via KaiHatch In-Place Unpacking</string>
-    <string name="history_operation_ledger_title">Operation Ledger</string>
-    <string name="spacelab_header_badge">STORAGE BENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analyze free space and test zero-copy unpacking speed</string>
-    <string name="spacelab_storage_overview_title">Device Storage Overview</string>
-    <string name="spacelab_storage_overview_subtitle">Live available and used disk space</string>
+    <string name="spacelab_header_subtitle">See how unpacking in place frees space, and try it on a sample</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Cancel</string>
@@ -251,60 +241,51 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">Customize your theme, accent colors, storage access, and unpacking defaults</string>
-    <string name="settings_section_appearance">Appearance &amp; Behaviour</string>
-    <string name="settings_theme_mode_title">Theme Mode</string>
-    <string name="settings_theme_mode_subtitle">Switch between dark, light, or automatic system appearance</string>
-    <string name="settings_accent_color_title">Accent Color</string>
-    <string name="settings_accent_color_subtitle">Pick an expressive accent color shared across every screen</string>
-    <string name="settings_blur_title">Progressive Bottom &amp; Top Blur</string>
-    <string name="settings_blur_subtitle">Smoothly blurs content scrolling behind the floating navigation bar and status bar</string>
-    <string name="settings_swipe_tabs_title">Swipe Between Tabs</string>
-    <string name="settings_swipe_tabs_subtitle">Allow fluid horizontal swiping across all 5 main workspace tabs</string>
+    <string name="settings_reset_dialog_title">Reset activity and savings?</string>
+    <string name="settings_remove_folder_body">KaiHatch will ask for a folder again next time. Files in %1$s stay where they are.</string>
+    <string name="settings_remove_folder_title">Remove saved folder?</string>
+    <string name="settings_folder_active_caption">Unpack large archives here without asking each time</string>
+    <string name="settings_permission_on">On</string>
+    <string name="settings_all_files_access_subtitle">Optional. Faster, safer resume on internal storage and Downloads</string>
+    <string name="settings_section_other">Other</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_mode_title">Theme</string>
+    <string name="settings_accent_color_title">Accent color</string>
+    <string name="settings_blur_title">Blur behind bars</string>
+    <string name="settings_blur_subtitle">Blurs content that scrolls under the status bar and the dock</string>
+    <string name="settings_swipe_tabs_title">Swipe between tabs</string>
+    <string name="settings_swipe_tabs_subtitle">Swipe left or right to move between the 4 tabs</string>
 
-    <string name="settings_section_permissions">Permission &amp; System Access</string>
+    <string name="settings_section_permissions">Permissions</string>
     <string name="settings_notifications_title">Notifications</string>
-    <string name="settings_notifications_enabled_subtitle">Active • Tap to manage in system notification settings</string>
-    <string name="settings_notifications_disabled_subtitle">Allow notifications for extraction and compression tasks</string>
-    <string name="settings_notifications_enabled_cd">Notifications Enabled</string>
-    <string name="settings_notifications_open_cd">Open Notification Settings</string>
+    <string name="settings_notifications_disabled_subtitle">Progress while unpacking and packing</string>
     <string name="settings_notifications_allow">Allow</string>
     <string name="settings_toast_notifications_enabled">Notifications enabled</string>
     <string name="settings_toast_notifications_declined">Notification permission declined</string>
     <string name="settings_toast_notifications_open_error">Unable to open notification settings</string>
 
     <string name="settings_all_files_access_title">All files access</string>
-    <string name="settings_all_files_access_enabled_subtitle">Active • Verified direct local storage access enabled for internal storage and Downloads</string>
-    <string name="settings_all_files_access_disabled_subtitle">Optional for Android 11+ • Enables direct POSIX access for faster, more reliable crash-safe Resume &amp; Restore on internal storage and Downloads</string>
     <string name="settings_all_files_access_allow">Allow</string>
 
-    <string name="settings_folder_access_title">Persistent Folder Access</string>
-    <string name="settings_folder_access_active_subtitle">Zero-copy folder permission is active and saved across app restarts.</string>
-    <string name="settings_folder_access_inactive_subtitle">Grant a folder once for zero-copy unpacking of 4GB+ ZIP, APK, and .7z archives.</string>
-    <string name="settings_folder_active_badge">ACTIVE</string>
-    <string name="settings_folder_selected_label">SELECTED FOLDER</string>
-    <string name="settings_folder_change">Change Folder</string>
+    <string name="settings_folder_access_title">Saved folder</string>
+    <string name="settings_folder_access_inactive_subtitle">Choose a folder once to unpack large archives (4 GB+) without asking each time</string>
     <string name="settings_folder_remove">Remove</string>
-    <string name="settings_folder_grant">Grant Folder Access</string>
     <string name="settings_toast_folder_selected">Folder selected: %1$s</string>
     <string name="settings_toast_folder_removed">Folder permission removed</string>
 
     <string name="settings_toast_system_settings_error">Unable to open system settings</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Misc</string>
     <string name="settings_inplace_title">Smart In-Place Unpacking</string>
     <string name="settings_inplace_subtitle">Reclaims storage space as each file is extracted</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Synthetic Benchmark</string>
-    <string name="settings_spacelab_subtitle">Generate synthetic archives and benchmark zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Open Lab</string>
-    <string name="settings_temp_cache_title">Temporary Preview Cache</string>
-    <string name="settings_temp_cache_subtitle">Clear temporary files created when previewing inside archives</string>
+    <string name="settings_spacelab_subtitle">See how in-place unpacking works</string>
+    <string name="settings_temp_cache_title">Temporary preview cache</string>
+    <string name="settings_temp_cache_subtitle">Temporary files from previewing inside archives</string>
     <string name="settings_temp_cache_clean_button">Clean</string>
     <string name="settings_toast_temp_cache_cleared">Temporary preview cache cleared</string>
-    <string name="settings_reset_history_title">Reset Activity &amp; Savings</string>
-    <string name="settings_reset_history_subtitle">Clear past unpacking logs and reset the saved storage counter</string>
+    <string name="settings_reset_history_title">Reset activity and savings</string>
+    <string name="settings_reset_history_subtitle">Deletes the history and the saved space total. Asks first</string>
     <string name="settings_reset_history_button">Reset</string>
-    <string name="settings_toast_history_cleared">Operation history cleared</string>
+    <string name="settings_toast_history_cleared">History cleared</string>
 
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">KaiHatch</string>
@@ -314,9 +295,9 @@
     <string name="about_contact_github_cd">GitHub Repository</string>
     <string name="about_contact_email_cd">Email</string>
     <string name="about_contact_telegram_cd">Telegram</string>
-    <string name="about_support_title">Support Development</string>
+    <string name="about_support_title">Support development</string>
     <string name="about_support_subtitle">Buy me a coffee on Ko-fi</string>
-    <string name="about_support_cd">Support Development: Buy me a coffee on Ko-fi</string>
+    <string name="about_support_cd">Support development: Buy me a coffee on Ko-fi</string>
     <string name="about_opens_in_browser_cd">Opens in browser</string>
     <string name="about_licenses_title">Open-source licenses</string>
     <string name="about_licenses_subtitle">View app and third-party licenses</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Preview file</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">No operation history yet</string>
-    <string name="history_empty_subtitle">Unpack or compress archives to see verified records here.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Compressed</string>
-    <string name="history_badge_standard">🛡️ Safe Extract</string>
-    <string name="history_record_meta">%1$s • %2$d items • %3$dms</string>
-    <string name="history_saved_badge">+%1$s saved</string>
-    <string name="history_success_cd">Success</string>
+    <string name="history_empty_title">Nothing here yet</string>
+    <string name="history_clear_body">This deletes all history records (%1$d) and the saved space total of %2$s. Your files and archives aren\'t touched. This can\'t be undone.</string>
+    <string name="history_clear_title">Clear history?</string>
+    <string name="history_clear_action">Clear history</string>
+    <string name="history_size_smaller">%1$s smaller</string>
+    <string name="history_size_freed">%1$s freed</string>
+    <string name="history_type_extracted">Extracted</string>
+    <string name="history_type_packed">Packed</string>
+    <string name="history_type_in_place">Extracted in place</string>
+    <string name="history_earlier">Earlier</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_today">Today</string>
+    <string name="history_total_caption">freed by unpacking in place, across %1$s</string>
+    <string name="history_empty_subtitle">Archives you unpack or pack show up here, with the space each one freed.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Used Space</string>
-    <string name="spacelab_bento_available">Available</string>
-    <string name="spacelab_bento_total_capacity">Total Capacity</string>
-    <string name="spacelab_how_it_works_title">How In-Place Truncation Works</string>
-    <string name="spacelab_how_it_works_count">5 STEPS</string>
-    <string name="spacelab_step1_title">64-Bit Central Directory Scan</string>
-    <string name="spacelab_step1_desc">Indexes all file offsets &amp; ZIP64 extra fields without decompressing.</string>
-    <string name="spacelab_step2_title">Crash-Safe .hatchstate Journal</string>
-    <string name="spacelab_step2_desc">Persists the Central Directory table atomically before touching archive bytes.</string>
-    <string name="spacelab_step3_title">Reverse Back-to-Front Extraction</string>
-    <string name="spacelab_step3_desc">Extracts from the highest byte offset toward the beginning of the file.</string>
-    <string name="spacelab_step4_title">CRC-32 Verification Gate</string>
-    <string name="spacelab_step4_desc">Verifies checksum integrity on every extracted file before truncation.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Shrinks the archive file descriptor immediately, freeing disk blocks live!</string>
-    <string name="spacelab_benchmark_title">Generate Benchmark Archives</string>
-    <string name="spacelab_benchmark_badge">LIVE DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Quick test package with text logs &amp; config</string>
-    <string name="spacelab_pkg_10mb_title">Game Assets Pack (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Textures, PCM audio &amp; metadata database</string>
-    <string name="spacelab_pkg_25mb_title">Heavy Benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Large payload with high compression variance</string>
+    <string name="spacelab_how_it_works_title">How unpacking in place works</string>
+    <string name="spacelab_step1_title">Reads the archive\'s index</string>
+    <string name="spacelab_step1_desc">Finds every file without unpacking anything.</string>
+    <string name="spacelab_step2_title">Saves its progress first</string>
+    <string name="spacelab_step2_desc">If the phone restarts, the unpack picks up where it stopped.</string>
+    <string name="spacelab_step3_title">Unpacks from the end</string>
+    <string name="spacelab_step3_desc">Starts with the last file in the archive and works back.</string>
+    <string name="spacelab_step4_title">Checks each file</string>
+    <string name="spacelab_step4_desc">A checksum confirms every file before anything is removed.</string>
+    <string name="spacelab_step5_title">Shrinks the archive as it goes</string>
+    <string name="spacelab_step5_desc">The unpacked part is cut off, so free space grows during the unpack.</string>
     <string name="spacelab_create_button">Create</string>
+    <string name="spacelab_error_other">Couldn\'t create the sample.</string>
+    <string name="spacelab_error_space">Couldn\'t create it: not enough free space.</string>
+    <string name="spacelab_creating">Creating…</string>
+    <string name="spacelab_sample_name">Sample archive, %1$s</string>
+    <string name="spacelab_total">%1$s total</string>
+    <string name="spacelab_used">%1$s used</string>
+    <string name="spacelab_free">free</string>
+    <string name="spacelab_try_help">Creates a sample ZIP with logs, an image, audio and data files, then opens it in Unpack. Creating the same size again replaces it.</string>
+    <string name="spacelab_try_title">Try it</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch Engine Active</string>
@@ -640,13 +624,10 @@
     <string name="toast_unable_to_open_error">Unable to open %1$s: %2$s</string>
 
     <!-- Default Archive App Expressive Guide Dialog -->
-    <string name="settings_section_appearance_subtitle">Theme, accents, language &amp; controls</string>
-    <string name="settings_section_permissions_subtitle">Notifications &amp; storage access</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarks, cache &amp; reset history</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
+    <string name="about_check_updates_title">Check for updates</string>
+    <string name="about_check_updates_subtitle">Version %1$s · from GitHub releases</string>
     <string name="about_check_updates_checking">Checking for updates…</string>
     <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
     <string name="update_toast_checking">Checking for updates…</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archive</item>
+        <item quantity="other">%1$d archives</item>
     </plurals>
 </resources>

@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finlandeză (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Limbă</string>
-    <string name="settings_language_subtitle">Alege limba preferată de afișare a aplicației</string>
     <string name="language_picker_title">Limba aplicației</string>
     <string name="language_picker_search_placeholder">Caută limbi…</string>
     <string name="language_picker_empty">Nicio limbă nu corespunde cu „%1$s”</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Deschide</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Șterge</string>
     <string name="action_pause">Pauză</string>
     <string name="action_resume">Reia</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspectează dosare, previzualizează fișiere și extrage doar ceea ce ai nevoie</string>
     <string name="explorer_empty_title">Nicio arhivă încărcată</string>
     <string name="explorer_empty_subtitle">Deschide un ZIP, 7Z, APK, TAR sau TAR.GZ ca să vezi conținutul și să extragi doar ce ai nevoie.</string>
-    <string name="history_header_badge">SPAȚIU ECONOMISIT</string>
     <string name="history_header_title">Registru de Economii</string>
-    <string name="history_header_subtitle">Urmărește arhivele dezarhivate și spațiul total de stocare economisit</string>
-    <string name="history_total_reclaimed_label">SPAȚIU TOTAL PE DISC RECUPERAT</string>
-    <string name="history_total_reclaimed_subtitle">Economisit din copiile duplicate redundante prin dezarhivarea In-Place KaiHatch</string>
-    <string name="history_operation_ledger_title">Jurnal de Operațiuni</string>
-    <string name="spacelab_header_badge">TEST DE STOCARE</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analizează spațiul liber și testează viteza de dezarhivare zero-copy</string>
-    <string name="spacelab_storage_overview_title">Prezentare generală a stocării</string>
-    <string name="spacelab_storage_overview_subtitle">Spațiu pe disc disponibil și utilizat în timp real</string>
+    <string name="spacelab_header_subtitle">Vezi cum dezarhivarea pe loc eliberează spațiu și încearc-o pe o mostră</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Anulează</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Setări</string>
-    <string name="settings_subtitle">Personalizează tema, culorile de accent, accesul la stocare și opțiunile implicite de dezarhivare</string>
-    <string name="settings_section_appearance">Aspect și comportament</string>
+    <string name="settings_reset_dialog_title">Resetezi activitatea și economiile?</string>
+    <string name="settings_remove_folder_body">KaiHatch va cere din nou un dosar data viitoare. Fișierele din %1$s rămân la locul lor.</string>
+    <string name="settings_remove_folder_title">Elimini dosarul salvat?</string>
+    <string name="settings_folder_active_caption">Dezarhivează aici arhive mari fără să întrebe de fiecare dată</string>
+    <string name="settings_permission_on">Activat</string>
+    <string name="settings_all_files_access_subtitle">Opțional. Reluare mai rapidă și mai sigură în stocarea internă și Descărcări</string>
+    <string name="settings_section_other">Altele</string>
+    <string name="settings_section_appearance">Aspect</string>
     <string name="settings_theme_mode_title">Mod Temă</string>
-    <string name="settings_theme_mode_subtitle">Comută între aspectul întunecat, luminat sau automat al sistemului</string>
     <string name="settings_accent_color_title">Culoare de Accent</string>
-    <string name="settings_accent_color_subtitle">Alege o culoare de accent expresivă partajată pe fiecare ecran</string>
-    <string name="settings_blur_title">Estompare Progresivă Sus și Jos</string>
+    <string name="settings_blur_title">Estompare în spatele barelor</string>
     <string name="settings_blur_subtitle">Estompează lin conținutul derulat în spatele barei de navigare plutitoare și al barei de stare</string>
     <string name="settings_swipe_tabs_title">Glisare între File</string>
-    <string name="settings_swipe_tabs_subtitle">Permite glisarea orizontală fluidă între toate cele 5 file principale</string>
+    <string name="settings_swipe_tabs_subtitle">Glisează la stânga sau la dreapta pentru a trece între cele 4 file</string>
 
-    <string name="settings_section_permissions">Permisiuni și acces de sistem</string>
+    <string name="settings_section_permissions">Permisiuni</string>
     <string name="settings_notifications_title">Notificări</string>
-    <string name="settings_notifications_enabled_subtitle">Active • Atinge pentru a gestiona în setările de notificări ale sistemului</string>
-    <string name="settings_notifications_disabled_subtitle">Permite notificări pentru sarcinile de extragere și comprimare</string>
-    <string name="settings_notifications_enabled_cd">Notificări activate</string>
-    <string name="settings_notifications_open_cd">Deschide setările de notificări</string>
+    <string name="settings_notifications_disabled_subtitle">Progresul la dezarhivare și arhivare</string>
     <string name="settings_notifications_allow">Permite</string>
     <string name="settings_toast_notifications_enabled">Notificări activate</string>
     <string name="settings_toast_notifications_declined">Permisiunea pentru notificări a fost refuzată</string>
     <string name="settings_toast_notifications_open_error">Nu s-au putut deschide setările de notificări</string>
 
     <string name="settings_all_files_access_title">Acces la toate fișierele</string>
-    <string name="settings_all_files_access_enabled_subtitle">Activ • Acces local direct verificat pentru stocarea internă și Descărcări</string>
-    <string name="settings_all_files_access_disabled_subtitle">Opțional pe Android 11+ • Activează accesul POSIX direct pentru reluare și restaurare mai rapide și sigure</string>
     <string name="settings_all_files_access_allow">Permite</string>
 
     <string name="settings_folder_access_title">Acces Persistent la Dosar</string>
-    <string name="settings_folder_access_active_subtitle">Permisiunea zero-copy pentru dosar este activă și salvată între repornirile aplicației.</string>
     <string name="settings_folder_access_inactive_subtitle">Acordă acces la un dosar o singură dată pentru dezarhivarea zero-copy a arhivelor ZIP, APK și .7z de peste 4 GB.</string>
-    <string name="settings_folder_active_badge">ACTIV</string>
-    <string name="settings_folder_selected_label">DOSAR SELECTAT</string>
-    <string name="settings_folder_change">Schimbă dosarul</string>
     <string name="settings_folder_remove">Elimină</string>
-    <string name="settings_folder_grant">Acordă acces la dosar</string>
     <string name="settings_toast_folder_selected">Dosar selectat: %1$s</string>
     <string name="settings_toast_folder_removed">Permisiunea pentru dosar a fost eliminată</string>
 
     <string name="settings_toast_system_settings_error">Nu s-au putut deschide setările sistemului</string>
 
-    <string name="settings_section_unpacking">Space Lab și diverse</string>
     <string name="settings_inplace_title">Dezarhivare Inteligentă In-Place</string>
     <string name="settings_inplace_subtitle">Recuperează spațiu de stocare pe măsură ce fiecare fișier este extras</string>
-    <string name="settings_spacelab_title">Space Lab și Benchmark Sintetic</string>
-    <string name="settings_spacelab_subtitle">Generează arhive sintetice și testează ftruncate() zero-copy</string>
-    <string name="settings_spacelab_open_button">Deschide Lab</string>
+    <string name="settings_spacelab_subtitle">Vezi cum funcționează dezarhivarea pe loc</string>
     <string name="settings_temp_cache_title">Cache Temporar de Previzualizare</string>
     <string name="settings_temp_cache_subtitle">Șterge fișierele temporare create la previzualizarea fișierelor din arhive</string>
     <string name="settings_temp_cache_clean_button">Curăță</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Previzualizează fișierul</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Niciun istoric al operațiunilor încă</string>
-    <string name="history_empty_subtitle">Dezarhivează sau comprimă arhive pentru a vedea înregistrările verificate aici.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Comprimat</string>
-    <string name="history_badge_standard">🛡️ Extragere Sigură</string>
-    <string name="history_record_meta">%1$s • %2$d elemente • %3$dms</string>
-    <string name="history_saved_badge">+%1$s economisiți</string>
-    <string name="history_success_cd">Succes</string>
+    <string name="history_empty_title">Încă nu e nimic aici</string>
+    <string name="history_clear_body">Se șterg toate înregistrările (%1$d) și totalul de %2$s economisit. Fișierele și arhivele tale nu sunt atinse. Acțiunea nu poate fi anulată.</string>
+    <string name="history_clear_title">Ștergi istoricul?</string>
+    <string name="history_clear_action">Șterge istoricul</string>
+    <string name="history_size_smaller">cu %1$s mai mic</string>
+    <string name="history_size_freed">%1$s eliberați</string>
+    <string name="history_type_extracted">Extras</string>
+    <string name="history_type_packed">Arhivat</string>
+    <string name="history_type_in_place">Extras pe loc</string>
+    <string name="history_earlier">Mai devreme</string>
+    <string name="history_yesterday">Ieri</string>
+    <string name="history_today">Astăzi</string>
+    <string name="history_total_caption">eliberați prin dezarhivare pe loc · %1$s</string>
+    <string name="history_empty_subtitle">Arhivele pe care le dezarhivezi sau le creezi apar aici, cu spațiul eliberat de fiecare.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Spațiu Utilizat</string>
-    <string name="spacelab_bento_available">Disponibil</string>
-    <string name="spacelab_bento_total_capacity">Capacitate Totală</string>
-    <string name="spacelab_how_it_works_title">Cum funcționează trunchierea In-Place</string>
-    <string name="spacelab_how_it_works_count">5 PAȘI</string>
-    <string name="spacelab_step1_title">Scanare pe 64 de biți a Directorului Central</string>
-    <string name="spacelab_step1_desc">Indexează toate deplasările fișierelor și câmpurile suplimentare ZIP64 fără decomprimare.</string>
-    <string name="spacelab_step2_title">Jurnal .hatchstate sigur la întreruperi</string>
-    <string name="spacelab_step2_desc">Salvează atomic tabelul Directorului Central înainte de a atinge octeții arhivei.</string>
-    <string name="spacelab_step3_title">Extragere Inversă de la Sfârșit spre Început</string>
-    <string name="spacelab_step3_desc">Extrage de la cel mai mare offset de octeți înapoi spre începutul fișierului.</string>
-    <string name="spacelab_step4_title">Poartă de Verificare CRC-32</string>
-    <string name="spacelab_step4_desc">Verifică integritatea sumei de control pentru fiecare fișier extras înainte de trunchiere.</string>
-    <string name="spacelab_step5_title">ftruncate() Linux Zero-Copy</string>
-    <string name="spacelab_step5_desc">Micșorează imediat descriptorul de fișier al arhivei, eliberând blocuri de disc în timp real!</string>
-    <string name="spacelab_benchmark_title">Generează Arhive de Benchmark</string>
-    <string name="spacelab_benchmark_badge">DEMO LIVE</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Pachet rapid de test cu jurnale text și configurare</string>
-    <string name="spacelab_pkg_10mb_title">Pachet Resurse Joc (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Texturi, audio PCM și bază de date cu metadate</string>
-    <string name="spacelab_pkg_25mb_title">Benchmark Intensiv (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Sarcină mare cu variație ridicată a compresiei</string>
+    <string name="spacelab_how_it_works_title">Cum funcționează dezarhivarea pe loc</string>
+    <string name="spacelab_step1_title">Citește indexul arhivei</string>
+    <string name="spacelab_step1_desc">Găsește toate fișierele fără să dezarhiveze nimic.</string>
+    <string name="spacelab_step2_title">Salvează întâi progresul</string>
+    <string name="spacelab_step2_desc">Dacă telefonul repornește, dezarhivarea continuă de unde s-a oprit.</string>
+    <string name="spacelab_step3_title">Dezarhivează de la sfârșit</string>
+    <string name="spacelab_step3_desc">Începe cu ultimul fișier din arhivă și merge înapoi.</string>
+    <string name="spacelab_step4_title">Verifică fiecare fișier</string>
+    <string name="spacelab_step4_desc">O sumă de control confirmă fiecare fișier înainte de a elimina ceva.</string>
+    <string name="spacelab_step5_title">Micșorează arhiva pe parcurs</string>
+    <string name="spacelab_step5_desc">Partea dezarhivată este tăiată, așa că spațiul liber crește în timpul procesului.</string>
     <string name="spacelab_create_button">Creează</string>
+    <string name="spacelab_error_other">Mostra nu a putut fi creată.</string>
+    <string name="spacelab_error_space">Nu s-a putut crea: spațiu liber insuficient.</string>
+    <string name="spacelab_creating">Se creează…</string>
+    <string name="spacelab_sample_name">Arhivă de probă, %1$s</string>
+    <string name="spacelab_total">%1$s în total</string>
+    <string name="spacelab_used">%1$s folosiți</string>
+    <string name="spacelab_free">liberi</string>
+    <string name="spacelab_try_help">Creează un ZIP de probă cu jurnale, o imagine, audio și date, apoi îl deschide pentru dezarhivare. Dacă creezi din nou aceeași dimensiune, este înlocuit.</string>
+    <string name="spacelab_try_title">Încearcă</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Motorul KaiHatch este activ</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Nu se poate deschide %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Temă, accente, limbă și controale</string>
-    <string name="settings_section_permissions_subtitle">Notificări și acces la stocare</string>
-    <string name="settings_section_unpacking_subtitle">Teste, memorie cache și resetare</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Caută actualizări</string>
+    <string name="about_check_updates_subtitle">Versiunea %1$s · din lansările GitHub</string>
+    <string name="about_check_updates_checking">Se caută actualizări…</string>
+    <string name="about_check_updates_cd">Caută actualizări</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Reîncearcă</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -691,5 +672,10 @@
         <item quantity="one">%1$d element</item>
         <item quantity="few">%1$d elemente</item>
         <item quantity="other">%1$d de elemente</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d arhivă</item>
+        <item quantity="few">%1$d arhive</item>
+        <item quantity="other">%1$d de arhive</item>
     </plurals>
 </resources>

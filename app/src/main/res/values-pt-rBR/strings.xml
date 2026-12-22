@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finlandês (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Idioma</string>
-    <string name="settings_language_subtitle">Escolha o idioma de exibição preferido do aplicativo</string>
     <string name="language_picker_title">Idioma do aplicativo</string>
     <string name="language_picker_search_placeholder">Pesquisar idiomas…</string>
     <string name="language_picker_empty">Nenhum idioma corresponde a \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Abrir</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Limpar</string>
     <string name="action_pause">Pausar</string>
     <string name="action_resume">Retomar</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspecione pastas, visualize arquivos e extraia apenas o que você precisa</string>
     <string name="explorer_empty_title">Nenhum arquivo carregado</string>
     <string name="explorer_empty_subtitle">Abra um ZIP, 7Z, APK, TAR ou TAR.GZ para ver o conteúdo e extrair só o que precisar.</string>
-    <string name="history_header_badge">ESPAÇO ECONOMIZADO</string>
     <string name="history_header_title">Registro de Economia</string>
-    <string name="history_header_subtitle">Acompanhe pacotes descompactados e o espaço total economizado</string>
-    <string name="history_total_reclaimed_label">ESPAÇO TOTAL EM DISCO RECUPERADO</string>
-    <string name="history_total_reclaimed_subtitle">Economizado contra cópias duplicadas redundantes com a descompactação In-Place do KaiHatch</string>
-    <string name="history_operation_ledger_title">Registro de Operações</string>
-    <string name="spacelab_header_badge">BENCHMARK DE ARMAZENAMENTO</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analise o espaço livre e teste a velocidade de descompactação zero-copy</string>
-    <string name="spacelab_storage_overview_title">Visão Geral do Armazenamento</string>
-    <string name="spacelab_storage_overview_subtitle">Espaço em disco disponível e usado em tempo real</string>
+    <string name="spacelab_header_subtitle">Veja como a descompactação no local libera espaço e teste com uma amostra</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Cancelar</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Configurações</string>
-    <string name="settings_subtitle">Personalize o tema, cores de destaque, acesso ao armazenamento e padrões de descompactação</string>
-    <string name="settings_section_appearance">Aparência e Comportamento</string>
+    <string name="settings_reset_dialog_title">Redefinir atividade e economia?</string>
+    <string name="settings_remove_folder_body">O KaiHatch pedirá uma pasta novamente na próxima vez. Os arquivos em %1$s ficam onde estão.</string>
+    <string name="settings_remove_folder_title">Remover pasta salva?</string>
+    <string name="settings_folder_active_caption">Descompactar pacotes grandes aqui sem perguntar toda vez</string>
+    <string name="settings_permission_on">Ativado</string>
+    <string name="settings_all_files_access_subtitle">Opcional. Retomada mais rápida e segura no armazenamento interno e em Downloads</string>
+    <string name="settings_section_other">Outros</string>
+    <string name="settings_section_appearance">Aparência</string>
     <string name="settings_theme_mode_title">Modo de Tema</string>
-    <string name="settings_theme_mode_subtitle">Alterne entre aparência escura, clara ou automática do sistema</string>
     <string name="settings_accent_color_title">Cor de Destaque</string>
-    <string name="settings_accent_color_subtitle">Escolha uma cor de destaque expressiva compartilhada em todas as telas</string>
-    <string name="settings_blur_title">Desfoque Progressivo Superior e Inferior</string>
+    <string name="settings_blur_title">Desfoque atrás das barras</string>
     <string name="settings_blur_subtitle">Desfoca suavemente o conteúdo que rola atrás da barra de navegação flutuante e da barra de status</string>
     <string name="settings_swipe_tabs_title">Deslizar entre Abas</string>
-    <string name="settings_swipe_tabs_subtitle">Permitir deslize horizontal fluido entre as 5 abas principais</string>
+    <string name="settings_swipe_tabs_subtitle">Deslize para a esquerda ou direita para alternar entre as 4 abas</string>
 
-    <string name="settings_section_permissions">Permissões e Acesso ao Sistema</string>
+    <string name="settings_section_permissions">Permissões</string>
     <string name="settings_notifications_title">Notificações</string>
-    <string name="settings_notifications_enabled_subtitle">Ativas • Toque para gerenciar nas configurações do sistema</string>
-    <string name="settings_notifications_disabled_subtitle">Permitir notificações para tarefas de extração e compactação</string>
-    <string name="settings_notifications_enabled_cd">Notificações ativadas</string>
-    <string name="settings_notifications_open_cd">Abrir configurações de notificação</string>
+    <string name="settings_notifications_disabled_subtitle">Progresso ao descompactar e compactar</string>
     <string name="settings_notifications_allow">Permitir</string>
     <string name="settings_toast_notifications_enabled">Notificações ativadas</string>
     <string name="settings_toast_notifications_declined">Permissão de notificação recusada</string>
     <string name="settings_toast_notifications_open_error">Não foi possível abrir as configurações de notificação</string>
 
     <string name="settings_all_files_access_title">Acesso a todos os arquivos</string>
-    <string name="settings_all_files_access_enabled_subtitle">Ativo • Acesso local direto verificado para armazenamento interno e Downloads</string>
-    <string name="settings_all_files_access_disabled_subtitle">Opcional no Android 11+ • Habilita acesso POSIX direto para retomada e restauração mais rápidas e confiáveis</string>
     <string name="settings_all_files_access_allow">Permitir</string>
 
     <string name="settings_folder_access_title">Acesso Persistente à Pasta</string>
-    <string name="settings_folder_access_active_subtitle">A permissão zero-copy da pasta está ativa e salva entre reinicializações do app.</string>
     <string name="settings_folder_access_inactive_subtitle">Autorize uma pasta uma vez para descompactar pacotes ZIP, APK e .7z de 4 GB+ sem cópias.</string>
-    <string name="settings_folder_active_badge">ATIVO</string>
-    <string name="settings_folder_selected_label">PASTA SELECIONADA</string>
-    <string name="settings_folder_change">Alterar pasta</string>
     <string name="settings_folder_remove">Remover</string>
-    <string name="settings_folder_grant">Conceder acesso à pasta</string>
     <string name="settings_toast_folder_selected">Pasta selecionada: %1$s</string>
     <string name="settings_toast_folder_removed">Permissão da pasta removida</string>
 
     <string name="settings_toast_system_settings_error">Não foi possível abrir as configurações do sistema</string>
 
-    <string name="settings_section_unpacking">Space Lab e Diversos</string>
     <string name="settings_inplace_title">Descompactação In-Place Inteligente</string>
     <string name="settings_inplace_subtitle">Recupera espaço de armazenamento à medida que cada arquivo é extraído</string>
-    <string name="settings_spacelab_title">Space Lab e Benchmark Sintético</string>
-    <string name="settings_spacelab_subtitle">Gere pacotes sintéticos e teste o ftruncate() zero-copy</string>
-    <string name="settings_spacelab_open_button">Abrir Lab</string>
+    <string name="settings_spacelab_subtitle">Veja como funciona a descompactação no local</string>
     <string name="settings_temp_cache_title">Cache Temporário de Prévia</string>
     <string name="settings_temp_cache_subtitle">Limpar arquivos temporários criados ao visualizar itens dentro de pacotes</string>
     <string name="settings_temp_cache_clean_button">Limpar</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Visualizar arquivo</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Nenhum histórico de operações ainda</string>
-    <string name="history_empty_subtitle">Descompacte ou compacte pacotes para ver os registros verificados aqui.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Compactado</string>
-    <string name="history_badge_standard">🛡️ Extração Segura</string>
-    <string name="history_record_meta">%1$s • %2$d itens • %3$dms</string>
-    <string name="history_saved_badge">+%1$s economizados</string>
-    <string name="history_success_cd">Sucesso</string>
+    <string name="history_empty_title">Nada aqui ainda</string>
+    <string name="history_clear_body">Isso exclui todos os registros (%1$d) e o total de %2$s economizados. Seus arquivos não são afetados. Não é possível desfazer.</string>
+    <string name="history_clear_title">Limpar histórico?</string>
+    <string name="history_clear_action">Limpar histórico</string>
+    <string name="history_size_smaller">%1$s a menos</string>
+    <string name="history_size_freed">%1$s liberados</string>
+    <string name="history_type_extracted">Extraído</string>
+    <string name="history_type_packed">Compactado</string>
+    <string name="history_type_in_place">Extraído no local</string>
+    <string name="history_earlier">Antes</string>
+    <string name="history_yesterday">Ontem</string>
+    <string name="history_today">Hoje</string>
+    <string name="history_total_caption">liberados ao descompactar no local · %1$s</string>
+    <string name="history_empty_subtitle">Os pacotes que você extrai ou cria aparecem aqui, com o espaço que cada um liberou.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Espaço Usado</string>
-    <string name="spacelab_bento_available">Disponível</string>
-    <string name="spacelab_bento_total_capacity">Capacidade Total</string>
-    <string name="spacelab_how_it_works_title">Como funciona o truncamento In-Place</string>
-    <string name="spacelab_how_it_works_count">5 ETAPAS</string>
-    <string name="spacelab_step1_title">Varredura de 64 bits do Diretório Central</string>
-    <string name="spacelab_step1_desc">Indexa todos os deslocamentos de arquivos e campos extras ZIP64 sem descompactar.</string>
-    <string name="spacelab_step2_title">Diário .hatchstate à prova de falhas</string>
-    <string name="spacelab_step2_desc">Salva atomicamente a tabela do Diretório Central antes de modificar os bytes do pacote.</string>
-    <string name="spacelab_step3_title">Extração Reversa do Fim para o Início</string>
-    <string name="spacelab_step3_desc">Extrai a partir do maior deslocamento de bytes em direção ao início do arquivo.</string>
-    <string name="spacelab_step4_title">Verificação de Integridade CRC-32</string>
-    <string name="spacelab_step4_desc">Verifica a soma de verificação de cada arquivo extraído antes do truncamento.</string>
-    <string name="spacelab_step5_title">ftruncate() Linux Zero-Copy</string>
-    <string name="spacelab_step5_desc">Reduz o descritor de arquivo do pacote imediatamente, liberando blocos em disco ao vivo!</string>
-    <string name="spacelab_benchmark_title">Gerar Pacotes de Benchmark</string>
-    <string name="spacelab_benchmark_badge">DEMO AO VIVO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Pacote rápido de teste com registros de texto e configuração</string>
-    <string name="spacelab_pkg_10mb_title">Pacote de Recursos de Jogo (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Texturas, áudio PCM e banco de dados de metadados</string>
-    <string name="spacelab_pkg_25mb_title">Benchmark Pesado (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Carga grande com alta variação de compactação</string>
+    <string name="spacelab_how_it_works_title">Como funciona a descompactação no local</string>
+    <string name="spacelab_step1_title">Lê o índice do pacote</string>
+    <string name="spacelab_step1_desc">Encontra todos os arquivos sem descompactar nada.</string>
+    <string name="spacelab_step2_title">Salva o progresso primeiro</string>
+    <string name="spacelab_step2_desc">Se o celular reiniciar, a descompactação continua de onde parou.</string>
+    <string name="spacelab_step3_title">Descompacta a partir do fim</string>
+    <string name="spacelab_step3_desc">Começa pelo último arquivo do pacote e segue para trás.</string>
+    <string name="spacelab_step4_title">Verifica cada arquivo</string>
+    <string name="spacelab_step4_desc">Uma soma de verificação confirma cada arquivo antes de remover algo.</string>
+    <string name="spacelab_step5_title">Reduz o pacote no processo</string>
+    <string name="spacelab_step5_desc">A parte descompactada é cortada, então o espaço livre cresce durante o processo.</string>
     <string name="spacelab_create_button">Criar</string>
+    <string name="spacelab_error_other">Não foi possível criar a amostra.</string>
+    <string name="spacelab_error_space">Não foi possível criar: espaço livre insuficiente.</string>
+    <string name="spacelab_creating">Criando…</string>
+    <string name="spacelab_sample_name">Pacote de amostra, %1$s</string>
+    <string name="spacelab_total">%1$s no total</string>
+    <string name="spacelab_used">%1$s usados</string>
+    <string name="spacelab_free">livres</string>
+    <string name="spacelab_try_help">Cria um ZIP de amostra com logs, uma imagem, áudio e dados e o abre para descompactar. Criar o mesmo tamanho de novo o substitui.</string>
+    <string name="spacelab_try_title">Experimente</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Motor KaiHatch Ativo</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Não foi possível abrir %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, destaques, idioma e controles</string>
-    <string name="settings_section_permissions_subtitle">Notificações e acesso ao armazenamento</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarks, cache e redefinição</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Buscar atualizações</string>
+    <string name="about_check_updates_subtitle">Versão %1$s · dos lançamentos no GitHub</string>
+    <string name="about_check_updates_checking">Buscando atualizações…</string>
+    <string name="about_check_updates_cd">Buscar atualizações</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Tentar de novo</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -691,5 +672,10 @@
         <item quantity="one">%1$d item</item>
         <item quantity="many">%1$d de itens</item>
         <item quantity="other">%1$d itens</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d pacote</item>
+        <item quantity="many">%1$d de pacotes</item>
+        <item quantity="other">%1$d pacotes</item>
     </plurals>
 </resources>

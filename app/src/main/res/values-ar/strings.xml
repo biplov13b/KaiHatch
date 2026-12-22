@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">الفنلندية (fi)</string>
     <string name="language_auto_badge">تلقائي</string>
     <string name="settings_language_title">اللغة</string>
-    <string name="settings_language_subtitle">اختر لغة العرض المفضلة للتطبيق</string>
     <string name="language_picker_title">لغة التطبيق</string>
     <string name="language_picker_search_placeholder">البحث عن اللغات…</string>
     <string name="language_picker_empty">لا توجد لغات تطابق \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">فتح</string>
-    <string name="action_demo">تجربة</string>
     <string name="action_clear">مسح</string>
     <string name="action_pause">إيقاف مؤقت</string>
     <string name="action_resume">استئناف</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">افحص المجلدات، وعاين الملفات، واستخرج ما تحتاجه فقط</string>
     <string name="explorer_empty_title">لم يتم تحميل أي أرشيف</string>
     <string name="explorer_empty_subtitle">افتح ملف ZIP أو 7Z أو APK أو TAR أو TAR.GZ لتصفح محتواه واستخراج ما تحتاجه فقط.</string>
-    <string name="history_header_badge">المساحة الموفّرة</string>
     <string name="history_header_title">دفتر التوفير</string>
-    <string name="history_header_subtitle">تتبّع الأرشيفات المستخرجة وإجمالي مساحة التخزين الموفّرة</string>
-    <string name="history_total_reclaimed_label">إجمالي مساحة القرص المستردة</string>
-    <string name="history_total_reclaimed_subtitle">تم توفيرها من النسخ المكررة الزائدة عبر فك الضغط الموضعي في KaiHatch</string>
-    <string name="history_operation_ledger_title">سجل العمليات</string>
-    <string name="spacelab_header_badge">اختبار أداء التخزين</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">حلّل المساحة الحرة واختبر سرعة فك الضغط بدون نسخ</string>
-    <string name="spacelab_storage_overview_title">نظرة عامة على تخزين الجهاز</string>
-    <string name="spacelab_storage_overview_subtitle">مساحة القرص المتاحة والمستخدمة مباشرة</string>
+    <string name="spacelab_header_subtitle">شاهد كيف يوفر فك الضغط في المكان المساحة، وجرّبه على عينة</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">إلغاء</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_subtitle">خصّص المظهر وألوان التمييز والوصول إلى التخزين وإعدادات فك الضغط الافتراضية</string>
-    <string name="settings_section_appearance">المظهر والسلوك</string>
+    <string name="settings_reset_dialog_title">إعادة ضبط النشاط والتوفير؟</string>
+    <string name="settings_remove_folder_body">سيطلب KaiHatch مجلدًا مرة أخرى في المرة القادمة. تبقى الملفات في %1$s مكانها.</string>
+    <string name="settings_remove_folder_title">إزالة المجلد المحفوظ؟</string>
+    <string name="settings_folder_active_caption">فك ضغط الأرشيفات الكبيرة هنا دون السؤال كل مرة</string>
+    <string name="settings_permission_on">مفعّل</string>
+    <string name="settings_all_files_access_subtitle">اختياري. استئناف أسرع وأكثر أمانًا على وحدة التخزين الداخلية والتنزيلات</string>
+    <string name="settings_section_other">أخرى</string>
+    <string name="settings_section_appearance">المظهر</string>
     <string name="settings_theme_mode_title">وضع المظهر</string>
-    <string name="settings_theme_mode_subtitle">التبديل بين المظهر الداكن أو الفاتح أو التلقائي للنظام</string>
     <string name="settings_accent_color_title">لون التمييز</string>
-    <string name="settings_accent_color_subtitle">اختر لون تمييز معبّر مشترك عبر جميع الشاشات</string>
-    <string name="settings_blur_title">تمويه تدريجي علوي وسفلي</string>
+    <string name="settings_blur_title">تمويه خلف الأشرطة</string>
     <string name="settings_blur_subtitle">يموّه المحتوى المتمرر خلف شريط التنقل العائم وشريط الحالة بسلاسة</string>
     <string name="settings_swipe_tabs_title">السحب بين علامات التبويب</string>
-    <string name="settings_swipe_tabs_subtitle">السماح بالسحب الأفقي السلس عبر جميع علامات تبويب مساحة العمل الخمس الرئيسية</string>
+    <string name="settings_swipe_tabs_subtitle">اسحب يمينًا أو يسارًا للتنقل بين علامات التبويب الأربع</string>
 
-    <string name="settings_section_permissions">الأذونات والوصول إلى النظام</string>
+    <string name="settings_section_permissions">الأذونات</string>
     <string name="settings_notifications_title">الإشعارات</string>
-    <string name="settings_notifications_enabled_subtitle">نشط • انقر للإدارة في إعدادات إشعارات النظام</string>
-    <string name="settings_notifications_disabled_subtitle">السماح بالإشعارات لمهام الاستخراج والضغط</string>
-    <string name="settings_notifications_enabled_cd">الإشعارات مفعّلة</string>
-    <string name="settings_notifications_open_cd">فتح إعدادات الإشعارات</string>
+    <string name="settings_notifications_disabled_subtitle">التقدم أثناء فك الضغط والضغط</string>
     <string name="settings_notifications_allow">سماح</string>
     <string name="settings_toast_notifications_enabled">تم تفعيل الإشعارات</string>
     <string name="settings_toast_notifications_declined">تم رفض إذن الإشعارات</string>
     <string name="settings_toast_notifications_open_error">تعذر فتح إعدادات الإشعارات</string>
 
     <string name="settings_all_files_access_title">الوصول إلى جميع الملفات</string>
-    <string name="settings_all_files_access_enabled_subtitle">نشط • تم تفعيل الوصول المباشر الموثق للتخزين الداخلي والتنزيلات</string>
-    <string name="settings_all_files_access_disabled_subtitle">اختياري لنظام Android 11+ • يتيح وصول POSIX المباشر لاستئناف واستعادة أسرع وأكثر موثوقية</string>
     <string name="settings_all_files_access_allow">سماح</string>
 
     <string name="settings_folder_access_title">الوصول الدائم للمجلد</string>
-    <string name="settings_folder_access_active_subtitle">إذن المجلد بدون نسخ نشط ومحفوظ عبر عمليات إعادة تشغيل التطبيق.</string>
     <string name="settings_folder_access_inactive_subtitle">امنح إذن مجلد مرة واحدة لفك الضغط بدون نسخ لأرشيفات ZIP و APK و .7z بحجم 4GB+.</string>
-    <string name="settings_folder_active_badge">نشط</string>
-    <string name="settings_folder_selected_label">المجلد المحدد</string>
-    <string name="settings_folder_change">تغيير المجلد</string>
     <string name="settings_folder_remove">إزالة</string>
-    <string name="settings_folder_grant">منح الوصول إلى المجلد</string>
     <string name="settings_toast_folder_selected">تم تحديد المجلد: %1$s</string>
     <string name="settings_toast_folder_removed">تمت إزالة إذن المجلد</string>
 
     <string name="settings_toast_system_settings_error">تعذر فتح إعدادات النظام</string>
 
-    <string name="settings_section_unpacking">مختبر المساحة والمتفرقات</string>
     <string name="settings_inplace_title">فك الضغط الموضعي الذكي</string>
     <string name="settings_inplace_subtitle">يسترد مساحة التخزين مع استخراج كل ملف</string>
-    <string name="settings_spacelab_title">Space Lab والاختبار القياسي الاصطناعي</string>
-    <string name="settings_spacelab_subtitle">إنشاء أرشيفات اصطناعية واختبار أداء ftruncate() بدون نسخ</string>
-    <string name="settings_spacelab_open_button">فتح المختبر</string>
+    <string name="settings_spacelab_subtitle">تعرّف على طريقة فك الضغط في المكان</string>
     <string name="settings_temp_cache_title">ذاكرة المعاينة المؤقتة</string>
     <string name="settings_temp_cache_subtitle">مسح الملفات المؤقتة التي تم إنشاؤها عند المعاينة داخل الأرشيفات</string>
     <string name="settings_temp_cache_clean_button">تنظيف</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">معاينة الملف</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">لا يوجد سجل عمليات بعد</string>
-    <string name="history_empty_subtitle">قم بفك ضغط الأرشيفات أو ضغطها لرؤية السجلات الموثقة هنا.</string>
-    <string name="history_badge_hatch">⚡ Hatch موضعي</string>
-    <string name="history_badge_compress">🗜️ مضغوط</string>
-    <string name="history_badge_standard">🛡️ استخراج آمن</string>
-    <string name="history_record_meta">%1$s • %2$d عناصر • %3$d مللي ثانية</string>
-    <string name="history_saved_badge">تم توفير +%1$s</string>
-    <string name="history_success_cd">نجاح</string>
+    <string name="history_empty_title">لا شيء هنا بعد</string>
+    <string name="history_clear_body">سيؤدي هذا إلى حذف كل السجلات (%1$d) وإجمالي المساحة الموفَّرة %2$s. لن تُمس ملفاتك وأرشيفاتك. لا يمكن التراجع عن ذلك.</string>
+    <string name="history_clear_title">مسح السجل؟</string>
+    <string name="history_clear_action">مسح السجل</string>
+    <string name="history_size_smaller">أصغر بمقدار %1$s</string>
+    <string name="history_size_freed">تم توفير %1$s</string>
+    <string name="history_type_extracted">تم الاستخراج</string>
+    <string name="history_type_packed">تم الضغط</string>
+    <string name="history_type_in_place">استُخرج في المكان</string>
+    <string name="history_earlier">سابقًا</string>
+    <string name="history_yesterday">أمس</string>
+    <string name="history_today">اليوم</string>
+    <string name="history_total_caption">تم توفيرها بفك الضغط في المكان · %1$s</string>
+    <string name="history_empty_subtitle">تظهر هنا الأرشيفات التي تفك ضغطها أو تضغطها، مع المساحة التي وفرها كل منها.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">المساحة المستخدمة</string>
-    <string name="spacelab_bento_available">المتاحة</string>
-    <string name="spacelab_bento_total_capacity">السعة الإجمالية</string>
-    <string name="spacelab_how_it_works_title">كيف يعمل الاقتطاع الموضعي</string>
-    <string name="spacelab_how_it_works_count">5 خطوات</string>
-    <string name="spacelab_step1_title">فحص الدليل المركزي 64-بت</string>
-    <string name="spacelab_step1_desc">يفهرس جميع إزاحات الملفات والحقول الإضافية لـ ZIP64 دون فك الضغط.</string>
-    <string name="spacelab_step2_title">سجل .hatchstate محمي من الأعطال</string>
-    <string name="spacelab_step2_desc">يحفظ جدول الدليل المركزي ذريًا قبل لمس بايتات الأرشيف.</string>
-    <string name="spacelab_step3_title">استخراج عكسي من النهاية إلى البداية</string>
-    <string name="spacelab_step3_desc">يستخرج من أعلى إزاحة بايت باتجاه بداية الملف.</string>
-    <string name="spacelab_step4_title">بوابة التحقق CRC-32</string>
-    <string name="spacelab_step4_desc">يتحقق من سلامة المجموع الاختباري لكل ملف مستخرج قبل الاقتطاع.</string>
-    <string name="spacelab_step5_title">دالة Linux ftruncate() بدون نسخ</string>
-    <string name="spacelab_step5_desc">تقلص واصف ملف الأرشيف فورًا، مما يحرر كتل القرص مباشرة!</string>
-    <string name="spacelab_benchmark_title">إنشاء أرشيفات اختبار الأداء</string>
-    <string name="spacelab_benchmark_badge">عرض مباشر</string>
-    <string name="spacelab_pkg_3mb_title">عرض مصغر (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">حزمة اختبار سريعة مع سجلات نصية وإعدادات</string>
-    <string name="spacelab_pkg_10mb_title">حزمة أصول ألعاب (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">أنسجة وصوت PCM وقاعدة بيانات وصفية</string>
-    <string name="spacelab_pkg_25mb_title">اختبار أداء ثقيل (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">حمولة كبيرة مع تباين ضغط عالٍ</string>
+    <string name="spacelab_how_it_works_title">كيف يعمل فك الضغط في المكان</string>
+    <string name="spacelab_step1_title">يقرأ فهرس الأرشيف</string>
+    <string name="spacelab_step1_desc">يعثر على كل الملفات دون فك ضغط أي شيء.</string>
+    <string name="spacelab_step2_title">يحفظ التقدم أولًا</string>
+    <string name="spacelab_step2_desc">إذا أُعيد تشغيل الهاتف، يُستأنف فك الضغط من حيث توقف.</string>
+    <string name="spacelab_step3_title">يبدأ من النهاية</string>
+    <string name="spacelab_step3_desc">يبدأ بآخر ملف في الأرشيف ثم يرجع إلى الأول.</string>
+    <string name="spacelab_step4_title">يفحص كل ملف</string>
+    <string name="spacelab_step4_desc">يؤكد المجموع الاختباري سلامة كل ملف قبل إزالة أي شيء.</string>
+    <string name="spacelab_step5_title">يقلّص الأرشيف أثناء العمل</string>
+    <string name="spacelab_step5_desc">يُقتطع الجزء الذي فُك ضغطه، فتزداد المساحة الحرة أثناء العملية.</string>
     <string name="spacelab_create_button">إنشاء</string>
+    <string name="spacelab_error_other">تعذّر إنشاء العينة.</string>
+    <string name="spacelab_error_space">تعذّر الإنشاء: لا توجد مساحة كافية.</string>
+    <string name="spacelab_creating">جارٍ الإنشاء…</string>
+    <string name="spacelab_sample_name">أرشيف تجريبي، %1$s</string>
+    <string name="spacelab_total">الإجمالي %1$s</string>
+    <string name="spacelab_used">المستخدم %1$s</string>
+    <string name="spacelab_free">متاحة</string>
+    <string name="spacelab_try_help">ينشئ ملف ZIP تجريبيًا يحتوي على سجلات وصورة وصوت وملفات بيانات، ثم يفتحه لفك ضغطه. إنشاء الحجم نفسه مرة أخرى يستبدله.</string>
+    <string name="spacelab_try_title">جرّبه</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">محرك KaiHatch نشط</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">تعذر فتح %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">السمة، الألوان، اللغة وعناصر التحكم</string>
-    <string name="settings_section_permissions_subtitle">الإشعارات والوصول إلى التخزين</string>
-    <string name="settings_section_unpacking_subtitle">الاختبارات، الذاكرة المؤقتة وإعادة التعيين</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">التحقق من التحديثات</string>
+    <string name="about_check_updates_subtitle">الإصدار %1$s · من إصدارات GitHub</string>
+    <string name="about_check_updates_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="about_check_updates_cd">التحقق من التحديثات</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">إعادة المحاولة</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -697,5 +678,13 @@
         <item quantity="few">%1$d عناصر</item>
         <item quantity="many">%1$d عنصرًا</item>
         <item quantity="other">%1$d عنصر</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="zero">%1$d أرشيف</item>
+        <item quantity="one">أرشيف واحد (%1$d)</item>
+        <item quantity="two">أرشيفان (%1$d)</item>
+        <item quantity="few">%1$d أرشيفات</item>
+        <item quantity="many">%1$d أرشيفًا</item>
+        <item quantity="other">%1$d أرشيف</item>
     </plurals>
 </resources>

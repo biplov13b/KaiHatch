@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Fins (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Taal</string>
-    <string name="settings_language_subtitle">Kies de gewenste weergavetaal van de app</string>
     <string name="language_picker_title">App-taal</string>
     <string name="language_picker_search_placeholder">Talen zoeken…</string>
     <string name="language_picker_empty">Geen talen gevonden voor \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Openen</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Wissen</string>
     <string name="action_pause">Pauze</string>
     <string name="action_resume">Hervatten</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspecteer mappen, bekijk bestanden vooraf en pak alleen uit wat u nodig hebt</string>
     <string name="explorer_empty_title">Geen archief geladen</string>
     <string name="explorer_empty_subtitle">Open een ZIP, 7Z, APK, TAR of TAR.GZ om de inhoud te bekijken en alleen uit te pakken wat je nodig hebt.</string>
-    <string name="history_header_badge">OPSLAG BESPAARD</string>
     <string name="history_header_title">Besparingsoverzicht</string>
-    <string name="history_header_subtitle">Houd uitgepakte archieven en de totale bespaarde opslagruimte bij</string>
-    <string name="history_total_reclaimed_label">TOTAAL TERUGGEWONNEN SCHIJFRUIMTE</string>
-    <string name="history_total_reclaimed_subtitle">Bespaard op overbodige dubbele kopieën via KaiHatch In-Place Uitpakken</string>
-    <string name="history_operation_ledger_title">Bewerkingsoverzicht</string>
-    <string name="spacelab_header_badge">OPSLAG-BENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analyseer vrije ruimte en test de snelheid van zero-copy uitpakken</string>
-    <string name="spacelab_storage_overview_title">Overzicht apparaatopslag</string>
-    <string name="spacelab_storage_overview_subtitle">Direct beschikbare en gebruikte schijfruimte</string>
+    <string name="spacelab_header_subtitle">Bekijk hoe ter plekke uitpakken ruimte vrijmaakt en probeer het met een voorbeeld</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Annuleren</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Instellingen</string>
-    <string name="settings_subtitle">Pas uw thema, accentkleuren, opslagtoegang en standaardinstellingen voor uitpakken aan</string>
-    <string name="settings_section_appearance">Vormgeving &amp; Gedrag</string>
+    <string name="settings_reset_dialog_title">Activiteit en besparing resetten?</string>
+    <string name="settings_remove_folder_body">KaiHatch vraagt de volgende keer opnieuw om een map. Bestanden in %1$s blijven waar ze zijn.</string>
+    <string name="settings_remove_folder_title">Opgeslagen map verwijderen?</string>
+    <string name="settings_folder_active_caption">Grote archieven hier uitpakken zonder telkens te vragen</string>
+    <string name="settings_permission_on">Aan</string>
+    <string name="settings_all_files_access_subtitle">Optioneel. Sneller en veiliger hervatten op interne opslag en Downloads</string>
+    <string name="settings_section_other">Overig</string>
+    <string name="settings_section_appearance">Weergave</string>
     <string name="settings_theme_mode_title">Themamodus</string>
-    <string name="settings_theme_mode_subtitle">Schakel tussen donkere, lichte of automatische systeemweergave</string>
     <string name="settings_accent_color_title">Accentkleur</string>
-    <string name="settings_accent_color_subtitle">Kies een expressieve accentkleur die op elk scherm wordt gebruikt</string>
-    <string name="settings_blur_title">Progressieve vervaging boven &amp; onder</string>
+    <string name="settings_blur_title">Vervaging achter balken</string>
     <string name="settings_blur_subtitle">Vervaagt vloeiend inhoud die achter de zwevende navigatiebalk en statusbalk scrolt</string>
     <string name="settings_swipe_tabs_title">Vegen tussen tabbladen</string>
-    <string name="settings_swipe_tabs_subtitle">Maak vloeiend horizontaal vegen tussen alle 5 hoofdtabbladen mogelijk</string>
+    <string name="settings_swipe_tabs_subtitle">Veeg naar links of rechts om tussen de 4 tabbladen te wisselen</string>
 
-    <string name="settings_section_permissions">Machtigingen &amp; Systeemtoegang</string>
+    <string name="settings_section_permissions">Machtigingen</string>
     <string name="settings_notifications_title">Meldingen</string>
-    <string name="settings_notifications_enabled_subtitle">Actief • Tik om te beheren in de systeeminstellingen</string>
-    <string name="settings_notifications_disabled_subtitle">Sta meldingen toe voor uitpak- en comprimeertaken</string>
-    <string name="settings_notifications_enabled_cd">Meldingen ingeschakeld</string>
-    <string name="settings_notifications_open_cd">Meldingsinstellingen openen</string>
+    <string name="settings_notifications_disabled_subtitle">Voortgang tijdens uitpakken en inpakken</string>
     <string name="settings_notifications_allow">Toestaan</string>
     <string name="settings_toast_notifications_enabled">Meldingen ingeschakeld</string>
     <string name="settings_toast_notifications_declined">Meldingstoestemming geweigerd</string>
     <string name="settings_toast_notifications_open_error">Kan meldingsinstellingen niet openen</string>
 
     <string name="settings_all_files_access_title">Toegang tot alle bestanden</string>
-    <string name="settings_all_files_access_enabled_subtitle">Actief • Geverifieerde directe lokale toegang voor interne opslag en Downloads</string>
-    <string name="settings_all_files_access_disabled_subtitle">Optioneel voor Android 11+ • Schakelt directe POSIX-toegang in voor sneller en betrouwbaarder hervatten en herstellen</string>
     <string name="settings_all_files_access_allow">Toestaan</string>
 
     <string name="settings_folder_access_title">Permanente maptoegang</string>
-    <string name="settings_folder_access_active_subtitle">Zero-copy maptoestemming is actief en blijft bewaard na het herstarten van de app.</string>
     <string name="settings_folder_access_inactive_subtitle">Geef eenmalig toegang tot een map voor het zero-copy uitpakken van 4GB+ ZIP-, APK- en .7z-archieven.</string>
-    <string name="settings_folder_active_badge">ACTIEF</string>
-    <string name="settings_folder_selected_label">GESELECTEERDE MAP</string>
-    <string name="settings_folder_change">Map wijzigen</string>
     <string name="settings_folder_remove">Verwijderen</string>
-    <string name="settings_folder_grant">Maptoegang verlenen</string>
     <string name="settings_toast_folder_selected">Map geselecteerd: %1$s</string>
     <string name="settings_toast_folder_removed">Maptoestemming verwijderd</string>
 
     <string name="settings_toast_system_settings_error">Kan systeeminstellingen niet openen</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Diversen</string>
     <string name="settings_inplace_title">Slim In-Place Uitpakken</string>
     <string name="settings_inplace_subtitle">Wint opslagruimte terug zodra elk bestand is uitgepakt</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Synthetische Benchmark</string>
-    <string name="settings_spacelab_subtitle">Genereer synthetische archieven en test zero-copy ftruncate()</string>
-    <string name="settings_spacelab_open_button">Lab openen</string>
+    <string name="settings_spacelab_subtitle">Bekijk hoe ter plekke uitpakken werkt</string>
     <string name="settings_temp_cache_title">Tijdelijke voorbeeldcache</string>
     <string name="settings_temp_cache_subtitle">Wis tijdelijke bestanden die zijn gemaakt bij het bekijken van bestanden in archieven</string>
     <string name="settings_temp_cache_clean_button">Opschonen</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Bestand bekijken</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Nog geen bewerkingsgeschiedenis</string>
-    <string name="history_empty_subtitle">Pak archieven uit of comprimeer ze om hier geverifieerde overzichten te zien.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Gecomprimeerd</string>
-    <string name="history_badge_standard">🛡️ Veilig uitpakken</string>
-    <string name="history_record_meta">%1$s • %2$d items • %3$dms</string>
-    <string name="history_saved_badge">+%1$s bespaard</string>
-    <string name="history_success_cd">Geslaagd</string>
+    <string name="history_empty_title">Hier is nog niets</string>
+    <string name="history_clear_body">Hiermee worden alle items (%1$d) en het totaal van %2$s bespaarde ruimte verwijderd. Je bestanden en archieven blijven ongemoeid. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="history_clear_title">Geschiedenis wissen?</string>
+    <string name="history_clear_action">Geschiedenis wissen</string>
+    <string name="history_size_smaller">%1$s kleiner</string>
+    <string name="history_size_freed">%1$s vrijgemaakt</string>
+    <string name="history_type_extracted">Uitgepakt</string>
+    <string name="history_type_packed">Ingepakt</string>
+    <string name="history_type_in_place">Ter plekke uitgepakt</string>
+    <string name="history_earlier">Eerder</string>
+    <string name="history_yesterday">Gisteren</string>
+    <string name="history_today">Vandaag</string>
+    <string name="history_total_caption">vrijgemaakt door ter plekke uit te pakken · %1$s</string>
+    <string name="history_empty_subtitle">Archieven die je uitpakt of inpakt verschijnen hier, met de ruimte die elk vrijmaakte.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Gebruikte ruimte</string>
-    <string name="spacelab_bento_available">Beschikbaar</string>
-    <string name="spacelab_bento_total_capacity">Totale capaciteit</string>
-    <string name="spacelab_how_it_works_title">Hoe In-Place inkorten werkt</string>
-    <string name="spacelab_how_it_works_count">5 STAPPEN</string>
-    <string name="spacelab_step1_title">64-bits scan van centrale map</string>
-    <string name="spacelab_step1_desc">Indexeert alle bestandsoffsets &amp; extra ZIP64-velden zonder te decomprimeren.</string>
-    <string name="spacelab_step2_title">Crashbestendig .hatchstate-logboek</string>
-    <string name="spacelab_step2_desc">Slaat de tabel van de centrale map atomair op voordat archiefbytes worden aangeraakt.</string>
-    <string name="spacelab_step3_title">Omgekeerd uitpakken van achter naar voren</string>
-    <string name="spacelab_step3_desc">Pakt uit vanaf de hoogste byte-offset terug naar het begin van het bestand.</string>
-    <string name="spacelab_step4_title">CRC-32-verificatiecontrole</string>
-    <string name="spacelab_step4_desc">Controleert de checksum-integriteit van elk uitgepakt bestand vóór het inkorten.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Verkleint de bestandsdescriptor van het archief direct en maakt schijfblokken live vrij!</string>
-    <string name="spacelab_benchmark_title">Benchmarkarchieven genereren</string>
-    <string name="spacelab_benchmark_badge">LIVE DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini-demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Snel testpakket met tekstlogboeken &amp; configuratie</string>
-    <string name="spacelab_pkg_10mb_title">Game-assetspakket (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Texturen, PCM-audio &amp; metadatadatabase</string>
-    <string name="spacelab_pkg_25mb_title">Zware benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Groot testpakket met hoge compressievariatie</string>
+    <string name="spacelab_how_it_works_title">Zo werkt ter plekke uitpakken</string>
+    <string name="spacelab_step1_title">Leest de index van het archief</string>
+    <string name="spacelab_step1_desc">Vindt elk bestand zonder iets uit te pakken.</string>
+    <string name="spacelab_step2_title">Slaat eerst de voortgang op</string>
+    <string name="spacelab_step2_desc">Als de telefoon opnieuw start, gaat het uitpakken verder waar het was gebleven.</string>
+    <string name="spacelab_step3_title">Pakt uit vanaf het einde</string>
+    <string name="spacelab_step3_desc">Begint met het laatste bestand in het archief en werkt terug.</string>
+    <string name="spacelab_step4_title">Controleert elk bestand</string>
+    <string name="spacelab_step4_desc">Een controlesom bevestigt elk bestand voordat er iets wordt verwijderd.</string>
+    <string name="spacelab_step5_title">Verkleint het archief onderweg</string>
+    <string name="spacelab_step5_desc">Het uitgepakte deel wordt afgeknipt, dus de vrije ruimte groeit tijdens het uitpakken.</string>
     <string name="spacelab_create_button">Maken</string>
+    <string name="spacelab_error_other">Kan het voorbeeld niet maken.</string>
+    <string name="spacelab_error_space">Niet gemaakt: onvoldoende vrije ruimte.</string>
+    <string name="spacelab_creating">Maken…</string>
+    <string name="spacelab_sample_name">Voorbeeldarchief, %1$s</string>
+    <string name="spacelab_total">%1$s totaal</string>
+    <string name="spacelab_used">%1$s gebruikt</string>
+    <string name="spacelab_free">vrij</string>
+    <string name="spacelab_try_help">Maakt een voorbeeld-ZIP met logboeken, een afbeelding, audio en gegevensbestanden en opent die om uit te pakken. Dezelfde grootte opnieuw maken vervangt het.</string>
+    <string name="spacelab_try_title">Probeer het</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch-engine actief</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Kan %1$s niet openen: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Thema, accenten, taal &amp; bediening</string>
-    <string name="settings_section_permissions_subtitle">Meldingen &amp; opslagtoegang</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarks, cache &amp; geschiedenis wissen</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Controleren op updates</string>
+    <string name="about_check_updates_subtitle">Versie %1$s · van GitHub-releases</string>
+    <string name="about_check_updates_checking">Controleren op updates…</string>
+    <string name="about_check_updates_cd">Controleren op updates</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Opnieuw proberen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archief</item>
+        <item quantity="other">%1$d archieven</item>
     </plurals>
 </resources>

@@ -2,6 +2,8 @@ package com.biplov.kaihatch.engine
 
 import android.content.Context
 import android.net.Uri
+import android.system.ErrnoException
+import android.system.OsConstants
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.ArchiveSummary
@@ -135,12 +137,22 @@ object SpaceLabEngine {
             }
             zipOut.closeEntry()
 
-        } finally {
             zipOut.finish()
             zipOut.close()
+        } catch (e: Throwable) {
+            // Leave no half-written sample behind, for example when storage runs out.
+            runCatching { zipOut.close() }
+            archiveFile.delete()
+            throw e
         }
 
         archiveFile
+    }
+
+    fun isOutOfSpace(error: Throwable): Boolean = generateSequence(error) { it.cause }.take(8).any {
+        (it as? ErrnoException)?.errno == OsConstants.ENOSPC ||
+            it.message?.contains("ENOSPC") == true ||
+            it.message?.contains("No space left", ignoreCase = true) == true
     }
 
     /**

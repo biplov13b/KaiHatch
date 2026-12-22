@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">芬蘭文 (fi)</string>
     <string name="language_auto_badge">自動</string>
     <string name="settings_language_title">語言</string>
-    <string name="settings_language_subtitle">選擇您偏好的應用程式顯示語言</string>
     <string name="language_picker_title">應用程式語言</string>
     <string name="language_picker_search_placeholder">搜尋語言…</string>
     <string name="language_picker_empty">沒有符合「%1$s」的語言</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">開啟</string>
-    <string name="action_demo">示範</string>
     <string name="action_clear">清除</string>
     <string name="action_pause">暫停</string>
     <string name="action_resume">繼續</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">檢查資料夾、預覽檔案，並只擷取您需要的內容</string>
     <string name="explorer_empty_title">未載入封存檔</string>
     <string name="explorer_empty_subtitle">開啟 ZIP、7Z、APK、TAR 或 TAR.GZ 查看內容，只解壓縮您需要的檔案。</string>
-    <string name="history_header_badge">已節省儲存空間</string>
     <string name="history_header_title">空間節省帳本</string>
-    <string name="history_header_subtitle">追蹤已解壓縮的封存檔與累計節省的儲存空間</string>
-    <string name="history_total_reclaimed_label">累計回收磁碟空間</string>
-    <string name="history_total_reclaimed_subtitle">透過 KaiHatch 原地解壓縮免除多餘副本所節省的空間</string>
-    <string name="history_operation_ledger_title">操作紀錄</string>
-    <string name="spacelab_header_badge">儲存空間基準測試</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">分析可用空間並測試零複製解壓縮速度</string>
-    <string name="spacelab_storage_overview_title">裝置儲存空間概覽</string>
-    <string name="spacelab_storage_overview_subtitle">即時可用與已用磁碟空間</string>
+    <string name="spacelab_header_subtitle">了解就地解壓縮如何釋放空間，並用範例試試看</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">取消</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">設定</string>
-    <string name="settings_subtitle">自訂主題、強調色、儲存空間存取權限以及預設解壓縮選項</string>
-    <string name="settings_section_appearance">外觀與行為</string>
+    <string name="settings_reset_dialog_title">重設活動和節省記錄？</string>
+    <string name="settings_remove_folder_body">下次 KaiHatch 會再次要求選擇資料夾。%1$s 中的檔案會保留在原處。</string>
+    <string name="settings_remove_folder_title">移除已儲存的資料夾？</string>
+    <string name="settings_folder_active_caption">將大型封存檔解壓縮到此處，無需每次詢問</string>
+    <string name="settings_permission_on">已開啟</string>
+    <string name="settings_all_files_access_subtitle">選用。在內部儲存空間和下載目錄中更快、更安全地繼續作業</string>
+    <string name="settings_section_other">其他</string>
+    <string name="settings_section_appearance">外觀</string>
     <string name="settings_theme_mode_title">主題模式</string>
-    <string name="settings_theme_mode_subtitle">在深色、淺色或自動跟隨系統外觀之間切換</string>
     <string name="settings_accent_color_title">強調色</string>
-    <string name="settings_accent_color_subtitle">挑選貫穿所有畫面的生動強調色</string>
-    <string name="settings_blur_title">頂部與底部漸進模糊</string>
+    <string name="settings_blur_title">列後模糊</string>
     <string name="settings_blur_subtitle">平滑模糊懸浮導覽列和狀態列後方捲動的內容</string>
     <string name="settings_swipe_tabs_title">滑動切換分頁</string>
-    <string name="settings_swipe_tabs_subtitle">允許在主要工作區分頁之間流暢左右滑動切換</string>
+    <string name="settings_swipe_tabs_subtitle">左右滑動即可在 4 個分頁之間切換</string>
 
-    <string name="settings_section_permissions">權限與系統存取</string>
+    <string name="settings_section_permissions">權限</string>
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_enabled_subtitle">已開啟 • 輕觸即可在系統通知設定中管理</string>
-    <string name="settings_notifications_disabled_subtitle">允許發送解壓縮與壓縮任務通知</string>
-    <string name="settings_notifications_enabled_cd">通知已啟用</string>
-    <string name="settings_notifications_open_cd">開啟通知設定</string>
+    <string name="settings_notifications_disabled_subtitle">解壓縮和打包時的進度</string>
     <string name="settings_notifications_allow">允許</string>
     <string name="settings_toast_notifications_enabled">通知已啟用</string>
     <string name="settings_toast_notifications_declined">已拒絕通知權限</string>
     <string name="settings_toast_notifications_open_error">無法開啟通知設定</string>
 
     <string name="settings_all_files_access_title">所有檔案存取權限</string>
-    <string name="settings_all_files_access_enabled_subtitle">已啟用 • 已為內部儲存空間與「下載」開啟經驗證的直接本機存取</string>
-    <string name="settings_all_files_access_disabled_subtitle">Android 11+ 選用 • 啟用直接 POSIX 存取，實現更快、更可靠的繼續解壓與還原</string>
     <string name="settings_all_files_access_allow">允許</string>
 
     <string name="settings_folder_access_title">永久資料夾存取權限</string>
-    <string name="settings_folder_access_active_subtitle">零複製資料夾權限已啟用，並在應用程式重新啟動後繼續有效。</string>
     <string name="settings_folder_access_inactive_subtitle">只需授權一次資料夾，即可零複製解壓縮 4GB+ 的 ZIP、APK 和 .7z 封存檔。</string>
-    <string name="settings_folder_active_badge">已啟用</string>
-    <string name="settings_folder_selected_label">已選資料夾</string>
-    <string name="settings_folder_change">變更資料夾</string>
     <string name="settings_folder_remove">移除</string>
-    <string name="settings_folder_grant">授予資料夾存取權限</string>
     <string name="settings_toast_folder_selected">已選取資料夾：%1$s</string>
     <string name="settings_toast_folder_removed">已移除資料夾權限</string>
 
     <string name="settings_toast_system_settings_error">無法開啟系統設定</string>
 
-    <string name="settings_section_unpacking">Space Lab 與雜項</string>
     <string name="settings_inplace_title">智慧原地解壓縮</string>
     <string name="settings_inplace_subtitle">每解壓縮一個檔案即刻回收對應的儲存空間</string>
-    <string name="settings_spacelab_title">Space Lab 與合成基準測試</string>
-    <string name="settings_spacelab_subtitle">產生合成測試封存檔並對零複製 ftruncate() 進行基準測試</string>
-    <string name="settings_spacelab_open_button">開啟實驗室</string>
+    <string name="settings_spacelab_subtitle">了解就地解壓縮的運作方式</string>
     <string name="settings_temp_cache_title">暫存預覽快取</string>
     <string name="settings_temp_cache_subtitle">清除預覽封存檔內部檔案時建立的暫存檔</string>
     <string name="settings_temp_cache_clean_button">清理</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">預覽檔案</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">尚無操作紀錄</string>
-    <string name="history_empty_subtitle">解壓縮或壓縮封存檔後，此處將顯示經驗證的紀錄。</string>
-    <string name="history_badge_hatch">⚡ Hatch 原地解壓縮</string>
-    <string name="history_badge_compress">🗜️ 已壓縮</string>
-    <string name="history_badge_standard">🛡️ 安全解壓縮</string>
-    <string name="history_record_meta">%1$s • %2$d 個項目 • %3$dms</string>
-    <string name="history_saved_badge">已省 +%1$s</string>
-    <string name="history_success_cd">成功</string>
+    <string name="history_empty_title">這裡還沒有內容</string>
+    <string name="history_clear_body">這會刪除所有記錄（%1$d 筆）以及累計節省的 %2$s。您的檔案和封存檔不受影響。此操作無法復原。</string>
+    <string name="history_clear_title">清除歷史記錄？</string>
+    <string name="history_clear_action">清除歷史記錄</string>
+    <string name="history_size_smaller">縮小 %1$s</string>
+    <string name="history_size_freed">已釋放 %1$s</string>
+    <string name="history_type_extracted">已解壓縮</string>
+    <string name="history_type_packed">已打包</string>
+    <string name="history_type_in_place">就地解壓縮</string>
+    <string name="history_earlier">更早</string>
+    <string name="history_yesterday">昨天</string>
+    <string name="history_today">今天</string>
+    <string name="history_total_caption">透過就地解壓縮釋放 · %1$s</string>
+    <string name="history_empty_subtitle">您解壓縮或打包的封存檔會顯示在這裡，以及各自釋放的空間。</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">已用空間</string>
-    <string name="spacelab_bento_available">可用空間</string>
-    <string name="spacelab_bento_total_capacity">總容量</string>
-    <string name="spacelab_how_it_works_title">原地截斷技術運作原理</string>
-    <string name="spacelab_how_it_works_count">5 個步驟</string>
-    <string name="spacelab_step1_title">64 位元中央目錄掃描</string>
-    <string name="spacelab_step1_desc">無需解壓縮即可索引所有檔案位移量與 ZIP64 擴充欄位。</string>
-    <string name="spacelab_step2_title">防當機 .hatchstate 日誌</string>
-    <string name="spacelab_step2_desc">在修改封存檔位元組前，以原子方式持久化儲存中央目錄表。</string>
-    <string name="spacelab_step3_title">由後往前逆序擷取</string>
-    <string name="spacelab_step3_desc">從最高位元組位移量開始朝檔案開頭方向依序擷取。</string>
-    <string name="spacelab_step4_title">CRC-32 驗證閘門</string>
-    <string name="spacelab_step4_desc">在執行截斷前，驗證每個已擷取檔案的核對和完整性。</string>
-    <string name="spacelab_step5_title">零複製 Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">立即縮小封存檔檔案描述元，即時釋放磁碟區塊！</string>
-    <string name="spacelab_benchmark_title">產生基準測試封存檔</string>
-    <string name="spacelab_benchmark_badge">即時示範</string>
-    <string name="spacelab_pkg_3mb_title">迷你示範包 (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">包含文字日誌與設定檔的快速測試套件</string>
-    <string name="spacelab_pkg_10mb_title">遊戲素材包 (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">紋理貼圖、PCM 音訊與中繼資料資料庫</string>
-    <string name="spacelab_pkg_25mb_title">重度基準測試包 (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">具有高壓縮率差異的大型資料負載</string>
+    <string name="spacelab_how_it_works_title">就地解壓縮的運作方式</string>
+    <string name="spacelab_step1_title">讀取封存檔索引</string>
+    <string name="spacelab_step1_desc">不需解壓縮即可找到所有檔案。</string>
+    <string name="spacelab_step2_title">先儲存進度</string>
+    <string name="spacelab_step2_desc">如果手機重新啟動，解壓縮會從中斷處繼續。</string>
+    <string name="spacelab_step3_title">從結尾開始解壓縮</string>
+    <string name="spacelab_step3_desc">從封存檔中的最後一個檔案開始，依序往前。</string>
+    <string name="spacelab_step4_title">檢查每個檔案</string>
+    <string name="spacelab_step4_desc">移除任何內容之前，先以總和檢查碼確認每個檔案。</string>
+    <string name="spacelab_step5_title">邊解壓縮邊縮小封存檔</string>
+    <string name="spacelab_step5_desc">已解壓縮的部分會被截去，因此過程中可用空間會增加。</string>
     <string name="spacelab_create_button">建立</string>
+    <string name="spacelab_error_other">無法建立範例。</string>
+    <string name="spacelab_error_space">無法建立：可用空間不足。</string>
+    <string name="spacelab_creating">正在建立…</string>
+    <string name="spacelab_sample_name">範例封存檔，%1$s</string>
+    <string name="spacelab_total">共 %1$s</string>
+    <string name="spacelab_used">已使用 %1$s</string>
+    <string name="spacelab_free">可用</string>
+    <string name="spacelab_try_help">建立包含記錄、圖片、音訊和資料檔的範例 ZIP，然後開啟以供解壓縮。再次建立相同大小會取代原有檔案。</string>
+    <string name="spacelab_try_title">試試看</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch 引擎運作中</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">無法開啟 %1$s：%2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">主題、色彩、語言與控制</string>
-    <string name="settings_section_permissions_subtitle">通知與儲存空間存取權限</string>
-    <string name="settings_section_unpacking_subtitle">效能測試、快取與重設記錄</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">檢查更新</string>
+    <string name="about_check_updates_subtitle">版本 %1$s · 來自 GitHub 發行版</string>
+    <string name="about_check_updates_checking">正在檢查更新…</string>
+    <string name="about_check_updates_cd">檢查更新</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">重試</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">%1$d 個項目</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">%1$d 個封存檔</item>
     </plurals>
 </resources>

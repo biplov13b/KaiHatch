@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">פינית (fi)</string>
     <string name="language_auto_badge">אוטומטי</string>
     <string name="settings_language_title">שפה</string>
-    <string name="settings_language_subtitle">בחירת שפת התצוגה המועדפת באפליקציה</string>
     <string name="language_picker_title">שפת האפליקציה</string>
     <string name="language_picker_search_placeholder">חיפוש שפות…</string>
     <string name="language_picker_empty">אין שפות שתואמות ל-\"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">פתיחה</string>
-    <string name="action_demo">הדגמה</string>
     <string name="action_clear">ניקוי</string>
     <string name="action_pause">השהיה</string>
     <string name="action_resume">המשך</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">בדיקת תיקיות, תצוגה מקדימה של קבצים וחילוץ של מה שנחוץ בלבד</string>
     <string name="explorer_empty_title">לא נטען ארכיון</string>
     <string name="explorer_empty_subtitle">פתח ZIP, ‏7Z, ‏APK, ‏TAR או TAR.GZ כדי לראות מה יש בפנים ולחלץ רק את מה שצריך.</string>
-    <string name="history_header_badge">אחסון שנחסך</string>
     <string name="history_header_title">יומן חיסכון</string>
-    <string name="history_header_subtitle">מעקב אחר ארכיונים שחולצו וסך שטח האחסון שנחסך</string>
-    <string name="history_total_reclaimed_label">סה״כ שטח דיסק שפונה</string>
-    <string name="history_total_reclaimed_subtitle">נחסך מעותקים כפולים ומיותרים באמצעות חילוץ במקום של KaiHatch</string>
-    <string name="history_operation_ledger_title">יומן פעולות</string>
-    <string name="spacelab_header_badge">מבחן ביצועי אחסון</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">ניתוח שטח פנוי ובדיקת מהירות חילוץ באפס העתקה</string>
-    <string name="spacelab_storage_overview_title">סקירת אחסון המכשיר</string>
-    <string name="spacelab_storage_overview_subtitle">שטח דיסק פנוי ובשימוש בזמן אמת</string>
+    <string name="spacelab_header_subtitle">כך חילוץ במקום מפנה שטח, ואפשר לנסות על דוגמה</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">ביטול</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">הגדרות</string>
-    <string name="settings_subtitle">התאמה אישית של ערכת הנושא, צבעי ההדגשה, גישה לאחסון וברירות מחדל לחילוץ</string>
-    <string name="settings_section_appearance">מראה והתנהגות</string>
+    <string name="settings_reset_dialog_title">לאפס את הפעילות והחיסכון?</string>
+    <string name="settings_remove_folder_body">KaiHatch יבקש תיקייה שוב בפעם הבאה. הקבצים ב-%1$s נשארים במקומם.</string>
+    <string name="settings_remove_folder_title">להסיר את התיקייה השמורה?</string>
+    <string name="settings_folder_active_caption">חילוץ ארכיונים גדולים לכאן בלי לשאול בכל פעם</string>
+    <string name="settings_permission_on">פועל</string>
+    <string name="settings_all_files_access_subtitle">אופציונלי. המשך מהיר ובטוח יותר באחסון הפנימי ובהורדות</string>
+    <string name="settings_section_other">אחר</string>
+    <string name="settings_section_appearance">מראה</string>
     <string name="settings_theme_mode_title">מצב ערכת נושא</string>
-    <string name="settings_theme_mode_subtitle">מעבר בין מראה כהה, בהיר או אוטומטי לפי המערכת</string>
     <string name="settings_accent_color_title">צבע הדגשה</string>
-    <string name="settings_accent_color_subtitle">בחירת צבע הדגשה עשיר המשותף לכל המסכים</string>
-    <string name="settings_blur_title">טשטוש הדרגתי למעלה ולמטה</string>
+    <string name="settings_blur_title">טשטוש מאחורי הסרגלים</string>
     <string name="settings_blur_subtitle">מטשטש בצורה חלקה תוכן שנגלל מאחורי סרגל הניווט הצף ושורת המצב</string>
     <string name="settings_swipe_tabs_title">החלקה בין כרטיסיות</string>
-    <string name="settings_swipe_tabs_subtitle">אפשר החלקה אופקית חלקה בין כל 5 כרטיסיות סביבת העבודה הראשיות</string>
+    <string name="settings_swipe_tabs_subtitle">יש להחליק שמאלה או ימינה כדי לעבור בין 4 הכרטיסיות</string>
 
-    <string name="settings_section_permissions">הרשאות וגישה למערכת</string>
+    <string name="settings_section_permissions">הרשאות</string>
     <string name="settings_notifications_title">התראות</string>
-    <string name="settings_notifications_enabled_subtitle">פעיל • הקש לניהול בהגדרות ההתראות של המערכת</string>
-    <string name="settings_notifications_disabled_subtitle">אפשר התראות עבור משימות חילוץ ודחיסה</string>
-    <string name="settings_notifications_enabled_cd">התראות מופעלות</string>
-    <string name="settings_notifications_open_cd">פתיחת הגדרות התראות</string>
+    <string name="settings_notifications_disabled_subtitle">התקדמות בזמן חילוץ ודחיסה</string>
     <string name="settings_notifications_allow">אפשר</string>
     <string name="settings_toast_notifications_enabled">התראות הופעלו</string>
     <string name="settings_toast_notifications_declined">הרשאת ההתראות נדחתה</string>
     <string name="settings_toast_notifications_open_error">לא ניתן לפתוח את הגדרות ההתראות</string>
 
     <string name="settings_all_files_access_title">גישה לכל הקבצים</string>
-    <string name="settings_all_files_access_enabled_subtitle">פעיל • גישה מקומית ישירה מאומתת לאחסון הפנימי ולהורדות</string>
-    <string name="settings_all_files_access_disabled_subtitle">אופציונלי ל-Android 11+ • מאפשר גישת POSIX ישירה להמשך ושחזור מהירים ואמינים יותר</string>
     <string name="settings_all_files_access_allow">אפשר</string>
 
     <string name="settings_folder_access_title">גישה קבועה לתיקייה</string>
-    <string name="settings_folder_access_active_subtitle">הרשאת תיקייה באפס העתקה פעילה ונשמרת גם לאחר הפעלה מחדש של האפליקציה.</string>
     <string name="settings_folder_access_inactive_subtitle">הענק גישה לתיקייה פעם אחת לחילוץ באפס העתקה של ארכיוני ZIP, APK ו-.7z בגודל 4GB+.</string>
-    <string name="settings_folder_active_badge">פעיל</string>
-    <string name="settings_folder_selected_label">תיקייה נבחרת</string>
-    <string name="settings_folder_change">שינוי תיקייה</string>
     <string name="settings_folder_remove">הסרה</string>
-    <string name="settings_folder_grant">הענקת גישה לתיקייה</string>
     <string name="settings_toast_folder_selected">תיקייה שנבחרה: %1$s</string>
     <string name="settings_toast_folder_removed">הרשאת התיקייה הוסרה</string>
 
     <string name="settings_toast_system_settings_error">לא ניתן לפתוח את הגדרות המערכת</string>
 
-    <string name="settings_section_unpacking">Space Lab ושונות</string>
     <string name="settings_inplace_title">חילוץ חכם במקום</string>
     <string name="settings_inplace_subtitle">מפנה שטח אחסון ככל שכל קובץ מחולץ</string>
-    <string name="settings_spacelab_title">Space Lab ומבחן ביצועים סינתטי</string>
-    <string name="settings_spacelab_subtitle">יצירת ארכיונים סינתטיים ובדיקת ביצועי ftruncate() באפס העתקה</string>
-    <string name="settings_spacelab_open_button">פתיחת המעבדה</string>
+    <string name="settings_spacelab_subtitle">איך עובד חילוץ במקום</string>
     <string name="settings_temp_cache_title">מטמון תצוגה מקדימה זמני</string>
     <string name="settings_temp_cache_subtitle">ניקוי קבצים זמניים שנוצרו בעת תצוגה מקדימה בתוך ארכיונים</string>
     <string name="settings_temp_cache_clean_button">ניקוי</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">תצוגה מקדימה של קובץ</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">עדיין אין היסטוריית פעולות</string>
-    <string name="history_empty_subtitle">חלץ או דחוס ארכיונים כדי לראות כאן רשומות מאומתות.</string>
-    <string name="history_badge_hatch">⚡ Hatch במקום</string>
-    <string name="history_badge_compress">🗜️ נדחס</string>
-    <string name="history_badge_standard">🛡️ חילוץ בטוח</string>
-    <string name="history_record_meta">%1$s • %2$d פריטים • %3$dms</string>
-    <string name="history_saved_badge">+%1$s נחסכו</string>
-    <string name="history_success_cd">הצלחה</string>
+    <string name="history_empty_title">עדיין אין כאן כלום</string>
+    <string name="history_clear_body">פעולה זו תמחק את כל הרשומות (%1$d) ואת סך החיסכון של %2$s. הקבצים והארכיונים שלך לא ייפגעו. לא ניתן לבטל זאת.</string>
+    <string name="history_clear_title">לנקות את ההיסטוריה?</string>
+    <string name="history_clear_action">ניקוי ההיסטוריה</string>
+    <string name="history_size_smaller">קטן ב-%1$s</string>
+    <string name="history_size_freed">פונו %1$s</string>
+    <string name="history_type_extracted">חולץ</string>
+    <string name="history_type_packed">נדחס</string>
+    <string name="history_type_in_place">חולץ במקום</string>
+    <string name="history_earlier">קודם לכן</string>
+    <string name="history_yesterday">אתמול</string>
+    <string name="history_today">היום</string>
+    <string name="history_total_caption">פונו בחילוץ במקום · %1$s</string>
+    <string name="history_empty_subtitle">ארכיונים שתחלץ או תדחוס יופיעו כאן, עם השטח שכל אחד פינה.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">שטח בשימוש</string>
-    <string name="spacelab_bento_available">פנוי</string>
-    <string name="spacelab_bento_total_capacity">קיבולת כוללת</string>
-    <string name="spacelab_how_it_works_title">כיצד פועל קיטוע במקום</string>
-    <string name="spacelab_how_it_works_count">5 שלבים</string>
-    <string name="spacelab_step1_title">סריקת ספרייה מרכזית 64-סיביות</string>
-    <string name="spacelab_step1_desc">יוצר אינדקס לכל היסטי הקבצים והשדות הנוספים של ZIP64 ללא פריסה.</string>
-    <string name="spacelab_step2_title">יומן .hatchstate חסין קריסות</string>
-    <string name="spacelab_step2_desc">שומר באופן אטומי את טבלת הספרייה המרכזית לפני נגיעה בבתים של הארכיון.</string>
-    <string name="spacelab_step3_title">חילוץ הפוך מהסוף להתחלה</string>
-    <string name="spacelab_step3_desc">מחלץ מהיסט הבתים הגבוה ביותר לכיוון תחילת הקובץ.</string>
-    <string name="spacelab_step4_title">שער אימות CRC-32</string>
-    <string name="spacelab_step4_desc">מאמת את שלמות סכום הביקורת בכל קובץ שחולץ לפני הקיטוע.</string>
-    <string name="spacelab_step5_title">Linux ftruncate() באפס העתקה</string>
-    <string name="spacelab_step5_desc">מכווץ מיד את מתאר קובץ הארכיון, ומשחרר בלוקים בדיסק בזמן אמת!</string>
-    <string name="spacelab_benchmark_title">יצירת ארכיוני בדיקת ביצועים</string>
-    <string name="spacelab_benchmark_badge">הדגמה חיה</string>
-    <string name="spacelab_pkg_3mb_title">הדגמה קטנה (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">חבילת בדיקה מהירה עם יומני טקסט ותצורה</string>
-    <string name="spacelab_pkg_10mb_title">חבילת נכסי משחק (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">טקסטורות, שמע PCM ומסד נתוני מטא-דאטה</string>
-    <string name="spacelab_pkg_25mb_title">בדיקת ביצועים כבדה (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">מטען גדול עם שונות דחיסה גבוהה</string>
+    <string name="spacelab_how_it_works_title">איך עובד חילוץ במקום</string>
+    <string name="spacelab_step1_title">קורא את אינדקס הארכיון</string>
+    <string name="spacelab_step1_desc">מאתר את כל הקבצים בלי לחלץ דבר.</string>
+    <string name="spacelab_step2_title">קודם שומר את ההתקדמות</string>
+    <string name="spacelab_step2_desc">אם הטלפון מופעל מחדש, החילוץ ממשיך מהמקום שבו נעצר.</string>
+    <string name="spacelab_step3_title">מחלץ מהסוף</string>
+    <string name="spacelab_step3_desc">מתחיל בקובץ האחרון בארכיון ומתקדם לאחור.</string>
+    <string name="spacelab_step4_title">בודק כל קובץ</string>
+    <string name="spacelab_step4_desc">סכום ביקורת מאמת כל קובץ לפני שמשהו מוסר.</string>
+    <string name="spacelab_step5_title">מקטין את הארכיון תוך כדי</string>
+    <string name="spacelab_step5_desc">החלק שחולץ נחתך, ולכן השטח הפנוי גדל במהלך החילוץ.</string>
     <string name="spacelab_create_button">יצירה</string>
+    <string name="spacelab_error_other">לא ניתן ליצור את הדוגמה.</string>
+    <string name="spacelab_error_space">לא ניתן ליצור: אין מספיק שטח פנוי.</string>
+    <string name="spacelab_creating">נוצר…</string>
+    <string name="spacelab_sample_name">ארכיון לדוגמה, %1$s</string>
+    <string name="spacelab_total">%1$s בסך הכול</string>
+    <string name="spacelab_used">%1$s בשימוש</string>
+    <string name="spacelab_free">פנויים</string>
+    <string name="spacelab_try_help">יוצר קובץ ZIP לדוגמה עם יומנים, תמונה, שמע וקובצי נתונים, ופותח אותו לחילוץ. יצירה חוזרת של אותו גודל מחליפה אותו.</string>
+    <string name="spacelab_try_title">לנסות</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">מנוע KaiHatch פעיל</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">לא ניתן לפתוח את %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">ערכת נושא, הדגשים, שפה ובקרים</string>
-    <string name="settings_section_permissions_subtitle">התראות וגישה לאחסון</string>
-    <string name="settings_section_unpacking_subtitle">מבחני ביצועים, מטמון ואיפוס</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">בדיקת עדכונים</string>
+    <string name="about_check_updates_subtitle">גרסה %1$s · מהגרסאות ב-GitHub</string>
+    <string name="about_check_updates_checking">בודק עדכונים…</string>
+    <string name="about_check_updates_cd">בדיקת עדכונים</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">ניסיון חוזר</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -691,5 +672,10 @@
         <item quantity="one">פריט אחד (%1$d)</item>
         <item quantity="two">%1$d פריטים</item>
         <item quantity="other">%1$d פריטים</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">ארכיון אחד (%1$d)</item>
+        <item quantity="two">%1$d ארכיונים</item>
+        <item quantity="other">%1$d ארכיונים</item>
     </plurals>
 </resources>

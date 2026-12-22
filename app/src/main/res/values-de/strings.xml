@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finnisch (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Sprache</string>
-    <string name="settings_language_subtitle">Bevorzugte Anzeigesprache der App auswählen</string>
     <string name="language_picker_title">App-Sprache</string>
     <string name="language_picker_search_placeholder">Sprachen suchen…</string>
     <string name="language_picker_empty">Keine Sprache passt zu „%1$s“</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Öffnen</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Leeren</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Fortsetzen</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Ordner prüfen, Dateien in der Vorschau ansehen und gezielt entpacken</string>
     <string name="explorer_empty_title">Kein Archiv geladen</string>
     <string name="explorer_empty_subtitle">Öffne ZIP, 7Z, APK, TAR oder TAR.GZ, sieh hinein und entpacke nur, was du brauchst.</string>
-    <string name="history_header_badge">GESPARTER SPEICHER</string>
     <string name="history_header_title">Speicherbilanz</string>
-    <string name="history_header_subtitle">Entpackte Archive und insgesamt eingesparten Speicherplatz verfolgen</string>
-    <string name="history_total_reclaimed_label">INSGESAMT ZURÜCKGEWONNENER SPEICHERPLATZ</string>
-    <string name="history_total_reclaimed_subtitle">Eingespart vor redundanten Kopien durch direktes In-Place-Entpacken mit KaiHatch</string>
-    <string name="history_operation_ledger_title">Vorgangsprotokoll</string>
-    <string name="spacelab_header_badge">SPEICHER-BENCHMARK</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Freien Speicher analysieren und Zero-Copy-Entpackungsgeschwindigkeit testen</string>
-    <string name="spacelab_storage_overview_title">Gerätespeicher-Übersicht</string>
-    <string name="spacelab_storage_overview_subtitle">Verfügbarer und belegter Speicherplatz in Echtzeit</string>
+    <string name="spacelab_header_subtitle">Sieh, wie das Entpacken im Archiv Platz schafft, und teste es an einem Beispiel</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Abbrechen</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_subtitle">Design, Akzentfarben, Speicherzugriff und Standardwerte fürs Entpacken anpassen</string>
-    <string name="settings_section_appearance">Erscheinungsbild &amp; Verhalten</string>
+    <string name="settings_reset_dialog_title">Aktivität und Ersparnis zurücksetzen?</string>
+    <string name="settings_remove_folder_body">KaiHatch fragt beim nächsten Mal wieder nach einem Ordner. Dateien in %1$s bleiben, wo sie sind.</string>
+    <string name="settings_remove_folder_title">Gespeicherten Ordner entfernen?</string>
+    <string name="settings_folder_active_caption">Große Archive hier entpacken, ohne jedes Mal zu fragen</string>
+    <string name="settings_permission_on">An</string>
+    <string name="settings_all_files_access_subtitle">Optional. Schnelleres, sichereres Fortsetzen im internen Speicher und in Downloads</string>
+    <string name="settings_section_other">Sonstiges</string>
+    <string name="settings_section_appearance">Darstellung</string>
     <string name="settings_theme_mode_title">Designmodus</string>
-    <string name="settings_theme_mode_subtitle">Zwischen dunklem, hellem oder automatischem Systemdesign wechseln</string>
     <string name="settings_accent_color_title">Akzentfarbe</string>
-    <string name="settings_accent_color_subtitle">Expressive Akzentfarbe für alle Bildschirme auswählen</string>
-    <string name="settings_blur_title">Progressiver Weichzeichner oben &amp; unten</string>
+    <string name="settings_blur_title">Unschärfe hinter Leisten</string>
     <string name="settings_blur_subtitle">Zeichnet scrollende Inhalte hinter der schwebenden Navigations- und Statusleiste sanft weich</string>
     <string name="settings_swipe_tabs_title">Zwischen Tabs wischen</string>
-    <string name="settings_swipe_tabs_subtitle">Flüssiges horizontales Wischen zwischen allen 5 Haupt-Tabs ermöglichen</string>
+    <string name="settings_swipe_tabs_subtitle">Nach links oder rechts wischen, um zwischen den 4 Tabs zu wechseln</string>
 
-    <string name="settings_section_permissions">Berechtigungen &amp; Systemzugriff</string>
+    <string name="settings_section_permissions">Berechtigungen</string>
     <string name="settings_notifications_title">Benachrichtigungen</string>
-    <string name="settings_notifications_enabled_subtitle">Aktiv • Tippen, um sie in den Systemeinstellungen zu verwalten</string>
-    <string name="settings_notifications_disabled_subtitle">Benachrichtigungen für Entpack- und Komprimiervorgänge erlauben</string>
-    <string name="settings_notifications_enabled_cd">Benachrichtigungen aktiviert</string>
-    <string name="settings_notifications_open_cd">Benachrichtigungseinstellungen öffnen</string>
+    <string name="settings_notifications_disabled_subtitle">Fortschritt beim Entpacken und Packen</string>
     <string name="settings_notifications_allow">Erlauben</string>
     <string name="settings_toast_notifications_enabled">Benachrichtigungen aktiviert</string>
     <string name="settings_toast_notifications_declined">Benachrichtigungsberechtigung abgelehnt</string>
     <string name="settings_toast_notifications_open_error">Benachrichtigungseinstellungen konnten nicht geöffnet werden</string>
 
     <string name="settings_all_files_access_title">Zugriff auf alle Dateien</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktiv • Verifizierter direkter Speicherzugriff für internen Speicher und Downloads</string>
-    <string name="settings_all_files_access_disabled_subtitle">Optional ab Android 11 • Ermöglicht direkten POSIX-Zugriff für schnelleres, zuverlässigeres Fortsetzen &amp; Wiederherstellen</string>
     <string name="settings_all_files_access_allow">Erlauben</string>
 
     <string name="settings_folder_access_title">Dauerhafter Ordnerzugriff</string>
-    <string name="settings_folder_access_active_subtitle">Die Zero-Copy-Ordnerberechtigung ist aktiv und bleibt nach App-Neustarts erhalten.</string>
     <string name="settings_folder_access_inactive_subtitle">Einmalig einen Ordner freigeben, um ZIP-, APK- und .7z-Archive ab 4 GB ohne Kopieren zu entpacken.</string>
-    <string name="settings_folder_active_badge">AKTIV</string>
-    <string name="settings_folder_selected_label">AUSGEWÄHLTER ORDNER</string>
-    <string name="settings_folder_change">Ordner ändern</string>
     <string name="settings_folder_remove">Entfernen</string>
-    <string name="settings_folder_grant">Ordnerzugriff gewähren</string>
     <string name="settings_toast_folder_selected">Ordner ausgewählt: %1$s</string>
     <string name="settings_toast_folder_removed">Ordnerberechtigung entfernt</string>
 
     <string name="settings_toast_system_settings_error">Systemeinstellungen konnten nicht geöffnet werden</string>
 
-    <string name="settings_section_unpacking">Space Lab &amp; Sonstiges</string>
     <string name="settings_inplace_title">Intelligentes In-Place-Entpacken</string>
     <string name="settings_inplace_subtitle">Gibt beim Entpacken jeder Datei sofort Speicherplatz frei</string>
-    <string name="settings_spacelab_title">Space Lab &amp; Synthetischer Benchmark</string>
-    <string name="settings_spacelab_subtitle">Synthetische Archive erstellen und Zero-Copy-ftruncate() testen</string>
-    <string name="settings_spacelab_open_button">Labor öffnen</string>
+    <string name="settings_spacelab_subtitle">So funktioniert das Entpacken im Archiv</string>
     <string name="settings_temp_cache_title">Temporärer Vorschau-Cache</string>
     <string name="settings_temp_cache_subtitle">Temporäre Dateien löschen, die bei der Vorschau in Archiven erstellt wurden</string>
     <string name="settings_temp_cache_clean_button">Bereinigen</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Dateivorschau</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Noch kein Vorgangsverlauf vorhanden</string>
-    <string name="history_empty_subtitle">Entpacken oder komprimieren Sie Archive, um geprüfte Einträge hier zu sehen.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Komprimiert</string>
-    <string name="history_badge_standard">🛡️ Sicheres Entpacken</string>
-    <string name="history_record_meta">%1$s • %2$d Elemente • %3$dms</string>
-    <string name="history_saved_badge">+%1$s gespart</string>
-    <string name="history_success_cd">Erfolgreich</string>
+    <string name="history_empty_title">Noch nichts hier</string>
+    <string name="history_clear_body">Alle Einträge (%1$d) und die Gesamtersparnis von %2$s werden gelöscht. Deine Dateien und Archive bleiben unberührt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="history_clear_title">Verlauf löschen?</string>
+    <string name="history_clear_action">Verlauf löschen</string>
+    <string name="history_size_smaller">%1$s kleiner</string>
+    <string name="history_size_freed">%1$s freigegeben</string>
+    <string name="history_type_extracted">Entpackt</string>
+    <string name="history_type_packed">Gepackt</string>
+    <string name="history_type_in_place">Im Archiv entpackt</string>
+    <string name="history_earlier">Früher</string>
+    <string name="history_yesterday">Gestern</string>
+    <string name="history_today">Heute</string>
+    <string name="history_total_caption">durch Entpacken im Archiv freigegeben · %1$s</string>
+    <string name="history_empty_subtitle">Archive, die du entpackst oder packst, erscheinen hier mit dem jeweils freigegebenen Speicherplatz.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Belegt</string>
-    <string name="spacelab_bento_available">Verfügbar</string>
-    <string name="spacelab_bento_total_capacity">Gesamtkapazität</string>
-    <string name="spacelab_how_it_works_title">Wie In-Place-Kürzung funktioniert</string>
-    <string name="spacelab_how_it_works_count">5 SCHRITTE</string>
-    <string name="spacelab_step1_title">64-Bit-Scan des Zentralverzeichnisses</string>
-    <string name="spacelab_step1_desc">Indiziert alle Datei-Offsets &amp; ZIP64-Extrafelder ohne Dekomprimierung.</string>
-    <string name="spacelab_step2_title">Absturzsicheres .hatchstate-Journal</string>
-    <string name="spacelab_step2_desc">Speichert die Zentralverzeichnistabelle atomar, bevor Archiv-Bytes verändert werden.</string>
-    <string name="spacelab_step3_title">Rückwärts-Entpacken von hinten nach vorn</string>
-    <string name="spacelab_step3_desc">Entpackt vom höchsten Byte-Offset rückwärts in Richtung Dateianfang.</string>
-    <string name="spacelab_step4_title">CRC-32-Prüfsummenkontrolle</string>
-    <string name="spacelab_step4_desc">Überprüft vor dem Kürzen die Prüfsummenintegrität jeder entpackten Datei.</string>
-    <string name="spacelab_step5_title">Zero-Copy-Linux-ftruncate()</string>
-    <string name="spacelab_step5_desc">Verkleinert den Dateideskriptor des Archivs sofort und gibt Speicherblöcke live frei!</string>
-    <string name="spacelab_benchmark_title">Benchmark-Archive generieren</string>
-    <string name="spacelab_benchmark_badge">LIVE-DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini-Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Schnelles Testpaket mit Textprotokollen &amp; Konfiguration</string>
-    <string name="spacelab_pkg_10mb_title">Spiel-Assets-Paket (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Texturen, PCM-Audio &amp; Metadaten-Datenbank</string>
-    <string name="spacelab_pkg_25mb_title">Intensiver Benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Großes Testpaket mit stark variierender Komprimierung</string>
+    <string name="spacelab_how_it_works_title">So funktioniert das Entpacken im Archiv</string>
+    <string name="spacelab_step1_title">Liest das Archivverzeichnis</string>
+    <string name="spacelab_step1_desc">Findet alle Dateien, ohne etwas zu entpacken.</string>
+    <string name="spacelab_step2_title">Sichert zuerst den Fortschritt</string>
+    <string name="spacelab_step2_desc">Startet das Handy neu, geht das Entpacken dort weiter, wo es aufgehört hat.</string>
+    <string name="spacelab_step3_title">Entpackt vom Ende her</string>
+    <string name="spacelab_step3_desc">Beginnt mit der letzten Datei im Archiv und arbeitet sich nach vorn.</string>
+    <string name="spacelab_step4_title">Prüft jede Datei</string>
+    <string name="spacelab_step4_desc">Eine Prüfsumme bestätigt jede Datei, bevor etwas entfernt wird.</string>
+    <string name="spacelab_step5_title">Verkleinert das Archiv dabei</string>
+    <string name="spacelab_step5_desc">Der entpackte Teil wird abgeschnitten, so wächst der freie Speicher während des Entpackens.</string>
     <string name="spacelab_create_button">Erstellen</string>
+    <string name="spacelab_error_other">Das Beispiel konnte nicht erstellt werden.</string>
+    <string name="spacelab_error_space">Nicht erstellt: zu wenig freier Speicher.</string>
+    <string name="spacelab_creating">Wird erstellt…</string>
+    <string name="spacelab_sample_name">Beispielarchiv, %1$s</string>
+    <string name="spacelab_total">%1$s gesamt</string>
+    <string name="spacelab_used">%1$s belegt</string>
+    <string name="spacelab_free">frei</string>
+    <string name="spacelab_try_help">Erstellt ein Beispiel-ZIP mit Protokollen, einem Bild, Audio und Daten und öffnet es zum Entpacken. Dieselbe Größe erneut zu erstellen, ersetzt es.</string>
+    <string name="spacelab_try_title">Ausprobieren</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch-Engine aktiv</string>
@@ -640,9 +624,6 @@
     <string name="toast_unable_to_open_error">%1$s kann nicht geöffnet werden: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Design, Akzente, Sprache &amp; Steuerung</string>
-    <string name="settings_section_permissions_subtitle">Benachrichtigungen &amp; Speicherzugriff</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarks, Cache &amp; Verlauf zurücksetzen</string>
 
     <!-- Built-in GitHub App Updater -->
     <string name="about_check_updates_title">Nach Updates suchen</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d Element</item>
         <item quantity="other">%1$d Elemente</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d Archiv</item>
+        <item quantity="other">%1$d Archive</item>
     </plurals>
 </resources>

@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">フィンランド語 (fi)</string>
     <string name="language_auto_badge">自動</string>
     <string name="settings_language_title">言語</string>
-    <string name="settings_language_subtitle">アプリの表示言語を選択します</string>
     <string name="language_picker_title">アプリの言語</string>
     <string name="language_picker_search_placeholder">言語を検索…</string>
     <string name="language_picker_empty">「%1$s」に一致する言語はありません</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">開く</string>
-    <string name="action_demo">デモ</string>
     <string name="action_clear">消去</string>
     <string name="action_pause">一時停止</string>
     <string name="action_resume">再開</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">フォルダの検査、ファイルのプレビュー、必要なものだけを展開</string>
     <string name="explorer_empty_title">アーカイブが読み込まれていません</string>
     <string name="explorer_empty_subtitle">ZIP、7Z、APK、TAR、TAR.GZ を開いて中身を確認し、必要なものだけを取り出せます。</string>
-    <string name="history_header_badge">節約された容量</string>
     <string name="history_header_title">節約台帳</string>
-    <string name="history_header_subtitle">展開したアーカイブと節約された合計ストレージ容量を追跡します</string>
-    <string name="history_total_reclaimed_label">回収された合計ディスク容量</string>
-    <string name="history_total_reclaimed_subtitle">KaiHatch インプレース展開により重複コピーから節約された容量</string>
-    <string name="history_operation_ledger_title">操作履歴</string>
-    <string name="spacelab_header_badge">ストレージベンチマーク</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">空き容量を分析し、ゼロコピー展開速度をテストします</string>
-    <string name="spacelab_storage_overview_title">デバイスストレージの概要</string>
-    <string name="spacelab_storage_overview_subtitle">現在の空き容量と使用済みディスク容量</string>
+    <string name="spacelab_header_subtitle">その場での展開で空き容量が増える仕組みを確認し、サンプルで試せます</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">キャンセル</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">設定</string>
-    <string name="settings_subtitle">テーマ、アクセントカラー、ストレージアクセス、展開のデフォルト設定をカスタマイズします</string>
-    <string name="settings_section_appearance">外観と動作</string>
+    <string name="settings_reset_dialog_title">アクティビティと節約量をリセットしますか？</string>
+    <string name="settings_remove_folder_body">次回、KaiHatch は再度フォルダを確認します。%1$s のファイルはそのまま残ります。</string>
+    <string name="settings_remove_folder_title">保存したフォルダを解除しますか？</string>
+    <string name="settings_folder_active_caption">大きなアーカイブを毎回確認せずここに展開</string>
+    <string name="settings_permission_on">オン</string>
+    <string name="settings_all_files_access_subtitle">任意。内部ストレージとダウンロードでの再開がより速く安全になります</string>
+    <string name="settings_section_other">その他</string>
+    <string name="settings_section_appearance">外観</string>
     <string name="settings_theme_mode_title">テーマモード</string>
-    <string name="settings_theme_mode_subtitle">ダーク、ライト、またはシステムの自動外観を切り替えます</string>
     <string name="settings_accent_color_title">アクセントカラー</string>
-    <string name="settings_accent_color_subtitle">すべての画面で共有される表現豊かなアクセントカラーを選択します</string>
-    <string name="settings_blur_title">上下のプログレッシブブラー</string>
+    <string name="settings_blur_title">バー背後のぼかし</string>
     <string name="settings_blur_subtitle">フローティングナビゲーションバーとステータスバーの背後をスクロールするコンテンツを滑らかにぼかします</string>
     <string name="settings_swipe_tabs_title">スワイプでタブ切り替え</string>
-    <string name="settings_swipe_tabs_subtitle">メインワークスペースのタブ間をスムーズな横スワイプで移動できるようにします</string>
+    <string name="settings_swipe_tabs_subtitle">左右にスワイプして 4 つのタブを切り替えます</string>
 
-    <string name="settings_section_permissions">権限とシステムアクセス</string>
+    <string name="settings_section_permissions">権限</string>
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_enabled_subtitle">有効 • タップしてシステムの通知設定で管理</string>
-    <string name="settings_notifications_disabled_subtitle">展開および圧縮タスクの通知を許可する</string>
-    <string name="settings_notifications_enabled_cd">通知が有効です</string>
-    <string name="settings_notifications_open_cd">通知設定を開く</string>
+    <string name="settings_notifications_disabled_subtitle">展開と圧縮の進行状況</string>
     <string name="settings_notifications_allow">許可</string>
     <string name="settings_toast_notifications_enabled">通知が有効になりました</string>
     <string name="settings_toast_notifications_declined">通知の権限が拒否されました</string>
     <string name="settings_toast_notifications_open_error">通知設定を開けません</string>
 
     <string name="settings_all_files_access_title">すべてのファイルへのアクセス</string>
-    <string name="settings_all_files_access_enabled_subtitle">有効 • 内部ストレージおよびダウンロードへの検証済み直接アクセスが有効です</string>
-    <string name="settings_all_files_access_disabled_subtitle">Android 11+ 任意 • 内部ストレージやダウンロードで高速かつ安全な再開・復元を行う直接 POSIX アクセスを有効にします</string>
     <string name="settings_all_files_access_allow">許可</string>
 
     <string name="settings_folder_access_title">永続的なフォルダアクセス</string>
-    <string name="settings_folder_access_active_subtitle">ゼロコピーのフォルダ権限が有効であり、アプリの再起動後も保持されます。</string>
     <string name="settings_folder_access_inactive_subtitle">フォルダを一度許可すると、4GB 以上の ZIP、APK、.7z アーカイブをゼロコピーで展開できます。</string>
-    <string name="settings_folder_active_badge">有効</string>
-    <string name="settings_folder_selected_label">選択されたフォルダ</string>
-    <string name="settings_folder_change">フォルダを変更</string>
     <string name="settings_folder_remove">解除</string>
-    <string name="settings_folder_grant">フォルダアクセスを許可</string>
     <string name="settings_toast_folder_selected">フォルダが選択されました: %1$s</string>
     <string name="settings_toast_folder_removed">フォルダ権限を解除しました</string>
 
     <string name="settings_toast_system_settings_error">システム設定を開けません</string>
 
-    <string name="settings_section_unpacking">Space Labとその他</string>
     <string name="settings_inplace_title">スマート・インプレース展開</string>
     <string name="settings_inplace_subtitle">各ファイルが展開されるたびにストレージ容量を回収します</string>
-    <string name="settings_spacelab_title">Space Lab と合成ベンチマーク</string>
-    <string name="settings_spacelab_subtitle">テスト用アーカイブを生成し、ゼロコピー ftruncate() をベンチマークします</string>
-    <string name="settings_spacelab_open_button">ラボを開く</string>
+    <string name="settings_spacelab_subtitle">その場での展開の仕組みを見る</string>
     <string name="settings_temp_cache_title">一時プレビューキャッシュ</string>
     <string name="settings_temp_cache_subtitle">アーカイブ内のプレビュー時に作成された一時ファイルを消去します</string>
     <string name="settings_temp_cache_clean_button">消去</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">ファイルをプレビュー</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">操作履歴はまだありません</string>
-    <string name="history_empty_subtitle">アーカイブを展開または圧縮すると、ここに検証済みの記録が表示されます。</string>
-    <string name="history_badge_hatch">⚡ Hatch インプレース</string>
-    <string name="history_badge_compress">🗜️ 圧縮完了</string>
-    <string name="history_badge_standard">🛡️ 安全な展開</string>
-    <string name="history_record_meta">%1$s • %2$d 項目 • %3$dms</string>
-    <string name="history_saved_badge">+%1$s 節約</string>
-    <string name="history_success_cd">成功</string>
+    <string name="history_empty_title">まだ何もありません</string>
+    <string name="history_clear_body">すべての記録 (%1$d 件) と節約した容量の合計 %2$s を削除します。ファイルやアーカイブには影響しません。元に戻せません。</string>
+    <string name="history_clear_title">履歴を消去しますか？</string>
+    <string name="history_clear_action">履歴を消去</string>
+    <string name="history_size_smaller">%1$s 縮小</string>
+    <string name="history_size_freed">%1$s 解放</string>
+    <string name="history_type_extracted">展開</string>
+    <string name="history_type_packed">圧縮</string>
+    <string name="history_type_in_place">その場で展開</string>
+    <string name="history_earlier">以前</string>
+    <string name="history_yesterday">昨日</string>
+    <string name="history_today">今日</string>
+    <string name="history_total_caption">その場での展開で解放 · %1$s</string>
+    <string name="history_empty_subtitle">展開または圧縮したアーカイブと、それぞれが解放した容量がここに表示されます。</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">使用済み容量</string>
-    <string name="spacelab_bento_available">空き容量</string>
-    <string name="spacelab_bento_total_capacity">合計容量</string>
-    <string name="spacelab_how_it_works_title">インプレース切り詰めの仕組み</string>
-    <string name="spacelab_how_it_works_count">5 ステップ</string>
-    <string name="spacelab_step1_title">64ビット・セントラルディレクトリスキャン</string>
-    <string name="spacelab_step1_desc">解凍せずにすべてのファイルオフセットと ZIP64 拡張フィールドをインデックス化します。</string>
-    <string name="spacelab_step2_title">クラッシュセーフな .hatchstate ジャーナル</string>
-    <string name="spacelab_step2_desc">アーカイブのバイトを変更する前に、セントラルディレクトリテーブルをアトミックに保存します。</string>
-    <string name="spacelab_step3_title">末尾から先頭への逆順展開</string>
-    <string name="spacelab_step3_desc">最も大きいバイトオフセットからファイルの先頭に向かって展開します。</string>
-    <string name="spacelab_step4_title">CRC-32 検証ゲート</string>
-    <string name="spacelab_step4_desc">切り詰める前に、展開されたすべてのファイルのチェックサム整合性を検証します。</string>
-    <string name="spacelab_step5_title">ゼロコピー Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">アーカイブのファイルディスクリプタを即座に縮小し、ディスクブロックをリアルタイムに解放します！</string>
-    <string name="spacelab_benchmark_title">ベンチマーク用アーカイブを生成</string>
-    <string name="spacelab_benchmark_badge">ライブデモ</string>
-    <string name="spacelab_pkg_3mb_title">ミニデモ (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">テキストログと設定ファイルを含むクイックテストパッケージ</string>
-    <string name="spacelab_pkg_10mb_title">ゲームアセットパック (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">テクスチャ、PCM オーディオ、メタデータデータベース</string>
-    <string name="spacelab_pkg_25mb_title">ヘビーベンチマーク (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">圧縮率の変動が大きい大容量ペイロード</string>
+    <string name="spacelab_how_it_works_title">その場での展開の仕組み</string>
+    <string name="spacelab_step1_title">アーカイブの索引を読み取る</string>
+    <string name="spacelab_step1_desc">何も展開せずにすべてのファイルを見つけます。</string>
+    <string name="spacelab_step2_title">最初に進行状況を保存する</string>
+    <string name="spacelab_step2_desc">スマートフォンが再起動しても、中断したところから再開します。</string>
+    <string name="spacelab_step3_title">末尾から展開する</string>
+    <string name="spacelab_step3_desc">アーカイブの最後のファイルから順にさかのぼります。</string>
+    <string name="spacelab_step4_title">ファイルごとに確認する</string>
+    <string name="spacelab_step4_desc">何かを削除する前に、チェックサムで各ファイルを確認します。</string>
+    <string name="spacelab_step5_title">展開しながらアーカイブを縮小する</string>
+    <string name="spacelab_step5_desc">展開済みの部分を切り取るため、展開中に空き容量が増えていきます。</string>
     <string name="spacelab_create_button">作成</string>
+    <string name="spacelab_error_other">サンプルを作成できませんでした。</string>
+    <string name="spacelab_error_space">作成できませんでした: 空き容量が不足しています。</string>
+    <string name="spacelab_creating">作成中…</string>
+    <string name="spacelab_sample_name">サンプルアーカイブ、%1$s</string>
+    <string name="spacelab_total">合計 %1$s</string>
+    <string name="spacelab_used">%1$s 使用中</string>
+    <string name="spacelab_free">空き</string>
+    <string name="spacelab_try_help">ログ、画像、音声、データファイルを含むサンプル ZIP を作成し、展開用に開きます。同じサイズを再度作成すると置き換えられます。</string>
+    <string name="spacelab_try_title">試してみる</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch エンジン稼働中</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">%1$s を開けません: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">テーマ、アクセント、言語、操作</string>
-    <string name="settings_section_permissions_subtitle">通知とストレージアクセス</string>
-    <string name="settings_section_unpacking_subtitle">ベンチマーク、キャッシュ、履歴リセット</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">アップデートを確認</string>
+    <string name="about_check_updates_subtitle">バージョン %1$s · GitHub リリースから</string>
+    <string name="about_check_updates_checking">アップデートを確認中…</string>
+    <string name="about_check_updates_cd">アップデートを確認</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">再試行</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">%1$d 項目</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">%1$d 件のアーカイブ</item>
     </plurals>
 </resources>

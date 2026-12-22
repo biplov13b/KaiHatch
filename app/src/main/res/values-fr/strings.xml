@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finnois (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Langue</string>
-    <string name="settings_language_subtitle">Choisissez la langue d\'affichage de l\'application</string>
     <string name="language_picker_title">Langue de l\'application</string>
     <string name="language_picker_search_placeholder">Rechercher des langues…</string>
     <string name="language_picker_empty">Aucune langue ne correspond à « %1$s »</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Ouvrir</string>
-    <string name="action_demo">Démo</string>
     <string name="action_clear">Effacer</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Reprendre</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Inspectez les dossiers, prévisualisez les fichiers et n\'extrayez que le nécessaire</string>
     <string name="explorer_empty_title">Aucune archive chargée</string>
     <string name="explorer_empty_subtitle">Ouvrez un ZIP, 7Z, APK, TAR ou TAR.GZ pour voir son contenu et n\'extraire que le nécessaire.</string>
-    <string name="history_header_badge">ESPACE ÉCONOMISÉ</string>
     <string name="history_header_title">Registre d\'économies</string>
-    <string name="history_header_subtitle">Suivez les archives décompressées et l\'espace de stockage total économisé</string>
-    <string name="history_total_reclaimed_label">ESPACE DISQUE TOTAL RÉCUPÉRÉ</string>
-    <string name="history_total_reclaimed_subtitle">Économisé sur les copies redondantes grâce à la décompression sur place de KaiHatch</string>
-    <string name="history_operation_ledger_title">Journal des opérations</string>
-    <string name="spacelab_header_badge">BENCHMARK DE STOCKAGE</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analysez l\'espace libre et testez la vitesse d\'extraction sans copie</string>
-    <string name="spacelab_storage_overview_title">Aperçu du stockage de l\'appareil</string>
-    <string name="spacelab_storage_overview_subtitle">Espace disque disponible et utilisé en temps réel</string>
+    <string name="spacelab_header_subtitle">Découvrez comment la décompression sur place libère de l\'espace et essayez-la sur un exemple</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Annuler</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>
-    <string name="settings_subtitle">Personnalisez le thème, les couleurs d\'accentuation, l\'accès au stockage et les options d\'extraction</string>
-    <string name="settings_section_appearance">Apparence et Comportement</string>
+    <string name="settings_reset_dialog_title">Réinitialiser l\'activité et les économies ?</string>
+    <string name="settings_remove_folder_body">KaiHatch redemandera un dossier la prochaine fois. Les fichiers de %1$s restent en place.</string>
+    <string name="settings_remove_folder_title">Retirer le dossier enregistré ?</string>
+    <string name="settings_folder_active_caption">Décompresser les grandes archives ici sans demander à chaque fois</string>
+    <string name="settings_permission_on">Activé</string>
+    <string name="settings_all_files_access_subtitle">Facultatif. Reprise plus rapide et plus sûre sur le stockage interne et Téléchargements</string>
+    <string name="settings_section_other">Autres</string>
+    <string name="settings_section_appearance">Apparence</string>
     <string name="settings_theme_mode_title">Mode de thème</string>
-    <string name="settings_theme_mode_subtitle">Basculez entre le thème sombre, clair ou automatique du système</string>
     <string name="settings_accent_color_title">Couleur d\'accentuation</string>
-    <string name="settings_accent_color_subtitle">Choisissez une couleur d\'accentuation expressive partagée sur chaque écran</string>
-    <string name="settings_blur_title">Flou progressif haut et bas</string>
+    <string name="settings_blur_title">Flou derrière les barres</string>
     <string name="settings_blur_subtitle">Estompe en douceur le contenu défilant derrière la barre de navigation flottante et la barre d\'état</string>
     <string name="settings_swipe_tabs_title">Balayer entre les onglets</string>
-    <string name="settings_swipe_tabs_subtitle">Permet un balayage horizontal fluide entre les 5 onglets principaux</string>
+    <string name="settings_swipe_tabs_subtitle">Balayez vers la gauche ou la droite pour passer d\'un des 4 onglets à l\'autre</string>
 
-    <string name="settings_section_permissions">Autorisations et Accès Système</string>
+    <string name="settings_section_permissions">Autorisations</string>
     <string name="settings_notifications_title">Notifications</string>
-    <string name="settings_notifications_enabled_subtitle">Actives • Appuyez pour gérer dans les paramètres système</string>
-    <string name="settings_notifications_disabled_subtitle">Autoriser les notifications pour les tâches d\'extraction et de compression</string>
-    <string name="settings_notifications_enabled_cd">Notifications activées</string>
-    <string name="settings_notifications_open_cd">Ouvrir les paramètres de notification</string>
+    <string name="settings_notifications_disabled_subtitle">Progression pendant la décompression et la compression</string>
     <string name="settings_notifications_allow">Autoriser</string>
     <string name="settings_toast_notifications_enabled">Notifications activées</string>
     <string name="settings_toast_notifications_declined">Autorisation de notification refusée</string>
     <string name="settings_toast_notifications_open_error">Impossible d\'ouvrir les paramètres de notification</string>
 
     <string name="settings_all_files_access_title">Accès à tous les fichiers</string>
-    <string name="settings_all_files_access_enabled_subtitle">Actif • Accès local direct vérifié pour le stockage interne et Téléchargements</string>
-    <string name="settings_all_files_access_disabled_subtitle">Optionnel sous Android 11+ • Active l\'accès POSIX direct pour une reprise et une restauration plus rapides et fiables</string>
     <string name="settings_all_files_access_allow">Autoriser</string>
 
     <string name="settings_folder_access_title">Accès persistant aux dossiers</string>
-    <string name="settings_folder_access_active_subtitle">L\'autorisation de dossier sans copie est active et conservée après le redémarrage de l\'application.</string>
     <string name="settings_folder_access_inactive_subtitle">Accordez l\'accès à un dossier une seule fois pour extraire sans copie les archives ZIP, APK et .7z de plus de 4 Go.</string>
-    <string name="settings_folder_active_badge">ACTIF</string>
-    <string name="settings_folder_selected_label">DOSSIER SÉLECTIONNÉ</string>
-    <string name="settings_folder_change">Changer de dossier</string>
     <string name="settings_folder_remove">Retirer</string>
-    <string name="settings_folder_grant">Accorder l\'accès au dossier</string>
     <string name="settings_toast_folder_selected">Dossier sélectionné : %1$s</string>
     <string name="settings_toast_folder_removed">Autorisation du dossier supprimée</string>
 
     <string name="settings_toast_system_settings_error">Impossible d\'ouvrir les paramètres système</string>
 
-    <string name="settings_section_unpacking">Space Lab et Divers</string>
     <string name="settings_inplace_title">Décompression intelligente sur place</string>
     <string name="settings_inplace_subtitle">Récupère de l\'espace de stockage à mesure que chaque fichier est extrait</string>
-    <string name="settings_spacelab_title">Space Lab et benchmark synthétique</string>
-    <string name="settings_spacelab_subtitle">Générez des archives synthétiques et testez les performances de ftruncate() sans copie</string>
-    <string name="settings_spacelab_open_button">Ouvrir le Lab</string>
+    <string name="settings_spacelab_subtitle">Découvrez comment fonctionne la décompression sur place</string>
     <string name="settings_temp_cache_title">Cache d\'aperçu temporaire</string>
     <string name="settings_temp_cache_subtitle">Effacer les fichiers temporaires créés lors de la prévisualisation dans les archives</string>
     <string name="settings_temp_cache_clean_button">Nettoyer</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Prévisualiser le fichier</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Aucun historique d\'opération pour le moment</string>
-    <string name="history_empty_subtitle">Extrayez ou compressez des archives pour voir les enregistrements vérifiés ici.</string>
-    <string name="history_badge_hatch">⚡ Hatch sur place</string>
-    <string name="history_badge_compress">🗜️ Compressé</string>
-    <string name="history_badge_standard">🛡️ Extraction sûre</string>
-    <string name="history_record_meta">%1$s • %2$d éléments • %3$dms</string>
-    <string name="history_saved_badge">+%1$s économisés</string>
-    <string name="history_success_cd">Succès</string>
+    <string name="history_empty_title">Rien ici pour l\'instant</string>
+    <string name="history_clear_body">Tous les enregistrements (%1$d) et le total de %2$s économisés seront supprimés. Vos fichiers et archives ne sont pas touchés. Cette action est irréversible.</string>
+    <string name="history_clear_title">Effacer l\'historique ?</string>
+    <string name="history_clear_action">Effacer l\'historique</string>
+    <string name="history_size_smaller">%1$s de moins</string>
+    <string name="history_size_freed">%1$s libérés</string>
+    <string name="history_type_extracted">Extrait</string>
+    <string name="history_type_packed">Compressé</string>
+    <string name="history_type_in_place">Extrait sur place</string>
+    <string name="history_earlier">Plus tôt</string>
+    <string name="history_yesterday">Hier</string>
+    <string name="history_today">Aujourd\'hui</string>
+    <string name="history_total_caption">libérés par décompression sur place · %1$s</string>
+    <string name="history_empty_subtitle">Les archives que vous décompressez ou créez apparaissent ici, avec l\'espace que chacune a libéré.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Espace utilisé</string>
-    <string name="spacelab_bento_available">Disponible</string>
-    <string name="spacelab_bento_total_capacity">Capacité totale</string>
-    <string name="spacelab_how_it_works_title">Fonctionnement de la troncature sur place</string>
-    <string name="spacelab_how_it_works_count">5 ÉTAPES</string>
-    <string name="spacelab_step1_title">Analyse du répertoire central 64 bits</string>
-    <string name="spacelab_step1_desc">Indexe tous les décalages de fichiers et les champs supplémentaires ZIP64 sans décompresser.</string>
-    <string name="spacelab_step2_title">Journal .hatchstate protégé contre les plantages</string>
-    <string name="spacelab_step2_desc">Enregistre de façon atomique la table du répertoire central avant de modifier les octets de l\'archive.</string>
-    <string name="spacelab_step3_title">Extraction inversée de la fin vers le début</string>
-    <string name="spacelab_step3_desc">Extrait depuis le décalage d\'octet le plus élevé vers le début du fichier.</string>
-    <string name="spacelab_step4_title">Porte de vérification CRC-32</string>
-    <string name="spacelab_step4_desc">Vérifie l\'intégrité de la somme de contrôle de chaque fichier extrait avant la troncature.</string>
-    <string name="spacelab_step5_title">ftruncate() Linux sans copie</string>
-    <string name="spacelab_step5_desc">Réduit immédiatement le descripteur de fichier de l\'archive, libérant des blocs de disque en direct !</string>
-    <string name="spacelab_benchmark_title">Générer des archives de test</string>
-    <string name="spacelab_benchmark_badge">DÉMO EN DIRECT</string>
-    <string name="spacelab_pkg_3mb_title">Mini Démo (3 Mo)</string>
-    <string name="spacelab_pkg_3mb_desc">Paquet de test rapide avec journaux texte et configuration</string>
-    <string name="spacelab_pkg_10mb_title">Pack de ressources de jeu (10 Mo)</string>
-    <string name="spacelab_pkg_10mb_desc">Textures, audio PCM et base de données de métadonnées</string>
-    <string name="spacelab_pkg_25mb_title">Benchmark intensif (25 Mo)</string>
-    <string name="spacelab_pkg_25mb_desc">Charge volumineuse avec forte variance de compression</string>
+    <string name="spacelab_how_it_works_title">Fonctionnement de la décompression sur place</string>
+    <string name="spacelab_step1_title">Lit l\'index de l\'archive</string>
+    <string name="spacelab_step1_desc">Repère tous les fichiers sans rien décompresser.</string>
+    <string name="spacelab_step2_title">Enregistre d\'abord la progression</string>
+    <string name="spacelab_step2_desc">Si le téléphone redémarre, la décompression reprend là où elle s\'était arrêtée.</string>
+    <string name="spacelab_step3_title">Décompresse à partir de la fin</string>
+    <string name="spacelab_step3_desc">Commence par le dernier fichier de l\'archive et remonte.</string>
+    <string name="spacelab_step4_title">Vérifie chaque fichier</string>
+    <string name="spacelab_step4_desc">Une somme de contrôle confirme chaque fichier avant toute suppression.</string>
+    <string name="spacelab_step5_title">Réduit l\'archive au fur et à mesure</string>
+    <string name="spacelab_step5_desc">La partie décompressée est retirée : l\'espace libre augmente pendant l\'opération.</string>
     <string name="spacelab_create_button">Créer</string>
+    <string name="spacelab_error_other">Impossible de créer l\'exemple.</string>
+    <string name="spacelab_error_space">Création impossible : espace libre insuffisant.</string>
+    <string name="spacelab_creating">Création…</string>
+    <string name="spacelab_sample_name">Archive d\'exemple, %1$s</string>
+    <string name="spacelab_total">%1$s au total</string>
+    <string name="spacelab_used">%1$s utilisés</string>
+    <string name="spacelab_free">libres</string>
+    <string name="spacelab_try_help">Crée un ZIP d\'exemple avec des journaux, une image, de l\'audio et des données, puis l\'ouvre pour le décompresser. Recréer la même taille le remplace.</string>
+    <string name="spacelab_try_title">Essayer</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Moteur KaiHatch actif</string>
@@ -640,9 +624,6 @@
     <string name="toast_unable_to_open_error">Impossible d\'ouvrir %1$s : %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Thème, accents, langue et contrôles</string>
-    <string name="settings_section_permissions_subtitle">Notifications et accès au stockage</string>
-    <string name="settings_section_unpacking_subtitle">Benchmarks, cache et réinitialisation</string>
 
     <!-- Built-in GitHub App Updater -->
     <string name="about_check_updates_title">Rechercher des mises à jour</string>
@@ -691,5 +672,10 @@
         <item quantity="one">%1$d élément</item>
         <item quantity="many">%1$d d\'éléments</item>
         <item quantity="other">%1$d éléments</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archive</item>
+        <item quantity="many">%1$d d’archives</item>
+        <item quantity="other">%1$d archives</item>
     </plurals>
 </resources>

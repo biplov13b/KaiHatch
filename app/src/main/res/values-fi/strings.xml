@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Suomi (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Kieli</string>
-    <string name="settings_language_subtitle">Valitse sovelluksen ensisijainen näyttökieli</string>
     <string name="language_picker_title">Sovelluksen kieli</string>
     <string name="language_picker_search_placeholder">Hae kieliä…</string>
     <string name="language_picker_empty">Mikään kieli ei vastaa hakua \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Avaa</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Tyhjennä</string>
     <string name="action_pause">Keskeytä</string>
     <string name="action_resume">Jatka</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Tutki kansioita, esikatsele tiedostoja ja pura vain tarvitsemasi</string>
     <string name="explorer_empty_title">Arkistoa ei ole ladattu</string>
     <string name="explorer_empty_subtitle">Avaa ZIP, 7Z, APK, TAR tai TAR.GZ, katso sisälle ja pura vain tarvitsemasi.</string>
-    <string name="history_header_badge">SÄÄSTETTY TALLENNUSTILA</string>
     <string name="history_header_title">Säästökirjanpito</string>
-    <string name="history_header_subtitle">Seuraa purettuja arkistoja ja säästettyä tallennustilaa yhteensä</string>
-    <string name="history_total_reclaimed_label">VAPAUTETTU LEVYTIILA YHTEENSÄ</string>
-    <string name="history_total_reclaimed_subtitle">Säästetty tarpeettomista kaksoiskappaleista KaiHatch In-Place -purkamisella</string>
-    <string name="history_operation_ledger_title">Toimintoloki</string>
-    <string name="spacelab_header_badge">TALLENNUSTILAN SUORITUSKYKYTESTI</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analysoi vapaa tila ja testaa kopioimattoman purkamisen nopeus</string>
-    <string name="spacelab_storage_overview_title">Laitteen tallennustilan yleiskatsaus</string>
-    <string name="spacelab_storage_overview_subtitle">Reaaliaikainen käytettävissä oleva ja käytetty levytila</string>
+    <string name="spacelab_header_subtitle">Katso, miten paikallaan purkaminen vapauttaa tilaa, ja kokeile sitä näytteellä</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Peruuta</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Asetukset</string>
-    <string name="settings_subtitle">Mukauta teemaa, korostusvärejä, tallennustilan käyttöoikeuksia ja purkamisen oletusarvoja</string>
-    <string name="settings_section_appearance">Ulkoasu ja Toiminta</string>
+    <string name="settings_reset_dialog_title">Nollataanko toiminta ja säästöt?</string>
+    <string name="settings_remove_folder_body">KaiHatch kysyy kansiota uudelleen ensi kerralla. Kansion %1$s tiedostot pysyvät paikallaan.</string>
+    <string name="settings_remove_folder_title">Poistetaanko tallennettu kansio?</string>
+    <string name="settings_folder_active_caption">Pura suuret arkistot tänne ilman kysymistä joka kerta</string>
+    <string name="settings_permission_on">Päällä</string>
+    <string name="settings_all_files_access_subtitle">Valinnainen. Nopeampi ja turvallisempi jatkaminen sisäisessä tallennustilassa ja Latauksissa</string>
+    <string name="settings_section_other">Muut</string>
+    <string name="settings_section_appearance">Ulkoasu</string>
     <string name="settings_theme_mode_title">Teematila</string>
-    <string name="settings_theme_mode_subtitle">Vaihda tumman, vaalean tai automaattisen järjestelmän ulkoasun välillä</string>
     <string name="settings_accent_color_title">Korostusväri</string>
-    <string name="settings_accent_color_subtitle">Valitse ilmeikäs korostusväri, joka jaetaan kaikissa näkymissä</string>
-    <string name="settings_blur_title">Asteittainen ylä- ja alareunan sumennus</string>
+    <string name="settings_blur_title">Sumennus palkkien takana</string>
     <string name="settings_blur_subtitle">Sumentaa pehmeästi kelluvan navigointipalkin ja tilapalkin takana vierivän sisällön</string>
     <string name="settings_swipe_tabs_title">Pyyhkäisy välilehtien välillä</string>
-    <string name="settings_swipe_tabs_subtitle">Salli sujuva vaakasuuntainen pyyhkäisy kaikkien 5 päätyötilavälilehden välillä</string>
+    <string name="settings_swipe_tabs_subtitle">Vaihda 4 välilehden välillä pyyhkäisemällä vasemmalle tai oikealle</string>
 
-    <string name="settings_section_permissions">Käyttöoikeudet ja Järjestelmäpääsy</string>
+    <string name="settings_section_permissions">Käyttöoikeudet</string>
     <string name="settings_notifications_title">Ilmoitukset</string>
-    <string name="settings_notifications_enabled_subtitle">Aktiivinen • Napauta hallitaksesi järjestelmän ilmoitusasetuksissa</string>
-    <string name="settings_notifications_disabled_subtitle">Salli ilmoitukset purku- ja pakkaustehtäville</string>
-    <string name="settings_notifications_enabled_cd">Ilmoitukset käytössä</string>
-    <string name="settings_notifications_open_cd">Avaa ilmoitusasetukset</string>
+    <string name="settings_notifications_disabled_subtitle">Edistyminen purkamisen ja pakkaamisen aikana</string>
     <string name="settings_notifications_allow">Salli</string>
     <string name="settings_toast_notifications_enabled">Ilmoitukset otettu käyttöön</string>
     <string name="settings_toast_notifications_declined">Ilmoitusoikeus evätty</string>
     <string name="settings_toast_notifications_open_error">Ilmoitusasetuksia ei voitu avata</string>
 
     <string name="settings_all_files_access_title">Pääsy kaikkiin tiedostoihin</string>
-    <string name="settings_all_files_access_enabled_subtitle">Aktiivinen • Vahvistettu suora pääsy sisäiseen tallennustilaan ja Latauksiin</string>
-    <string name="settings_all_files_access_disabled_subtitle">Valinnainen Android 11+:lle • Mahdollistaa suoran POSIX-pääsyn nopeampaan ja luotettavampaan jatkamiseen ja palautukseen</string>
     <string name="settings_all_files_access_allow">Salli</string>
 
     <string name="settings_folder_access_title">Pysyvä kansion käyttöoikeus</string>
-    <string name="settings_folder_access_active_subtitle">Kopioimaton kansion käyttöoikeus on aktiivinen ja säilyy sovelluksen uudelleenkäynnistyksissä.</string>
     <string name="settings_folder_access_inactive_subtitle">Myönnä kansion käyttöoikeus kerran yli 4 Gt:n ZIP-, APK- ja .7z-arkistojen kopioimattomaan purkamiseen.</string>
-    <string name="settings_folder_active_badge">AKTIIVINEN</string>
-    <string name="settings_folder_selected_label">VALITTU KANSIO</string>
-    <string name="settings_folder_change">Vaihda kansio</string>
     <string name="settings_folder_remove">Poista</string>
-    <string name="settings_folder_grant">Myönnä kansion käyttöoikeus</string>
     <string name="settings_toast_folder_selected">Valittu kansio: %1$s</string>
     <string name="settings_toast_folder_removed">Kansion käyttöoikeus poistettu</string>
 
     <string name="settings_toast_system_settings_error">Järjestelmäasetuksia ei voitu avata</string>
 
-    <string name="settings_section_unpacking">Space Lab ja Muut</string>
     <string name="settings_inplace_title">Älykäs In-Place-purkaminen</string>
     <string name="settings_inplace_subtitle">Vapauttaa tallennustilaa jokaisen tiedoston purkamisen yhteydessä</string>
-    <string name="settings_spacelab_title">Space Lab ja synteettinen suorituskykytesti</string>
-    <string name="settings_spacelab_subtitle">Luo synteettisiä arkistoja ja testaa kopioimaton ftruncate()</string>
-    <string name="settings_spacelab_open_button">Avaa Labra</string>
+    <string name="settings_spacelab_subtitle">Katso, miten paikallaan purkaminen toimii</string>
     <string name="settings_temp_cache_title">Väliaikainen esikatseluvälimuisti</string>
     <string name="settings_temp_cache_subtitle">Tyhjennä arkistojen sisällön esikatselussa luodut väliaikaiset tiedostot</string>
     <string name="settings_temp_cache_clean_button">Siivoa</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Esikatsele tiedosto</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Ei vielä toimintohistoriaa</string>
-    <string name="history_empty_subtitle">Pura tai pakkaa arkistoja nähdäksesi vahvistetut merkinnät täällä.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Pakattu</string>
-    <string name="history_badge_standard">🛡️ Turvallinen purku</string>
-    <string name="history_record_meta">%1$s • %2$d kohdetta • %3$dms</string>
-    <string name="history_saved_badge">+%1$s säästetty</string>
-    <string name="history_success_cd">Onnistui</string>
+    <string name="history_empty_title">Täällä ei ole vielä mitään</string>
+    <string name="history_clear_body">Tämä poistaa kaikki merkinnät (%1$d) ja säästetyn tilan yhteismäärän %2$s. Tiedostoihisi ja arkistoihisi ei kosketa. Tätä ei voi kumota.</string>
+    <string name="history_clear_title">Tyhjennetäänkö historia?</string>
+    <string name="history_clear_action">Tyhjennä historia</string>
+    <string name="history_size_smaller">%1$s pienempi</string>
+    <string name="history_size_freed">%1$s vapautettu</string>
+    <string name="history_type_extracted">Purettu</string>
+    <string name="history_type_packed">Pakattu</string>
+    <string name="history_type_in_place">Purettu paikallaan</string>
+    <string name="history_earlier">Aiemmin</string>
+    <string name="history_yesterday">Eilen</string>
+    <string name="history_today">Tänään</string>
+    <string name="history_total_caption">vapautettu purkamalla paikallaan · %1$s</string>
+    <string name="history_empty_subtitle">Purkamasi ja pakkaamasi arkistot näkyvät täällä, ja jokaisen kohdalla sen vapauttama tila.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Käytetty tila</string>
-    <string name="spacelab_bento_available">Käytettävissä</string>
-    <string name="spacelab_bento_total_capacity">Kokonaiskapasiteetti</string>
-    <string name="spacelab_how_it_works_title">Miten In-Place-katkaisu toimii</string>
-    <string name="spacelab_how_it_works_count">5 VAIHETTA</string>
-    <string name="spacelab_step1_title">64-bittinen keskushakemiston skannaus</string>
-    <string name="spacelab_step1_desc">Indeksoi kaikki tiedostosiirtymät ja ZIP64-lisäkentät purkamatta.</string>
-    <string name="spacelab_step2_title">Kaatumisenkestävä .hatchstate-loki</string>
-    <string name="spacelab_step2_desc">Tallentaa keskushakemistotaulun atomisesti ennen arkistotavuihin koskemista.</string>
-    <string name="spacelab_step3_title">Käänteinen purkaminen lopusta alkuun</string>
-    <string name="spacelab_step3_desc">Purkaa korkeimmasta tavusiirtymästä kohti tiedoston alkua.</string>
-    <string name="spacelab_step4_title">CRC-32-tarkistusportti</string>
-    <string name="spacelab_step4_desc">Tarkistaa jokaisen puretun tiedoston tarkistussumman eheyden ennen katkaisua.</string>
-    <string name="spacelab_step5_title">Kopioimaton Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Pienentää arkiston tiedostokuvaajaa välittömästi vapauttaen levylohkoja lennossa!</string>
-    <string name="spacelab_benchmark_title">Luo suorituskykytestien arkistoja</string>
-    <string name="spacelab_benchmark_badge">LIVEDEMO</string>
-    <string name="spacelab_pkg_3mb_title">Minidemo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Nopea testipaketti tekstilokeilla ja määrityksillä</string>
-    <string name="spacelab_pkg_10mb_title">Pelimateriaalipaketti (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Tekstuurit, PCM-ääni ja metatietokanta</string>
-    <string name="spacelab_pkg_25mb_title">Raskas testi (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Suuri tietokuorma korkealla pakkausvaihtelulla</string>
+    <string name="spacelab_how_it_works_title">Näin paikallaan purkaminen toimii</string>
+    <string name="spacelab_step1_title">Lukee arkiston hakemiston</string>
+    <string name="spacelab_step1_desc">Löytää kaikki tiedostot purkamatta mitään.</string>
+    <string name="spacelab_step2_title">Tallentaa ensin edistymisen</string>
+    <string name="spacelab_step2_desc">Jos puhelin käynnistyy uudelleen, purku jatkuu siitä, mihin se jäi.</string>
+    <string name="spacelab_step3_title">Purkaa lopusta alkaen</string>
+    <string name="spacelab_step3_desc">Aloittaa arkiston viimeisestä tiedostosta ja etenee taaksepäin.</string>
+    <string name="spacelab_step4_title">Tarkistaa jokaisen tiedoston</string>
+    <string name="spacelab_step4_desc">Tarkistussumma varmistaa jokaisen tiedoston ennen kuin mitään poistetaan.</string>
+    <string name="spacelab_step5_title">Pienentää arkistoa samalla</string>
+    <string name="spacelab_step5_desc">Purettu osa leikataan pois, joten vapaa tila kasvaa purkamisen aikana.</string>
     <string name="spacelab_create_button">Luo</string>
+    <string name="spacelab_error_other">Näytettä ei voitu luoda.</string>
+    <string name="spacelab_error_space">Luonti ei onnistunut: vapaa tila ei riitä.</string>
+    <string name="spacelab_creating">Luodaan…</string>
+    <string name="spacelab_sample_name">Näytearkisto, %1$s</string>
+    <string name="spacelab_total">%1$s yhteensä</string>
+    <string name="spacelab_used">%1$s käytössä</string>
+    <string name="spacelab_free">vapaana</string>
+    <string name="spacelab_try_help">Luo näyte-ZIPin, jossa on lokeja, kuva, ääntä ja datatiedostoja, ja avaa sen purkamista varten. Saman koon luominen uudelleen korvaa sen.</string>
+    <string name="spacelab_try_title">Kokeile</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch-moottori aktiivinen</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Kohdetta %1$s ei voitu avata: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Teema, korostukset, kieli ja säätimet</string>
-    <string name="settings_section_permissions_subtitle">Ilmoitukset ja tallennustilan käyttö</string>
-    <string name="settings_section_unpacking_subtitle">Suorituskykytestit, välimuisti ja nollaus</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Tarkista päivitykset</string>
+    <string name="about_check_updates_subtitle">Versio %1$s · GitHub-julkaisuista</string>
+    <string name="about_check_updates_checking">Tarkistetaan päivityksiä…</string>
+    <string name="about_check_updates_cd">Tarkista päivitykset</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Yritä uudelleen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d kohde</item>
         <item quantity="other">%1$d kohdetta</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d arkisto</item>
+        <item quantity="other">%1$d arkistoa</item>
     </plurals>
 </resources>

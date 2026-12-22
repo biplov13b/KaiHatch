@@ -613,7 +613,7 @@ internal fun QuietTextButton(text: String, onClick: () -> Unit, modifier: Modifi
 
 /** One choice out of a few, shown side by side. The chosen one has an outline. */
 @Composable
-private fun <O, V> SegmentedChoice(
+internal fun <O, V> SegmentedChoice(
     options: List<O>,
     selected: V,
     label: (O) -> String,

@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Finlandese (fi)</string>
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Lingua</string>
-    <string name="settings_language_subtitle">Scegli la lingua di visualizzazione preferita dell\'app</string>
     <string name="language_picker_title">Lingua dell\'app</string>
     <string name="language_picker_search_placeholder">Cerca lingue…</string>
     <string name="language_picker_empty">Nessuna lingua corrisponde a \"%1$s\"</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Apri</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Pulisci</string>
     <string name="action_pause">Pausa</string>
     <string name="action_resume">Riprendi</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Ispeziona le cartelle, visualizza i file in anteprima ed estrai solo ciò che ti serve</string>
     <string name="explorer_empty_title">Nessun archivio caricato</string>
     <string name="explorer_empty_subtitle">Apri un file ZIP, 7Z, APK, TAR o TAR.GZ per vedere cosa contiene ed estrarre solo ciò che ti serve.</string>
-    <string name="history_header_badge">SPAZIO RISPARMIATO</string>
     <string name="history_header_title">Registro risparmi</string>
-    <string name="history_header_subtitle">Monitora gli archivi estratti e lo spazio di archiviazione totale risparmiato</string>
-    <string name="history_total_reclaimed_label">SPAZIO SU DISCO TOTALE RECUPERATO</string>
-    <string name="history_total_reclaimed_subtitle">Risparmiato evitando copie duplicate ridondanti grazie all\'estrazione In-Place di KaiHatch</string>
-    <string name="history_operation_ledger_title">Registro operazioni</string>
-    <string name="spacelab_header_badge">BENCHMARK DI ARCHIVIAZIONE</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Analizza lo spazio libero e testa la velocità di estrazione zero-copy</string>
-    <string name="spacelab_storage_overview_title">Panoramica memoria dispositivo</string>
-    <string name="spacelab_storage_overview_subtitle">Spazio su disco disponibile e utilizzato in tempo reale</string>
+    <string name="spacelab_header_subtitle">Scopri come l\'estrazione sul posto libera spazio e provala con un esempio</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">Annulla</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Impostazioni</string>
-    <string name="settings_subtitle">Personalizza tema, colori di accento, accesso alla memoria e impostazioni predefinite di estrazione</string>
-    <string name="settings_section_appearance">Aspetto e Comportamento</string>
+    <string name="settings_reset_dialog_title">Azzerare attività e risparmio?</string>
+    <string name="settings_remove_folder_body">KaiHatch chiederà di nuovo una cartella la prossima volta. I file in %1$s restano dove sono.</string>
+    <string name="settings_remove_folder_title">Rimuovere la cartella salvata?</string>
+    <string name="settings_folder_active_caption">Estrai qui gli archivi grandi senza chiedere ogni volta</string>
+    <string name="settings_permission_on">Attivo</string>
+    <string name="settings_all_files_access_subtitle">Facoltativo. Ripresa più rapida e sicura su memoria interna e Download</string>
+    <string name="settings_section_other">Altro</string>
+    <string name="settings_section_appearance">Aspetto</string>
     <string name="settings_theme_mode_title">Modalità tema</string>
-    <string name="settings_theme_mode_subtitle">Passa tra aspetto scuro, chiaro o automatico di sistema</string>
     <string name="settings_accent_color_title">Colore di accento</string>
-    <string name="settings_accent_color_subtitle">Scegli un colore di accento espressivo condiviso in ogni schermata</string>
-    <string name="settings_blur_title">Sfocatura progressiva inferiore e superiore</string>
+    <string name="settings_blur_title">Sfocatura dietro le barre</string>
     <string name="settings_blur_subtitle">Sfoca uniformemente il contenuto che scorre dietro la barra di navigazione flottante e la barra di stato</string>
     <string name="settings_swipe_tabs_title">Scorri tra le schede</string>
-    <string name="settings_swipe_tabs_subtitle">Consenti lo scorrimento orizzontale fluido tra tutte le 5 schede principali</string>
+    <string name="settings_swipe_tabs_subtitle">Scorri a sinistra o a destra per spostarti tra le 4 schede</string>
 
-    <string name="settings_section_permissions">Autorizzazioni e Accesso di Sistema</string>
+    <string name="settings_section_permissions">Autorizzazioni</string>
     <string name="settings_notifications_title">Notifiche</string>
-    <string name="settings_notifications_enabled_subtitle">Attive • Tocca per gestire nelle impostazioni di notifica del sistema</string>
-    <string name="settings_notifications_disabled_subtitle">Consenti notifiche per le attività di estrazione e compressione</string>
-    <string name="settings_notifications_enabled_cd">Notifiche abilitate</string>
-    <string name="settings_notifications_open_cd">Apri impostazioni notifiche</string>
+    <string name="settings_notifications_disabled_subtitle">Avanzamento durante estrazione e compressione</string>
     <string name="settings_notifications_allow">Consenti</string>
     <string name="settings_toast_notifications_enabled">Notifiche abilitate</string>
     <string name="settings_toast_notifications_declined">Autorizzazione alle notifiche rifiutata</string>
     <string name="settings_toast_notifications_open_error">Impossibile aprire le impostazioni delle notifiche</string>
 
     <string name="settings_all_files_access_title">Accesso a tutti i file</string>
-    <string name="settings_all_files_access_enabled_subtitle">Attivo • Accesso locale diretto verificato per memoria interna e Download</string>
-    <string name="settings_all_files_access_disabled_subtitle">Opzionale per Android 11+ • Abilita accesso POSIX diretto per ripresa e ripristino più rapidi e affidabili</string>
     <string name="settings_all_files_access_allow">Consenti</string>
 
     <string name="settings_folder_access_title">Accesso permanente alla cartella</string>
-    <string name="settings_folder_access_active_subtitle">L\'autorizzazione zero-copy della cartella è attiva e salvata anche dopo il riavvio dell\'app.</string>
     <string name="settings_folder_access_inactive_subtitle">Autorizza una cartella una sola volta per estrarre in modalità zero-copy archivi ZIP, APK e .7z da oltre 4 GB.</string>
-    <string name="settings_folder_active_badge">ATTIVO</string>
-    <string name="settings_folder_selected_label">CARTELLA SELEZIONATA</string>
-    <string name="settings_folder_change">Cambia cartella</string>
     <string name="settings_folder_remove">Rimuovi</string>
-    <string name="settings_folder_grant">Concedi accesso alla cartella</string>
     <string name="settings_toast_folder_selected">Cartella selezionata: %1$s</string>
     <string name="settings_toast_folder_removed">Autorizzazione della cartella rimossa</string>
 
     <string name="settings_toast_system_settings_error">Impossibile aprire le impostazioni di sistema</string>
 
-    <string name="settings_section_unpacking">Space Lab e Varie</string>
     <string name="settings_inplace_title">Estrazione intelligente In-Place</string>
     <string name="settings_inplace_subtitle">Recupera spazio di archiviazione man mano che ogni file viene estratto</string>
-    <string name="settings_spacelab_title">Space Lab e benchmark sintetico</string>
-    <string name="settings_spacelab_subtitle">Genera archivi sintetici ed esegui il benchmark di ftruncate() zero-copy</string>
-    <string name="settings_spacelab_open_button">Apri Lab</string>
+    <string name="settings_spacelab_subtitle">Scopri come funziona l\'estrazione sul posto</string>
     <string name="settings_temp_cache_title">Cache temporanea delle anteprime</string>
     <string name="settings_temp_cache_subtitle">Cancella i file temporanei creati durante l\'anteprima dei file negli archivi</string>
     <string name="settings_temp_cache_clean_button">Pulisci</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Anteprima file</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Nessuna cronologia delle operazioni</string>
-    <string name="history_empty_subtitle">Estrai o comprimi archivi per vedere qui le registrazioni verificate.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Compresso</string>
-    <string name="history_badge_standard">🛡️ Estrazione sicura</string>
-    <string name="history_record_meta">%1$s • %2$d elementi • %3$dms</string>
-    <string name="history_saved_badge">+%1$s risparmiati</string>
-    <string name="history_success_cd">Operazione riuscita</string>
+    <string name="history_empty_title">Ancora niente qui</string>
+    <string name="history_clear_body">Verranno eliminati tutti i record (%1$d) e il totale di %2$s risparmiati. I tuoi file e archivi non vengono toccati. L\'operazione non può essere annullata.</string>
+    <string name="history_clear_title">Cancellare la cronologia?</string>
+    <string name="history_clear_action">Cancella cronologia</string>
+    <string name="history_size_smaller">%1$s in meno</string>
+    <string name="history_size_freed">%1$s liberati</string>
+    <string name="history_type_extracted">Estratto</string>
+    <string name="history_type_packed">Compresso</string>
+    <string name="history_type_in_place">Estratto sul posto</string>
+    <string name="history_earlier">In precedenza</string>
+    <string name="history_yesterday">Ieri</string>
+    <string name="history_today">Oggi</string>
+    <string name="history_total_caption">liberati estraendo sul posto · %1$s</string>
+    <string name="history_empty_subtitle">Gli archivi che estrai o crei compaiono qui, con lo spazio liberato da ciascuno.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Spazio usato</string>
-    <string name="spacelab_bento_available">Disponibile</string>
-    <string name="spacelab_bento_total_capacity">Capacità totale</string>
-    <string name="spacelab_how_it_works_title">Come funziona il troncamento In-Place</string>
-    <string name="spacelab_how_it_works_count">5 PASSAGGI</string>
-    <string name="spacelab_step1_title">Scansione a 64 bit della directory centrale</string>
-    <string name="spacelab_step1_desc">Indicizza tutti gli offset dei file e i campi extra ZIP64 senza decomprimere.</string>
-    <string name="spacelab_step2_title">Journal .hatchstate a prova di arresto anomalo</string>
-    <string name="spacelab_step2_desc">Salva atomicamente la tabella della directory centrale prima di toccare i byte dell\'archivio.</string>
-    <string name="spacelab_step3_title">Estrazione inversa dalla fine all\'inizio</string>
-    <string name="spacelab_step3_desc">Estrae dall\'offset di byte più alto procedendo a ritroso verso l\'inizio del file.</string>
-    <string name="spacelab_step4_title">Controllo di verifica CRC-32</string>
-    <string name="spacelab_step4_desc">Verifica l\'integrità del checksum su ogni file estratto prima del troncamento.</string>
-    <string name="spacelab_step5_title">ftruncate() Linux zero-copy</string>
-    <string name="spacelab_step5_desc">Riduce immediatamente il descrittore di file dell\'archivio, liberando blocchi su disco in tempo reale!</string>
-    <string name="spacelab_benchmark_title">Genera archivi di benchmark</string>
-    <string name="spacelab_benchmark_badge">DEMO LIVE</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Pacchetto di test rapido con registri di testo e configurazione</string>
-    <string name="spacelab_pkg_10mb_title">Pacchetto risorse di gioco (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Texture, audio PCM e database di metadati</string>
-    <string name="spacelab_pkg_25mb_title">Benchmark intensivo (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Carico di grandi dimensioni con elevata varianza di compressione</string>
+    <string name="spacelab_how_it_works_title">Come funziona l\'estrazione sul posto</string>
+    <string name="spacelab_step1_title">Legge l\'indice dell\'archivio</string>
+    <string name="spacelab_step1_desc">Trova ogni file senza estrarre nulla.</string>
+    <string name="spacelab_step2_title">Prima salva i progressi</string>
+    <string name="spacelab_step2_desc">Se il telefono si riavvia, l\'estrazione riprende da dove si era fermata.</string>
+    <string name="spacelab_step3_title">Estrae partendo dalla fine</string>
+    <string name="spacelab_step3_desc">Inizia dall\'ultimo file dell\'archivio e procede a ritroso.</string>
+    <string name="spacelab_step4_title">Controlla ogni file</string>
+    <string name="spacelab_step4_desc">Un checksum conferma ogni file prima di rimuovere qualcosa.</string>
+    <string name="spacelab_step5_title">Riduce l\'archivio man mano</string>
+    <string name="spacelab_step5_desc">La parte estratta viene tagliata, così lo spazio libero cresce durante l\'estrazione.</string>
     <string name="spacelab_create_button">Crea</string>
+    <string name="spacelab_error_other">Impossibile creare l\'esempio.</string>
+    <string name="spacelab_error_space">Impossibile crearlo: spazio libero insufficiente.</string>
+    <string name="spacelab_creating">Creazione…</string>
+    <string name="spacelab_sample_name">Archivio di esempio, %1$s</string>
+    <string name="spacelab_total">%1$s totali</string>
+    <string name="spacelab_used">%1$s usati</string>
+    <string name="spacelab_free">liberi</string>
+    <string name="spacelab_try_help">Crea uno ZIP di esempio con log, un\'immagine, audio e dati, poi lo apre per estrarlo. Creando di nuovo la stessa dimensione viene sostituito.</string>
+    <string name="spacelab_try_title">Provalo</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">Motore KaiHatch attivo</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">Impossibile aprire %1$s: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, accenti, lingua e controlli</string>
-    <string name="settings_section_permissions_subtitle">Notifiche e accesso all\'archiviazione</string>
-    <string name="settings_section_unpacking_subtitle">Benchmark, cache e ripristino cronologia</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Verifica aggiornamenti</string>
+    <string name="about_check_updates_subtitle">Versione %1$s · dalle release su GitHub</string>
+    <string name="about_check_updates_checking">Verifica aggiornamenti…</string>
+    <string name="about_check_updates_cd">Verifica aggiornamenti</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Riprova</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -691,5 +672,10 @@
         <item quantity="one">%1$d elemento</item>
         <item quantity="many">%1$d di elementi</item>
         <item quantity="other">%1$d elementi</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d archivio</item>
+        <item quantity="many">%1$d di archivi</item>
+        <item quantity="other">%1$d archivi</item>
     </plurals>
 </resources>

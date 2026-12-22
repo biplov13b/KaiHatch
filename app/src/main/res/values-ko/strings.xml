@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">핀란드어 (fi)</string>
     <string name="language_auto_badge">자동</string>
     <string name="settings_language_title">언어</string>
-    <string name="settings_language_subtitle">원하는 앱 표시 언어를 선택하세요</string>
     <string name="language_picker_title">앱 언어</string>
     <string name="language_picker_search_placeholder">언어 검색…</string>
     <string name="language_picker_empty">\"%1$s\"와 일치하는 언어가 없습니다</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">열기</string>
-    <string name="action_demo">데모</string>
     <string name="action_clear">지우기</string>
     <string name="action_pause">일시중지</string>
     <string name="action_resume">재개</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">폴더를 검사하고 파일을 미리 보며 필요한 항목만 추출하세요</string>
     <string name="explorer_empty_title">불러온 아카이브 없음</string>
     <string name="explorer_empty_subtitle">ZIP, 7Z, APK, TAR 또는 TAR.GZ를 열어 내용을 확인하고 필요한 것만 추출하세요.</string>
-    <string name="history_header_badge">절약된 저장 공간</string>
     <string name="history_header_title">절약 장부</string>
-    <string name="history_header_subtitle">압축 해제된 아카이브와 절약된 총 저장 공간을 추적합니다</string>
-    <string name="history_total_reclaimed_label">회수된 총 디스크 공간</string>
-    <string name="history_total_reclaimed_subtitle">KaiHatch 제자리(In-Place) 압축 해제를 통해 중복 복사본으로부터 절약됨</string>
-    <string name="history_operation_ledger_title">작업 기록</string>
-    <string name="spacelab_header_badge">저장 공간 벤치마크</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">여유 공간을 분석하고 제로카피 압축 해제 속도를 테스트합니다</string>
-    <string name="spacelab_storage_overview_title">기기 저장 공간 개요</string>
-    <string name="spacelab_storage_overview_subtitle">실시간 사용 가능 및 사용 중인 디스크 공간</string>
+    <string name="spacelab_header_subtitle">제자리 압축 해제가 공간을 확보하는 방법을 보고 샘플로 사용해 보세요</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">취소</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">설정</string>
-    <string name="settings_subtitle">테마, 강조 색상, 저장소 액세스 및 압축 해제 기본값을 맞춤 설정하세요</string>
-    <string name="settings_section_appearance">화면 및 동작</string>
+    <string name="settings_reset_dialog_title">활동과 절약량을 초기화할까요?</string>
+    <string name="settings_remove_folder_body">다음에 KaiHatch가 폴더를 다시 요청합니다. %1$s의 파일은 그대로 유지됩니다.</string>
+    <string name="settings_remove_folder_title">저장된 폴더를 해제할까요?</string>
+    <string name="settings_folder_active_caption">매번 묻지 않고 큰 아카이브를 여기에 풀기</string>
+    <string name="settings_permission_on">켜짐</string>
+    <string name="settings_all_files_access_subtitle">선택 사항. 내부 저장소와 다운로드에서 더 빠르고 안전하게 이어서 진행</string>
+    <string name="settings_section_other">기타</string>
+    <string name="settings_section_appearance">모양</string>
     <string name="settings_theme_mode_title">테마 모드</string>
-    <string name="settings_theme_mode_subtitle">다크, 라이트 또는 자동 시스템 테마 간에 전환합니다</string>
     <string name="settings_accent_color_title">강조 색상</string>
-    <string name="settings_accent_color_subtitle">모든 화면에 공통으로 적용되는 감각적인 강조 색상을 선택하세요</string>
-    <string name="settings_blur_title">상단 및 하단 점진적 블러</string>
+    <string name="settings_blur_title">막대 뒤 흐림 효과</string>
     <string name="settings_blur_subtitle">플로팅 탐색 바 및 상태 표시줄 뒤로 스크롤되는 콘텐츠를 부드럽게 흐리게 처리합니다</string>
     <string name="settings_swipe_tabs_title">스와이프로 탭 전환</string>
-    <string name="settings_swipe_tabs_subtitle">주요 작업 공간 탭 간에 부드러운 가로 스와이프를 허용합니다</string>
+    <string name="settings_swipe_tabs_subtitle">왼쪽이나 오른쪽으로 스와이프하여 4개 탭 간에 이동</string>
 
-    <string name="settings_section_permissions">권한 및 시스템 접근</string>
+    <string name="settings_section_permissions">권한</string>
     <string name="settings_notifications_title">알림</string>
-    <string name="settings_notifications_enabled_subtitle">활성 • 시스템 알림 설정에서 관리하려면 탭하세요</string>
-    <string name="settings_notifications_disabled_subtitle">압축 해제 및 압축 작업에 대한 알림 허용</string>
-    <string name="settings_notifications_enabled_cd">알림 사용 설정됨</string>
-    <string name="settings_notifications_open_cd">알림 설정 열기</string>
+    <string name="settings_notifications_disabled_subtitle">압축 해제 및 압축 진행 상황</string>
     <string name="settings_notifications_allow">허용</string>
     <string name="settings_toast_notifications_enabled">알림이 활성화되었습니다</string>
     <string name="settings_toast_notifications_declined">알림 권한이 거부되었습니다</string>
     <string name="settings_toast_notifications_open_error">알림 설정을 열 수 없습니다</string>
 
     <string name="settings_all_files_access_title">모든 파일 접근 권한</string>
-    <string name="settings_all_files_access_enabled_subtitle">활성화됨 • 내부 저장소 및 다운로드의 검증된 직접 로컬 접근 활성화됨</string>
-    <string name="settings_all_files_access_disabled_subtitle">Android 11+ 선택 사항 • 내부 저장소와 다운로드에서 더 빠르고 안전한 이어받기 및 복구를 위해 직접 POSIX 접근을 활성화합니다</string>
     <string name="settings_all_files_access_allow">허용</string>
 
     <string name="settings_folder_access_title">영구 폴더 액세스</string>
-    <string name="settings_folder_access_active_subtitle">제로카피 폴더 권한이 활성화되어 있으며 앱을 다시 시작해도 유지됩니다.</string>
     <string name="settings_folder_access_inactive_subtitle">폴더 권한을 한 번 부여하면 4GB 이상의 ZIP, APK 및 .7z 아카이브를 제로카피로 압축 해제할 수 있습니다.</string>
-    <string name="settings_folder_active_badge">활성</string>
-    <string name="settings_folder_selected_label">선택된 폴더</string>
-    <string name="settings_folder_change">폴더 변경</string>
     <string name="settings_folder_remove">제거</string>
-    <string name="settings_folder_grant">폴더 액세스 권한 부여</string>
     <string name="settings_toast_folder_selected">폴더 선택됨: %1$s</string>
     <string name="settings_toast_folder_removed">폴더 권한이 제거되었습니다</string>
 
     <string name="settings_toast_system_settings_error">시스템 설정을 열 수 없습니다</string>
 
-    <string name="settings_section_unpacking">Space Lab 및 기타</string>
     <string name="settings_inplace_title">스마트 제자리 압축 해제</string>
     <string name="settings_inplace_subtitle">각 파일이 추출될 때마다 저장 공간을 회수합니다</string>
-    <string name="settings_spacelab_title">Space Lab 및 가상 벤치마크</string>
-    <string name="settings_spacelab_subtitle">테스트용 아카이브를 생성하고 제로카피 ftruncate() 성능을 측정합니다</string>
-    <string name="settings_spacelab_open_button">실험실 열기</string>
+    <string name="settings_spacelab_subtitle">제자리 압축 해제의 작동 방식 보기</string>
     <string name="settings_temp_cache_title">임시 미리보기 캐시</string>
     <string name="settings_temp_cache_subtitle">아카이브 내부를 미리 볼 때 생성된 임시 파일을 정리합니다</string>
     <string name="settings_temp_cache_clean_button">정리</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">파일 미리보기</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">아직 작업 기록이 없습니다</string>
-    <string name="history_empty_subtitle">아카이브를 압축 해제하거나 압축하면 여기에서 확인된 기록을 볼 수 있습니다.</string>
-    <string name="history_badge_hatch">⚡ Hatch 제자리</string>
-    <string name="history_badge_compress">🗜️ 압축됨</string>
-    <string name="history_badge_standard">🛡️ 안전 압축 해제</string>
-    <string name="history_record_meta">%1$s • 항목 %2$d개 • %3$dms</string>
-    <string name="history_saved_badge">+%1$s 절약</string>
-    <string name="history_success_cd">성공</string>
+    <string name="history_empty_title">아직 아무것도 없습니다</string>
+    <string name="history_clear_body">모든 기록(%1$d개)과 절약한 공간 합계 %2$s가 삭제됩니다. 파일과 아카이브는 그대로 유지됩니다. 되돌릴 수 없습니다.</string>
+    <string name="history_clear_title">기록을 지울까요?</string>
+    <string name="history_clear_action">기록 지우기</string>
+    <string name="history_size_smaller">%1$s 작아짐</string>
+    <string name="history_size_freed">%1$s 확보</string>
+    <string name="history_type_extracted">추출됨</string>
+    <string name="history_type_packed">압축됨</string>
+    <string name="history_type_in_place">제자리에서 추출됨</string>
+    <string name="history_earlier">이전</string>
+    <string name="history_yesterday">어제</string>
+    <string name="history_today">오늘</string>
+    <string name="history_total_caption">제자리 압축 해제로 확보 · %1$s</string>
+    <string name="history_empty_subtitle">압축을 풀거나 만든 아카이브와 각각 확보한 공간이 여기에 표시됩니다.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">사용 중인 공간</string>
-    <string name="spacelab_bento_available">사용 가능</string>
-    <string name="spacelab_bento_total_capacity">총 용량</string>
-    <string name="spacelab_how_it_works_title">제자리 절단(In-Place Truncation) 작동 원리</string>
-    <string name="spacelab_how_it_works_count">5단계</string>
-    <string name="spacelab_step1_title">64비트 중앙 디렉터리 스캔</string>
-    <string name="spacelab_step1_desc">압축을 풀지 않고 모든 파일 오프셋과 ZIP64 추가 필드를 색인합니다.</string>
-    <string name="spacelab_step2_title">충돌 방지 .hatchstate 저널</string>
-    <string name="spacelab_step2_desc">아카이브 바이트를 수정하기 전에 중앙 디렉터리 테이블을 원자적으로 보존합니다.</string>
-    <string name="spacelab_step3_title">뒤에서 앞으로 역순 추출</string>
-    <string name="spacelab_step3_desc">가장 높은 바이트 오프셋에서 파일의 시작 방향을 향해 추출합니다.</string>
-    <string name="spacelab_step4_title">CRC-32 검증 게이트</string>
-    <string name="spacelab_step4_desc">절단하기 전에 추출된 모든 파일의 체크섬 무결성을 검증합니다.</string>
-    <string name="spacelab_step5_title">제로카피 Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">아카이브 파일 디스크립터를 즉시 축소하여 디스크 블록을 실시간으로 확보합니다!</string>
-    <string name="spacelab_benchmark_title">벤치마크 아카이브 생성</string>
-    <string name="spacelab_benchmark_badge">실시간 데모</string>
-    <string name="spacelab_pkg_3mb_title">미니 데모 (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">텍스트 로그 및 설정이 포함된 빠른 테스트 패키지</string>
-    <string name="spacelab_pkg_10mb_title">게임 에셋 팩 (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">텍스처, PCM 오디오 및 메타데이터 데이터베이스</string>
-    <string name="spacelab_pkg_25mb_title">헤비 벤치마크 (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">압축률 편차가 큰 대용량 페이로드</string>
+    <string name="spacelab_how_it_works_title">제자리 압축 해제의 작동 방식</string>
+    <string name="spacelab_step1_title">아카이브 색인을 읽습니다</string>
+    <string name="spacelab_step1_desc">아무것도 풀지 않고 모든 파일을 찾습니다.</string>
+    <string name="spacelab_step2_title">먼저 진행 상황을 저장합니다</string>
+    <string name="spacelab_step2_desc">휴대전화가 다시 시작되면 멈춘 곳부터 이어서 진행합니다.</string>
+    <string name="spacelab_step3_title">끝에서부터 풉니다</string>
+    <string name="spacelab_step3_desc">아카이브의 마지막 파일부터 거꾸로 진행합니다.</string>
+    <string name="spacelab_step4_title">파일마다 확인합니다</string>
+    <string name="spacelab_step4_desc">무엇이든 제거하기 전에 체크섬으로 각 파일을 확인합니다.</string>
+    <string name="spacelab_step5_title">진행하면서 아카이브를 줄입니다</string>
+    <string name="spacelab_step5_desc">풀린 부분을 잘라내므로 진행 중에 여유 공간이 늘어납니다.</string>
     <string name="spacelab_create_button">생성</string>
+    <string name="spacelab_error_other">샘플을 만들 수 없습니다.</string>
+    <string name="spacelab_error_space">만들 수 없음: 여유 공간이 부족합니다.</string>
+    <string name="spacelab_creating">만드는 중…</string>
+    <string name="spacelab_sample_name">샘플 아카이브, %1$s</string>
+    <string name="spacelab_total">총 %1$s</string>
+    <string name="spacelab_used">%1$s 사용 중</string>
+    <string name="spacelab_free">여유</string>
+    <string name="spacelab_try_help">로그, 이미지, 오디오, 데이터 파일이 든 샘플 ZIP을 만들고 압축을 풀 수 있도록 엽니다. 같은 크기를 다시 만들면 교체됩니다.</string>
+    <string name="spacelab_try_title">사용해 보기</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch 엔진 활성</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">%1$s 열기 실패: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">테마, 강조색, 언어 및 조작</string>
-    <string name="settings_section_permissions_subtitle">알림 및 저장소 접근</string>
-    <string name="settings_section_unpacking_subtitle">벤치마크, 캐시 및 기록 초기화</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">업데이트 확인</string>
+    <string name="about_check_updates_subtitle">버전 %1$s · GitHub 릴리스</string>
+    <string name="about_check_updates_checking">업데이트 확인 중…</string>
+    <string name="about_check_updates_cd">업데이트 확인</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">다시 시도</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -687,5 +668,8 @@
     </plurals>
     <plurals name="item_count">
         <item quantity="other">항목 %1$d개</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="other">아카이브 %1$d개</item>
     </plurals>
 </resources>

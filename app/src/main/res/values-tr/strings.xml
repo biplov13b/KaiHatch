@@ -79,7 +79,6 @@
     <string name="language_finnish_subtitle">Fince (fi)</string>
     <string name="language_auto_badge">OTO</string>
     <string name="settings_language_title">Dil</string>
-    <string name="settings_language_subtitle">Tercih ettiğiniz uygulama görüntüleme dilini seçin</string>
     <string name="language_picker_title">Uygulama Dili</string>
     <string name="language_picker_search_placeholder">Dillerde ara…</string>
     <string name="language_picker_empty">\"%1$s\" ile eşleşen dil yok</string>
@@ -113,7 +112,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Aç</string>
-    <string name="action_demo">Demo</string>
     <string name="action_clear">Temizle</string>
     <string name="action_pause">Duraklat</string>
     <string name="action_resume">Devam et</string>
@@ -138,17 +136,9 @@
     <string name="explorer_header_subtitle_default">Klasörleri inceleyin, dosyaları önizleyin ve yalnızca ihtiyacınız olanı çıkartın</string>
     <string name="explorer_empty_title">Yüklü Arşiv Yok</string>
     <string name="explorer_empty_subtitle">İçine bakmak ve yalnızca gerekeni çıkarmak için ZIP, 7Z, APK, TAR veya TAR.GZ açın.</string>
-    <string name="history_header_badge">KURTARILAN ALAN</string>
     <string name="history_header_title">Tasarruf Kayıtları</string>
-    <string name="history_header_subtitle">Çıkartılan arşivleri ve kurtarılan toplam depolama alanını takip edin</string>
-    <string name="history_total_reclaimed_label">GERİ KAZANILAN TOPLAM DİSK ALANI</string>
-    <string name="history_total_reclaimed_subtitle">KaiHatch Yerinde (In-Place) Çıkartma ile gereksiz kopyalardan tasarruf edildi</string>
-    <string name="history_operation_ledger_title">İşlem Kayıtları</string>
-    <string name="spacelab_header_badge">DEPOLAMA TESTİ</string>
     <string name="spacelab_header_title">Space Lab</string>
-    <string name="spacelab_header_subtitle">Boş alanı analiz edin ve kopyalamasız (zero-copy) çıkartma hızını test edin</string>
-    <string name="spacelab_storage_overview_title">Cihaz Depolama Özeti</string>
-    <string name="spacelab_storage_overview_subtitle">Anlık kullanılabilir ve kullanılan disk alanı</string>
+    <string name="spacelab_header_subtitle">Yerinde açmanın nasıl yer açtığını görün ve bir örnekte deneyin</string>
 
     <!-- Common Actions & Accessibility -->
     <string name="action_cancel">İptal</string>
@@ -251,52 +241,43 @@
 
     <!-- Settings -->
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_subtitle">Temanızı, vurgu renklerini, depolama erişimini ve çıkartma varsayılanlarını özelleştirin</string>
-    <string name="settings_section_appearance">Görünüm ve Davranış</string>
+    <string name="settings_reset_dialog_title">Etkinlik ve tasarruf sıfırlansın mı?</string>
+    <string name="settings_remove_folder_body">KaiHatch bir dahaki sefere yeniden klasör ister. %1$s içindeki dosyalar yerinde kalır.</string>
+    <string name="settings_remove_folder_title">Kayıtlı klasör kaldırılsın mı?</string>
+    <string name="settings_folder_active_caption">Büyük arşivleri her seferinde sormadan buraya aç</string>
+    <string name="settings_permission_on">Açık</string>
+    <string name="settings_all_files_access_subtitle">İsteğe bağlı. Dahili depolama ve İndirilenler\'de daha hızlı, daha güvenli devam etme</string>
+    <string name="settings_section_other">Diğer</string>
+    <string name="settings_section_appearance">Görünüm</string>
     <string name="settings_theme_mode_title">Tema Modu</string>
-    <string name="settings_theme_mode_subtitle">Koyu, açık veya otomatik sistem görünümü arasında geçiş yapın</string>
     <string name="settings_accent_color_title">Vurgu Rengi</string>
-    <string name="settings_accent_color_subtitle">Her ekranda paylaşılan etkileyici bir vurgu rengi seçin</string>
-    <string name="settings_blur_title">Aşamalı Alt ve Üst Bulanıklık</string>
+    <string name="settings_blur_title">Çubukların arkasında bulanıklık</string>
     <string name="settings_blur_subtitle">Yüzen gezinme çubuğu ve durum çubuğunun arkasında kayan içeriği yumuşakça bulanıklaştırır</string>
     <string name="settings_swipe_tabs_title">Sekmeler Arasında Kaydır</string>
-    <string name="settings_swipe_tabs_subtitle">5 ana çalışma alanı sekmesinin tamamı arasında akıcı yatay kaydırmaya izin ver</string>
+    <string name="settings_swipe_tabs_subtitle">4 sekme arasında geçmek için sola veya sağa kaydırın</string>
 
-    <string name="settings_section_permissions">İzinler ve Sistem Erişimi</string>
+    <string name="settings_section_permissions">İzinler</string>
     <string name="settings_notifications_title">Bildirimler</string>
-    <string name="settings_notifications_enabled_subtitle">Aktif • Sistem bildirim ayarlarında yönetmek için dokunun</string>
-    <string name="settings_notifications_disabled_subtitle">Çıkartma ve sıkıştırma görevleri için bildirimlere izin ver</string>
-    <string name="settings_notifications_enabled_cd">Bildirimler Etkin</string>
-    <string name="settings_notifications_open_cd">Bildirim Ayarlarını Aç</string>
+    <string name="settings_notifications_disabled_subtitle">Açma ve paketleme sırasında ilerleme</string>
     <string name="settings_notifications_allow">İzin Ver</string>
     <string name="settings_toast_notifications_enabled">Bildirimler etkinleştirildi</string>
     <string name="settings_toast_notifications_declined">Bildirim izni reddedildi</string>
     <string name="settings_toast_notifications_open_error">Bildirim ayarları açılamadı</string>
 
     <string name="settings_all_files_access_title">Tüm Dosyalara Erişim</string>
-    <string name="settings_all_files_access_enabled_subtitle">Etkin • Dahili depolama ve İndirilenler için doğrulanmış doğrudan yerel erişim açık</string>
-    <string name="settings_all_files_access_disabled_subtitle">Android 11+ için isteğe bağlı • Daha hızlı ve güvenilir Sürdürme ve Geri Yükleme için doğrudan POSIX erişimi sağlar</string>
     <string name="settings_all_files_access_allow">İzin Ver</string>
 
     <string name="settings_folder_access_title">Kalıcı Klasör Erişimi</string>
-    <string name="settings_folder_access_active_subtitle">Kopyalamasız (zero-copy) klasör izni aktif ve uygulama yeniden başlatıldığında korunur.</string>
     <string name="settings_folder_access_inactive_subtitle">4 GB+ ZIP, APK ve .7z arşivlerini kopyalamadan çıkartmak için bir klasöre bir kez izin verin.</string>
-    <string name="settings_folder_active_badge">AKTİF</string>
-    <string name="settings_folder_selected_label">SEÇİLEN KLASÖR</string>
-    <string name="settings_folder_change">Klasörü Değiştir</string>
     <string name="settings_folder_remove">Kaldır</string>
-    <string name="settings_folder_grant">Klasör Erişimi Ver</string>
     <string name="settings_toast_folder_selected">Klasör seçildi: %1$s</string>
     <string name="settings_toast_folder_removed">Klasör izni kaldırıldı</string>
 
     <string name="settings_toast_system_settings_error">Sistem ayarları açılamadı</string>
 
-    <string name="settings_section_unpacking">Space Lab ve Çeşitli</string>
     <string name="settings_inplace_title">Akıllı Yerinde (In-Place) Çıkartma</string>
     <string name="settings_inplace_subtitle">Her dosya çıkartıldıkça depolama alanını geri kazanır</string>
-    <string name="settings_spacelab_title">Space Lab ve Sentetik Benchmark</string>
-    <string name="settings_spacelab_subtitle">Sentetik arşivler oluşturun ve zero-copy ftruncate() performansını test edin</string>
-    <string name="settings_spacelab_open_button">Lab\'ı Aç</string>
+    <string name="settings_spacelab_subtitle">Yerinde açmanın nasıl çalıştığını görün</string>
     <string name="settings_temp_cache_title">Geçici Önizleme Önbelleği</string>
     <string name="settings_temp_cache_subtitle">Arşivlerin içini önizlerken oluşturulan geçici dosyaları temizleyin</string>
     <string name="settings_temp_cache_clean_button">Temizle</string>
@@ -572,40 +553,43 @@
     <string name="explorer_preview_file_cd">Dosyayı önizle</string>
 
     <!-- History (HistoryScreen) -->
-    <string name="history_empty_title">Henüz işlem geçmişi yok</string>
-    <string name="history_empty_subtitle">Doğrulanmış kayıtları burada görmek için arşivleri çıkartın veya sıkıştırın.</string>
-    <string name="history_badge_hatch">⚡ Hatch In-Place</string>
-    <string name="history_badge_compress">🗜️ Sıkıştırıldı</string>
-    <string name="history_badge_standard">🛡️ Güvenli Çıkartma</string>
-    <string name="history_record_meta">%1$s • %2$d öğe • %3$dms</string>
-    <string name="history_saved_badge">+%1$s kurtarıldı</string>
-    <string name="history_success_cd">Başarılı</string>
+    <string name="history_empty_title">Burada henüz bir şey yok</string>
+    <string name="history_clear_body">Tüm kayıtlar (%1$d) ve toplam %2$s tasarruf silinir. Dosyalarınıza ve arşivlerinize dokunulmaz. Bu işlem geri alınamaz.</string>
+    <string name="history_clear_title">Geçmiş temizlensin mi?</string>
+    <string name="history_clear_action">Geçmişi temizle</string>
+    <string name="history_size_smaller">%1$s daha küçük</string>
+    <string name="history_size_freed">%1$s boşaltıldı</string>
+    <string name="history_type_extracted">Çıkarıldı</string>
+    <string name="history_type_packed">Paketlendi</string>
+    <string name="history_type_in_place">Yerinde çıkarıldı</string>
+    <string name="history_earlier">Daha önce</string>
+    <string name="history_yesterday">Dün</string>
+    <string name="history_today">Bugün</string>
+    <string name="history_total_caption">yerinde açma ile boşaltıldı · %1$s</string>
+    <string name="history_empty_subtitle">Açtığınız veya paketlediğiniz arşivler, her birinin boşalttığı alanla birlikte burada görünür.</string>
 
     <!-- Space Lab (SpaceLabScreen) -->
-    <string name="spacelab_bento_used_space">Kullanılan Alan</string>
-    <string name="spacelab_bento_available">Kullanılabilir</string>
-    <string name="spacelab_bento_total_capacity">Toplam Kapasite</string>
-    <string name="spacelab_how_it_works_title">Yerinde (In-Place) Kırpma Nasıl Çalışır</string>
-    <string name="spacelab_how_it_works_count">5 ADIM</string>
-    <string name="spacelab_step1_title">64-Bit Merkezi Dizin Taraması</string>
-    <string name="spacelab_step1_desc">Açma işlemi yapmadan tüm dosya konumlarını ve ZIP64 ek alanlarını dizine ekler.</string>
-    <string name="spacelab_step2_title">Çökmeye Dayanıklı .hatchstate Günlüğü</string>
-    <string name="spacelab_step2_desc">Arşiv baytlarına dokunmadan önce Merkezi Dizin tablosunu atomik olarak kaydeder.</string>
-    <string name="spacelab_step3_title">Sondan Başa Ters Çıkartma</string>
-    <string name="spacelab_step3_desc">En yüksek bayt konumundan dosyanın başına doğru geriye giderek çıkartır.</string>
-    <string name="spacelab_step4_title">CRC-32 Doğrulama Kapısı</string>
-    <string name="spacelab_step4_desc">Kırpmadan önce çıkartılan her dosyanın sağlama toplamı bütünlüğünü doğrular.</string>
-    <string name="spacelab_step5_title">Zero-Copy Linux ftruncate()</string>
-    <string name="spacelab_step5_desc">Arşiv dosya tanımlayıcısını anında küçülterek disk bloklarını canlı olarak serbest bırakır!</string>
-    <string name="spacelab_benchmark_title">Benchmark Arşivleri Oluştur</string>
-    <string name="spacelab_benchmark_badge">CANLI DEMO</string>
-    <string name="spacelab_pkg_3mb_title">Mini Demo (3 MB)</string>
-    <string name="spacelab_pkg_3mb_desc">Metin günlükleri ve yapılandırma içeren hızlı test paketi</string>
-    <string name="spacelab_pkg_10mb_title">Oyun Varlıkları Paketi (10 MB)</string>
-    <string name="spacelab_pkg_10mb_desc">Dokular, PCM ses ve meta veri tabanı</string>
-    <string name="spacelab_pkg_25mb_title">Ağır Benchmark (25 MB)</string>
-    <string name="spacelab_pkg_25mb_desc">Yüksek sıkıştırma değişkenliğine sahip büyük veri paketi</string>
+    <string name="spacelab_how_it_works_title">Yerinde açma nasıl çalışır</string>
+    <string name="spacelab_step1_title">Arşivin dizinini okur</string>
+    <string name="spacelab_step1_desc">Hiçbir şey açmadan tüm dosyaları bulur.</string>
+    <string name="spacelab_step2_title">Önce ilerlemeyi kaydeder</string>
+    <string name="spacelab_step2_desc">Telefon yeniden başlarsa açma işlemi kaldığı yerden devam eder.</string>
+    <string name="spacelab_step3_title">Sondan başlayarak açar</string>
+    <string name="spacelab_step3_desc">Arşivdeki son dosyadan başlar ve geriye doğru ilerler.</string>
+    <string name="spacelab_step4_title">Her dosyayı denetler</string>
+    <string name="spacelab_step4_desc">Bir şey kaldırılmadan önce sağlama toplamı her dosyayı doğrular.</string>
+    <string name="spacelab_step5_title">İlerledikçe arşivi küçültür</string>
+    <string name="spacelab_step5_desc">Açılan bölüm kesilir, böylece işlem sırasında boş alan artar.</string>
     <string name="spacelab_create_button">Oluştur</string>
+    <string name="spacelab_error_other">Örnek oluşturulamadı.</string>
+    <string name="spacelab_error_space">Oluşturulamadı: yeterli boş alan yok.</string>
+    <string name="spacelab_creating">Oluşturuluyor…</string>
+    <string name="spacelab_sample_name">Örnek arşiv, %1$s</string>
+    <string name="spacelab_total">Toplam %1$s</string>
+    <string name="spacelab_used">%1$s kullanılıyor</string>
+    <string name="spacelab_free">boş</string>
+    <string name="spacelab_try_help">Günlükler, bir görsel, ses ve veri dosyaları içeren örnek bir ZIP oluşturur ve açmanız için hazırlar. Aynı boyutu yeniden oluşturmak öncekinin yerini alır.</string>
+    <string name="spacelab_try_title">Deneyin</string>
 
     <!-- Notifications, Worker & Errors -->
     <string name="notif_service_default_title">KaiHatch Motoru Aktif</string>
@@ -640,15 +624,12 @@
     <string name="toast_unable_to_open_error">%1$s açılamadı: %2$s</string>
 
 
-    <string name="settings_section_appearance_subtitle">Tema, vurgular, dil ve kontroller</string>
-    <string name="settings_section_permissions_subtitle">Bildirimler ve depolama erişimi</string>
-    <string name="settings_section_unpacking_subtitle">Testler, önbellek ve geçmişi sıfırlama</string>
 
     <!-- Built-in GitHub App Updater -->
-    <string name="about_check_updates_title">Check for Updates</string>
-    <string name="about_check_updates_subtitle">Current version v%1$s • Official GitHub releases</string>
-    <string name="about_check_updates_checking">Checking for updates…</string>
-    <string name="about_check_updates_cd">Check for KaiHatch updates on GitHub</string>
+    <string name="about_check_updates_title">Güncellemeleri denetle</string>
+    <string name="about_check_updates_subtitle">Sürüm %1$s · GitHub sürümlerinden</string>
+    <string name="about_check_updates_checking">Güncellemeler denetleniyor…</string>
+    <string name="about_check_updates_cd">Güncellemeleri denetle</string>
     <string name="update_toast_checking">Checking for updates…</string>
     <string name="update_toast_up_to_date">KaiHatch is up to date (v%1$s)</string>
     <string name="update_toast_offline">No internet connection</string>
@@ -672,7 +653,7 @@
     <string name="update_action_download">Download</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_open_settings">Allow Installs</string>
-    <string name="update_action_retry">Retry</string>
+    <string name="update_action_retry">Yeniden dene</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>
     <string name="update_notif_available_title">KaiHatch v%1$s is available</string>
@@ -689,5 +670,9 @@
     <plurals name="item_count">
         <item quantity="one">%1$d öğe</item>
         <item quantity="other">%1$d öğe</item>
+    </plurals>
+    <plurals name="archive_count">
+        <item quantity="one">%1$d arşiv</item>
+        <item quantity="other">%1$d arşiv</item>
     </plurals>
 </resources>
