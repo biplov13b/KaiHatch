@@ -5,40 +5,30 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
 import android.widget.Toast
-import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.SnapSpec
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +36,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -54,37 +46,36 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.FolderSpecial
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.VideoFile
 import androidx.compose.material.icons.filled.Warning
@@ -110,7 +101,6 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -120,17 +110,15 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import com.biplov.kaihatch.R
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -139,8 +127,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -155,7 +141,6 @@ import com.biplov.kaihatch.model.ArchiveSummary
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.PlanModeVerdict
-import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import com.biplov.kaihatch.model.StoragePlannerRecommendation
 import com.biplov.kaihatch.model.VerificationLevel
 import com.biplov.kaihatch.model.VerificationStatus
@@ -163,16 +148,10 @@ import com.biplov.kaihatch.ui.CompletedExtractionTarget
 import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ArchivePreviewerDialog
-import com.biplov.kaihatch.ui.components.ExpressiveBentoTile
 import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
 import com.biplov.kaihatch.ui.components.ExpressiveCloverIcon
-import com.biplov.kaihatch.ui.components.ExpressiveGroupPosition
 import com.biplov.kaihatch.ui.components.ExpressiveGroupedCard
-import com.biplov.kaihatch.ui.components.ExpressiveMorphButton
 import com.biplov.kaihatch.ui.components.ExpressiveMotion
-import com.biplov.kaihatch.ui.components.ExpressiveSectionHeader
-import com.biplov.kaihatch.ui.components.ExpressiveShapes
-import com.biplov.kaihatch.ui.components.ExpressiveWaveProgressIndicator
 import com.biplov.kaihatch.ui.components.FileViewerDialog
 import com.biplov.kaihatch.ui.components.HapticUtil
 import com.biplov.kaihatch.ui.components.JournalTerminal
@@ -181,12 +160,9 @@ import com.biplov.kaihatch.ui.components.groupPositionFor
 import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 import com.biplov.kaihatch.ui.theme.Spacing
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import kotlin.math.roundToInt
 
 private const val INLINE_ANIMATED_NODE_LIMIT = 30
 private const val LARGE_FOLDER_HEAD_BATCH = 24
@@ -648,17 +624,9 @@ fun HatchExtractScreen(
     if (showPersistentFolderPrompt) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.FolderSpecial,
-                    contentDescription = null,
-                    tint = primary
-                )
-            },
             title = {
                 Text(
-                    text = stringResource(R.string.dialog_persistent_folder_extract_title),
-                    fontWeight = FontWeight.ExtraBold
+                    text = stringResource(R.string.dialog_persistent_folder_extract_title)
                 )
             },
             text = {
@@ -667,24 +635,14 @@ fun HatchExtractScreen(
                 )
             },
             confirmButton = {
-                Button(
+                TextButton(
                     onClick = {
                         viewModel.onPersistentFolderPickerLaunched()
                         destinationFolderPickerLauncher.launch(null)
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimary
-                    ),
                     modifier = Modifier.testTag("confirm_select_persistent_folder_button")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.FolderOpen,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.dialog_persistent_folder_extract_confirm), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.dialog_persistent_folder_extract_confirm))
                 }
             },
             dismissButton = {
@@ -742,233 +700,73 @@ fun HatchExtractScreen(
         )
     }
 
-    if (folderPendingDeletion != null) {
-        AlertDialog(
-            onDismissRequest = { folderPendingDeletion = null },
-            icon = {
-                Icon(imageVector = Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-            },
-            title = {
-                Text(stringResource(R.string.dialog_delete_folder_title), fontWeight = FontWeight.Bold)
-            },
-            text = {
-                Text(stringResource(R.string.dialog_delete_folder_body, folderPendingDeletion!!.name))
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val toDelete = folderPendingDeletion
-                        folderPendingDeletion = null
-                        if (toDelete != null) {
-                            if (expandedFolderPath == toDelete.id) {
-                                expandedFolderPath = null
-                            }
-                            viewModel.deleteExtractedFolder(toDelete)
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
-                ) {
-                    Text(stringResource(R.string.action_delete))
+    folderPendingDeletion?.let { folder ->
+        DeleteConfirmDialog(
+            name = folder.name,
+            body = stringResource(
+                R.string.dialog_delete_folder_count_body,
+                folder.totalFileCount.coerceAtLeast(folder.children.size),
+                StorageHelper.formatBytesForDisplay(folder.totalSizeBytes)
+            ),
+            onConfirm = {
+                folderPendingDeletion = null
+                if (expandedFolderPath == folder.id) {
+                    expandedFolderPath = null
                 }
+                viewModel.deleteExtractedFolder(folder)
             },
-            dismissButton = {
-                TextButton(onClick = { folderPendingDeletion = null }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-            }
+            onDismiss = { folderPendingDeletion = null }
         )
     }
 
-    if (filePendingDeletion != null) {
-        val isDeletingSubfolder = filePendingDeletion!!.isDirectory
-        AlertDialog(
-            onDismissRequest = { filePendingDeletion = null },
-            icon = {
-                Icon(imageVector = Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+    filePendingDeletion?.let { entry ->
+        DeleteConfirmDialog(
+            name = entry.name,
+            body = stringResource(
+                if (entry.isDirectory) R.string.dialog_delete_folder_plain_body else R.string.dialog_delete_file_plain_body
+            ),
+            onConfirm = {
+                filePendingDeletion = null
+                viewModel.deleteExtractedFile(entry)
             },
-            title = {
-                Text(
-                    text = stringResource(
-                        if (isDeletingSubfolder) R.string.dialog_delete_folder_title else R.string.dialog_delete_file_title
-                    ),
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(
-                        if (isDeletingSubfolder) R.string.dialog_delete_folder_body else R.string.dialog_delete_file_body,
-                        filePendingDeletion!!.name
-                    )
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val toDelete = filePendingDeletion
-                        filePendingDeletion = null
-                        toDelete?.let { viewModel.deleteExtractedFile(it) }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
-                ) {
-                    Text(stringResource(R.string.action_delete))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { filePendingDeletion = null }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-            }
+            onDismiss = { filePendingDeletion = null }
         )
     }
 
     if (showInPlaceConfirmDialog && archiveSummary != null) {
-        Dialog(
-            onDismissRequest = { showInPlaceConfirmDialog = false }
-        ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("in_place_destructive_confirm_dialog"),
-                shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
+        AlertDialog(
+            onDismissRequest = { showInPlaceConfirmDialog = false },
+            title = { Text(stringResource(R.string.dialog_inplace_confirm_title)) },
+            text = { Text(stringResource(R.string.dialog_inplace_confirm_body, archiveSummary!!.fileName)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showInPlaceConfirmDialog = false
+                        skipInPlaceConfirmSession = true
+                        viewModel.startExtraction()
+                    },
+                    modifier = Modifier.testTag("confirm_in_place_extract_button")
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.tertiaryContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Warning,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.tertiary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = stringResource(R.string.dialog_inplace_confirm_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
-                        IconButton(
-                            onClick = { showInPlaceConfirmDialog = false },
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                                .testTag("close_in_place_confirm_dialog_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.action_close),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    Text(
-                        text = stringResource(R.string.dialog_inplace_confirm_body, archiveSummary!!.fileName),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Spacer(modifier = Modifier.height(20.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedButton(
-                            onClick = {
-                                showInPlaceConfirmDialog = false
-                                viewModel.setHatchMode(false)
-                            },
-                            shape = RoundedCornerShape(50),
-                            border = BorderStroke(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(44.dp)
-                                .testTag("switch_to_standard_from_dialog_button")
-                        ) {
-                            Text(
-                                text = stringResource(R.string.dialog_inplace_use_standard),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
-                                maxLines = 1
-                            )
-                        }
-
-                        Button(
-                            onClick = {
-                                showInPlaceConfirmDialog = false
-                                skipInPlaceConfirmSession = true
-                                viewModel.startExtraction()
-                            },
-                            shape = RoundedCornerShape(50),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = primary,
-                                contentColor = onPrimary
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(44.dp)
-                                .testTag("confirm_in_place_extract_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Bolt,
-                                contentDescription = null,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.dialog_inplace_use_inplace),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
-                                maxLines = 1
-                            )
-                        }
-                    }
+                    Text(stringResource(R.string.dialog_inplace_use_inplace))
                 }
-            }
-        }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showInPlaceConfirmDialog = false
+                        viewModel.setHatchMode(false)
+                    },
+                    modifier = Modifier.testTag("switch_to_standard_from_dialog_button")
+                ) {
+                    Text(
+                        text = stringResource(R.string.dialog_inplace_use_standard),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            },
+            modifier = Modifier.testTag("in_place_destructive_confirm_dialog")
+        )
     }
-
-    val defaultFileType = stringResource(R.string.extract_file_default_type)
 
     // Prebuild level-0 preview nodes for small folders once when extractedFolders changes,
     // so subfolder toggles inside the active folder never rebuild non-expanded folders.
@@ -1012,32 +810,17 @@ fun HatchExtractScreen(
     }
 
     archivePendingDelete?.let { archive ->
-        AlertDialog(
-            onDismissRequest = { archivePendingDelete = null },
-            title = { Text(stringResource(R.string.dialog_delete_file_title)) },
-            text = { Text(stringResource(R.string.dialog_delete_file_body, archive.name)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        archivePendingDelete = null
-                        viewModel.deleteArchive(archive)
-                    },
-                    modifier = Modifier.testTag("confirm_delete_archive_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_delete),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
+        DeleteConfirmDialog(
+            name = archive.name,
+            body = stringResource(
+                R.string.dialog_delete_archive_body,
+                StorageHelper.formatBytesForDisplay(fileSizesCache[archive.absolutePath] ?: 0L)
+            ),
+            onConfirm = {
+                archivePendingDelete = null
+                viewModel.deleteArchive(archive)
             },
-            dismissButton = {
-                TextButton(onClick = { archivePendingDelete = null }) {
-                    Text(
-                        text = stringResource(R.string.action_cancel),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            },
+            onDismiss = { archivePendingDelete = null },
             modifier = Modifier.testTag("delete_archive_confirm_dialog")
         )
     }
@@ -1098,45 +881,61 @@ fun HatchExtractScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("resume_journal_card_$idx"),
-                    shape = RoundedCornerShape(26.dp),
+                    shape = RoundedCornerShape(24.dp),
                     color = cardBg
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
+                        val restoreSubtitle = when {
+                            recoveryCard.isPendingRestoreRetry ->
+                                stringResource(R.string.extract_restore_retry_subtitle, recoveryCard.restoreRemainingCount)
+                            recoveryCard.pendingDeflateTailSwapEntryPath != null ->
+                                stringResource(
+                                    R.string.extract_restore_finish_entry_then_zip_subtitle,
+                                    recoveryCard.restoreRemainingCount
+                                )
+                            else ->
+                                stringResource(R.string.extract_restore_remaining_zip_subtitle, recoveryCard.restoreRemainingCount)
+                        }
+                        val remainingText = stringResource(
+                            R.string.extract_resume_ready_subtitle,
+                            resumeState.archiveName,
+                            recoveryCard.remainingEntriesCount,
+                            resumeState.totalEntries
+                        )
+                        val cardSubtitle = when {
+                            recoveryCard.showResumeButton && resumeState.bytesReclaimedSoFar > 0L ->
+                                remainingText + " · " + stringResource(
+                                    R.string.extract_resume_button_subtitle,
+                                    StorageHelper.formatBytesForDisplay(resumeState.bytesReclaimedSoFar)
+                                )
+                            !recoveryCard.showResumeButton && recoveryCard.showRestoreButton ->
+                                "${resumeState.archiveName} · $restoreSubtitle"
+                            else -> remainingText
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.Top
                         ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = cardIcon,
-                                    contentDescription = null,
-                                    tint = cardIconTint,
-                                    modifier = Modifier.size(24.dp)
+                            Icon(
+                                imageVector = cardIcon,
+                                contentDescription = null,
+                                tint = cardIconTint,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = cardTitle,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = cardFg,
+                                    modifier = Modifier.testTag("recovery_card_title_$idx")
                                 )
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text(
-                                        text = cardTitle,
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = cardFg,
-                                        modifier = Modifier.testTag("recovery_card_title_$idx")
-                                    )
-                                    Text(
-                                        text = stringResource(
-                                            R.string.extract_resume_ready_subtitle,
-                                            resumeState.archiveName,
-                                            recoveryCard.remainingEntriesCount,
-                                            resumeState.totalEntries
-                                        ),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = cardMuted
-                                    )
-                                }
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = cardSubtitle,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = cardMuted
+                                )
                             }
 
                             IconButton(
@@ -1154,60 +953,32 @@ fun HatchExtractScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
-
                         if (recoveryCard.showResumeButton) {
-                            ExpressiveMorphButton(
+                            Spacer(modifier = Modifier.height(16.dp))
+                            CardActionButton(
                                 text = stringResource(R.string.extract_resume_button_title),
-                                subtitle = stringResource(
-                                    R.string.extract_resume_button_subtitle,
-                                    StorageHelper.formatBytes(resumeState.bytesReclaimedSoFar)
-                                ),
                                 icon = Icons.Default.Restore,
                                 onClick = { viewModel.resumeInterruptedTask(resumeState) },
-                                containerColor = primary,
-                                contentColor = onPrimary,
-                                height = 52.dp,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("resume_interrupted_button_$idx")
+                                modifier = Modifier.testTag("resume_interrupted_button_$idx")
                             )
                         }
 
                         if (recoveryCard.showRestoreButton) {
-                            if (recoveryCard.showResumeButton) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                            }
-                            val restoreTitle = if (recoveryCard.isPendingRestoreRetry) {
-                                stringResource(R.string.extract_restore_retry_title)
-                            } else {
-                                stringResource(R.string.extract_restore_remaining_zip_title)
-                            }
-                            val restoreSubtitle = when {
-                                recoveryCard.isPendingRestoreRetry ->
-                                    stringResource(R.string.extract_restore_retry_subtitle, recoveryCard.restoreRemainingCount)
-                                recoveryCard.pendingDeflateTailSwapEntryPath != null ->
-                                    stringResource(
-                                        R.string.extract_restore_finish_entry_then_zip_subtitle,
-                                        recoveryCard.restoreRemainingCount
-                                    )
-                                else ->
-                                    stringResource(R.string.extract_restore_remaining_zip_subtitle, recoveryCard.restoreRemainingCount)
-                            }
-                            ExpressiveMorphButton(
-                                text = restoreTitle,
-                                subtitle = restoreSubtitle,
-                                icon = Icons.Default.Archive,
+                            Spacer(modifier = Modifier.height(if (recoveryCard.showResumeButton) 8.dp else 16.dp))
+                            CardActionButton(
+                                text = stringResource(
+                                    when {
+                                        recoveryCard.isPendingRestoreRetry -> R.string.extract_restore_retry_title
+                                        recoveryCard.showResumeButton -> R.string.extract_restore_instead
+                                        else -> R.string.extract_restore_remaining_zip_title
+                                    }
+                                ),
                                 onClick = { viewModel.restoreInterruptedZip(resumeState) },
-                                containerColor = if (!recoveryCard.showResumeButton) primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                                contentColor = if (!recoveryCard.showResumeButton) onPrimary else MaterialTheme.colorScheme.onSurface,
-                                height = 48.dp,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("restore_remaining_zip_button_$idx")
+                                filled = !recoveryCard.showResumeButton,
+                                modifier = Modifier.testTag("restore_remaining_zip_button_$idx")
                             )
                             if (recoveryCard.isPendingRestoreRetry) {
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = stringResource(R.string.extract_restore_pending_hint),
                                     style = MaterialTheme.typography.bodySmall,
@@ -1232,6 +1003,7 @@ fun HatchExtractScreen(
                         }
 
                         if (isUnavailableCard && !recoveryCard.unavailableReason.isNullOrBlank()) {
+                            Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = recoveryCard.unavailableReason,
                                 style = MaterialTheme.typography.bodySmall,
@@ -1261,23 +1033,33 @@ fun HatchExtractScreen(
         // STATE 1: No file selected -> Show Live Log Console directly on Extract Tab
         if (archiveSummary == null && !isExtractionRunning && extractionStatus != ExtractionStatus.COMPLETED && extractionStatus != ExtractionStatus.ERROR) {
             if (pendingResumeStates.isEmpty()) {
-                Column(
+                Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = Spacing.lg)
                         .testTag("no_archive_open_message"),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
-                    Text(
-                        text = stringResource(R.string.extract_empty_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = stringResource(R.string.extract_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp)) {
+                        Icon(
+                            imageVector = Icons.Default.Archive,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(32.dp)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = stringResource(R.string.extract_empty_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.extract_empty_body),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
             if (showConsoleWhenIdle) {
@@ -1331,9 +1113,8 @@ fun HatchExtractScreen(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = summary.fileName,
+                                text = shortenMiddle(summary.fileName),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -1343,10 +1124,10 @@ fun HatchExtractScreen(
                                 text = stringResource(
                                     R.string.extract_selected_archive_meta,
                                     summary.entryCount,
-                                    StorageHelper.formatBytes(summary.fileSizeBytes),
+                                    StorageHelper.formatBytesForDisplay(summary.fileSizeBytes),
                                     summary.format.extension.uppercase()
                                 ),
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -1360,65 +1141,47 @@ fun HatchExtractScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        FilledTonalButton(
+                        Button(
                             onClick = { changeArchivePickerLauncher.launch(arrayOf("*/*")) },
-                            shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.filledTonalButtonColors(
+                            shape = CircleShape,
+                            colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                                 contentColor = MaterialTheme.colorScheme.onSurface
                             ),
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp),
                             modifier = Modifier
-                                .weight(1.2f)
-                                .height(44.dp)
+                                .weight(1f)
                                 .testTag("change_selected_archive_button")
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.SwapHoriz,
-                                contentDescription = stringResource(R.string.extract_change_archive),
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = stringResource(R.string.extract_change_archive),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp
+                                style = MaterialTheme.typography.titleSmall,
+                                textAlign = TextAlign.Center
                             )
                         }
 
                         OutlinedButton(
                             onClick = { viewModel.deselectArchive() },
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
-                            ),
+                            shape = CircleShape,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                             colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                contentColor = MaterialTheme.colorScheme.onSurface
                             ),
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp),
                             modifier = Modifier
-                                .weight(0.8f)
-                                .height(44.dp)
+                                .weight(1f)
                                 .testTag("dismiss_selected_archive_pill")
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.extract_clear_selection_cd),
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = stringResource(R.string.extract_clear_selection),
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 12.sp
+                                style = MaterialTheme.typography.titleSmall,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(12.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
                     // "Browse archive contents" row
                     Row(
@@ -1426,15 +1189,14 @@ fun HatchExtractScreen(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .clickable { showArchivePreviewer = true }
-                            .padding(vertical = 8.dp, horizontal = 4.dp)
+                            .heightIn(min = 48.dp)
                             .testTag("open_archive_previewer_button"),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = stringResource(R.string.extract_browse_contents),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Icon(
@@ -1445,56 +1207,54 @@ fun HatchExtractScreen(
                         )
                     }
 
-                    // 4. Verify Before Hatch (Quick Check & Full Verify pills with inline status indicators)
-                    if (!isExtractionRunning) {
-                        Spacer(modifier = Modifier.height(6.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Column(
+                    // Verify first: Quick check and Full verify, side by side
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("verify_before_hatch_panel")
+                    ) {
+                        SectionLabel(
+                            text = stringResource(R.string.verify_before_hatch_title),
+                            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
+                        )
+                        Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("verify_before_hatch_panel"),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                                .height(IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text(
-                                text = stringResource(R.string.verify_before_hatch_title),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            VerifyOptionTile(
+                                title = stringResource(R.string.verify_quick_check_label),
+                                subtitle = stringResource(R.string.verify_quick_check_subtitle),
+                                status = verificationState.pillStatusFor(VerificationLevel.QUICK_CHECK),
+                                enabled = !verificationState.isRunning,
+                                statusTag = "verify_quick_check_status_indicator",
+                                onClick = { viewModel.startArchiveVerification(VerificationLevel.QUICK_CHECK) },
+                                onCancel = { viewModel.cancelArchiveVerification() },
+                                onSeeLogs = { showConsoleWhenIdle = true },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .testTag("verify_quick_check_button")
                             )
-                            Column(
-                                modifier = Modifier.clip(RoundedCornerShape(16.dp)),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                VerifyOptionRow(
-                                    title = stringResource(R.string.verify_quick_check_label),
-                                    subtitle = stringResource(R.string.verify_quick_check_subtitle),
-                                    status = verificationState.pillStatusFor(VerificationLevel.QUICK_CHECK),
-                                    enabled = !verificationState.isRunning,
-                                    statusTag = "verify_quick_check_status_indicator",
-                                    onClick = { viewModel.startArchiveVerification(VerificationLevel.QUICK_CHECK) },
-                                    onCancel = { viewModel.cancelArchiveVerification() },
-                                    onSeeLogs = { showConsoleWhenIdle = true },
-                                    modifier = Modifier.testTag("verify_quick_check_button")
-                                )
-                                VerifyOptionRow(
-                                    title = stringResource(R.string.verify_full_verify_label),
-                                    subtitle = stringResource(R.string.verify_full_verify_subtitle),
-                                    status = verificationState.pillStatusFor(VerificationLevel.FULL_VERIFY),
-                                    enabled = !verificationState.isRunning,
-                                    statusTag = "verify_full_verify_status_indicator",
-                                    onClick = { viewModel.startArchiveVerification(VerificationLevel.FULL_VERIFY) },
-                                    onCancel = { viewModel.cancelArchiveVerification() },
-                                    onSeeLogs = { showConsoleWhenIdle = true },
-                                    modifier = Modifier.testTag("verify_full_integrity_button")
-                                )
-                            }
+                            VerifyOptionTile(
+                                title = stringResource(R.string.verify_full_verify_label),
+                                subtitle = stringResource(R.string.verify_full_verify_subtitle),
+                                status = verificationState.pillStatusFor(VerificationLevel.FULL_VERIFY),
+                                enabled = !verificationState.isRunning,
+                                statusTag = "verify_full_verify_status_indicator",
+                                onClick = { viewModel.startArchiveVerification(VerificationLevel.FULL_VERIFY) },
+                                onCancel = { viewModel.cancelArchiveVerification() },
+                                onSeeLogs = { showConsoleWhenIdle = true },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .testTag("verify_full_integrity_button")
+                            )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
                     // 5. Secondary Utility Chips: Password, Logs
                     Row(
@@ -1591,137 +1351,39 @@ fun HatchExtractScreen(
 
             // 2. Extraction Method Section ("In-Place Extraction" vs "Standard Extraction")
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
+                SectionLabel(
                     text = stringResource(R.string.extract_method_header),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 2.dp)
+                    modifier = Modifier.padding(top = 4.dp)
                 )
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(IntrinsicSize.Min)
+                        .selectableGroup()
                         .testTag("hatch_mode_switch"),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    // Left Option: In-Place Extraction
-                    val hatchBg = if (isHatchMode) {
-                        primaryContainer.copy(alpha = 0.42f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer
-                    }
-                    val hatchBorder = if (isHatchMode) {
-                        primary.copy(alpha = 0.75f)
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                    }
-
-                    Column(
+                    ExtractionMethodCard(
+                        icon = Icons.Default.Bolt,
+                        title = stringResource(R.string.extract_method_inplace_title),
+                        subtitle = stringResource(R.string.extract_method_inplace_subtitle),
+                        selected = isHatchMode,
+                        onClick = { viewModel.setHatchMode(true) },
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(hatchBg)
-                            .border(
-                                width = if (isHatchMode) 1.5.dp else 1.dp,
-                                color = hatchBorder,
-                                shape = RoundedCornerShape(20.dp)
-                            )
-                            .clickable { viewModel.setHatchMode(true) }
-                            .padding(14.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Bolt,
-                                contentDescription = null,
-                                tint = if (isHatchMode) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Icon(
-                                imageVector = if (isHatchMode) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                                contentDescription = null,
-                                tint = if (isHatchMode) primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = stringResource(R.string.extract_method_inplace_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = stringResource(R.string.extract_method_inplace_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    // Right Option: Standard Extraction
-                    val stdBg = if (!isHatchMode) {
-                        primaryContainer.copy(alpha = 0.42f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer
-                    }
-                    val stdBorder = if (!isHatchMode) {
-                        primary.copy(alpha = 0.75f)
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                    }
-
-                    Column(
+                            .fillMaxHeight()
+                    )
+                    ExtractionMethodCard(
+                        icon = Icons.Default.ContentCopy,
+                        title = stringResource(R.string.extract_method_standard_title),
+                        subtitle = stringResource(R.string.extract_method_standard_subtitle),
+                        selected = !isHatchMode,
+                        onClick = { viewModel.setHatchMode(false) },
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(stdBg)
-                            .border(
-                                width = if (!isHatchMode) 1.5.dp else 1.dp,
-                                color = stdBorder,
-                                shape = RoundedCornerShape(20.dp)
-                            )
-                            .clickable { viewModel.setHatchMode(false) }
-                            .padding(14.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ContentCopy,
-                                contentDescription = null,
-                                tint = if (!isHatchMode) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(19.dp)
-                            )
-                            Icon(
-                                imageVector = if (!isHatchMode) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                                contentDescription = null,
-                                tint = if (!isHatchMode) primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = stringResource(R.string.extract_method_standard_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = stringResource(R.string.extract_method_standard_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                            .fillMaxHeight()
+                    )
                 }
 
                 // Explicit P0 Destructive Behavior Notice when In-Place Extraction is selected
@@ -1729,22 +1391,21 @@ fun HatchExtractScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .background(MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f))
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                             .testTag("in_place_destructive_notice"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Warning,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.size(15.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = stringResource(R.string.extract_inplace_destructive_notice),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -1770,58 +1431,20 @@ fun HatchExtractScreen(
             if (showStandardLowStorageWarning) {
                 val neededBytes = storagePlan?.standardRequiredWithReserveBytes ?: summary.standardPeakSpaceRequired
                 val freeBytes = storagePlan?.destinationFreeBytes ?: summary.deviceFreeSpace
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("low_storage_warning_banner"),
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.tertiary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.extract_low_storage_warning_title),
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = stringResource(
-                                        R.string.extract_low_storage_warning_body,
-                                        StorageHelper.formatBytes(neededBytes),
-                                        StorageHelper.formatBytes(freeBytes)
-                                    ),
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        TextButton(onClick = { viewModel.setHatchMode(true) }) {
-                            Text(
-                                text = stringResource(R.string.extract_low_storage_use_inplace),
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                    }
-                }
+                StorageNotice(
+                    icon = Icons.Default.Warning,
+                    iconTint = MaterialTheme.colorScheme.tertiary,
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f),
+                    title = stringResource(R.string.extract_low_storage_warning_title),
+                    body = stringResource(
+                        R.string.extract_low_storage_warning_body,
+                        StorageHelper.formatBytesForDisplay(neededBytes),
+                        StorageHelper.formatBytesForDisplay(freeBytes)
+                    ),
+                    actionLabel = stringResource(R.string.extract_low_storage_use_inplace),
+                    onAction = { viewModel.setHatchMode(true) },
+                    modifier = Modifier.testTag("low_storage_warning_banner")
+                )
             } else if (showBothModesInsufficientWarning && storagePlan != null) {
                 val activeAdditionalBytes = if (isHatchMode && storagePlan.isHatchModeSupported) {
                     storagePlan.hatchPeakAdditionalBytes
@@ -1829,82 +1452,28 @@ fun HatchExtractScreen(
                     storagePlan.standardPeakAdditionalBytes
                 }
                 val freeBytes = storagePlan.destinationFreeBytes ?: 0L
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("insufficient_storage_both_modes_banner"),
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.errorContainer
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.extract_insufficient_storage_both_title),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                            Text(
-                                text = stringResource(
-                                    R.string.extract_insufficient_storage_both_body,
-                                    StorageHelper.formatBytes(activeAdditionalBytes),
-                                    StorageHelper.formatBytes(storagePlan.safetyReserveBytes),
-                                    StorageHelper.formatBytes(freeBytes)
-                                ),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f)
-                            )
-                        }
-                    }
-                }
+                StorageNotice(
+                    icon = Icons.Default.ErrorOutline,
+                    iconTint = MaterialTheme.colorScheme.error,
+                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f),
+                    title = stringResource(R.string.extract_insufficient_storage_both_title),
+                    body = stringResource(
+                        R.string.extract_insufficient_storage_both_body,
+                        StorageHelper.formatBytesForDisplay(activeAdditionalBytes),
+                        StorageHelper.formatBytesForDisplay(storagePlan.safetyReserveBytes),
+                        StorageHelper.formatBytesForDisplay(freeBytes)
+                    ),
+                    modifier = Modifier.testTag("insufficient_storage_both_modes_banner")
+                )
             } else if (showUnknownSafCapacityBanner) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("unknown_saf_capacity_banner"),
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.ErrorOutline,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.extract_unknown_saf_capacity_title),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.extract_unknown_saf_capacity_body),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
+                StorageNotice(
+                    icon = Icons.Default.ErrorOutline,
+                    iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    title = stringResource(R.string.extract_unknown_saf_capacity_title),
+                    body = stringResource(R.string.extract_unknown_saf_capacity_body),
+                    modifier = Modifier.testTag("unknown_saf_capacity_banner")
+                )
             }
 
             // 3. Destination & Estimated Storage Saved Card + Primary "Extract Archive" CTA (when idle)
@@ -1923,44 +1492,44 @@ fun HatchExtractScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("extraction_destination_card"),
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(24.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = if (grantedFolder != null) Icons.Default.FolderOpen else Icons.Default.CreateNewFolder,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(20.dp)
+                            Icon(
+                                imageVector = Icons.Default.Folder,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(modifier = Modifier.width(16.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(
+                                        if (grantedFolder != null) {
+                                            R.string.extract_destination_label
+                                        } else {
+                                            R.string.extract_destination_unset_label
+                                        }
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text(
-                                        text = stringResource(R.string.extract_destination_label),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = formattedDestinationPath,
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = formattedDestinationPath,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                             }
-
                             TextButton(
-                                onClick = { destinationFolderPickerLauncher.launch(null) }
+                                onClick = { destinationFolderPickerLauncher.launch(null) },
+                                contentPadding = PaddingValues(horizontal = 8.dp)
                             ) {
                                 Text(
                                     text = if (grantedFolder != null) {
@@ -1968,21 +1537,17 @@ fun HatchExtractScreen(
                                     } else {
                                         stringResource(R.string.onboarding_destination_choose)
                                     },
-                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+                        Spacer(modifier = Modifier.height(8.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        Row(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = if (isHatchMode) {
                                     stringResource(R.string.extract_estimated_storage_saved)
@@ -1994,22 +1559,25 @@ fun HatchExtractScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .padding(end = Spacing.sm)
+                                    .alignByBaseline()
                             )
                             Text(
-                                text = if (isHatchMode) {
-                                    consistentSavedText
-                                } else {
-                                    StorageHelper.formatBytes(standardPeakBytes)
-                                },
-                                style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
-                                color = MaterialTheme.colorScheme.onSurface
+                                text = withSmallUnit(
+                                    if (isHatchMode) consistentSavedText else StorageHelper.formatBytesForDisplay(standardPeakBytes)
+                                ),
+                                style = MaterialTheme.typography.headlineSmall.copy(
+                                    fontSize = 22.sp,
+                                    fontFeatureSettings = "tnum"
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.alignByBaseline()
                             )
                         }
                     }
                 }
 
                 // 4. Dominant Primary Action Button (replaces duplicate bottom button)
-                ExpressiveMorphButton(
+                CardActionButton(
                     text = if (isHatchMode) {
                         stringResource(R.string.extract_start_inplace_button)
                     } else {
@@ -2023,12 +1591,8 @@ fun HatchExtractScreen(
                             viewModel.startExtraction()
                         }
                     },
-                    containerColor = primary,
-                    contentColor = onPrimary,
-                    height = 62.dp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("start_extraction_button")
+                    minHeight = 56.dp,
+                    modifier = Modifier.testTag("start_extraction_button")
                 )
 
                 // 5. Layer 2: Collapsible "View detailed storage comparison" Toggle (hidden during active extraction)
@@ -2037,18 +1601,11 @@ fun HatchExtractScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
                         .clickable { showStorageComparison = !showStorageComparison }
-                        .padding(vertical = 8.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("toggle_storage_comparison_button"),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.BarChart,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (showStorageComparison) {
                             stringResource(R.string.extract_hide_storage_comparison)
@@ -2056,7 +1613,6 @@ fun HatchExtractScreen(
                             stringResource(R.string.extract_view_storage_comparison)
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.width(4.dp))
@@ -2101,8 +1657,7 @@ fun HatchExtractScreen(
                 consoleLogsState = consoleLogsState,
                 archiveSummary = archiveSummary,
                 onDismissError = { viewModel.dismissExtractionStatusCard() },
-                onShowDiagnostics = { showDiagnosticLogDialog = true },
-                onClearLogs = { viewModel.clearConsoleLogs() }
+                onShowDiagnostics = { showDiagnosticLogDialog = true }
             )
         }
 
@@ -2123,7 +1678,6 @@ fun HatchExtractScreen(
                 progressState = progressState,
                 consoleLogsState = consoleLogsState,
                 primary = primary,
-                primaryContainer = primaryContainer,
                 onClearLogs = { viewModel.clearConsoleLogs() },
                 onViewFilesClick = { outputDir ->
                     viewModel.refreshLocalFiles()
@@ -2152,22 +1706,16 @@ fun HatchExtractScreen(
                 key = "extracted_folders_section_header",
                 contentType = "section_header"
             ) {
-                Column(
-                    modifier = Modifier.padding(top = 16.dp, bottom = 12.dp)
-                ) {
-                    ExpressiveSectionHeader(
-                        title = stringResource(R.string.extract_section_output_folders),
-                        countText = "${extractedFolders.size}",
-                        accentColor = primary
-                    )
-                }
+                SectionLabel(
+                    text = stringResource(R.string.extract_section_output_folders),
+                    modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
+                )
             }
 
             extractedFolders.forEachIndexed { idx, folder ->
                 val isExpanded = folder.id == resolvedExpandedFolderId
                 val filesInside = folder.children
                 val displayItemCount = folder.totalFileCount.coerceAtLeast(filesInside.size)
-                val pos = groupPositionFor(idx, extractedFolders.size)
 
                 val visibleTreeNodes = if (isExpanded) {
                     activeExpandedFolderNodes
@@ -2195,60 +1743,22 @@ fun HatchExtractScreen(
                         animationSpec = ExpressiveMotion.AccordionFloatSpring,
                         label = "root_folder_chevron_rotation"
                     )
-                    val headerContainerColorState = animateColorAsState(
-                        targetValue = if (isExpanded) {
-                            MaterialTheme.colorScheme.surfaceContainerHigh
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        },
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "root_folder_container_color"
-                    )
-                    val togglePillColorState = animateColorAsState(
-                        targetValue = if (isExpanded) primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "root_folder_pill_color"
-                    )
-                    val toggleIconTint by animateColorAsState(
-                        targetValue = if (isExpanded) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "root_folder_icon_tint"
-                    )
-                    val baseTopCorner = when (pos) {
-                        ExpressiveGroupPosition.SINGLE, ExpressiveGroupPosition.TOP -> 24.dp
-                        ExpressiveGroupPosition.MIDDLE, ExpressiveGroupPosition.BOTTOM -> 6.dp
+                    val headerShape = if (isExpanded) {
+                        RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+                    } else {
+                        RoundedCornerShape(24.dp)
                     }
-                    val baseBottomCorner = when (pos) {
-                        ExpressiveGroupPosition.SINGLE, ExpressiveGroupPosition.BOTTOM -> 24.dp
-                        ExpressiveGroupPosition.TOP, ExpressiveGroupPosition.MIDDLE -> 6.dp
-                    }
-                    val topCornerRadius by animateDpAsState(
-                        targetValue = if (isExpanded) 24.dp else baseTopCorner,
-                        animationSpec = ExpressiveMotion.AccordionDpSpring,
-                        label = "root_folder_top_corner"
-                    )
-                    val bottomCornerRadius by animateDpAsState(
-                        targetValue = if (isExpanded) 4.dp else baseBottomCorner,
-                        animationSpec = ExpressiveMotion.AccordionDpSpring,
-                        label = "root_folder_bottom_corner"
-                    )
-                    val headerShape = RoundedCornerShape(
-                        topStart = topCornerRadius,
-                        topEnd = topCornerRadius,
-                        bottomStart = bottomCornerRadius,
-                        bottomEnd = bottomCornerRadius
-                    )
 
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = if (isLargeFolder && isExpanded) 0.dp else 4.dp)
+                            .padding(bottom = if (isLargeFolder && isExpanded) 0.dp else 6.dp)
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(headerShape)
-                                .drawBehind { drawRect(color = headerContainerColorState.value) }
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
                                 .clickable(
                                     role = Role.Button,
                                     onClick = {
@@ -2261,154 +1771,70 @@ fun HatchExtractScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
+                                    .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(
-                                    modifier = Modifier.weight(1f),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(38.dp)
-                                            .clip(ExpressiveShapes.Small)
-                                            .background(if (folder.isSaf) primaryContainer else secondaryContainer),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = if (folder.isSaf) Icons.Default.FolderSpecial else Icons.Default.Folder,
-                                            contentDescription = null,
-                                            tint = if (folder.isSaf) primary else secondary,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    val formattedFolderSize = remember(folder.totalSizeBytes) {
-                                        StorageHelper.formatBytes(folder.totalSizeBytes)
-                                    }
-                                    Column {
-                                        Text(
-                                            text = folder.name,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            fontSize = 13.sp,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Text(
-                                            text = stringResource(
-                                                R.string.extract_folder_meta,
-                                                formattedFolderSize,
-                                                displayItemCount
-                                            ),
-                                            fontSize = 10.sp,
-                                            fontFamily = JetBrainsMonoFontFamily,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
+                                Icon(
+                                    imageVector = Icons.Default.Folder,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                val formattedFolderSize = remember(folder.totalSizeBytes) {
+                                    StorageHelper.formatBytesForDisplay(folder.totalSizeBytes)
                                 }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    if (folder.localFile != null) {
-                                        Surface(
-                                            shape = CircleShape,
-                                            color = secondaryContainer,
-                                            modifier = Modifier
-                                                .clip(CircleShape)
-                                                .clickable {
-                                                    HapticUtil.performUIHaptic(view)
-                                                    viewModel.addItemToCompress(folder.localFile)
-                                                    viewModel.switchTab(ScreenTab.COMPRESS)
-                                                }
-                                                .testTag("pack_extracted_folder_$idx")
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Icon(
-                                                    imageVector = Icons.Default.Archive,
-                                                    contentDescription = stringResource(R.string.extract_folder_pack_cd),
-                                                    tint = onSecondaryContainer,
-                                                    modifier = Modifier.size(12.dp)
-                                                )
-                                                Spacer(modifier = Modifier.width(3.dp))
-                                                Text(
-                                                    text = stringResource(R.string.extract_folder_pack_button),
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.ExtraBold,
-                                                    color = onSecondaryContainer
-                                                )
-                                            }
-                                        }
-                                    }
-
-                                    IconButton(
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = folder.name,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            R.string.extract_folder_meta,
+                                            formattedFolderSize,
+                                            displayItemCount
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                if (folder.localFile != null) {
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    QuietChip(
+                                        text = stringResource(R.string.extract_folder_pack_button),
                                         onClick = {
                                             HapticUtil.performUIHaptic(view)
-                                            folderPendingDeletion = folder
+                                            viewModel.addItemToCompress(folder.localFile)
+                                            viewModel.switchTab(ScreenTab.COMPRESS)
                                         },
-                                        modifier = Modifier.size(32.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Delete,
-                                            contentDescription = stringResource(R.string.extract_folder_delete_cd),
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                    }
-
-                                    Surface(
-                                        shape = RoundedCornerShape(50),
-                                        color = Color.Transparent,
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(50))
-                                            .drawBehind { drawRect(color = togglePillColorState.value) }
-                                            .clickable(
-                                                role = Role.Button,
-                                                onClick = {
-                                                    HapticUtil.performUIHaptic(view)
-                                                    toggleRootFolderExpansion(folder, isExpanded)
-                                                }
-                                            )
-                                            .testTag("toggle_extracted_folder_$idx")
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.ExpandMore,
-                                                contentDescription = if (isExpanded) {
-                                                    stringResource(R.string.extract_folder_collapse)
-                                                } else {
-                                                    stringResource(R.string.extract_folder_expand)
-                                                },
-                                                tint = toggleIconTint,
-                                                modifier = Modifier
-                                                    .size(16.dp)
-                                                    .graphicsLayer { rotationZ = headerChevronRotationState.value }
-                                            )
-                                            AnimatedVisibility(
-                                                visible = isExpanded,
-                                                enter = ExpressiveMotion.AccordionHorizontalEnterTransition,
-                                                exit = ExpressiveMotion.AccordionHorizontalExitTransition
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.extract_folder_collapse),
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.ExtraBold,
-                                                    color = onPrimaryContainer
-                                                )
-                                            }
-                                        }
-                                    }
+                                        modifier = Modifier.testTag("pack_extracted_folder_$idx")
+                                    )
                                 }
+                                RowIconButton(
+                                    icon = Icons.Default.Delete,
+                                    contentDescription = stringResource(R.string.extract_folder_delete_cd),
+                                    onClick = {
+                                        HapticUtil.performUIHaptic(view)
+                                        folderPendingDeletion = folder
+                                    }
+                                )
+                                RowIconButton(
+                                    icon = Icons.Default.ExpandMore,
+                                    contentDescription = stringResource(
+                                        if (isExpanded) R.string.extract_folder_collapse else R.string.extract_folder_expand
+                                    ),
+                                    onClick = {
+                                        HapticUtil.performUIHaptic(view)
+                                        toggleRootFolderExpansion(folder, isExpanded)
+                                    },
+                                    iconModifier = Modifier.graphicsLayer { rotationZ = headerChevronRotationState.value },
+                                    modifier = Modifier.testTag("toggle_extracted_folder_$idx")
+                                )
                             }
                         }
 
@@ -2418,20 +1844,21 @@ fun HatchExtractScreen(
                             enter = ExpressiveMotion.AccordionEnterTransition,
                             exit = ExpressiveMotion.AccordionExitTransition
                         ) {
-                            Column(modifier = Modifier.fillMaxWidth()) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(if (isLargeFolder) Modifier else Modifier.clip(ExtractedFolderBottomShape))
+                            ) {
                                 if (filesInside.isEmpty()) {
-                                    Box(
+                                    Text(
+                                        text = stringResource(R.string.extract_folder_empty),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                                            .padding(horizontal = 20.dp, vertical = 12.dp)
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.extract_folder_empty),
-                                            fontSize = 11.sp,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
+                                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                                            .padding(start = 52.dp, end = 16.dp, bottom = 16.dp)
+                                    )
                                 } else if (!isLargeFolder) {
                                     ExtractedFolderAnimatedSubtree(
                                         entries = filesInside,
@@ -2439,12 +1866,6 @@ fun HatchExtractScreen(
                                         expandedSubfolderIds = expandedSubfolderIds,
                                         subfolderCache = subfolderChildrenCache,
                                         loadingSubfolderIds = loadingSubfolderIds,
-                                        defaultFileType = defaultFileType,
-                                        primary = primary,
-                                        primaryContainer = primaryContainer,
-                                        onPrimaryContainer = onPrimaryContainer,
-                                        secondary = secondary,
-                                        secondaryContainer = secondaryContainer,
                                         onToggleSubfolder = { subfolderEntry ->
                                             HapticUtil.performUIHaptic(view)
                                             toggleSubfolderWithAnimation(subfolderEntry)
@@ -2487,12 +1908,6 @@ fun HatchExtractScreen(
                                         key(node.uniqueKey) {
                                             ExtractedDirectoryTreeNodeRow(
                                                 node = node,
-                                                defaultFileType = defaultFileType,
-                                                primary = primary,
-                                                primaryContainer = primaryContainer,
-                                                onPrimaryContainer = onPrimaryContainer,
-                                                secondary = secondary,
-                                                secondaryContainer = secondaryContainer,
                                                 onToggleSubfolder = { subfolderEntry ->
                                                     HapticUtil.performUIHaptic(view)
                                                     toggleSubfolderWithAnimation(subfolderEntry)
@@ -2533,17 +1948,6 @@ fun HatchExtractScreen(
                                         }
                                     }
                                 }
-
-                                if (!isLargeFolder) {
-                                    ExtractedFolderCollapseFooter(
-                                        idx = idx,
-                                        primary = primary,
-                                        onCollapse = {
-                                            HapticUtil.performUIHaptic(view)
-                                            toggleRootFolderExpansion(folder, true)
-                                        }
-                                    )
-                                }
                             }
                         }
                     }
@@ -2558,12 +1962,6 @@ fun HatchExtractScreen(
                     ) { node ->
                         ExtractedDirectoryTreeNodeRow(
                             node = node,
-                            defaultFileType = defaultFileType,
-                            primary = primary,
-                            primaryContainer = primaryContainer,
-                            onPrimaryContainer = onPrimaryContainer,
-                            secondary = secondary,
-                            secondaryContainer = secondaryContainer,
                             onToggleSubfolder = { subfolderEntry ->
                                 HapticUtil.performUIHaptic(view)
                                 toggleSubfolderWithAnimation(subfolderEntry)
@@ -2607,16 +2005,14 @@ fun HatchExtractScreen(
                         key = "extracted_folder_footer_${folder.id}",
                         contentType = "extracted_folder_footer"
                     ) {
-                        Box(modifier = Modifier.padding(bottom = 4.dp)) {
-                            ExtractedFolderCollapseFooter(
-                                idx = idx,
-                                primary = primary,
-                                onCollapse = {
-                                    HapticUtil.performUIHaptic(view)
-                                    toggleRootFolderExpansion(folder, true)
-                                }
-                            )
-                        }
+                        Box(
+                            modifier = Modifier
+                                .padding(bottom = 6.dp)
+                                .fillMaxWidth()
+                                .height(16.dp)
+                                .clip(ExtractedFolderBottomShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
+                        )
                     }
                 }
             }
@@ -2628,15 +2024,10 @@ fun HatchExtractScreen(
                 key = "available_archives_section_header",
                 contentType = "section_header"
             ) {
-                Column(
-                    modifier = Modifier.padding(top = 14.dp, bottom = 12.dp)
-                ) {
-                    ExpressiveSectionHeader(
-                        title = stringResource(R.string.extract_section_available_archives),
-                        countText = "${availableArchives.size}",
-                        accentColor = primary
-                    )
-                }
+                SectionLabel(
+                    text = stringResource(R.string.extract_section_available_archives),
+                    modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
+                )
             }
             itemsIndexed(
                 items = availableArchives,
@@ -2683,21 +2074,20 @@ fun HatchExtractScreen(
                             Column {
                                 Text(
                                     text = file.name,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 13.sp,
+                                    style = MaterialTheme.typography.titleSmall,
                                     color = if (isSelected) onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 val archiveBytes = fileSizesCache[file.absolutePath] ?: 0L
                                 val formattedArchiveBytes = remember(archiveBytes) {
-                                    StorageHelper.formatBytes(archiveBytes)
+                                    StorageHelper.formatBytesForDisplay(archiveBytes)
                                 }
                                 val detectedFormat = remember(file.name) {
                                     ZipParser.detectFormat(file.name)
                                 }
                                 Text(
-                                    text = "$formattedArchiveBytes · ${stringResource(detectedFormat.labelResId)}",
+                                    text = "$formattedArchiveBytes · ${detectedFormat.extension.uppercase()}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isSelected) onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -2781,41 +2171,284 @@ private fun IdleLogsTogglePill(
     }
     QuietChip(
         icon = Icons.Default.Terminal,
-        text = stringResource(R.string.extract_logs_count, logCount),
+        text = if (logCount == 0) {
+            stringResource(R.string.extract_logs_label)
+        } else {
+            stringResource(R.string.extract_logs_count, logCount)
+        },
         onClick = onShowConsole,
         modifier = Modifier.testTag("toggle_console_button")
     )
 }
 
+/** Small outlined button: 32 dp tall with a 48 dp touch target. */
 @Composable
 private fun QuietChip(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
     text: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null
 ) {
     OutlinedButton(
         onClick = onClick,
-        shape = RoundedCornerShape(50),
+        shape = CircleShape,
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = Spacing.xs),
+        contentPadding = PaddingValues(horizontal = 14.dp),
+        modifier = modifier.heightIn(min = 32.dp)
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+        }
+        Text(text = text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium)
+    }
+}
+
+/** Quiet label above a group of cards or tiles. */
+@Composable
+private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
+    )
+}
+
+/** Shows the unit of a size such as "816 MB" smaller and quieter than its number. */
+@Composable
+private fun withSmallUnit(size: String): AnnotatedString {
+    val split = size.indexOfLast { it.isWhitespace() }
+    if (split < 0) return AnnotatedString(size)
+    return buildAnnotatedString {
+        append(size.substring(0, split + 1))
+        withStyle(
+            SpanStyle(
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+        ) {
+            append(size.substring(split + 1))
+        }
+    }
+}
+
+/** Full-width pill button: filled for the main action of a card, outlined for the second choice. */
+@Composable
+private fun CardActionButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    filled: Boolean = true,
+    minHeight: Dp = 48.dp
+) {
+    val view = LocalView.current
+    Button(
+        onClick = {
+            HapticUtil.performVirtualKeyHaptic(view)
+            onClick()
+        },
+        shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (filled) MaterialTheme.colorScheme.primary else Color.Transparent,
+            contentColor = if (filled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+        ),
+        border = if (filled) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = minHeight)
+    ) {
+        if (icon != null) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (filled) FontWeight.SemiBold else FontWeight.Medium,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+/** Notice about free space, with an optional way to fix it. */
+@Composable
+private fun StorageNotice(
+    icon: ImageVector,
+    iconTint: Color,
+    containerColor: Color,
+    title: String,
+    body: String,
+    modifier: Modifier = Modifier,
+    actionLabel: String? = null,
+    onAction: () -> Unit = {}
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(containerColor)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(16.dp)
+            tint = iconTint,
+            modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (actionLabel != null) {
+                TextButton(onClick = onAction, contentPadding = PaddingValues(0.dp)) {
+                    Text(
+                        text = actionLabel,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textDecoration = TextDecoration.Underline
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Confirms a delete: the name is in the title and the body says what is lost. */
+@Composable
+private fun DeleteConfirmDialog(
+    name: String,
+    body: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.dialog_delete_named_title, name)) },
+        text = { Text(body) },
+        confirmButton = {
+            TextButton(onClick = onConfirm, modifier = Modifier.testTag("confirm_delete_button")) {
+                Text(
+                    text = stringResource(R.string.action_delete),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(
+                    text = stringResource(R.string.action_cancel),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun ExtractionMethodCard(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
+            .then(if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(14.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (selected) colors.primary else colors.onSurfaceVariant,
+                modifier = Modifier.size(22.dp)
+            )
+            Icon(
+                imageVector = if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                contentDescription = null,
+                tint = if (selected) colors.primary else colors.onSurfaceVariant,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+            color = if (selected) colors.onPrimaryContainer else colors.onSurface
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant
+        )
+    }
+}
+
+/** Logs chip that opens the console below it. */
+@Composable
+private fun LogsDisclosure(
+    logs: List<String>,
+    isActive: Boolean,
+    onClearLogs: () -> Unit
+) {
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    QuietChip(
+        icon = Icons.Default.Terminal,
+        text = stringResource(R.string.extract_logs_label),
+        onClick = { isOpen = !isOpen },
+        modifier = Modifier.testTag("toggle_console_button")
+    )
+    AnimatedVisibility(
+        visible = isOpen,
+        enter = ExpressiveMotion.AccordionEnterTransition,
+        exit = ExpressiveMotion.AccordionExitTransition
+    ) {
+        JournalTerminal(
+            logs = logs,
+            isActive = isActive,
+            defaultExpanded = true,
+            onExpandedChange = { expanded -> if (!expanded) isOpen = false },
+            onClearLogs = onClearLogs,
+            modifier = Modifier.padding(top = 4.dp)
+        )
     }
 }
 
 /** One verify action with its result as a visible word, not only an icon. */
 @Composable
-private fun VerifyOptionRow(
+private fun VerifyOptionTile(
     title: String,
     subtitle: String,
     status: VerificationStatus,
@@ -2826,76 +2459,68 @@ private fun VerifyOptionRow(
     onSeeLogs: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = MaterialTheme.colorScheme
     val isRunning = status == VerificationStatus.RUNNING
     val isPassed = status == VerificationStatus.PASSED_STRUCTURAL || status == VerificationStatus.PASSED_FULL_INTEGRITY
     val isFailed = status == VerificationStatus.FAILED
-    Row(
+    Column(
         modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(start = Spacing.md, end = Spacing.sm, top = Spacing.sm, bottom = Spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surfaceContainerLow)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.onSurface
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Row(
+            modifier = Modifier.testTag(statusTag),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (isRunning) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(14.dp),
+                    strokeWidth = 2.dp,
+                    color = colors.primary
+                )
+            } else if (isPassed || isFailed) {
+                Icon(
+                    imageVector = if (isPassed) Icons.Default.Check else Icons.Default.ErrorOutline,
+                    contentDescription = null,
+                    tint = if (isPassed) colors.primary else colors.error,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
             Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = when (status) {
-                    VerificationStatus.RUNNING -> stringResource(R.string.verify_checking)
-                    VerificationStatus.UNSUPPORTED -> stringResource(R.string.verify_badge_unsupported)
+                text = when {
+                    isRunning -> stringResource(R.string.verify_checking)
+                    isPassed -> stringResource(R.string.verify_badge_structural)
+                    isFailed -> stringResource(R.string.verify_badge_failed)
+                    status == VerificationStatus.UNSUPPORTED -> stringResource(R.string.verify_badge_unsupported)
                     else -> subtitle
                 },
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = when {
+                    isPassed -> colors.onSurface
+                    isFailed -> colors.error
+                    else -> colors.onSurfaceVariant
+                }
             )
         }
-        if (isRunning || isPassed || isFailed) {
-            Row(
-                modifier = Modifier.testTag(statusTag),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
+        if (isRunning || isFailed) {
+            TextButton(
+                onClick = if (isRunning) onCancel else onSeeLogs,
+                contentPadding = PaddingValues(0.dp),
+                modifier = if (isRunning) Modifier.testTag("verify_cancel_button") else Modifier
             ) {
-                if (isRunning) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                } else {
-                    Icon(
-                        imageVector = if (isPassed) Icons.Default.Check else Icons.Default.ErrorOutline,
-                        contentDescription = null,
-                        tint = if (isPassed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(
-                            if (isPassed) R.string.verify_badge_structural else R.string.verify_badge_failed
-                        ),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (isPassed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error
-                    )
-                }
-            }
-        }
-        if (isRunning) {
-            TextButton(onClick = onCancel, modifier = Modifier.testTag("verify_cancel_button")) {
                 Text(
-                    text = stringResource(R.string.verify_cancel_button),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-        } else if (isFailed) {
-            TextButton(onClick = onSeeLogs) {
-                Text(
-                    text = stringResource(R.string.verify_see_logs),
-                    color = MaterialTheme.colorScheme.onSurface
+                    text = stringResource(if (isRunning) R.string.verify_cancel_button else R.string.verify_see_logs),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onSurface
                 )
             }
         }
@@ -2933,8 +2558,7 @@ private fun ExtractionErrorCard(
     consoleLogsState: State<List<String>>,
     archiveSummary: ArchiveSummary?,
     onDismissError: () -> Unit,
-    onShowDiagnostics: () -> Unit,
-    onClearLogs: () -> Unit
+    onShowDiagnostics: () -> Unit
 ) {
     val context = LocalContext.current
     val progress = progressState.value
@@ -2945,7 +2569,7 @@ private fun ExtractionErrorCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("extraction_error_card"),
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column(
@@ -2955,40 +2579,33 @@ private fun ExtractionErrorCard(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.Top
             ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ErrorOutline,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(24.dp)
+                Icon(
+                    imageVector = Icons.Default.ErrorOutline,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(24.dp)
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.extract_error_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.extract_error_title),
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 14.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = progress.errorMessage,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 12.sp,
-                            maxLines = 4,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = progress.errorMessage,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
                 IconButton(
                     onClick = onDismissError,
-                    modifier = Modifier
-                        .size(48.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
@@ -2999,16 +2616,7 @@ private fun ExtractionErrorCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            JournalTerminal(
-                logs = logs,
-                isActive = false,
-                defaultExpanded = false,
-                onClearLogs = onClearLogs
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -3016,24 +2624,17 @@ private fun ExtractionErrorCard(
             ) {
                 OutlinedButton(
                     onClick = onShowDiagnostics,
-                    shape = RoundedCornerShape(50),
+                    shape = CircleShape,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .weight(1f)
-                        .height(44.dp)
                         .testTag("view_diagnostic_logs_button")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.ReceiptLong,
-                        contentDescription = null,
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.extract_error_full_diagnostics),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp
+                        style = MaterialTheme.typography.titleSmall,
+                        textAlign = TextAlign.Center
                     )
                 }
 
@@ -3053,20 +2654,18 @@ private fun ExtractionErrorCard(
                             Toast.LENGTH_SHORT
                         ).show()
                     },
-                    shape = RoundedCornerShape(50),
+                    shape = CircleShape,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
-                        .height(44.dp)
+                        .weight(1f)
                         .testTag("copy_diagnostic_logs_button")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.ContentCopy,
-                        contentDescription = null,
-                        modifier = Modifier.size(15.dp)
+                    Text(
+                        text = stringResource(R.string.extract_error_copy_cd),
+                        style = MaterialTheme.typography.titleSmall,
+                        textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.extract_error_copy_cd), fontSize = 12.sp)
                 }
             }
         }
@@ -3107,87 +2706,80 @@ private fun LiveExtractionHudCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("extraction_hud_card"),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .alignByBaseline()
                 ) {
-                    if (progress.status == ExtractionStatus.PAUSED) {
-                        Icon(
-                            imageVector = Icons.Default.PauseCircle,
-                            contentDescription = stringResource(R.string.extract_hud_paused_title),
-                            tint = primary,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    } else {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            color = primary,
-                            strokeWidth = 3.dp,
-                            strokeCap = StrokeCap.Round
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = when (progress.status) {
-                                ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_paused_title)
-                                ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_pausing_title)
-                                ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_title)
-                                else -> if (isHatchMode) {
-                                    stringResource(R.string.extract_hud_inplace_title)
-                                } else {
-                                    stringResource(R.string.extract_hud_standard_title)
-                                }
-                            },
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 14.sp
-                        )
-                        Text(
-                            text = when (progress.status) {
-                                ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_paused_subtitle)
-                                ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_pausing_subtitle)
-                                ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_subtitle)
-                                else -> if (isHatchMode) {
-                                    stringResource(R.string.extract_hud_inplace_subtitle)
-                                } else {
-                                    stringResource(R.string.extract_hud_worker_notif_subtitle)
-                                }
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    Text(
+                        text = when (progress.status) {
+                            ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_paused_title)
+                            ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_pausing_title)
+                            ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_title)
+                            else -> if (isHatchMode) {
+                                stringResource(R.string.extract_hud_inplace_title)
+                            } else {
+                                stringResource(R.string.extract_hud_standard_title)
+                            }
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = when (progress.status) {
+                            ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_paused_subtitle)
+                            ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_pausing_subtitle)
+                            ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_subtitle)
+                            else -> shortenMiddle(progress.archiveName)
+                                .ifEmpty { stringResource(R.string.extract_hud_worker_notif_subtitle) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-
                 Text(
-                    text = "${(animatedOverall * 100f).toInt()}%",
-                    style = MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum"),
-                    color = MaterialTheme.colorScheme.onSurface
+                    text = buildAnnotatedString {
+                        append("${(animatedOverall * 100f).toInt()}")
+                        withStyle(
+                            SpanStyle(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        ) {
+                            append("%")
+                        }
+                    },
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontSize = 32.sp,
+                        fontFeatureSettings = "tnum"
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                        .alignByBaseline()
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            ExpressiveWaveProgressIndicator(
-                progress = progress.overallProgressFraction,
-                activeColor = primary,
+            LinearProgressIndicator(
+                progress = { animatedOverall },
+                color = primary,
                 trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                isWaveAnimated = !isPausedOrPausing,
-                height = 14.dp,
-                modifier = Modifier.testTag("in_app_overall_progress_bar")
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp)
+                    .height(8.dp)
+                    .testTag("in_app_overall_progress_bar")
             )
-
-            Spacer(modifier = Modifier.height(12.dp))
 
             val effectiveDiskBytes = if (progress.originalArchiveBytes > 0L && progress.bytesReclaimed > 0L) {
                 minOf(
@@ -3206,30 +2798,61 @@ private fun LiveExtractionHudCard(
                 progress.bytesReclaimed
             }
 
-            Text(
-                text = shortenMiddle(progress.currentFileName)
-                    .ifEmpty { stringResource(R.string.extract_hud_preparing) },
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = buildList {
-                    add(stringResource(R.string.extract_hud_files_count, progress.completedEntries, progress.totalEntries))
-                    add("${StorageHelper.formatBytes(progress.bytesPerSecond)}/s")
-                    if (isHatchMode) {
-                        add(
-                            stringResource(
-                                R.string.extract_hud_freed_format,
-                                StorageHelper.formatBytes(effectiveReclaimedBytes)
-                            )
+            val factStyle = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum")
+            Row(modifier = Modifier.fillMaxWidth()) {
+                if (progress.currentFileName.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.extract_hud_preparing),
+                        style = factStyle,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                } else {
+                    Row(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = shortenMiddle(progress.currentFileName, 26),
+                            style = factStyle,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
-                    } else {
-                        add(StorageHelper.formatBytes(progress.bytesExtracted))
+                        Text(
+                            text = " · " + stringResource(
+                                R.string.extract_hud_file_position,
+                                (progress.completedEntries + 1).coerceAtMost(progress.totalEntries),
+                                progress.totalEntries
+                            ),
+                            style = factStyle,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
+                        )
                     }
-                }.joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                    if (progress.status == ExtractionStatus.EXTRACTING) {
+                        Text(
+                            text = StorageHelper.isolateLtr("${StorageHelper.formatBytes(progress.bytesPerSecond)}/s"),
+                            style = factStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            modifier = Modifier.padding(start = 12.dp)
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            val transferred = if (isHatchMode) {
+                stringResource(R.string.extract_hud_freed_so_far, StorageHelper.formatBytesForDisplay(effectiveReclaimedBytes))
+            } else {
+                stringResource(R.string.extract_hud_unpacked_so_far, StorageHelper.formatBytesForDisplay(progress.bytesExtracted))
+            }
+            // TAR stores no checksums, so only claim passing checks for the formats that have them.
+            val hasChecksums = !progress.archiveName.contains(Regex("\\.(tar(\\.\\w+)?|tgz)$", RegexOption.IGNORE_CASE))
+            Text(
+                text = if (progress.isCrcValid && hasChecksums && progress.completedEntries > 0) {
+                    transferred + " · " + stringResource(R.string.extract_hud_crc_passing)
+                } else {
+                    transferred
+                },
+                style = factStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!progress.isCrcValid) {
@@ -3241,12 +2864,10 @@ private fun LiveExtractionHudCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            JournalTerminal(
+            Spacer(modifier = Modifier.height(4.dp))
+            LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
                 isActive = true,
-                defaultExpanded = false,
                 onClearLogs = onClearLogs
             )
         }
@@ -3258,7 +2879,6 @@ private fun ExtractionCompletedCard(
     progressState: State<ExtractionProgress>,
     consoleLogsState: State<List<String>>,
     primary: Color,
-    primaryContainer: Color,
     onClearLogs: () -> Unit,
     onViewFilesClick: (String?) -> Unit
 ) {
@@ -3267,13 +2887,13 @@ private fun ExtractionCompletedCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("extraction_completed_card"),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp)
+                .padding(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -3284,18 +2904,17 @@ private fun ExtractionCompletedCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    ExpressiveCloverIcon(
-                        icon = Icons.Default.CheckCircle,
-                        containerColor = primaryContainer,
-                        iconColor = primary,
-                        size = 44.dp
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = null,
+                        tint = primary,
+                        modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
                             text = stringResource(R.string.extract_completed_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -3303,17 +2922,17 @@ private fun ExtractionCompletedCard(
                                 stringResource(
                                     R.string.extract_completed_summary_reclaimed,
                                     progress.totalEntries,
-                                    StorageHelper.formatBytes(progress.bytesExtracted),
-                                    StorageHelper.formatBytes(progress.bytesReclaimed)
+                                    StorageHelper.formatBytesForDisplay(progress.bytesExtracted),
+                                    StorageHelper.formatBytesForDisplay(progress.bytesReclaimed)
                                 )
                             } else {
                                 stringResource(
                                     R.string.extract_completed_summary,
                                     progress.totalEntries,
-                                    StorageHelper.formatBytes(progress.bytesExtracted)
+                                    StorageHelper.formatBytesForDisplay(progress.bytesExtracted)
                                 )
                             },
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -3332,74 +2951,15 @@ private fun ExtractionCompletedCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            JournalTerminal(
+            LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
                 isActive = false,
-                defaultExpanded = false,
                 onClearLogs = onClearLogs
             )
         }
     }
 }
 
-@Composable
-private fun ExtractedFolderCollapseFooter(
-    idx: Int,
-    primary: Color,
-    onCollapse: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(
-                RoundedCornerShape(
-                    topStart = 0.dp,
-                    topEnd = 0.dp,
-                    bottomStart = 20.dp,
-                    bottomEnd = 20.dp
-                )
-            )
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .clickable(
-                    role = Role.Button,
-                    onClick = onCollapse
-                )
-                .testTag("bottom_collapse_extracted_folder_$idx")
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ExpandLess,
-                    contentDescription = stringResource(R.string.extract_folder_collapse_cd),
-                    tint = primary,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = stringResource(R.string.extract_folder_collapse_button),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = primary
-                )
-            }
-        }
-    }
-}
 
 @Composable
 private fun ExtractedFolderAnimatedSubtree(
@@ -3408,12 +2968,6 @@ private fun ExtractedFolderAnimatedSubtree(
     expandedSubfolderIds: Set<String>,
     subfolderCache: Map<String, List<ExtractedFileEntry>>,
     loadingSubfolderIds: Set<String>,
-    defaultFileType: String,
-    primary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color,
-    secondary: Color,
-    secondaryContainer: Color,
     onToggleSubfolder: (ExtractedFileEntry) -> Unit,
     onPackSubfolder: (File) -> Unit,
     onPreviewFile: (ExtractedFileEntry) -> Unit,
@@ -3439,12 +2993,6 @@ private fun ExtractedFolderAnimatedSubtree(
                     )
                     ExtractedDirectoryTreeNodeRow(
                         node = node,
-                        defaultFileType = defaultFileType,
-                        primary = primary,
-                        primaryContainer = primaryContainer,
-                        onPrimaryContainer = onPrimaryContainer,
-                        secondary = secondary,
-                        secondaryContainer = secondaryContainer,
                         onToggleSubfolder = onToggleSubfolder,
                         onPackSubfolder = onPackSubfolder,
                         onPreviewFile = onPreviewFile,
@@ -3465,12 +3013,6 @@ private fun ExtractedFolderAnimatedSubtree(
                                         entry = null,
                                         depth = depth + 1
                                     ),
-                                    defaultFileType = defaultFileType,
-                                    primary = primary,
-                                    primaryContainer = primaryContainer,
-                                    onPrimaryContainer = onPrimaryContainer,
-                                    secondary = secondary,
-                                    secondaryContainer = secondaryContainer,
                                     onToggleSubfolder = onToggleSubfolder,
                                     onPackSubfolder = onPackSubfolder,
                                     onPreviewFile = onPreviewFile,
@@ -3484,12 +3026,6 @@ private fun ExtractedFolderAnimatedSubtree(
                                     expandedSubfolderIds = expandedSubfolderIds,
                                     subfolderCache = subfolderCache,
                                     loadingSubfolderIds = loadingSubfolderIds,
-                                    defaultFileType = defaultFileType,
-                                    primary = primary,
-                                    primaryContainer = primaryContainer,
-                                    onPrimaryContainer = onPrimaryContainer,
-                                    secondary = secondary,
-                                    secondaryContainer = secondaryContainer,
                                     onToggleSubfolder = onToggleSubfolder,
                                     onPackSubfolder = onPackSubfolder,
                                     onPreviewFile = onPreviewFile,
@@ -3507,12 +3043,6 @@ private fun ExtractedFolderAnimatedSubtree(
                             entry = entry,
                             depth = depth
                         ),
-                        defaultFileType = defaultFileType,
-                        primary = primary,
-                        primaryContainer = primaryContainer,
-                        onPrimaryContainer = onPrimaryContainer,
-                        secondary = secondary,
-                        secondaryContainer = secondaryContainer,
                         onToggleSubfolder = onToggleSubfolder,
                         onPackSubfolder = onPackSubfolder,
                         onPreviewFile = onPreviewFile,
@@ -3525,15 +3055,59 @@ private fun ExtractedFolderAnimatedSubtree(
     }
 }
 
+private val ExtractedFolderBottomShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+
+/** Icon, name and detail line shared by file and subfolder rows. */
+@Composable
+private fun RowScope.TreeRowText(icon: ImageVector, name: String, meta: String?) {
+    Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(22.dp)
+    )
+    Spacer(modifier = Modifier.width(12.dp))
+    Column(modifier = Modifier.weight(1f)) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (meta != null) {
+            Text(
+                text = meta,
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+/** Muted icon button for list rows, with a 44 dp touch target. */
+@Composable
+private fun RowIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    iconModifier: Modifier = Modifier
+) {
+    IconButton(onClick = onClick, modifier = modifier.size(44.dp)) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = iconModifier.size(22.dp)
+        )
+    }
+}
+
 @Composable
 private fun ExtractedDirectoryTreeNodeRow(
     node: VisibleExtractedTreeNode,
-    defaultFileType: String,
-    primary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color,
-    secondary: Color,
-    secondaryContainer: Color,
     onToggleSubfolder: (ExtractedFileEntry) -> Unit,
     onPackSubfolder: (File) -> Unit,
     onPreviewFile: (ExtractedFileEntry) -> Unit,
@@ -3541,223 +3115,106 @@ private fun ExtractedDirectoryTreeNodeRow(
     onDeleteEntry: (ExtractedFileEntry) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val indentDp = (node.depth.coerceAtMost(8) * 14).dp
+    val colors = MaterialTheme.colorScheme
+    val rowModifier = when (node.nodeType) {
+        TreeNodeType.SUBFOLDER -> node.entry?.let { entry ->
+            Modifier
+                .clickable(role = Role.Button) { onToggleSubfolder(entry) }
+                .testTag("extracted_subfolder_row_${entry.relativePath}")
+        }
+        TreeNodeType.FILE -> node.entry?.let { entry ->
+            Modifier
+                .clickable(role = Role.Button) { onPreviewFile(entry) }
+                .testTag("extracted_file_row_${entry.name}")
+        }
+        TreeNodeType.EMPTY_SUBFOLDER_NOTICE -> Modifier
+    } ?: Modifier
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 3.dp)
+            .background(colors.surfaceContainer)
     ) {
+        HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.45f))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = indentDp),
+                .then(rowModifier)
+                .heightIn(min = 56.dp)
+                .padding(start = 18.dp + (node.depth.coerceAtMost(8) * 16).dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (node.depth > 0) {
-                Box(
-                    modifier = Modifier
-                        .width(3.dp)
-                        .height(26.dp)
-                        .clip(CircleShape)
-                        .background(primary.copy(alpha = 0.25f))
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-            }
-
             when (node.nodeType) {
-                TreeNodeType.EMPTY_SUBFOLDER_NOTICE -> {
-                    Surface(
-                        shape = ExpressiveShapes.IconBox,
-                        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.65f),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.FolderOpen,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.extract_folder_empty),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
+                TreeNodeType.EMPTY_SUBFOLDER_NOTICE -> Text(
+                    text = stringResource(R.string.extract_folder_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant
+                )
 
                 TreeNodeType.SUBFOLDER -> {
                     val subfolder = node.entry ?: return@Row
-                    val subfolderChevronRotationState = animateFloatAsState(
+                    val chevronRotationState = animateFloatAsState(
                         targetValue = if (node.isExpanded) 180f else 0f,
                         animationSpec = ExpressiveMotion.AccordionFloatSpring,
                         label = "subfolder_chevron_rotation"
                     )
-                    val subfolderBgColorState = animateColorAsState(
-                        targetValue = if (node.isExpanded) {
-                            secondaryContainer.copy(alpha = 0.58f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        },
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "subfolder_bg_color"
-                    )
-                    val subfolderIconBadgeColorState = animateColorAsState(
-                        targetValue = if (node.isExpanded) primaryContainer else secondaryContainer,
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "subfolder_icon_badge_color"
-                    )
-                    val subfolderIconTint by animateColorAsState(
-                        targetValue = if (node.isExpanded) primary else secondary,
-                        animationSpec = ExpressiveMotion.AccordionColorSpring,
-                        label = "subfolder_icon_tint"
-                    )
-
-                    Surface(
-                        shape = ExpressiveShapes.SubItem,
-                        color = Color.Transparent,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(ExpressiveShapes.SubItem)
-                            .drawBehind {
-                                val r = 16.dp.toPx()
-                                drawRoundRect(
-                                    color = subfolderBgColorState.value,
-                                    cornerRadius = CornerRadius(r, r)
-                                )
-                            }
-                            .clickable(
-                                role = Role.Button,
-                                onClick = { onToggleSubfolder(subfolder) }
-                            )
-                            .testTag("extracted_subfolder_row_${subfolder.relativePath}")
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .clip(ExpressiveShapes.IconBadge)
-                                        .drawBehind {
-                                            val r = 10.dp.toPx()
-                                            drawRoundRect(
-                                                color = subfolderIconBadgeColorState.value,
-                                                cornerRadius = CornerRadius(r, r)
-                                            )
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = if (node.isExpanded) Icons.Default.FolderOpen else Icons.Default.Folder,
-                                        contentDescription = null,
-                                        tint = subfolderIconTint,
-                                        modifier = Modifier.size(16.dp)
-                                    )
+                    // Measured off the main thread; folders without a local path show only a loaded count.
+                    val totals by produceState<Pair<Long, Int>?>(null, subfolder.id, node.cachedChildCount) {
+                        value = subfolder.localFile?.let { dir ->
+                            withContext(Dispatchers.IO) {
+                                var bytes = 0L
+                                var count = 0
+                                dir.walkTopDown().filter { it.isFile }.forEach {
+                                    bytes += it.length()
+                                    count++
                                 }
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Column {
-                                    Text(
-                                        text = subfolder.name,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    val subMeta = when {
-                                        node.isLoading -> stringResource(R.string.extract_hud_preparing)
-                                        node.cachedChildCount != null -> "${subfolder.relativePath} • ${node.cachedChildCount}"
-                                        else -> subfolder.relativePath
-                                    }
-                                    Text(
-                                        text = subMeta,
-                                        fontSize = 10.sp,
-                                        fontFamily = JetBrainsMonoFontFamily,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                if (subfolder.localFile != null) {
-                                    IconButton(
-                                        onClick = { onPackSubfolder(subfolder.localFile) },
-                                        modifier = Modifier.size(28.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Archive,
-                                            contentDescription = stringResource(R.string.extract_folder_pack_cd),
-                                            tint = secondary,
-                                            modifier = Modifier.size(14.dp)
-                                        )
-                                    }
-                                }
-
-                                IconButton(
-                                    onClick = { onDeleteEntry(subfolder) },
-                                    modifier = Modifier.size(28.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = stringResource(R.string.extract_folder_delete_cd),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                }
-
-                                if (node.isLoading) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(15.dp),
-                                        strokeWidth = 2.dp,
-                                        color = primary
-                                    )
-                                } else {
-                                    Icon(
-                                        imageVector = Icons.Default.ExpandMore,
-                                        contentDescription = if (node.isExpanded) {
-                                            stringResource(R.string.extract_folder_collapse)
-                                        } else {
-                                            stringResource(R.string.extract_folder_expand)
-                                        },
-                                        tint = if (node.isExpanded) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier
-                                            .size(18.dp)
-                                            .graphicsLayer { rotationZ = subfolderChevronRotationState.value }
-                                    )
-                                }
+                                bytes to count
                             }
                         }
+                    }
+                    val meta = when {
+                        node.isLoading -> stringResource(R.string.extract_hud_preparing)
+                        totals?.second == 0 -> stringResource(R.string.extract_folder_empty)
+                        else -> totals?.let { (bytes, count) ->
+                            stringResource(R.string.extract_folder_meta, StorageHelper.formatBytesForDisplay(bytes), count)
+                        }
+                    }
+                    TreeRowText(icon = Icons.Default.Folder, name = subfolder.name, meta = meta)
+                    if (subfolder.localFile != null) {
+                        QuietChip(
+                            text = stringResource(R.string.extract_folder_pack_button),
+                            onClick = { onPackSubfolder(subfolder.localFile) }
+                        )
+                    }
+                    RowIconButton(
+                        icon = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.extract_folder_delete_cd),
+                        onClick = { onDeleteEntry(subfolder) }
+                    )
+                    if (node.isLoading) {
+                        Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = colors.primary
+                            )
+                        }
+                    } else {
+                        RowIconButton(
+                            icon = Icons.Default.ExpandMore,
+                            contentDescription = stringResource(
+                                if (node.isExpanded) R.string.extract_folder_collapse else R.string.extract_folder_expand
+                            ),
+                            onClick = { onToggleSubfolder(subfolder) },
+                            iconModifier = Modifier.graphicsLayer { rotationZ = chevronRotationState.value }
+                        )
                     }
                 }
 
                 TreeNodeType.FILE -> {
                     val childFile = node.entry ?: return@Row
-                    val (extUpper, fileIcon, formattedSize) = remember(childFile.name, childFile.sizeBytes) {
-                        val extLower = childFile.name.substringAfterLast('.', "").lowercase()
-                        val icon = when (extLower) {
+                    val (fileIcon, formattedSize) = remember(childFile.name, childFile.sizeBytes) {
+                        val icon = when (childFile.name.substringAfterLast('.', "").lowercase()) {
                             "png", "jpg", "jpeg", "webp", "gif", "bmp", "svg" -> Icons.Default.Image
                             "mp4", "mkv", "webm", "avi", "mov" -> Icons.Default.VideoFile
                             "mp3", "wav", "ogg", "flac", "m4a" -> Icons.Default.AudioFile
@@ -3766,90 +3223,20 @@ private fun ExtractedDirectoryTreeNodeRow(
                             "kt", "java", "py", "js", "ts", "json", "xml", "html", "css", "sh", "md" -> Icons.Default.Code
                             else -> Icons.Default.Description
                         }
-                        Triple(extLower.uppercase(), icon, StorageHelper.formatBytes(childFile.sizeBytes))
+                        icon to StorageHelper.formatBytesForDisplay(childFile.sizeBytes)
                     }
-                    Surface(
-                        shape = ExpressiveShapes.SubItem,
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(ExpressiveShapes.SubItem)
-                            .clickable(
-                                role = Role.Button,
-                                onClick = { onPreviewFile(childFile) }
-                            )
-                            .testTag("extracted_file_row_${childFile.name}")
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = fileIcon,
-                                    contentDescription = null,
-                                    tint = primary,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Column {
-                                    Text(
-                                        text = childFile.name,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = "$formattedSize • ${extUpper.ifEmpty { defaultFileType }}",
-                                        fontSize = 10.sp,
-                                        fontFamily = JetBrainsMonoFontFamily,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(
-                                    onClick = { onDeleteEntry(childFile) },
-                                    modifier = Modifier.size(28.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = stringResource(R.string.extract_file_delete_cd),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Surface(
-                                    onClick = { onOpenFile(childFile) },
-                                    shape = CircleShape,
-                                    color = primaryContainer,
-                                    modifier = Modifier.testTag("open_extracted_file_${childFile.name}")
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.extract_file_open_button),
-                                            fontSize = 9.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            color = onPrimaryContainer
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    TreeRowText(icon = fileIcon, name = shortenMiddle(childFile.name, 30), meta = formattedSize)
+                    RowIconButton(
+                        icon = Icons.AutoMirrored.Filled.OpenInNew,
+                        contentDescription = stringResource(R.string.extract_file_open_button),
+                        onClick = { onOpenFile(childFile) },
+                        modifier = Modifier.testTag("open_extracted_file_${childFile.name}")
+                    )
+                    RowIconButton(
+                        icon = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.extract_file_delete_cd),
+                        onClick = { onDeleteEntry(childFile) }
+                    )
                 }
             }
         }
@@ -3884,11 +3271,11 @@ private fun buildDiagnosticReport(
     sb.appendLine("==========================================")
     sb.appendLine("Archive: ${progress.archiveName.ifEmpty { summary?.fileName ?: "Unknown" }}")
     sb.appendLine("Format: ${summary?.format?.label ?: "Auto-detected"}")
-    sb.appendLine("Original Size: ${StorageHelper.formatBytes(summary?.fileSizeBytes ?: progress.originalArchiveBytes)}")
-    sb.appendLine("Uncompressed Target: ${StorageHelper.formatBytes(summary?.uncompressedSizeBytes ?: progress.totalUncompressedBytes)}")
+    sb.appendLine("Original Size: ${StorageHelper.formatBytesForDisplay(summary?.fileSizeBytes ?: progress.originalArchiveBytes)}")
+    sb.appendLine("Uncompressed Target: ${StorageHelper.formatBytesForDisplay(summary?.uncompressedSizeBytes ?: progress.totalUncompressedBytes)}")
     sb.appendLine("Status: ${progress.status}")
     sb.appendLine("Hatch Mode: ${progress.isHatchMode} | Zero-Copy SAF: ${progress.isZeroCopySaf} | Zip64: ${progress.isZip64}")
-    sb.appendLine("Progress: ${progress.completedEntries}/${progress.totalEntries} entries (${StorageHelper.formatBytes(progress.bytesExtracted)})")
+    sb.appendLine("Progress: ${progress.completedEntries}/${progress.totalEntries} entries (${StorageHelper.formatBytesForDisplay(progress.bytesExtracted)})")
     if (!progress.errorMessage.isNullOrEmpty()) {
         sb.appendLine("Failure Reason: ${progress.errorMessage}")
     }
@@ -4007,7 +3394,7 @@ fun DiagnosticLogDialog(
                     }
                     if (progress.totalUncompressedBytes > 0L) {
                         ExpressivePillBadge(
-                            text = stringResource(R.string.dialog_diagnostics_total_badge, StorageHelper.formatBytes(progress.totalUncompressedBytes)),
+                            text = stringResource(R.string.dialog_diagnostics_total_badge, StorageHelper.formatBytesForDisplay(progress.totalUncompressedBytes)),
                             container = MaterialTheme.colorScheme.surfaceContainerHigh,
                             content = MaterialTheme.colorScheme.onSurface
                         )

@@ -19,11 +19,8 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.SnapSpec
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -46,6 +43,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,11 +56,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
@@ -74,7 +70,6 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Science
@@ -123,13 +118,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.biplov.kaihatch.model.AppLanguage
 import com.biplov.kaihatch.model.CompressionStatus
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.ui.HatchViewModel
@@ -154,7 +149,6 @@ import com.biplov.kaihatch.updater.AppUpdateManager
 import com.biplov.kaihatch.updater.UpdateNotificationHelper
 import com.biplov.kaihatch.updater.UpdateUiEvent
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Immutable
@@ -208,7 +202,7 @@ private val PagerDockTabs = listOf(
     )
 )
 
-private val ActionTileShape = RoundedCornerShape(22.dp)
+private val ActionTileShape = RoundedCornerShape(16.dp)
 
 class MainActivity : ComponentActivity() {
 
@@ -240,6 +234,11 @@ class MainActivity : ComponentActivity() {
             val currentConfig = androidx.compose.ui.platform.LocalConfiguration.current
             LaunchedEffect(currentConfig) {
                 hatchViewModel.refreshPermissionsState()
+            }
+            // Dialogs, sheets and menus open their own window and read the activity's resources,
+            // so those need the chosen language too, not only the composition.
+            LaunchedEffect(currentConfig, appLanguage) {
+                applyLanguageToActivityResources(appLanguage)
             }
 
             KaiHatchTheme(
@@ -303,6 +302,14 @@ class MainActivity : ComponentActivity() {
                     launchedFromUpdateNotification = updateIntent != null
                 )
             }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyLanguageToActivityResources(language: AppLanguage) {
+        val localized = LanguageHelper.createLocalizedConfiguration(resources.configuration, language, this)
+        if (localized.locales != resources.configuration.locales) {
+            resources.updateConfiguration(localized, resources.displayMetrics)
         }
     }
 
@@ -999,10 +1006,10 @@ private fun ExtractTabFabs(
 
     if (archiveSummary == null) {
         ExpressiveActionTile(
-            icon = Icons.Default.FolderOpen,
+            icon = Icons.Default.Folder,
             label = stringResource(R.string.action_open),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {
                 HapticUtil.click(view)
                 onPickArchive()
@@ -1026,8 +1033,8 @@ private fun ExplorerTabFabs(
         ExpressiveActionTile(
             icon = Icons.Default.Unarchive,
             label = stringResource(R.string.action_extract_count, selectedExplorerPaths.size),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {
                 HapticUtil.confirm(view)
                 viewModel.extractSelectedExplorerEntries()
@@ -1035,10 +1042,10 @@ private fun ExplorerTabFabs(
         )
     } else {
         ExpressiveActionTile(
-            icon = Icons.Default.FolderOpen,
+            icon = Icons.Default.Folder,
             label = stringResource(R.string.action_open),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {
                 HapticUtil.click(view)
                 onPickExplorerArchive()
@@ -1056,8 +1063,8 @@ private fun SpaceLabTabFabs(viewModel: HatchViewModel) {
         ExpressiveActionTile(
             icon = Icons.Default.Science,
             label = stringResource(R.string.action_demo),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {
                 HapticUtil.confirm(view)
                 viewModel.generateTestPackage(3)
@@ -1078,8 +1085,8 @@ private fun HistoryTabFabs(
         ExpressiveActionTile(
             icon = Icons.Default.DeleteSweep,
             label = stringResource(R.string.action_clear),
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
             onClick = {
                 HapticUtil.heavy(view)
                 viewModel.historyRepo.clearHistory()
@@ -1087,10 +1094,10 @@ private fun HistoryTabFabs(
         )
     } else {
         ExpressiveActionTile(
-            icon = Icons.Default.FolderOpen,
+            icon = Icons.Default.Folder,
             label = stringResource(R.string.action_open),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {
                 HapticUtil.click(view)
                 onPickArchive()
@@ -1127,6 +1134,29 @@ private fun SmallExpressiveFab(
     }
 }
 
+/** Icon and label shared by the floating action buttons. */
+@Composable
+private fun FloatingActionContent(
+    icon: ImageVector,
+    label: String,
+    contentDescription: String?,
+    contentColor: Color
+) {
+    Icon(
+        imageVector = icon,
+        contentDescription = contentDescription,
+        tint = contentColor,
+        modifier = Modifier.size(22.dp)
+    )
+    Text(
+        text = label,
+        style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+        color = contentColor,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
 @Composable
 private fun ExpressiveActionTile(
     icon: ImageVector,
@@ -1135,9 +1165,9 @@ private fun ExpressiveActionTile(
     contentColor: Color,
     onClick: () -> Unit
 ) {
-    Column(
+    Row(
         modifier = Modifier
-            .size(width = 68.dp, height = 68.dp)
+            .heightIn(min = 56.dp)
             .clip(ActionTileShape)
             .background(containerColor)
             .border(
@@ -1145,28 +1175,16 @@ private fun ExpressiveActionTile(
                 color = contentColor.copy(alpha = 0.16f),
                 shape = ActionTileShape
             )
-            .clickable(onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = label,
-            tint = contentColor,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.height(3.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 9.5.sp,
-                letterSpacing = 0.5.sp
-            ),
-            fontWeight = FontWeight.ExtraBold,
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+        FloatingActionContent(
+            icon = icon,
+            label = label,
+            contentDescription = null,
+            contentColor = contentColor
         )
     }
 }
@@ -1286,16 +1304,16 @@ private fun AnimatedExtractionFloatingControls(
             }
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(
+                val pauseContentColor = MaterialTheme.colorScheme.onSurface
+                    .copy(alpha = if (pauseActionEnabled) 1f else 0.65f)
+                Row(
                     modifier = Modifier
-                        .size(width = 68.dp, height = 68.dp)
+                        .heightIn(min = 56.dp)
                         .clip(ActionTileShape)
-                        .background(
-                            if (pauseActionEnabled) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f)
-                        )
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .border(
                             width = 1.dp,
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (pauseActionEnabled) 0.45f else 0.22f),
+                            color = MaterialTheme.colorScheme.outlineVariant,
                             shape = ActionTileShape
                         )
                         .clickable(
@@ -1305,28 +1323,16 @@ private fun AnimatedExtractionFloatingControls(
                                 if (isPaused) onResumeClick() else onPauseClick()
                             }
                         )
-                        .padding(vertical = 10.dp, horizontal = 6.dp)
+                        .padding(horizontal = 20.dp)
                         .testTag("floating_pause_resume_button"),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = pauseResumeIcon,
+                    FloatingActionContent(
+                        icon = pauseResumeIcon,
+                        label = pauseResumeLabel,
                         contentDescription = pauseResumeDesc,
-                        tint = if (pauseActionEnabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.height(3.dp))
-                    Text(
-                        text = pauseResumeLabel,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 9.5.sp,
-                            letterSpacing = 0.5.sp
-                        ),
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (pauseActionEnabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        contentColor = pauseContentColor
                     )
                 }
                 Spacer(modifier = Modifier.width(10.dp))
@@ -1338,7 +1344,7 @@ private fun AnimatedExtractionFloatingControls(
             snapProgressAnimation = isPausedOrPausing,
             outlineAlphaProvider = { outlineAlphaState.value },
             containerColor = if (isFinalizing || !isExpanded) {
-                MaterialTheme.colorScheme.surfaceContainerHighest
+                MaterialTheme.colorScheme.surfaceContainerHigh
             } else {
                 MaterialTheme.colorScheme.errorContainer
             },
@@ -1463,9 +1469,9 @@ private fun ExpressiveProgressStopTile(
         label = "stop_tile_progress_outline"
     )
 
-    Column(
+    Row(
         modifier = Modifier
-            .size(width = 68.dp, height = 68.dp)
+            .heightIn(min = 56.dp)
             .clip(ActionTileShape)
             .background(containerColor)
             .clickable(
@@ -1475,7 +1481,7 @@ private fun ExpressiveProgressStopTile(
             .drawWithCache {
                 val strokePx = 3.5.dp.toPx()
                 val inset = strokePx / 2f
-                val cornerR = (22.dp.toPx() - inset).coerceAtLeast(0f)
+                val cornerR = (16.dp.toPx() - inset).coerceAtLeast(0f)
                 val d = cornerR * 2f
                 val w = size.width
                 val h = size.height
@@ -1557,28 +1563,16 @@ private fun ExpressiveProgressStopTile(
                     }
                 }
             }
-            .padding(vertical = 10.dp, horizontal = 6.dp)
+            .padding(horizontal = 20.dp)
             .testTag(testTag),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
+        FloatingActionContent(
+            icon = icon,
+            label = label,
             contentDescription = contentDescription,
-            tint = contentColor,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.height(3.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 9.5.sp,
-                letterSpacing = 0.5.sp
-            ),
-            fontWeight = FontWeight.ExtraBold,
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            contentColor = contentColor
         )
     }
 }
@@ -1878,12 +1872,13 @@ private fun DockTabItem(
         Text(
             text = localizedTitle,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.sp
+                fontSize = 10.sp,
+                letterSpacing = 0.sp
             ),
             fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
             color = tintColor,
             maxLines = 1,
-            softWrap = false
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

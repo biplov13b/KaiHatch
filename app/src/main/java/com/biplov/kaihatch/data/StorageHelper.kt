@@ -652,6 +652,11 @@ object StorageHelper {
         return String.format(Locale.US, pattern, rounded, SIZE_UNITS[unitIndex])
     }
 
+    /** [formatBytes] kept in reading order, so right-to-left layouts show "1.0 GB" and not "GB 1.0". */
+    fun formatBytesForDisplay(bytes: Long): String = isolateLtr(formatBytes(bytes))
+
+    fun isolateLtr(text: String): String = "\u2066$text\u2069"
+
     /** Formats a size for reading: "8.1 MB", "18.4 MB", "61 MB", "1,008 MB", "1.0 GB". */
     fun formatBytes(bytes: Long): String {
         if (bytes <= 0) return "0 B"
