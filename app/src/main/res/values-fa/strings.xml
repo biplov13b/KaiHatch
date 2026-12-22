@@ -604,6 +604,15 @@
     <string name="open_failed_title">%1$s باز نمی‌شود</string>
     <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، APK، TAR و TAR.GZ باز می‌شوند.</string>
     <string name="open_failed_damaged">آرشیو خراب یا ناقص به نظر می‌رسد. دوباره آن را دانلود یا کپی کنید.</string>
+    <string name="unpack_wrong_password">رمز عبور اشتباه است. آرشیو تغییری نکرده است. رمز عبور را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="unpack_password_needed">این آرشیو رمز عبور دارد. آن را وارد کنید و دوباره امتحان کنید.</string>
+    <string name="unpack_encryption_unsupported">این فایل ZIP با رمزنگاری AES قفل شده است و KaiHatch نمی‌تواند آن را باز کند. آرشیو تغییری نکرده است.</string>
+    <string name="unpack_damaged_title">برخی فایل‌ها استخراج نشدند</string>
+    <string name="unpack_damaged_stopped">%1$s در داخل آرشیو خراب است، بنابراین استخراج همان‌جا متوقف شد.</string>
+    <string name="unpack_damaged_restore_hint">برای گرفتن بقیه فایل‌ها، فایل ZIP را بازیابی کنید و سپس آن را با روش «%1$s» استخراج کنید.</string>
+    <string name="unpack_damaged_skipped">خراب در آرشیو و رد شده: %1$s. بقیه موارد استخراج شدند.</string>
+    <string name="password_show">نمایش رمز عبور</string>
+    <string name="password_hide">پنهان کردن رمز عبور</string>
     <string name="error_selected_file_fallback">فایل انتخاب‌شده</string>
     <string name="toast_file_not_found">فایل یافت نشد</string>
     <string name="toast_unable_to_share">اشتراک‌گذاری فایل امکان‌پذیر نیست</string>

@@ -298,7 +298,7 @@ class HatchArchiveWorker(
                     )
                     ExtractionStatus.ERROR -> HatchNotificationHelper.showErrorNotification(
                         locContext,
-                        ArchiveNotificationTexts.unpackFailed(locContext, latestJournal.archiveName, progress.errorMessage)
+                        ArchiveNotificationTexts.unpackFailed(locContext, latestJournal.archiveName, progress)
                     )
                     ExtractionStatus.CANCELLED -> {
                         HatchNotificationHelper.cancelProgressNotification(locContext)

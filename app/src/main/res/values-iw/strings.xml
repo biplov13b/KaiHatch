@@ -604,6 +604,15 @@
     <string name="open_failed_title">לא ניתן לפתוח את %1$s</string>
     <string name="open_failed_not_archive">זה לא ארכיון ש-KaiHatch יכול לקרוא. הוא פותח ZIP,‏ 7Z,‏ APK,‏ TAR ו-TAR.GZ.</string>
     <string name="open_failed_damaged">נראה שהארכיון פגום או חלקי. נסו להוריד או להעתיק אותו שוב.</string>
+    <string name="unpack_wrong_password">סיסמה שגויה. הארכיון לא השתנה. יש לבדוק את הסיסמה ולנסות שוב.</string>
+    <string name="unpack_password_needed">לארכיון הזה יש סיסמה. יש להזין אותה ולנסות שוב.</string>
+    <string name="unpack_encryption_unsupported">קובץ ה-ZIP הזה נעול בהצפנת AES, ש-KaiHatch לא יכול לפתוח. הארכיון לא השתנה.</string>
+    <string name="unpack_damaged_title">לא ניתן היה לחלץ חלק מהקבצים</string>
+    <string name="unpack_damaged_stopped">%1$s פגום בתוך הארכיון, ולכן החילוץ נעצר שם.</string>
+    <string name="unpack_damaged_restore_hint">כדי לקבל את שאר הקבצים, יש לשחזר את ה-ZIP ואז לחלץ אותו בשיטה „%1$s”.</string>
+    <string name="unpack_damaged_skipped">פגומים בארכיון ודולגו: %1$s. כל השאר חולץ.</string>
+    <string name="password_show">הצגת הסיסמה</string>
+    <string name="password_hide">הסתרת הסיסמה</string>
     <string name="error_selected_file_fallback">הקובץ שנבחר</string>
     <string name="toast_file_not_found">הקובץ לא נמצא</string>
     <string name="toast_unable_to_share">לא ניתן לשתף קובץ</string>

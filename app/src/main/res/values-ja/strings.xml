@@ -604,6 +604,15 @@
     <string name="open_failed_title">%1$s を開けません</string>
     <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、APK、TAR、TAR.GZ を開けます。</string>
     <string name="open_failed_damaged">アーカイブが破損しているか不完全なようです。もう一度ダウンロードまたはコピーしてください。</string>
+    <string name="unpack_wrong_password">パスワードが違います。アーカイブは変更されていません。パスワードを確認して、もう一度お試しください。</string>
+    <string name="unpack_password_needed">このアーカイブにはパスワードがあります。入力して、もう一度お試しください。</string>
+    <string name="unpack_encryption_unsupported">この ZIP は AES 暗号化でロックされており、KaiHatch では開けません。アーカイブは変更されていません。</string>
+    <string name="unpack_damaged_title">一部のファイルを展開できませんでした</string>
+    <string name="unpack_damaged_stopped">アーカイブ内の %1$s が破損しているため、そこで展開を停止しました。</string>
+    <string name="unpack_damaged_restore_hint">ほかのファイルを取り出すには、ZIP を復元してから「%1$s」で展開してください。</string>
+    <string name="unpack_damaged_skipped">破損のためスキップ: %1$s。ほかはすべて展開しました。</string>
+    <string name="password_show">パスワードを表示</string>
+    <string name="password_hide">パスワードを非表示</string>
     <string name="error_selected_file_fallback">選択されたファイル</string>
     <string name="toast_file_not_found">ファイルが見つかりません</string>
     <string name="toast_unable_to_share">ファイルを共有できません</string>

@@ -73,6 +73,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import com.biplov.kaihatch.ui.components.PasswordVisibilityButton
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -446,6 +448,7 @@ fun CompressScreen(
                                 viewModel.updateCompressionSettings(settings.copy(password = passwordInput))
                                 showPasswordField = false
                             }
+                            var passwordVisible by remember { mutableStateOf(false) }
                             TextField(
                                 value = passwordInput,
                                 onValueChange = {
@@ -454,13 +457,20 @@ fun CompressScreen(
                                 },
                                 label = { Text(stringResource(R.string.compress_password_optional_label)) },
                                 trailingIcon = {
-                                    QuietTextButton(
-                                        text = stringResource(R.string.extract_password_ok),
-                                        onClick = applyAndClosePassword,
-                                        modifier = Modifier.testTag("apply_compress_password_button")
-                                    )
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        PasswordVisibilityButton(passwordVisible) { passwordVisible = !passwordVisible }
+                                        QuietTextButton(
+                                            text = stringResource(R.string.extract_password_ok),
+                                            onClick = applyAndClosePassword,
+                                            modifier = Modifier.testTag("apply_compress_password_button")
+                                        )
+                                    }
                                 },
-                                visualTransformation = PasswordVisualTransformation(),
+                                visualTransformation = if (passwordVisible) {
+                                    VisualTransformation.None
+                                } else {
+                                    PasswordVisualTransformation()
+                                },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(
                                     keyboardType = KeyboardType.Password,

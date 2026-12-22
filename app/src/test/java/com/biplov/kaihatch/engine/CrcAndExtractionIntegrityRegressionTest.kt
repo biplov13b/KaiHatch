@@ -159,8 +159,8 @@ class CrcAndExtractionIntegrityRegressionTest {
             archiveFile.exists()
         )
         assertTrue(
-            "Error message must report partial consumption because tail slice was truncated before head slice finished",
-            finalState.errorMessage?.contains("SOURCE ARCHIVE STATE: PARTIALLY CONSUMED IN-PLACE") == true
+            "The damage must be found before any of the file is removed from the archive",
+            finalState.errorMessage?.contains("SOURCE ARCHIVE STATE: PAYLOAD INTACT") == true
         )
     }
 

@@ -45,6 +45,29 @@ val ExpressiveShapes = Shapes(
     extraLarge = RoundedCornerShape(44.dp)
 )
 
+/** Yellow for warnings and rose for errors, whatever the accent. The wallpaper must not recolor them. */
+private fun ColorScheme.withDarkStatusColors(): ColorScheme = copy(
+    tertiary = ExpressiveAmber,
+    onTertiary = ExpressiveAmberOnPrimary,
+    tertiaryContainer = ExpressiveAmberContainer,
+    onTertiaryContainer = ExpressiveAmberOnContainer,
+    error = ExpressiveRoseError,
+    onError = Color(0xFF2D040E),
+    errorContainer = ExpressiveRoseContainer,
+    onErrorContainer = ExpressiveRoseOnContainer
+)
+
+private fun ColorScheme.withLightStatusColors(): ColorScheme = copy(
+    tertiary = Color(0xFF9A3412),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFED7AA),
+    onTertiaryContainer = Color(0xFF431407),
+    error = Color(0xFF991B1B),
+    onError = Color.White,
+    errorContainer = Color(0xFFFECDD3),
+    onErrorContainer = Color(0xFF4C0519)
+)
+
 private fun buildExpressiveDarkScheme(
     primary: Color,
     onPrimary: Color,
@@ -73,10 +96,6 @@ private fun buildExpressiveDarkScheme(
         onSecondary = onPrimary,
         secondaryContainer = secondaryContainer,
         onSecondaryContainer = onSecondaryContainer,
-        tertiary = ExpressiveAmber,
-        onTertiary = ExpressiveAmberOnPrimary,
-        tertiaryContainer = ExpressiveAmberContainer,
-        onTertiaryContainer = ExpressiveAmberOnContainer,
         background = bgLowest,
         onBackground = Color(0xFFF1F5F9),
         surface = surfaceDim,
@@ -90,12 +109,8 @@ private fun buildExpressiveDarkScheme(
         surfaceContainerHighest = containerHighest,
         surfaceTint = surfaceTintBase,
         outline = outlineColor,
-        outlineVariant = outlineVariantColor,
-        error = ExpressiveRoseError,
-        onError = Color(0xFF2D040E),
-        errorContainer = ExpressiveRoseContainer,
-        onErrorContainer = ExpressiveRoseOnContainer
-    )
+        outlineVariant = outlineVariantColor
+    ).withDarkStatusColors()
 }
 
 private fun buildExpressiveLightScheme(
@@ -127,10 +142,6 @@ private fun buildExpressiveLightScheme(
         onSecondary = onPrimary,
         secondaryContainer = secondaryContainer,
         onSecondaryContainer = onSecondaryContainer,
-        tertiary = Color(0xFF9A3412),
-        onTertiary = Color.White,
-        tertiaryContainer = Color(0xFFFED7AA),
-        onTertiaryContainer = Color(0xFF431407),
         background = surfaceCanvas,
         onBackground = Color(0xFF0F172A),
         surface = surfaceCanvas,
@@ -144,12 +155,8 @@ private fun buildExpressiveLightScheme(
         surfaceContainerHighest = containerHighest,
         surfaceTint = primary,
         outline = outlineColor,
-        outlineVariant = outlineVariantColor,
-        error = Color(0xFF991B1B),
-        onError = Color.White,
-        errorContainer = Color(0xFFFECDD3),
-        onErrorContainer = Color(0xFF4C0519)
-    )
+        outlineVariant = outlineVariantColor
+    ).withLightStatusColors()
 }
 
 internal fun resolveIsDarkTheme(
@@ -216,7 +223,7 @@ fun KaiHatchTheme(
         when {
             accentPalette == AppAccentPalette.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 if (isDark) {
-                    dynamicDarkColorScheme(context)
+                    dynamicDarkColorScheme(context).withDarkStatusColors()
                 } else {
                     val dyn = dynamicLightColorScheme(context)
                     dyn.copy(
@@ -232,7 +239,7 @@ fun KaiHatchTheme(
                         surfaceContainerHighest = lerp(dyn.surfaceContainerHighest, Color(0xFFC1CBD9), 0.6f),
                         outline = lerp(Color(0xFF64748B), dyn.primary, 0.15f),
                         outlineVariant = lerp(Color(0xFF94A3B8), dyn.primary, 0.12f)
-                    )
+                    ).withLightStatusColors()
                 }
             }
             isDark -> when (accentPalette) {

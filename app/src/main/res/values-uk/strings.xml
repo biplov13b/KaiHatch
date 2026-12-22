@@ -604,6 +604,15 @@
     <string name="open_failed_title">Не вдається відкрити %1$s</string>
     <string name="open_failed_not_archive">Це не архів, який KaiHatch може прочитати. Підтримуються ZIP, 7Z, APK, TAR і TAR.GZ.</string>
     <string name="open_failed_damaged">Архів пошкоджений або неповний. Спробуйте завантажити або скопіювати його ще раз.</string>
+    <string name="unpack_wrong_password">Неправильний пароль. Архів не змінено. Перевірте пароль і спробуйте ще раз.</string>
+    <string name="unpack_password_needed">Цей архів має пароль. Введіть його та спробуйте ще раз.</string>
+    <string name="unpack_encryption_unsupported">Цей ZIP захищено шифруванням AES, яке KaiHatch не може відкрити. Архів не змінено.</string>
+    <string name="unpack_damaged_title">Деякі файли не вдалося розпакувати</string>
+    <string name="unpack_damaged_stopped">Файл %1$s пошкоджено в архіві, тому розпакування зупинилося на ньому.</string>
+    <string name="unpack_damaged_restore_hint">Щоб отримати інші файли, відновіть ZIP, а потім розпакуйте його способом «%1$s».</string>
+    <string name="unpack_damaged_skipped">Пошкоджено в архіві та пропущено: %1$s. Усе інше розпаковано.</string>
+    <string name="password_show">Показати пароль</string>
+    <string name="password_hide">Приховати пароль</string>
     <string name="error_selected_file_fallback">Вибраний файл</string>
     <string name="toast_file_not_found">Файл не знайдено</string>
     <string name="toast_unable_to_share">Не вдалося поділитися файлом</string>

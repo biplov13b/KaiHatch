@@ -604,6 +604,15 @@
     <string name="open_failed_title">Nem nyitható meg: %1$s</string>
     <string name="open_failed_not_archive">Ez nem olyan archívum, amelyet a KaiHatch olvasni tud. ZIP, 7Z, APK, TAR és TAR.GZ fájlokat nyit meg.</string>
     <string name="open_failed_damaged">Az archívum sérültnek vagy hiányosnak tűnik. Töltse le vagy másolja át újra.</string>
+    <string name="unpack_wrong_password">Hibás jelszó. Az archívum nem változott. Ellenőrizze a jelszót, és próbálja újra.</string>
+    <string name="unpack_password_needed">Ez az archívum jelszóval védett. Adja meg, és próbálja újra.</string>
+    <string name="unpack_encryption_unsupported">Ezt a ZIP-et AES-titkosítás zárja, amelyet a KaiHatch nem tud megnyitni. Az archívum nem változott.</string>
+    <string name="unpack_damaged_title">Néhány fájlt nem sikerült kicsomagolni</string>
+    <string name="unpack_damaged_stopped">A(z) %1$s sérült az archívumban, ezért a kicsomagolás ott leállt.</string>
+    <string name="unpack_damaged_restore_hint">A többi fájlhoz állítsa vissza a ZIP-et, majd csomagolja ki ezzel a módszerrel: %1$s.</string>
+    <string name="unpack_damaged_skipped">Sérült és kihagyva: %1$s. Minden más ki lett csomagolva.</string>
+    <string name="password_show">Jelszó megjelenítése</string>
+    <string name="password_hide">Jelszó elrejtése</string>
     <string name="error_selected_file_fallback">Kiválasztott fájl</string>
     <string name="toast_file_not_found">A fájl nem található</string>
     <string name="toast_unable_to_share">A fájl nem osztható meg</string>

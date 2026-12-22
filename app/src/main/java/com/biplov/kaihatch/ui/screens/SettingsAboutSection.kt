@@ -803,9 +803,6 @@ internal fun OpenSourceLicensesDialog(
 
     BackHandler(onBack = onDismiss)
 
-    val topBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val bottomBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
@@ -813,6 +810,9 @@ internal fun OpenSourceLicensesDialog(
             decorFitsSystemWindows = false
         )
     ) {
+        // Read inside the dialog: its window can already start below the status bar
+        val topBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val bottomBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         Surface(
             modifier = Modifier
                 .fillMaxSize()

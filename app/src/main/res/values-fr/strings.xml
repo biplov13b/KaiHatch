@@ -604,6 +604,15 @@
     <string name="open_failed_title">Impossible d\'ouvrir %1$s</string>
     <string name="open_failed_not_archive">Ce n’est pas une archive que KaiHatch peut lire. Il ouvre les formats ZIP, 7Z, APK, TAR et TAR.GZ.</string>
     <string name="open_failed_damaged">L\'archive semble endommagée ou incomplète. Essayez de la télécharger ou de la copier à nouveau.</string>
+    <string name="unpack_wrong_password">Mot de passe incorrect. L\'archive n\'a pas été modifiée. Vérifiez le mot de passe et réessayez.</string>
+    <string name="unpack_password_needed">Cette archive a un mot de passe. Saisissez-le et réessayez.</string>
+    <string name="unpack_encryption_unsupported">Ce ZIP est verrouillé par un chiffrement AES que KaiHatch ne peut pas ouvrir. L\'archive n\'a pas été modifiée.</string>
+    <string name="unpack_damaged_title">Certains fichiers n\'ont pas pu être extraits</string>
+    <string name="unpack_damaged_stopped">%1$s est endommagé dans l\'archive, l\'extraction s\'est donc arrêtée là.</string>
+    <string name="unpack_damaged_restore_hint">Pour obtenir les autres fichiers, restaurez le ZIP, puis extrayez-le avec la méthode %1$s.</string>
+    <string name="unpack_damaged_skipped">Endommagés dans l\'archive et ignorés : %1$s. Tout le reste a été extrait.</string>
+    <string name="password_show">Afficher le mot de passe</string>
+    <string name="password_hide">Masquer le mot de passe</string>
     <string name="error_selected_file_fallback">Fichier sélectionné</string>
     <string name="toast_file_not_found">Fichier introuvable</string>
     <string name="toast_unable_to_share">Impossible de partager le fichier</string>

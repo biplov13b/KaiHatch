@@ -631,6 +631,19 @@ enum class ArchiveOpenFailure {
     OTHER
 }
 
+/** A problem with a plain explanation for the user. The reported error message keeps the technical details. */
+enum class UnpackProblem {
+    WRONG_PASSWORD,
+    PASSWORD_NEEDED,
+    UNSUPPORTED_ENCRYPTION,
+
+    /** Unpacking in place stopped at a damaged file, so nothing before it is lost. */
+    DAMAGED_FILE,
+
+    /** Standard unpacked everything except the damaged files. */
+    DAMAGED_FILES_SKIPPED
+}
+
 @Immutable
 data class ExtractionProgress(
     val archiveName: String = "",
@@ -661,6 +674,9 @@ data class ExtractionProgress(
     val isArchiveRebuilt: Boolean = false,
     /** Set when the archive couldn't be opened at all, so nothing was unpacked. */
     val openFailure: ArchiveOpenFailure? = null,
+    val problem: UnpackProblem? = null,
+    /** The names of the damaged files, when [problem] is about damage. */
+    val damagedFiles: List<String> = emptyList(),
     /** How many of [totalEntries] and [completedEntries] are folders. Both counts include them. */
     val totalFolders: Int = 0,
     val completedFolders: Int = 0

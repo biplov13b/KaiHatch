@@ -12,6 +12,7 @@ import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.ResumeJournalState
+import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.ZipEntryInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -40,11 +41,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import java.util.zip.CRC32
 import java.util.zip.GZIPInputStream
+import java.util.zip.DataFormatException
 import java.util.zip.Inflater
 import kotlin.coroutines.coroutineContext
 
@@ -52,6 +55,8 @@ object KaiHatchEngine {
 
     private const val LOCAL_HEADER_SIGNATURE = 0x04034b50
     private const val MAX_JOURNAL_ENTRIES = 5_000
+    private const val MAX_PASSWORD_HEADER_CHECKS = 256
+    private const val MAX_PASSWORD_CONTENT_CHECK_BYTES = 16L * 1024L * 1024L
     private val destDirResolveLock = Any()
 
     @Volatile
@@ -1458,6 +1463,7 @@ object KaiHatchEngine {
                     isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                     status = ExtractionStatus.ERROR,
                     errorMessage = "This .7z archive uses AES-256 header encryption. Please enter the archive password and try again.",
+                    problem = UnpackProblem.PASSWORD_NEEDED,
                     journalLogs = journalSnapshot
                 )
             )
@@ -1693,6 +1699,7 @@ object KaiHatchEngine {
                                 isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                                 status = ExtractionStatus.ERROR,
                                 errorMessage = "This .7z archive is password-protected. Please enter the password and try again.",
+                                problem = UnpackProblem.PASSWORD_NEEDED,
                                 journalLogs = journalSnapshot
                             )
                         )
@@ -2019,6 +2026,7 @@ object KaiHatchEngine {
                     isZeroCopySaf = isZeroCopySaf,
                     status = ExtractionStatus.ERROR,
                     errorMessage = "This .7z archive is encrypted. Please enter the archive password.",
+                    problem = UnpackProblem.PASSWORD_NEEDED,
                     journalLogs = journalSnapshot
                 )
             )
@@ -2197,7 +2205,7 @@ object KaiHatchEngine {
             val isCrcMatch: Boolean
         ) : SingleEntryOutcome()
 
-        data class Error(val message: String) : SingleEntryOutcome()
+        data class Error(val message: String, val damagedFile: String? = null) : SingleEntryOutcome()
     }
 
     private fun readChannelAtPosition(channel: FileChannel, dst: ByteBuffer, position: Long): Int {
@@ -2294,6 +2302,111 @@ object KaiHatchEngine {
         }
     }
 
+    /**
+     * Checks the password against the encrypted files without writing anything, so a wrong one is found
+     * before unpacking in place removes any part of the archive.
+     */
+    private suspend fun findPasswordProblem(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entries: List<ZipEntryInfo>,
+        password: String?,
+        availableBytes: Long
+    ): UnpackProblem? {
+        if (format != ArchiveFormat.ZIP && format != ArchiveFormat.APK) return null
+        val encrypted = entries.filter { it.isEncrypted && !it.isDirectory }
+        if (encrypted.isEmpty()) return null
+        if (encrypted.any { it.compressionMethod == 99 }) return UnpackProblem.UNSUPPORTED_ENCRYPTION
+        if (password.isNullOrEmpty()) return UnpackProblem.PASSWORD_NEEDED
+
+        val checkable = encrypted.filter {
+            it.crc32 != 0L && it.compressedSize >= 12L && it.localHeaderOffset + it.compressedSize <= availableBytes
+        }
+        val step = (checkable.size / MAX_PASSWORD_HEADER_CHECKS).coerceAtLeast(1)
+        val sample = checkable.filterIndexed { index, _ -> index % step == 0 }
+        for (entry in sample) {
+            if (openDecrypted(channel, format, entry, password) == null) return UnpackProblem.WRONG_PASSWORD
+        }
+        // One header check lets about 1 in 256 wrong passwords through, so a single file is also read in full
+        val onlyFile = sample.singleOrNull()
+        if (onlyFile != null && onlyFile.compressedSize <= MAX_PASSWORD_CONTENT_CHECK_BYTES &&
+            !decryptsToItsCrc(channel, format, onlyFile, password)
+        ) {
+            return UnpackProblem.WRONG_PASSWORD
+        }
+        return null
+    }
+
+    /** The cipher ready to read [entry] and where its data starts, or null when the password doesn't match. */
+    private fun openDecrypted(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entry: ZipEntryInfo,
+        password: String
+    ): Pair<ZipCryptoCipher, Long>? {
+        val localHeader = ByteArray(12)
+        readFullyAtPosition(channel, ByteBuffer.wrap(localHeader), entry.localHeaderOffset)
+        val payloadOffset = resolvePayloadOffsetPositional(channel, format, entry)
+        val header = ByteArray(12)
+        readFullyAtPosition(channel, ByteBuffer.wrap(header), payloadOffset)
+        val cipher = ZipCryptoCipher(password)
+        val matches = cipher.decryptHeaderAndVerify(header, entry.crc32, ZipCryptoCipher.timeCheckByte(localHeader))
+        return if (matches) cipher to payloadOffset + 12L else null
+    }
+
+    private suspend fun decryptsToItsCrc(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entry: ZipEntryInfo,
+        password: String
+    ): Boolean {
+        val (cipher, start) = openDecrypted(channel, format, entry, password) ?: return false
+        return matchesItsCrc(channel, entry, start, entry.compressedSize - 12L, cipher)
+    }
+
+    /** Reads the packed data of [entry] and compares it with its CRC32. Writes nothing. */
+    private suspend fun matchesItsCrc(
+        channel: FileChannel,
+        entry: ZipEntryInfo,
+        start: Long,
+        length: Long,
+        cipher: ZipCryptoCipher? = null,
+        onRead: suspend (Int) -> Unit = {}
+    ): Boolean {
+        val crc = CRC32()
+        val input = ByteArray(256 * 1024)
+        val output = ByteArray(256 * 1024)
+        val inflater = if (entry.compressionMethod == 8) Inflater(true) else null
+        try {
+            var position = start
+            var remaining = length
+            while (remaining > 0L) {
+                val buffer = ByteBuffer.wrap(input, 0, minOf(remaining, input.size.toLong()).toInt())
+                val read = readChannelAtPosition(channel, buffer, position)
+                if (read <= 0) return false
+                position += read
+                remaining -= read
+                cipher?.decryptBytesInPlace(input, 0, read)
+                if (inflater == null) {
+                    crc.update(input, 0, read)
+                } else {
+                    inflater.setInput(input, 0, read)
+                    while (true) {
+                        val count = inflater.inflate(output)
+                        if (count <= 0) break
+                        crc.update(output, 0, count)
+                    }
+                }
+                onRead(read)
+            }
+        } catch (_: DataFormatException) {
+            return false
+        } finally {
+            inflater?.end()
+        }
+        return crc.value == entry.crc32
+    }
+
     private fun extractChannelInternal(
         channel: FileChannel,
         fileDescriptor: FileDescriptor?,
@@ -2366,6 +2479,41 @@ object KaiHatchEngine {
                 if (journalLogs.size > 100) journalLogs.removeAt(0)
                 journalSnapshot = journalLogs.toList()
             }
+        }
+
+        // Rebuilding the archive copies the encrypted data as it is, so that needs no password
+        val passwordProblem = if (stopAfterDeflateEntryPathForRestore == null) {
+            findPasswordProblem(channel, format, entries, password, currentDiskBytes)
+        } else {
+            null
+        }
+        if (passwordProblem != null) {
+            val reason = when (passwordProblem) {
+                UnpackProblem.PASSWORD_NEEDED -> "This archive is password-protected. Please enter the archive password."
+                UnpackProblem.UNSUPPORTED_ENCRYPTION -> "This archive uses AES encryption, which KaiHatch can't open."
+                else -> "Incorrect password. Nothing was unpacked or removed."
+            }
+            logJournal("ERROR: $reason")
+            send(
+                ExtractionProgress(
+                    archiveName = archiveName,
+                    isHatchMode = isHatchMode,
+                    isZeroCopySaf = isZeroCopySaf,
+                    isZip64 = isZip64,
+                    status = ExtractionStatus.ERROR,
+                    errorMessage = reason,
+                    problem = passwordProblem,
+                    totalEntries = totalEntriesCount,
+                    totalFolders = totalFolderCount,
+                    completedEntries = initialCompletedPaths.size,
+                    completedFolders = initialFolderCount,
+                    originalArchiveBytes = originalArchiveSize,
+                    currentArchiveBytesOnDisk = currentDiskBytes,
+                    bytesReclaimed = bytesReclaimed,
+                    journalLogs = journalSnapshot
+                )
+            )
+            return@channelFlow
         }
 
         val isDirectPosixTarget = StorageHelper.isDirectPosixDestination(context, targetDir, targetTreeUri)
@@ -2701,7 +2849,13 @@ object KaiHatchEngine {
                 val encHeader = ByteArray(12)
                 val encBuf = ByteBuffer.wrap(encHeader)
                 readFullyAtPosition(channel, encBuf, payloadOffset)
-                val validPass = cipher.decryptHeaderAndVerify(encHeader, entry.crc32)
+                val localHeader = ByteArray(12)
+                readFullyAtPosition(channel, ByteBuffer.wrap(localHeader), entryOffset)
+                val validPass = cipher.decryptHeaderAndVerify(
+                    encHeader,
+                    entry.crc32,
+                    ZipCryptoCipher.timeCheckByte(localHeader)
+                )
                 if (!validPass) {
                     return SingleEntryOutcome.Error("Incorrect password for encrypted entry '${entry.name}'")
                 }
@@ -2848,7 +3002,8 @@ object KaiHatchEngine {
                 val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
                 logJournal("DECOMPRESSION ERROR: ${entry.name} -> [${t.javaClass.simpleName}] $errDetail")
                 return SingleEntryOutcome.Error(
-                    "Decompression failed for '${entry.name}': $errDetail"
+                    "Decompression failed for '${entry.name}': $errDetail",
+                    damagedFile = entry.name.takeIf { t is DataFormatException }
                 )
             } finally {
                 try {
@@ -2864,7 +3019,8 @@ object KaiHatchEngine {
                 quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 logJournal("CRC MISMATCH: ${entry.name} expected ${entry.crcHex} (${entry.uncompressedSize} B) got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)")
                 return SingleEntryOutcome.Error(
-                    "CRC32 verification failed for '${entry.name}': expected ${entry.crcHex} (${entry.uncompressedSize} B), got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)"
+                    "CRC32 verification failed for '${entry.name}': expected ${entry.crcHex} (${entry.uncompressedSize} B), got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)",
+                    damagedFile = entry.name
                 )
             } else if (orderedEntries.size <= 250 || entryIdx % 50 == 0 || entry.uncompressedSize >= 1024 * 1024) {
                 logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
@@ -2950,6 +3106,19 @@ object KaiHatchEngine {
         }
 
         val fatalError = AtomicReference<String?>(null)
+        val damagedFiles = ConcurrentLinkedQueue<String>()
+        val firstDamageDetail = AtomicReference<String?>(null)
+
+        /** Standard keeps the archive, so it can skip a damaged file. In place stops, because going on would delete it. */
+        fun stopsUnpacking(outcome: SingleEntryOutcome.Error): Boolean {
+            outcome.damagedFile?.let {
+                damagedFiles.add(it)
+                firstDamageDetail.compareAndSet(null, outcome.message)
+            }
+            if (outcome.damagedFile != null && !isHatchMode) return false
+            fatalError.compareAndSet(null, outcome.message)
+            return true
+        }
 
         try {
             // Check cooperative stop/pause before reclaiming the Central Directory tail
@@ -3064,6 +3233,52 @@ object KaiHatchEngine {
                 val entryOffset = entry.localHeaderOffset
                 val payloadOffset = resolvePayloadOffsetPositional(channel, format, entry)
                 val compressedPayloadSize = entry.compressedSize.coerceAtLeast(0L)
+
+                // A large file is removed from the archive while it unpacks, so damage found at the end would be too
+                // late: the file would be gone and the ones before it stuck. Check it first, unless it is half done.
+                val isHalfDone = payloadOffset + compressedPayloadSize > currentDiskBytes ||
+                    ResumeJournalManager.loadTailSwapGuard(stateFilePath) != null ||
+                    ResumeJournalManager.hasCorruptedTailSwapGuard(stateFilePath) ||
+                    ResumeJournalManager.loadDeflateTailSwapCheckpoint(stateFilePath) != null ||
+                    ResumeJournalManager.hasCorruptedDeflateTailSwapCheckpoint(stateFilePath)
+                if (format != ArchiveFormat.TAR && entry.crc32 != 0L && !isHalfDone) {
+                    val isIntact = matchesItsCrc(channel, entry, payloadOffset, compressedPayloadSize) { read ->
+                        atomicBytesSinceSpeedCheck.addAndGet(read.toLong())
+                        updateSpeedAndMaybeEmit(
+                            entryName = entry.name,
+                            entryWritten = 0L,
+                            entryTotal = entry.uncompressedSize,
+                            entryCrc = entry.crc32
+                        )
+                        pauseController?.checkpoint()
+                    }
+                    if (!isIntact) {
+                        val stateDesc = describeArchiveConsumptionState(
+                            isHatchMode = isHatchMode,
+                            originalSize = originalArchiveSize,
+                            currentDiskBytes = currentDiskBytes,
+                            bytesReclaimed = bytesReclaimed,
+                            payloadModifiedOrTruncated = payloadConsumedInPlace,
+                            verifiedFilesCount = completedPaths.size
+                        )
+                        val fullErr = "CRC32 verification failed for '${entry.name}' before unpacking it [$stateDesc]"
+                        logJournal("INTEGRITY HALT: $fullErr")
+                        send(
+                            buildSnapshotProgress(
+                                status = ExtractionStatus.ERROR,
+                                diskBytesNow = currentDiskBytes,
+                                reclaimedNow = bytesReclaimed,
+                                speedNow = 0L
+                            ).copy(
+                                isCrcValid = false,
+                                errorMessage = fullErr,
+                                problem = UnpackProblem.DAMAGED_FILE,
+                                damagedFiles = listOf(entry.name)
+                            )
+                        )
+                        return@channelFlow
+                    }
+                }
 
                 // Reclaim any trailing bytes after this entry's payload before chunking
                 val entryPayloadEnd = payloadOffset + compressedPayloadSize
@@ -4703,7 +4918,7 @@ object KaiHatchEngine {
                     entry = item.entry
                 )
                 if (res is SingleEntryOutcome.Error) {
-                    fatalError.compareAndSet(null, res.message)
+                    stopsUnpacking(res)
                 } else {
                     outcomes.add(res)
                 }
@@ -4734,8 +4949,7 @@ object KaiHatchEngine {
                                             entry = item.entry
                                         )
                                         if (res is SingleEntryOutcome.Error) {
-                                            fatalError.compareAndSet(null, res.message)
-                                            break
+                                            if (stopsUnpacking(res)) break
                                         } else {
                                             synchronized(outcomeLock) {
                                                 outcomes.add(res)
@@ -4827,6 +5041,8 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         errorMessage = fullErr,
+                        problem = UnpackProblem.DAMAGED_FILE.takeIf { damagedFiles.isNotEmpty() },
+                        damagedFiles = damagedFiles.toList(),
                         completedEntries = atomicCompletedCount.get(),
                         completedFolders = completedFolderCount.get(),
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5158,7 +5374,20 @@ object KaiHatchEngine {
         // entry in orderedEntries was not verified and recorded in completedPaths.
         val missingEntriesCount = orderedEntries.count { !completedPaths.contains(it.path) }
         if (fatalError.get() != null || missingEntriesCount > 0 || finalCompletedCount < totalEntriesCount) {
+            val onlyDamagedAreMissing = fatalError.get() == null && !isHatchMode &&
+                damagedFiles.isNotEmpty() && missingEntriesCount == damagedFiles.size
             val errMsg = fatalError.get()
+                ?: firstDamageDetail.get()?.takeIf { onlyDamagedAreMissing }?.let { detail ->
+                    val stateDesc = describeArchiveConsumptionState(
+                        isHatchMode = isHatchMode,
+                        originalSize = originalArchiveSize,
+                        currentDiskBytes = currentDiskBytes,
+                        bytesReclaimed = bytesReclaimed,
+                        payloadModifiedOrTruncated = payloadConsumedInPlace,
+                        verifiedFilesCount = finalCompletedCount
+                    )
+                    "$detail [$stateDesc]"
+                }
                 ?: "Incomplete extraction: only $finalCompletedCount of $totalEntriesCount entries were verified ($missingEntriesCount entries remaining)."
             logJournal("INCOMPLETE EXTRACTION GUARD: $errMsg")
             pauseController?.onPauseRequested = null
@@ -5177,6 +5406,8 @@ object KaiHatchEngine {
                     completedEntries = finalCompletedCount,
                     completedFolders = completedFolderCount.get(),
                     errorMessage = errMsg,
+                    problem = UnpackProblem.DAMAGED_FILES_SKIPPED.takeIf { onlyDamagedAreMissing },
+                    damagedFiles = damagedFiles.toList(),
                     originalArchiveBytes = originalArchiveSize,
                     currentArchiveBytesOnDisk = currentDiskBytes,
                     bytesExtracted = finalBytesExtracted,

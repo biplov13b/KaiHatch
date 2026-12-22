@@ -604,6 +604,15 @@
     <string name="open_failed_title">Δεν ανοίγει το %1$s</string>
     <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, APK, TAR και TAR.GZ.</string>
     <string name="open_failed_damaged">Το αρχείο φαίνεται κατεστραμμένο ή ελλιπές. Δοκιμάστε να το κατεβάσετε ή να το αντιγράψετε ξανά.</string>
+    <string name="unpack_wrong_password">Λάθος κωδικός. Το συμπιεσμένο αρχείο δεν άλλαξε. Ελέγξτε τον κωδικό και δοκιμάστε ξανά.</string>
+    <string name="unpack_password_needed">Αυτό το συμπιεσμένο αρχείο έχει κωδικό. Εισαγάγετέ τον και δοκιμάστε ξανά.</string>
+    <string name="unpack_encryption_unsupported">Αυτό το ZIP είναι κλειδωμένο με κρυπτογράφηση AES, την οποία το KaiHatch δεν μπορεί να ανοίξει. Το ZIP δεν άλλαξε.</string>
+    <string name="unpack_damaged_title">Ορισμένα αρχεία δεν αποσυμπιέστηκαν</string>
+    <string name="unpack_damaged_stopped">Το %1$s είναι κατεστραμμένο μέσα στο συμπιεσμένο αρχείο, γι\' αυτό η αποσυμπίεση σταμάτησε εκεί.</string>
+    <string name="unpack_damaged_restore_hint">Για να πάρετε τα υπόλοιπα αρχεία, επαναφέρετε το ZIP και αποσυμπιέστε το με τη μέθοδο «%1$s».</string>
+    <string name="unpack_damaged_skipped">Κατεστραμμένα και παραλείφθηκαν: %1$s. Όλα τα άλλα αποσυμπιέστηκαν.</string>
+    <string name="password_show">Εμφάνιση κωδικού</string>
+    <string name="password_hide">Απόκρυψη κωδικού</string>
     <string name="error_selected_file_fallback">Επιλεγμένο αρχείο</string>
     <string name="toast_file_not_found">Το αρχείο δεν βρέθηκε</string>
     <string name="toast_unable_to_share">Αδυναμία κοινοποίησης αρχείου</string>

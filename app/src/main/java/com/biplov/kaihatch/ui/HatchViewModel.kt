@@ -1920,7 +1920,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 viewModelScope.launch(Dispatchers.IO) {
                     HatchNotificationHelper.showErrorNotification(
                         locCtx,
-                        ArchiveNotificationTexts.unpackFailed(locCtx, archiveName, progress.errorMessage)
+                        ArchiveNotificationTexts.unpackFailed(locCtx, archiveName, progress)
                     )
                 }
                 refreshStorage()

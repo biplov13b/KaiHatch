@@ -122,7 +122,12 @@ import com.biplov.kaihatch.R
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import com.biplov.kaihatch.data.problemText
+import com.biplov.kaihatch.model.UnpackProblem
+import com.biplov.kaihatch.ui.components.PasswordVisibilityButton
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -1340,6 +1345,7 @@ fun HatchExtractScreen(
                             showPasswordField = false
                         }
 
+                        var passwordVisible by remember { mutableStateOf(false) }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
                             value = archivePassword,
@@ -1349,21 +1355,31 @@ fun HatchExtractScreen(
                                 Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             },
                             trailingIcon = {
-                                TextButton(
-                                    onClick = applyAndClosePassword,
-                                    modifier = Modifier
-                                        .padding(end = Spacing.xs)
-                                        .testTag("apply_password_button")
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.extract_password_ok),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    PasswordVisibilityButton(passwordVisible) { passwordVisible = !passwordVisible }
+                                    TextButton(
+                                        onClick = applyAndClosePassword,
+                                        modifier = Modifier
+                                            .padding(end = Spacing.xs)
+                                            .testTag("apply_password_button")
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.extract_password_ok),
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
                                 }
                             },
-                            visualTransformation = PasswordVisualTransformation(),
+                            visualTransformation = if (passwordVisible) {
+                                VisualTransformation.None
+                            } else {
+                                PasswordVisualTransformation()
+                            },
                             singleLine = true,
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Password,
+                                imeAction = ImeAction.Done
+                            ),
                             keyboardActions = KeyboardActions(onDone = { applyAndClosePassword() }),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -2652,6 +2668,9 @@ private fun ExtractionErrorCard(
                             progress.openFailure != null ->
                                 stringResource(R.string.open_failed_title, progress.archiveName)
                             progress.isOutOfSpace -> stringResource(R.string.extract_out_of_space_title)
+                            progress.problem == UnpackProblem.DAMAGED_FILE ||
+                                progress.problem == UnpackProblem.DAMAGED_FILES_SKIPPED ->
+                                stringResource(R.string.unpack_damaged_title)
                             else -> stringResource(R.string.extract_error_title)
                         },
                         style = MaterialTheme.typography.titleMedium,
@@ -2668,11 +2687,13 @@ private fun ExtractionErrorCard(
                                 }
                             )
                         } else {
-                            progress.openFailure?.messageRes?.let { stringResource(it) } ?: progress.errorMessage
+                            progress.openFailure?.messageRes?.let { stringResource(it) }
+                                ?: progress.problemText(context, canRestore = hasResumeCard)
+                                ?: progress.errorMessage
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = if (progress.isOutOfSpace) Int.MAX_VALUE else 4,
+                        maxLines = if (progress.isOutOfSpace || progress.problem != null) Int.MAX_VALUE else 4,
                         overflow = TextOverflow.Ellipsis
                     )
                 }

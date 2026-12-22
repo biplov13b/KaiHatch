@@ -751,7 +751,10 @@ object ArchiveVerifierEngine {
                     val testCipher = ZipCryptoCipher(password)
                     val encHeader = ByteArray(12)
                     readFullyPositional(channel, ByteBuffer.wrap(encHeader), payloadOffset)
-                    if (!testCipher.decryptHeaderAndVerify(encHeader, entry.crc32)) {
+                    val localHeader = ByteArray(12)
+                    readFullyPositional(channel, ByteBuffer.wrap(localHeader), entry.localHeaderOffset)
+                    val timeCheck = ZipCryptoCipher.timeCheckByte(localHeader)
+                    if (!testCipher.decryptHeaderAndVerify(encHeader, entry.crc32, timeCheck)) {
                         emitState(
                             ArchiveVerificationState(
                                 archiveName = archiveName,

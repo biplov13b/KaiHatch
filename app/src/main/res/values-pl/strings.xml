@@ -604,6 +604,15 @@
     <string name="open_failed_title">Nie można otworzyć %1$s</string>
     <string name="open_failed_not_archive">To nie jest archiwum, które KaiHatch potrafi odczytać. Otwiera ZIP, 7Z, APK, TAR i TAR.GZ.</string>
     <string name="open_failed_damaged">Archiwum wygląda na uszkodzone lub niekompletne. Spróbuj pobrać lub skopiować je ponownie.</string>
+    <string name="unpack_wrong_password">Nieprawidłowe hasło. Archiwum nie zostało zmienione. Sprawdź hasło i spróbuj ponownie.</string>
+    <string name="unpack_password_needed">To archiwum ma hasło. Wpisz je i spróbuj ponownie.</string>
+    <string name="unpack_encryption_unsupported">Ten plik ZIP jest zablokowany szyfrowaniem AES, którego KaiHatch nie może otworzyć. Archiwum nie zostało zmienione.</string>
+    <string name="unpack_damaged_title">Nie udało się rozpakować niektórych plików</string>
+    <string name="unpack_damaged_stopped">Plik %1$s jest uszkodzony w archiwum, więc rozpakowywanie zatrzymało się na nim.</string>
+    <string name="unpack_damaged_restore_hint">Aby odzyskać pozostałe pliki, przywróć ZIP, a potem rozpakuj go metodą %1$s.</string>
+    <string name="unpack_damaged_skipped">Uszkodzone w archiwum i pominięte: %1$s. Wszystko inne rozpakowano.</string>
+    <string name="password_show">Pokaż hasło</string>
+    <string name="password_hide">Ukryj hasło</string>
     <string name="error_selected_file_fallback">Wybrany plik</string>
     <string name="toast_file_not_found">Nie znaleziono pliku</string>
     <string name="toast_unable_to_share">Nie można udostępnić pliku</string>

@@ -604,6 +604,15 @@
     <string name="open_failed_title">Không thể mở %1$s</string>
     <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, APK, TAR và TAR.GZ.</string>
     <string name="open_failed_damaged">Tệp lưu trữ có vẻ bị hỏng hoặc không đầy đủ. Hãy thử tải xuống hoặc sao chép lại.</string>
+    <string name="unpack_wrong_password">Sai mật khẩu. Tệp nén không bị thay đổi. Hãy kiểm tra mật khẩu rồi thử lại.</string>
+    <string name="unpack_password_needed">Tệp nén này có mật khẩu. Hãy nhập mật khẩu rồi thử lại.</string>
+    <string name="unpack_encryption_unsupported">ZIP này được khóa bằng mã hóa AES mà KaiHatch không mở được. Tệp nén không bị thay đổi.</string>
+    <string name="unpack_damaged_title">Không thể giải nén một số tệp</string>
+    <string name="unpack_damaged_stopped">%1$s bị hỏng trong tệp nén nên quá trình giải nén đã dừng ở đó.</string>
+    <string name="unpack_damaged_restore_hint">Để lấy các tệp khác, hãy khôi phục ZIP rồi giải nén bằng cách %1$s.</string>
+    <string name="unpack_damaged_skipped">Bị hỏng trong tệp nén và đã bỏ qua: %1$s. Mọi tệp khác đã được giải nén.</string>
+    <string name="password_show">Hiện mật khẩu</string>
+    <string name="password_hide">Ẩn mật khẩu</string>
     <string name="error_selected_file_fallback">Tệp đã chọn</string>
     <string name="toast_file_not_found">Không tìm thấy tệp</string>
     <string name="toast_unable_to_share">Không thể chia sẻ tệp</string>

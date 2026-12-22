@@ -604,6 +604,15 @@
     <string name="open_failed_title">Kan ikke åpne %1$s</string>
     <string name="open_failed_not_archive">Dette er ikke et arkiv KaiHatch kan lese. Den åpner ZIP, 7Z, APK, TAR og TAR.GZ.</string>
     <string name="open_failed_damaged">Arkivet ser skadet eller ufullstendig ut. Prøv å laste det ned eller kopiere det på nytt.</string>
+    <string name="unpack_wrong_password">Feil passord. Arkivet er ikke endret. Sjekk passordet og prøv igjen.</string>
+    <string name="unpack_password_needed">Dette arkivet har et passord. Skriv det inn og prøv igjen.</string>
+    <string name="unpack_encryption_unsupported">Denne ZIP-filen er låst med AES-kryptering, som KaiHatch ikke kan åpne. Arkivet er ikke endret.</string>
+    <string name="unpack_damaged_title">Noen filer kunne ikke pakkes ut</string>
+    <string name="unpack_damaged_stopped">%1$s er skadet i arkivet, så utpakkingen stoppet der.</string>
+    <string name="unpack_damaged_restore_hint">Gjenopprett ZIP-filen og pakk den ut med %1$s for å få de andre filene.</string>
+    <string name="unpack_damaged_skipped">Skadet i arkivet og hoppet over: %1$s. Alt annet ble pakket ut.</string>
+    <string name="password_show">Vis passord</string>
+    <string name="password_hide">Skjul passord</string>
     <string name="error_selected_file_fallback">Valgt fil</string>
     <string name="toast_file_not_found">Filen ble ikke funnet</string>
     <string name="toast_unable_to_share">Kunne ikke dele filen</string>

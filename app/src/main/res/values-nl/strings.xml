@@ -604,6 +604,15 @@
     <string name="open_failed_title">Kan %1$s niet openen</string>
     <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, APK, TAR en TAR.GZ.</string>
     <string name="open_failed_damaged">Het archief lijkt beschadigd of onvolledig. Probeer het opnieuw te downloaden of te kopiëren.</string>
+    <string name="unpack_wrong_password">Onjuist wachtwoord. Het archief is niet gewijzigd. Controleer het wachtwoord en probeer het opnieuw.</string>
+    <string name="unpack_password_needed">Dit archief heeft een wachtwoord. Voer het in en probeer het opnieuw.</string>
+    <string name="unpack_encryption_unsupported">Deze ZIP is vergrendeld met AES-versleuteling, die KaiHatch niet kan openen. Het archief is niet gewijzigd.</string>
+    <string name="unpack_damaged_title">Sommige bestanden konden niet worden uitgepakt</string>
+    <string name="unpack_damaged_stopped">%1$s is beschadigd in het archief, dus het uitpakken is daar gestopt.</string>
+    <string name="unpack_damaged_restore_hint">Herstel de ZIP en pak die uit met %1$s om de andere bestanden te krijgen.</string>
+    <string name="unpack_damaged_skipped">Beschadigd in het archief en overgeslagen: %1$s. Al het andere is uitgepakt.</string>
+    <string name="password_show">Wachtwoord tonen</string>
+    <string name="password_hide">Wachtwoord verbergen</string>
     <string name="error_selected_file_fallback">Geselecteerd bestand</string>
     <string name="toast_file_not_found">Bestand niet gevonden</string>
     <string name="toast_unable_to_share">Kan bestand niet delen</string>

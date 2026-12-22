@@ -604,6 +604,15 @@
     <string name="open_failed_title">無法開啟 %1$s</string>
     <string name="open_failed_not_archive">這不是 KaiHatch 能讀取的封存檔。支援 ZIP、7Z、APK、TAR 和 TAR.GZ。</string>
     <string name="open_failed_damaged">封存檔似乎已損毀或不完整。請重新下載或複製。</string>
+    <string name="unpack_wrong_password">密碼錯誤。壓縮檔未作任何變更。請檢查密碼後再試一次。</string>
+    <string name="unpack_password_needed">此壓縮檔有密碼。請輸入密碼後再試一次。</string>
+    <string name="unpack_encryption_unsupported">此 ZIP 使用 AES 加密鎖定，KaiHatch 無法開啟。壓縮檔未作任何變更。</string>
+    <string name="unpack_damaged_title">部分檔案無法解壓縮</string>
+    <string name="unpack_damaged_stopped">壓縮檔中的 %1$s 已損毀，因此解壓縮在該處停止。</string>
+    <string name="unpack_damaged_restore_hint">若要取得其他檔案，請先還原 ZIP，再用「%1$s」方式解壓縮。</string>
+    <string name="unpack_damaged_skipped">因損毀而略過：%1$s。其他檔案皆已解壓縮。</string>
+    <string name="password_show">顯示密碼</string>
+    <string name="password_hide">隱藏密碼</string>
     <string name="error_selected_file_fallback">所選檔案</string>
     <string name="toast_file_not_found">找不到檔案</string>
     <string name="toast_unable_to_share">無法分享檔案</string>

@@ -604,6 +604,15 @@
     <string name="open_failed_title">Tidak dapat membuka %1$s</string>
     <string name="open_failed_not_archive">Ini bukan arkib yang boleh dibaca oleh KaiHatch. Ia membuka ZIP, 7Z, APK, TAR dan TAR.GZ.</string>
     <string name="open_failed_damaged">Arkib kelihatan rosak atau tidak lengkap. Cuba muat turun atau salin semula.</string>
+    <string name="unpack_wrong_password">Kata laluan salah. Arkib tidak berubah. Semak kata laluan dan cuba lagi.</string>
+    <string name="unpack_password_needed">Arkib ini mempunyai kata laluan. Masukkannya dan cuba lagi.</string>
+    <string name="unpack_encryption_unsupported">ZIP ini dikunci dengan penyulitan AES, yang tidak dapat dibuka oleh KaiHatch. Arkib tidak berubah.</string>
+    <string name="unpack_damaged_title">Sesetengah fail tidak dapat diekstrak</string>
+    <string name="unpack_damaged_stopped">%1$s rosak di dalam arkib, jadi pengekstrakan berhenti di situ.</string>
+    <string name="unpack_damaged_restore_hint">Untuk mendapatkan fail lain, pulihkan ZIP, kemudian ekstrak dengan kaedah %1$s.</string>
+    <string name="unpack_damaged_skipped">Rosak dalam arkib dan dilangkau: %1$s. Semua yang lain telah diekstrak.</string>
+    <string name="password_show">Tunjukkan kata laluan</string>
+    <string name="password_hide">Sembunyikan kata laluan</string>
     <string name="error_selected_file_fallback">Fail dipilih</string>
     <string name="toast_file_not_found">Fail tidak ditemui</string>
     <string name="toast_unable_to_share">Tidak dapat berkongsi fail</string>

@@ -604,6 +604,15 @@
     <string name="open_failed_title">لا يمكن فتح %1$s</string>
     <string name="open_failed_not_archive">ليس أرشيفًا يستطيع KaiHatch قراءته. يفتح التطبيق ZIP و7Z وAPK وTAR وTAR.GZ.</string>
     <string name="open_failed_damaged">يبدو الأرشيف تالفًا أو غير مكتمل. حاول تنزيله أو نسخه مرة أخرى.</string>
+    <string name="unpack_wrong_password">كلمة المرور خاطئة. لم يتغير الأرشيف. تحقق من كلمة المرور وحاول مرة أخرى.</string>
+    <string name="unpack_password_needed">هذا الأرشيف محمي بكلمة مرور. أدخلها وحاول مرة أخرى.</string>
+    <string name="unpack_encryption_unsupported">ملف ZIP هذا مقفل بتشفير AES، ولا يستطيع KaiHatch فتحه. لم يتغير الأرشيف.</string>
+    <string name="unpack_damaged_title">تعذّر فك ضغط بعض الملفات</string>
+    <string name="unpack_damaged_stopped">الملف %1$s تالف داخل الأرشيف، لذلك توقف فك الضغط عنده.</string>
+    <string name="unpack_damaged_restore_hint">للحصول على الملفات الأخرى، استعد ملف ZIP ثم فك ضغطه بوضع «%1$s».</string>
+    <string name="unpack_damaged_skipped">ملفات تالفة في الأرشيف وتم تخطيها: %1$s. تم فك ضغط كل ما عداها.</string>
+    <string name="password_show">إظهار كلمة المرور</string>
+    <string name="password_hide">إخفاء كلمة المرور</string>
     <string name="error_selected_file_fallback">الملف المحدد</string>
     <string name="toast_file_not_found">الملف غير موجود</string>
     <string name="toast_unable_to_share">تعذرت مشاركة الملف</string>

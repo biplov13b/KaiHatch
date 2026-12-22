@@ -604,6 +604,15 @@
     <string name="open_failed_title">%1$s 열 수 없음</string>
     <string name="open_failed_not_archive">KaiHatch가 읽을 수 있는 아카이브가 아닙니다. ZIP, 7Z, APK, TAR, TAR.GZ를 열 수 있습니다.</string>
     <string name="open_failed_damaged">아카이브가 손상되었거나 불완전한 것 같습니다. 다시 다운로드하거나 복사해 보세요.</string>
+    <string name="unpack_wrong_password">비밀번호가 틀렸습니다. 압축 파일은 변경되지 않았습니다. 비밀번호를 확인하고 다시 시도하세요.</string>
+    <string name="unpack_password_needed">이 압축 파일에는 비밀번호가 있습니다. 입력하고 다시 시도하세요.</string>
+    <string name="unpack_encryption_unsupported">이 ZIP은 KaiHatch에서 열 수 없는 AES 암호화로 잠겨 있습니다. 압축 파일은 변경되지 않았습니다.</string>
+    <string name="unpack_damaged_title">일부 파일의 압축을 풀 수 없습니다</string>
+    <string name="unpack_damaged_stopped">압축 파일 안의 %1$s 파일이 손상되어 거기서 압축 풀기를 멈췄습니다.</string>
+    <string name="unpack_damaged_restore_hint">다른 파일을 가져오려면 ZIP을 복원한 다음 \'%1$s\' 방식으로 압축을 푸세요.</string>
+    <string name="unpack_damaged_skipped">손상되어 건너뜀: %1$s. 나머지는 모두 압축을 풀었습니다.</string>
+    <string name="password_show">비밀번호 표시</string>
+    <string name="password_hide">비밀번호 숨기기</string>
     <string name="error_selected_file_fallback">선택된 파일</string>
     <string name="toast_file_not_found">파일을 찾을 수 없습니다</string>
     <string name="toast_unable_to_share">파일을 공유할 수 없음</string>

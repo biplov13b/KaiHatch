@@ -604,6 +604,15 @@
     <string name="open_failed_title">Impossibile aprire %1$s</string>
     <string name="open_failed_not_archive">Non è un archivio che KaiHatch può leggere. Apre ZIP, 7Z, APK, TAR e TAR.GZ.</string>
     <string name="open_failed_damaged">L\'archivio sembra danneggiato o incompleto. Prova a scaricarlo o copiarlo di nuovo.</string>
+    <string name="unpack_wrong_password">Password errata. L\'archivio non è stato modificato. Controlla la password e riprova.</string>
+    <string name="unpack_password_needed">Questo archivio ha una password. Inseriscila e riprova.</string>
+    <string name="unpack_encryption_unsupported">Questo ZIP è bloccato con la crittografia AES, che KaiHatch non può aprire. L\'archivio non è stato modificato.</string>
+    <string name="unpack_damaged_title">Non è stato possibile estrarre alcuni file</string>
+    <string name="unpack_damaged_stopped">%1$s è danneggiato nell\'archivio, quindi l\'estrazione si è fermata lì.</string>
+    <string name="unpack_damaged_restore_hint">Per ottenere gli altri file, ripristina lo ZIP, poi estrailo con il metodo %1$s.</string>
+    <string name="unpack_damaged_skipped">Danneggiati nell\'archivio e saltati: %1$s. Tutto il resto è stato estratto.</string>
+    <string name="password_show">Mostra password</string>
+    <string name="password_hide">Nascondi password</string>
     <string name="error_selected_file_fallback">File selezionato</string>
     <string name="toast_file_not_found">File non trovato</string>
     <string name="toast_unable_to_share">Impossibile condividere il file</string>
