@@ -81,9 +81,8 @@
     <string name="settings_language_title">Limbă</string>
     <string name="settings_language_subtitle">Alege limba preferată de afișare a aplicației</string>
     <string name="language_picker_title">Limba aplicației</string>
-    <string name="language_picker_subtitle">Selectează limba de afișare preferată</string>
     <string name="language_picker_search_placeholder">Caută limbi…</string>
-    <string name="language_picker_empty">Nu s-au găsit limbi corespunzătoare</string>
+    <string name="language_picker_empty">Nicio limbă nu corespunde cu „%1$s”</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Întunecată</string>

@@ -81,9 +81,8 @@
     <string name="settings_language_title">اللغة</string>
     <string name="settings_language_subtitle">اختر لغة العرض المفضلة للتطبيق</string>
     <string name="language_picker_title">لغة التطبيق</string>
-    <string name="language_picker_subtitle">حدد لغة العرض المفضلة لديك</string>
     <string name="language_picker_search_placeholder">البحث عن اللغات…</string>
-    <string name="language_picker_empty">لم يتم العثور على لغات مطابقة</string>
+    <string name="language_picker_empty">لا توجد لغات تطابق \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">داكن</string>

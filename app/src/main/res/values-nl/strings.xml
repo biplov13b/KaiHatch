@@ -81,9 +81,8 @@
     <string name="settings_language_title">Taal</string>
     <string name="settings_language_subtitle">Kies de gewenste weergavetaal van de app</string>
     <string name="language_picker_title">App-taal</string>
-    <string name="language_picker_subtitle">Selecteer uw gewenste weergavetaal</string>
     <string name="language_picker_search_placeholder">Talen zoeken…</string>
-    <string name="language_picker_empty">Geen overeenkomende talen gevonden</string>
+    <string name="language_picker_empty">Geen talen gevonden voor \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Donker</string>

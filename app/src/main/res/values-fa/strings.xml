@@ -81,9 +81,8 @@
     <string name="settings_language_title">زبان</string>
     <string name="settings_language_subtitle">زبان نمایش دلخواه برنامه را انتخاب کنید</string>
     <string name="language_picker_title">زبان برنامه</string>
-    <string name="language_picker_subtitle">زبان نمایش مورد نظر خود را انتخاب کنید</string>
     <string name="language_picker_search_placeholder">جستجوی زبان‌ها…</string>
-    <string name="language_picker_empty">زبان منطبقی یافت نشد</string>
+    <string name="language_picker_empty">زبانی مطابق «%1$s» پیدا نشد</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">تیره</string>

@@ -81,9 +81,8 @@
     <string name="settings_language_title">Jazyk</string>
     <string name="settings_language_subtitle">Vyberte preferovaný jazyk zobrazení aplikace</string>
     <string name="language_picker_title">Jazyk aplikace</string>
-    <string name="language_picker_subtitle">Vyberte preferovaný jazyk zobrazení</string>
     <string name="language_picker_search_placeholder">Hledat jazyky…</string>
-    <string name="language_picker_empty">Nebyly nalezeny žádné odpovídající jazyky</string>
+    <string name="language_picker_empty">Hledání „%1$s“ neodpovídá žádný jazyk</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Tmavý</string>

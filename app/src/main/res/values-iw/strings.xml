@@ -81,9 +81,8 @@
     <string name="settings_language_title">שפה</string>
     <string name="settings_language_subtitle">בחירת שפת התצוגה המועדפת באפליקציה</string>
     <string name="language_picker_title">שפת האפליקציה</string>
-    <string name="language_picker_subtitle">בחירת שפת התצוגה המועדפת עליך</string>
     <string name="language_picker_search_placeholder">חיפוש שפות…</string>
-    <string name="language_picker_empty">לא נמצאו שפות תואמות</string>
+    <string name="language_picker_empty">אין שפות שתואמות ל-\"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">כהה</string>

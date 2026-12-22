@@ -81,9 +81,8 @@
     <string name="settings_language_title">Kieli</string>
     <string name="settings_language_subtitle">Valitse sovelluksen ensisijainen näyttökieli</string>
     <string name="language_picker_title">Sovelluksen kieli</string>
-    <string name="language_picker_subtitle">Valitse haluamasi näyttökieli</string>
     <string name="language_picker_search_placeholder">Hae kieliä…</string>
-    <string name="language_picker_empty">Vastaavia kieliä ei löytynyt</string>
+    <string name="language_picker_empty">Mikään kieli ei vastaa hakua \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Tumma</string>

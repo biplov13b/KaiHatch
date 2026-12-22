@@ -81,9 +81,8 @@
     <string name="settings_language_title">ภาษา</string>
     <string name="settings_language_subtitle">เลือกภาษาที่ใช้แสดงผลในแอปที่คุณต้องการ</string>
     <string name="language_picker_title">ภาษาของแอป</string>
-    <string name="language_picker_subtitle">เลือกภาษาที่ใช้แสดงผลที่คุณต้องการ</string>
     <string name="language_picker_search_placeholder">ค้นหาภาษา…</string>
-    <string name="language_picker_empty">ไม่พบภาษาที่ตรงกัน</string>
+    <string name="language_picker_empty">ไม่มีภาษาที่ตรงกับ \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">มืด</string>

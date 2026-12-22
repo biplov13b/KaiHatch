@@ -81,9 +81,8 @@
     <string name="settings_language_title">Мова</string>
     <string name="settings_language_subtitle">Виберіть бажану мову інтерфейсу застосунку</string>
     <string name="language_picker_title">Мова застосунку</string>
-    <string name="language_picker_subtitle">Виберіть бажану мову відображення</string>
     <string name="language_picker_search_placeholder">Пошук мов…</string>
-    <string name="language_picker_empty">Відповідних мов не знайдено</string>
+    <string name="language_picker_empty">Немає мов за запитом «%1$s»</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Темна</string>

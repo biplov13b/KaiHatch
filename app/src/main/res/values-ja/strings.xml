@@ -81,9 +81,8 @@
     <string name="settings_language_title">言語</string>
     <string name="settings_language_subtitle">アプリの表示言語を選択します</string>
     <string name="language_picker_title">アプリの言語</string>
-    <string name="language_picker_subtitle">希望する表示言語を選択してください</string>
     <string name="language_picker_search_placeholder">言語を検索…</string>
-    <string name="language_picker_empty">一致する言語が見つかりません</string>
+    <string name="language_picker_empty">「%1$s」に一致する言語はありません</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">ダーク</string>

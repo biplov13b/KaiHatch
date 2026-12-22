@@ -81,9 +81,8 @@
     <string name="settings_language_title">Bahasa</string>
     <string name="settings_language_subtitle">Pilih bahasa tampilan aplikasi pilihan Anda</string>
     <string name="language_picker_title">Bahasa Aplikasi</string>
-    <string name="language_picker_subtitle">Pilih bahasa tampilan yang Anda inginkan</string>
     <string name="language_picker_search_placeholder">Cari bahasa…</string>
-    <string name="language_picker_empty">Bahasa yang cocok tidak ditemukan</string>
+    <string name="language_picker_empty">Tidak ada bahasa yang cocok dengan \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Gelap</string>

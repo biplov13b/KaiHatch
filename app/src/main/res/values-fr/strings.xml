@@ -81,9 +81,8 @@
     <string name="settings_language_title">Langue</string>
     <string name="settings_language_subtitle">Choisissez la langue d\'affichage de l\'application</string>
     <string name="language_picker_title">Langue de l\'application</string>
-    <string name="language_picker_subtitle">Sélectionnez votre langue d\'affichage préférée</string>
     <string name="language_picker_search_placeholder">Rechercher des langues…</string>
-    <string name="language_picker_empty">Aucune langue correspondante trouvée</string>
+    <string name="language_picker_empty">Aucune langue ne correspond à « %1$s »</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Sombre</string>

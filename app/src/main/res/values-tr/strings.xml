@@ -81,9 +81,8 @@
     <string name="settings_language_title">Dil</string>
     <string name="settings_language_subtitle">Tercih ettiğiniz uygulama görüntüleme dilini seçin</string>
     <string name="language_picker_title">Uygulama Dili</string>
-    <string name="language_picker_subtitle">Tercih ettiğiniz görüntüleme dilini seçin</string>
     <string name="language_picker_search_placeholder">Dillerde ara…</string>
-    <string name="language_picker_empty">Eşleşen dil bulunamadı</string>
+    <string name="language_picker_empty">\"%1$s\" ile eşleşen dil yok</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Koyu</string>

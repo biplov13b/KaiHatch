@@ -81,9 +81,8 @@
     <string name="settings_language_title">Ngôn ngữ</string>
     <string name="settings_language_subtitle">Chọn ngôn ngữ hiển thị ứng dụng ưa thích của bạn</string>
     <string name="language_picker_title">Ngôn ngữ ứng dụng</string>
-    <string name="language_picker_subtitle">Chọn ngôn ngữ hiển thị ưa thích của bạn</string>
     <string name="language_picker_search_placeholder">Tìm kiếm ngôn ngữ…</string>
-    <string name="language_picker_empty">Không tìm thấy ngôn ngữ phù hợp</string>
+    <string name="language_picker_empty">Không có ngôn ngữ nào khớp với \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Tối</string>

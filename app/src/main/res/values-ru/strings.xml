@@ -81,9 +81,8 @@
     <string name="settings_language_title">Язык</string>
     <string name="settings_language_subtitle">Выберите предпочтительный язык интерфейса приложения</string>
     <string name="language_picker_title">Язык приложения</string>
-    <string name="language_picker_subtitle">Выберите предпочтительный язык отображения</string>
     <string name="language_picker_search_placeholder">Поиск языков…</string>
-    <string name="language_picker_empty">Подходящие языки не найдены</string>
+    <string name="language_picker_empty">Нет языков по запросу «%1$s»</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Тёмная</string>

@@ -11,8 +11,8 @@
     <string name="shortcut_settings_disabled">Settings is unavailable</string>
 
     <!-- Language Support -->
-    <string name="language_system_default">System Default</string>
-    <string name="language_system_default_subtitle">Follow device language settings</string>
+    <string name="language_system_default">System default</string>
+    <string name="language_system_default_subtitle">Use your phone\'s language</string>
     <string name="language_english">English</string>
     <string name="language_english_subtitle">English (en)</string>
     <string name="language_spanish">Spanish</string>
@@ -80,10 +80,9 @@
     <string name="language_auto_badge">AUTO</string>
     <string name="settings_language_title">Language</string>
     <string name="settings_language_subtitle">Choose your preferred app display language</string>
-    <string name="language_picker_title">App Language</string>
-    <string name="language_picker_subtitle">Select your preferred display language</string>
-    <string name="language_picker_search_placeholder">Search languages…</string>
-    <string name="language_picker_empty">No matching languages found</string>
+    <string name="language_picker_title">App language</string>
+    <string name="language_picker_search_placeholder">Search languages</string>
+    <string name="language_picker_empty">No languages match \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Dark</string>

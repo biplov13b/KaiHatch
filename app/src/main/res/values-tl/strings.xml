@@ -81,9 +81,8 @@
     <string name="settings_language_title">Wika</string>
     <string name="settings_language_subtitle">Piliin ang gusto mong wika ng display sa app</string>
     <string name="language_picker_title">Wika ng App</string>
-    <string name="language_picker_subtitle">Piliin ang gusto mong wika ng display</string>
     <string name="language_picker_search_placeholder">Maghanap ng wika…</string>
-    <string name="language_picker_empty">Walang nakitang katugmang wika</string>
+    <string name="language_picker_empty">Walang wikang tumutugma sa \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Madilim</string>

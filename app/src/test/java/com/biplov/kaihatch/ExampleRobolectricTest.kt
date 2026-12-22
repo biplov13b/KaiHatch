@@ -949,7 +949,7 @@ class ExampleRobolectricTest {
         )
         assertEquals("en", wrappedEnContext.resources.configuration.locales[0].language)
         assertEquals("English", wrappedEnContext.getString(R.string.language_english))
-        assertEquals("System Default", wrappedEnContext.getString(R.string.language_system_default))
+        assertEquals("System default", wrappedEnContext.getString(R.string.language_system_default))
 
         // 3. Restarting ViewModel preserves persisted language and recognizes returning user onboarding state
         val restartedVm = HatchViewModel(app)

@@ -81,9 +81,8 @@
     <string name="settings_language_title">Språk</string>
     <string name="settings_language_subtitle">Välj önskat visningsspråk för appen</string>
     <string name="language_picker_title">Appspråk</string>
-    <string name="language_picker_subtitle">Välj önskat visningsspråk</string>
     <string name="language_picker_search_placeholder">Sök språk…</string>
-    <string name="language_picker_empty">Inga matchande språk hittades</string>
+    <string name="language_picker_empty">Inga språk matchar \"%1$s\"</string>
 
     <!-- Theme & Accent Labels -->
     <string name="theme_mode_dark">Mörkt</string>
