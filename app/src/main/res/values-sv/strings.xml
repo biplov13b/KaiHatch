@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Inte vald</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Stoppa extrahering?</string>
-    <string name="stop_extraction_dialog_body_hatch">In-Place-extrahering kan redan ha ändrat originalarkivet. Om du stoppar nu kan resten av arkivet bli oläsligt och ofullständiga filer kanske inte går att återställa.</string>
-    <string name="stop_extraction_dialog_body_standard">Extraheringen stoppas, men originalarkivet förblir oförändrat. Ofullständiga utdatafiler kan behöva extraheras igen.</string>
-    <string name="stop_extraction_confirm_hatch">Stoppa ändå</string>
-    <string name="stop_extraction_confirm_standard">Stoppa extrahering</string>
-    <string name="stop_extraction_keep_extracting">Fortsätt extrahera</string>
+    <string name="stop_extraction_dialog_title">Stoppa uppackningen?</string>
+    <string name="stop_extraction_body_unchanged">Redan uppackade filer behålls. %1$s ändras inte.</string>
+    <string name="stop_extraction_body_rebuild">Redan uppackade filer behålls. %1$s byggs sedan om med filerna som är kvar, vilket kan ta en stund.</string>
+    <string name="stop_extraction_body_resume">Redan uppackade filer behålls. %1$s har kortats, så använd ”Återuppta In-Place-extrahering” på skärmen Packa upp för att få resten.</string>
+    <string name="stop_extraction_body_lossy">%1$s har kortats under uppackningen och kan inte återupptas. Filer som inte har packats upp än kan gå förlorade för alltid.</string>
+    <string name="stop_extraction_confirm_anyway">Stoppa ändå</string>
+    <string name="stop_extraction_keep_extracting">Fortsätt packa upp</string>
 
     <string name="dialog_persistent_folder_extract_title">Välj beständig mapp först</string>
     <string name="dialog_persistent_folder_extract_body">Beständig mappåtkomst har inte valts ännu. Välj en målmapp (t.ex. Hämtade filer eller en anpassad mapp) så att KaiHatch kan packa upp filer direkt till din lagring.\n\nExtraheringen startar automatiskt direkt efter att du har valt mappen.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">In-Place-extrahering sparar diskutrymme genom att gradvis krympa och ta bort källarkivet (\"%1$s\") medan filerna packas upp.\n\nOriginalarkivet kommer inte att finnas kvar när extraheringen är klar. Välj Standardextrahering om du vill behålla källarkivet intakt.</string>
     <string name="dialog_inplace_use_standard">Använd Standard</string>
     <string name="dialog_inplace_use_inplace">Använd In-Place</string>
+    <string name="dialog_inplace_short_space">Det behövs %1$s och bara %2$s är ledigt, så det kan stanna halvvägs.</string>
+    <string name="dialog_inplace_no_recovery">Om det händer kan filerna som är kvar i arkivet inte återställas.</string>
 
-    <string name="dialog_diagnostics_title">Extraheringsdiagnostik</string>
+    <string name="dialog_diagnostics_title">Diagnostik</string>
     <string name="dialog_diagnostics_default_archive">Arkiv</string>
-    <string name="dialog_diagnostics_close_cd">Stäng diagnostik</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">TOTALT: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">HÄNDELSEJOURNAL (%1$d POSTER)</string>
+    <string name="dialog_diagnostics_journal_header">Händelselogg · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Inga händelser har loggats för den här sessionen ännu.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostik</string>
     <string name="dialog_diagnostics_copied_toast">Diagnostiklogg kopierad till urklipp</string>
-    <string name="dialog_diagnostics_copy_cd">Kopiera rapport</string>
-    <string name="dialog_diagnostics_copy_button">Kopiera loggar</string>
 
     <string name="sheet_preview_close_cd">Stäng förhandsvisning</string>
     <string name="sheet_preview_open_in_explorer">Öppna i Utforskaren</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Skicka e-post</string>
     <string name="about_toast_no_email_app">Ingen e-postapp tillgänglig (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatch Apache 2.0-licens och verifierade tredjepartsmeddelanden</string>
-    <string name="licenses_app_license_badge">APPLIKATIONSLICENS</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Licensierad under Apache License, Version 2.0. Du kan hämta en kopia av licensen på http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Öppna Apache 2.0-licens</string>
-    <string name="licenses_inspiration_badge">KONCEPTUELL INSPIRATION</string>
+    <string name="licenses_app_body">Licensierad under Apache License, Version 2.0.</string>
+    <string name="licenses_apache_button">Läs Apache-licensen 2.0</string>
+    <string name="licenses_inspiration_badge">Inspiration</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch inspirerades av konceptet med progressiv In-Place-arkivextrahering som demonstrerats av HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch är en oberoende Android-implementering skriven i Kotlin och Jetpack Compose. Den innehåller ingen källkod från HatchZip och har ingen officiell koppling till eller stöd från HatchZip-projektet.</string>
-    <string name="licenses_third_party_header">Meddelanden om tredjepartsprogramvara</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Programvara från tredje part</string>
+    <string name="licenses_0bsd_title">0BSD-licenstext (XZ for Java)</string>
     <string name="licenses_0bsd_body">Tillstånd att använda, kopiera, modifiera och/eller distribuera denna programvara för valfritt ändamål med eller utan avgift beviljas härmed.\n\nPROGRAMVARAN TILLHANDAHÅLLS \"I BEFINTLIGT SKICK\" OCH UPPHOVSMANNEN FRÅNSÄGER SIG ALLA GARANTIER AVSEENDE DENNA PROGRAMVARA INKLUSIVE ALLA UNDERFÖRSTÅDDA GARANTIER OM SÄLJBARHET OCH LÄMPLIGHET. UNDER INGA OMSTÄNDIGHETER SKA UPPHOVSMANNEN HÅLLAS ANSVARIG FÖR NÅGRA SÄRSKILDA, DIREKTA, INDIREKTA ELLER FÖLJDSKADOR ELLER NÅGRA SKADOR ÖVERHUVUDTAGET TILL FÖLJD AV FÖRLUST AV ANVÄNDNING, DATA ELLER VINST, OAVSETT OM DET SKER GENOM AVTAL, FÖRSUMLIGHET ELLER ANNAN SKADESTÅNDSGRUNDANDE HANDLING, SOM UPPSTÅR UR ELLER I SAMBAND MED ANVÄNDNINGEN ELLER PRESTANDAN HOS DENNA PROGRAMVARA.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Otillräckligt ledigt utrymme för standardextrahering</string>
     <string name="extract_low_storage_warning_body">Kräver %1$s som mest (%2$s ledigt). Växla till In-Place-extrahering.</string>
     <string name="extract_low_storage_use_inplace">Använd In-Place</string>
+    <string name="extract_tight_title">Utrymmet är knappt</string>
+    <string name="extract_tight_body">Behöver cirka %1$s, %2$s ledigt. Utrymmet kan ta slut innan det är klart.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Ingen mapp vald än</string>
     <string name="extract_destination_label">Mål</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Visa detaljerad lagringsjämförelse</string>
     <string name="extract_error_title">Extrahering misslyckades</string>
     <string name="extract_error_dismiss_cd">Avfärda fel</string>
+    <string name="extract_stopped_title">Uppackningen stoppad</string>
+    <string name="extract_stopped_files_of">%1$d av %2$d filer finns i %3$s.</string>
+    <string name="extract_stopped_files">%1$s uppackade till %2$s.</string>
+    <string name="extract_archive_unchanged">Arkivet är oförändrat.</string>
+    <string name="extract_archive_rebuilt">%1$s innehåller nu de övriga %2$d.</string>
+    <string name="extract_archive_resumable">Kortet för att återuppta %1$s visas nedan.</string>
+    <string name="extract_archive_incomplete">%1$s är ofullständigt och går kanske inte att öppna.</string>
+    <string name="extract_out_of_space_title">Telefonens utrymme tog slut</string>
+    <string name="extract_out_of_space_retry">Frigör utrymme och försök igen.</string>
+    <string name="extract_out_of_space_resume">Frigör utrymme och tryck på ”Återuppta In-Place-extrahering”.</string>
     <string name="extract_error_view_logs_cd">Visa loggar och diagnostik</string>
     <string name="extract_error_full_diagnostics">Fullständig diagnostik</string>
     <string name="extract_error_clipboard_label">KaiHatch-extraheringsloggar</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Uppdatera till %1$s</string>
+    <string name="update_dialog_you_have">Du har %1$s</string>
+    <string name="update_dialog_whats_new">Nyheter</string>
+    <string name="update_dialog_no_notes">Innehåller stabilitetsförbättringar och uppdateringar från den officiella KaiHatch-versionen.</string>
+    <string name="update_dialog_cached_badge">nedladdad och kontrollerad</string>
+    <string name="update_dialog_size_download">%1$s nedladdning</string>
+    <string name="update_dialog_downloading_title">Laddar ned %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s av %2$s</string>
+    <string name="update_downloading_preparing">Laddar ned…</string>
+    <string name="update_dialog_permission_title">Tillåt KaiHatch att installera uppdateringar</string>
+    <string name="update_dialog_permission_body">Android ber dig tillåta detta en gång. Därefter öppnas uppdateringar i det vanliga installationsprogrammet.</string>
+    <string name="update_dialog_error_title">Det gick inte att uppdatera</string>
+    <string name="update_action_update">Uppdatera</string>
+    <string name="update_action_skip">Hoppa över den här versionen</string>
+    <string name="update_action_later">Senare</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Installera</string>
+    <string name="update_action_open_settings">Öppna inställningar</string>
     <string name="update_action_retry">Försök igen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

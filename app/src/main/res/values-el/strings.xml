@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Μη επιλεγμένο</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Διακοπή εξαγωγής;</string>
-    <string name="stop_extraction_dialog_body_hatch">Η επιτόπια εξαγωγή (In-Place) ενδέχεται να έχει ήδη τροποποιήσει το αρχικό αρχείο. Η διακοπή τώρα μπορεί να καταστήσει το υπόλοιπο αρχείο μη αναγνώσιμο και τα ημιτελή αρχεία ίσως να μην μπορούν να ανακτηθούν.</string>
-    <string name="stop_extraction_dialog_body_standard">Η εξαγωγή θα σταματήσει, αλλά το αρχικό σας αρχείο θα παραμείνει ανέπαφο. Τα ημιτελή αρχεία εξόδου ίσως χρειαστεί να εξαχθούν ξανά.</string>
-    <string name="stop_extraction_confirm_hatch">Διακοπή ούτως ή άλλως</string>
-    <string name="stop_extraction_confirm_standard">Διακοπή εξαγωγής</string>
-    <string name="stop_extraction_keep_extracting">Συνέχιση εξαγωγής</string>
+    <string name="stop_extraction_dialog_title">Διακοπή αποσυμπίεσης;</string>
+    <string name="stop_extraction_body_unchanged">Τα αρχεία που έχουν ήδη αποσυμπιεστεί διατηρούνται. Το %1$s δεν αλλάζει.</string>
+    <string name="stop_extraction_body_rebuild">Τα αρχεία που έχουν ήδη αποσυμπιεστεί διατηρούνται. Στη συνέχεια το %1$s ξαναδημιουργείται με τα υπόλοιπα αρχεία, κάτι που μπορεί να πάρει λίγο χρόνο.</string>
+    <string name="stop_extraction_body_resume">Τα αρχεία που έχουν ήδη αποσυμπιεστεί διατηρούνται. Το %1$s έχει μικρύνει, οπότε για τα υπόλοιπα χρησιμοποιήστε «Συνέχιση Επιτόπιας Εξαγωγής» στην οθόνη αποσυμπίεσης.</string>
+    <string name="stop_extraction_body_lossy">Το %1$s μίκρυνε κατά την αποσυμπίεση και δεν μπορεί να συνεχιστεί. Όσα αρχεία δεν έχουν αποσυμπιεστεί μπορεί να χαθούν οριστικά.</string>
+    <string name="stop_extraction_confirm_anyway">Διακοπή ούτως ή άλλως</string>
+    <string name="stop_extraction_keep_extracting">Συνέχιση αποσυμπίεσης</string>
 
     <string name="dialog_persistent_folder_extract_title">Επιλέξτε πρώτα μόνιμο φάκελο</string>
     <string name="dialog_persistent_folder_extract_body">Δεν έχει επιλεγεί ακόμη μόνιμη πρόσβαση φακέλου. Επιλέξτε έναν φάκελο προορισμού (π.χ. Λήψεις ή έναν προσαρμοσμένο φάκελο) ώστε το KaiHatch να εξαγάγει αρχεία απευθείας στον χώρο αποθήκευσής σας.\n\nΗ εξαγωγή θα ξεκινήσει αυτόματα αμέσως μετά την επιλογή του φακέλου.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Η επιτόπια εξαγωγή (In-Place) εξοικονομεί χώρο στον δίσκο συρρικνώνοντας προοδευτικά και αφαιρώντας το αρχείο προέλευσης («%1$s») καθώς εξάγονται τα αρχεία.\n\nΤο αρχικό αρχείο δεν θα παραμείνει μετά την ολοκλήρωση της εξαγωγής. Επιλέξτε Τυπική Εξαγωγή αν θέλετε να διατηρήσετε ανέπαφο το αρχείο προέλευσης.</string>
     <string name="dialog_inplace_use_standard">Χρήση Τυπικής</string>
     <string name="dialog_inplace_use_inplace">Χρήση In-Place</string>
+    <string name="dialog_inplace_short_space">Χρειάζεται %1$s και είναι ελεύθερα μόνο %2$s, οπότε μπορεί να σταματήσει στη μέση.</string>
+    <string name="dialog_inplace_no_recovery">Αν συμβεί αυτό, τα αρχεία που απομένουν δεν μπορούν να ανακτηθούν.</string>
 
-    <string name="dialog_diagnostics_title">Διαγνωστικά Εξαγωγής</string>
+    <string name="dialog_diagnostics_title">Διαγνωστικά</string>
     <string name="dialog_diagnostics_default_archive">Αρχείο</string>
-    <string name="dialog_diagnostics_close_cd">Κλείσιμο διαγνωστικών</string>
-    <string name="dialog_diagnostics_status_badge">ΚΑΤΑΣΤΑΣΗ: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">ΣΥΝΟΛΟ: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">ΗΜΕΡΟΛΟΓΙΟ ΣΥΜΒΑΝΤΩΝ (%1$d ΕΓΓΡΑΦΕΣ)</string>
+    <string name="dialog_diagnostics_journal_header">Αρχείο συμβάντων · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Δεν έχουν καταγραφεί ακόμη συμβάντα για αυτήν τη συνεδρία.</string>
     <string name="dialog_diagnostics_clipboard_label">Διαγνωστικά KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Το αρχείο καταγραφής αντιγράφηκε στο πρόχειρο</string>
-    <string name="dialog_diagnostics_copy_cd">Αντιγραφή αναφοράς</string>
-    <string name="dialog_diagnostics_copy_button">Αντιγραφή καταγραφών</string>
 
     <string name="sheet_preview_close_cd">Κλείσιμο προεπισκόπησης</string>
     <string name="sheet_preview_open_in_explorer">Άνοιγμα στον Εξερευνητή</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Αποστολή email</string>
     <string name="about_toast_no_email_app">Δεν υπάρχει διαθέσιμη εφαρμογή email (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Άδεια Apache 2.0 του KaiHatch και επαληθευμένες ειδοποιήσεις τρίτων</string>
-    <string name="licenses_app_license_badge">ΑΔΕΙΑ ΕΦΑΡΜΟΓΗΣ</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Αδειοδοτείται υπό την Άδεια Apache, Έκδοση 2.0. Μπορείτε να λάβετε αντίγραφο της Άδειας στη διεύθυνση http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Άνοιγμα Άδειας Apache 2.0</string>
-    <string name="licenses_inspiration_badge">ΕΝΝΟΙΟΛΟΓΙΚΗ ΕΜΠΝΕΥΣΗ</string>
+    <string name="licenses_app_body">Αδειοδοτείται υπό την Άδεια Apache, Έκδοση 2.0.</string>
+    <string name="licenses_apache_button">Διαβάστε την Άδεια Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Έμπνευση</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">Το KaiHatch εμπνεύστηκε από την ιδέα της προοδευτικής επιτόπιας εξαγωγής αρχείων που παρουσιάστηκε από το HatchZip (https://github.com/Fabiannez/HatchZip). Το KaiHatch είναι μια ανεξάρτητη υλοποίηση για Android γραμμένη σε Kotlin και Jetpack Compose. Δεν περιέχει πηγαίο κώδικα του HatchZip και δεν έχει καμία επίσημη σύνδεση ή έγκριση από το έργο HatchZip.</string>
-    <string name="licenses_third_party_header">Ειδοποιήσεις Λογισμικού Τρίτων</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Λογισμικό τρίτων</string>
+    <string name="licenses_0bsd_title">Κείμενο άδειας 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Ανεπαρκής ελεύθερος χώρος για τυπική εξαγωγή</string>
     <string name="extract_low_storage_warning_body">Απαιτείται αιχμή %1$s (%2$s ελεύθερα). Μεταβείτε σε επιτόπια εξαγωγή In-Place.</string>
     <string name="extract_low_storage_use_inplace">Χρήση In-Place</string>
+    <string name="extract_tight_title">Ο χώρος είναι οριακός</string>
+    <string name="extract_tight_body">Χρειάζεται περίπου %1$s, ελεύθερα %2$s. Μπορεί να εξαντληθεί πριν ολοκληρωθεί.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Δεν έχει επιλεγεί φάκελος</string>
     <string name="extract_destination_label">Προορισμός</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Προβολή αναλυτικής σύγκρισης χώρου</string>
     <string name="extract_error_title">Η εξαγωγή απέτυχε</string>
     <string name="extract_error_dismiss_cd">Απόρριψη σφάλματος</string>
+    <string name="extract_stopped_title">Η αποσυμπίεση σταμάτησε</string>
+    <string name="extract_stopped_files_of">%1$d από %2$d αρχεία βρίσκονται στο %3$s.</string>
+    <string name="extract_stopped_files">Αποσυμπίεση στο %2$s: %1$s.</string>
+    <string name="extract_archive_unchanged">Το συμπιεσμένο αρχείο δεν άλλαξε.</string>
+    <string name="extract_archive_rebuilt">Το %1$s περιέχει τώρα τα υπόλοιπα %2$d.</string>
+    <string name="extract_archive_resumable">Η κάρτα συνέχισης για το %1$s εμφανίζεται παρακάτω.</string>
+    <string name="extract_archive_incomplete">Το %1$s είναι ελλιπές και ίσως δεν ανοίγει.</string>
+    <string name="extract_out_of_space_title">Ο χώρος στο τηλέφωνό σας εξαντλήθηκε</string>
+    <string name="extract_out_of_space_retry">Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
+    <string name="extract_out_of_space_resume">Ελευθερώστε χώρο και πατήστε «Συνέχιση Επιτόπιας Εξαγωγής».</string>
     <string name="extract_error_view_logs_cd">Προβολή καταγραφών &amp; διαγνωστικών</string>
     <string name="extract_error_full_diagnostics">Πλήρη διαγνωστικά</string>
     <string name="extract_error_clipboard_label">Καταγραφές εξαγωγής KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Ενημέρωση σε %1$s</string>
+    <string name="update_dialog_you_have">Έχετε %1$s</string>
+    <string name="update_dialog_whats_new">Τι νέο υπάρχει</string>
+    <string name="update_dialog_no_notes">Περιλαμβάνει βελτιώσεις σταθερότητας και ενημερώσεις από την επίσημη έκδοση του KaiHatch.</string>
+    <string name="update_dialog_cached_badge">λήφθηκε και ελέγχθηκε</string>
+    <string name="update_dialog_size_download">λήψη %1$s</string>
+    <string name="update_dialog_downloading_title">Λήψη %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s από %2$s</string>
+    <string name="update_downloading_preparing">Λήψη…</string>
+    <string name="update_dialog_permission_title">Να επιτρέπεται στο KaiHatch η εγκατάσταση ενημερώσεων</string>
+    <string name="update_dialog_permission_body">Το Android σάς ζητά να το επιτρέψετε μία φορά. Μετά οι ενημερώσεις ανοίγουν στο κανονικό πρόγραμμα εγκατάστασης.</string>
+    <string name="update_dialog_error_title">Η ενημέρωση απέτυχε</string>
+    <string name="update_action_update">Ενημέρωση</string>
+    <string name="update_action_skip">Παράλειψη αυτής της έκδοσης</string>
+    <string name="update_action_later">Αργότερα</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Εγκατάσταση</string>
+    <string name="update_action_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="update_action_retry">Επανάληψη</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

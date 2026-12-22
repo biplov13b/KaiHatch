@@ -154,11 +154,12 @@
     <string name="cd_not_selected">未選取</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">停止解壓縮？</string>
-    <string name="stop_extraction_dialog_body_hatch">原地解壓縮可能已經修改了原始封存檔。現在停止可能會導致剩餘封存檔無法讀取，且未完成的檔案可能無法復原。</string>
-    <string name="stop_extraction_dialog_body_standard">解壓縮將會停止，但您的原始封存檔會保持不變。未完成的輸出檔案可能需要重新解壓縮。</string>
-    <string name="stop_extraction_confirm_hatch">仍然停止</string>
-    <string name="stop_extraction_confirm_standard">停止解壓縮</string>
+    <string name="stop_extraction_dialog_title">要停止解壓縮嗎？</string>
+    <string name="stop_extraction_body_unchanged">已解壓縮的檔案會保留。%1$s 不會改變。</string>
+    <string name="stop_extraction_body_rebuild">已解壓縮的檔案會保留。接著會用剩餘檔案重建 %1$s，可能需要一點時間。</string>
+    <string name="stop_extraction_body_resume">已解壓縮的檔案會保留。%1$s 已被縮短，若要取得其餘檔案，請在解壓縮畫面使用「繼續原地解壓縮」。</string>
+    <string name="stop_extraction_body_lossy">%1$s 在解壓縮時已被縮短，且無法繼續。尚未解壓縮的檔案可能會永久遺失。</string>
+    <string name="stop_extraction_confirm_anyway">仍要停止</string>
     <string name="stop_extraction_keep_extracting">繼續解壓縮</string>
 
     <string name="dialog_persistent_folder_extract_title">請先選取永久授權資料夾</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">原地解壓縮會在擷取檔案的同時漸進縮小並移除來源封存檔（「%1$s」），藉此節省磁碟空間。\n\n解壓縮完成後，原始封存檔將不再保留。如果您希望完整保留來源封存檔，請選擇「標準解壓縮」。</string>
     <string name="dialog_inplace_use_standard">使用標準解壓縮</string>
     <string name="dialog_inplace_use_inplace">使用原地解壓縮</string>
+    <string name="dialog_inplace_short_space">需要 %1$s，但僅有 %2$s 可用，因此可能中途停止。</string>
+    <string name="dialog_inplace_no_recovery">若發生這種情況，封存檔中剩餘的檔案將無法復原。</string>
 
-    <string name="dialog_diagnostics_title">解壓縮診斷</string>
+    <string name="dialog_diagnostics_title">診斷</string>
     <string name="dialog_diagnostics_default_archive">封存檔</string>
-    <string name="dialog_diagnostics_close_cd">關閉診斷</string>
-    <string name="dialog_diagnostics_status_badge">狀態：%1$s</string>
-    <string name="dialog_diagnostics_total_badge">總計：%1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">事件日誌（%1$d 筆項目）</string>
+    <string name="dialog_diagnostics_journal_header">事件記錄 · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">本次工作階段尚無記錄的事件。</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch 診斷</string>
     <string name="dialog_diagnostics_copied_toast">診斷日誌已複製到剪貼簿</string>
-    <string name="dialog_diagnostics_copy_cd">複製報告</string>
-    <string name="dialog_diagnostics_copy_button">複製日誌</string>
 
     <string name="sheet_preview_close_cd">關閉預覽</string>
     <string name="sheet_preview_open_in_explorer">在檔案總管中開啟</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">傳送電子郵件</string>
     <string name="about_toast_no_email_app">沒有可用的電子郵件應用程式 (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatch Apache 2.0 授權條款與經驗證的第三方聲明</string>
-    <string name="licenses_app_license_badge">應用程式授權</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">依據 Apache License, Version 2.0 授權。您可以在 http://www.apache.org/licenses/LICENSE-2.0 取得授權條款副本。</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">開啟 Apache 2.0 授權條款</string>
-    <string name="licenses_inspiration_badge">概念靈感</string>
+    <string name="licenses_app_body">依據 Apache License, Version 2.0 授權。</string>
+    <string name="licenses_apache_button">閱讀 Apache 授權條款 2.0</string>
+    <string name="licenses_inspiration_badge">靈感來源</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch 的靈感源自 HatchZip (https://github.com/Fabiannez/HatchZip) 展示的漸進式原地解壓縮概念。KaiHatch 是使用 Kotlin 與 Jetpack Compose 編寫的獨立 Android 實作，不包含任何 HatchZip 原始碼，且與 HatchZip 專案沒有任何官方隸屬或背書關係。</string>
-    <string name="licenses_third_party_header">第三方軟體聲明</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">第三方軟體</string>
+    <string name="licenses_0bsd_title">0BSD 授權條款全文（XZ for Java）</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">可用空間不足以進行標準解壓縮</string>
     <string name="extract_low_storage_warning_body">峰值需 %1$s（目前可用 %2$s）。請切換為原地解壓縮。</string>
     <string name="extract_low_storage_use_inplace">使用原地解壓縮</string>
+    <string name="extract_tight_title">空間吃緊</string>
+    <string name="extract_tight_body">約需 %1$s，可用 %2$s。可能在完成前用盡空間。</string>
     <string name="extract_destination_path_format">%1$s / 已解壓縮</string>
     <string name="extract_destination_select_prompt">尚未選擇資料夾</string>
     <string name="extract_destination_label">目標位置</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">檢視詳細儲存空間比較</string>
     <string name="extract_error_title">解壓縮失敗</string>
     <string name="extract_error_dismiss_cd">關閉錯誤提示</string>
+    <string name="extract_stopped_title">解壓縮已停止</string>
+    <string name="extract_stopped_files_of">%2$d 個檔案中有 %1$d 個位於 %3$s。</string>
+    <string name="extract_stopped_files">已將 %1$s解壓縮到 %2$s。</string>
+    <string name="extract_archive_unchanged">封存檔未改變。</string>
+    <string name="extract_archive_rebuilt">%1$s 現在包含其餘 %2$d 個檔案。</string>
+    <string name="extract_archive_resumable">用於繼續 %1$s 的卡片顯示在下方。</string>
+    <string name="extract_archive_incomplete">%1$s 不完整，可能無法開啟。</string>
+    <string name="extract_out_of_space_title">手機儲存空間已用完</string>
+    <string name="extract_out_of_space_retry">請釋出空間後再試一次。</string>
+    <string name="extract_out_of_space_resume">請釋出空間，然後輕觸「繼續原地解壓縮」。</string>
     <string name="extract_error_view_logs_cd">檢視日誌與診斷</string>
     <string name="extract_error_full_diagnostics">完整診斷</string>
     <string name="extract_error_clipboard_label">KaiHatch 解壓縮日誌</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">更新至 %1$s</string>
+    <string name="update_dialog_you_have">目前版本 %1$s</string>
+    <string name="update_dialog_whats_new">新功能</string>
+    <string name="update_dialog_no_notes">包含穩定性改善以及來自 KaiHatch 官方版本的更新。</string>
+    <string name="update_dialog_cached_badge">已下載並檢查</string>
+    <string name="update_dialog_size_download">下載大小 %1$s</string>
+    <string name="update_dialog_downloading_title">正在下載 %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s / %2$s</string>
+    <string name="update_downloading_preparing">正在下載…</string>
+    <string name="update_dialog_permission_title">允許 KaiHatch 安裝更新</string>
+    <string name="update_dialog_permission_body">Android 只會要求允許一次。之後，更新會在系統的安裝程式中開啟。</string>
+    <string name="update_dialog_error_title">無法更新</string>
+    <string name="update_action_update">更新</string>
+    <string name="update_action_skip">略過此版本</string>
+    <string name="update_action_later">稍後</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">安裝</string>
+    <string name="update_action_open_settings">開啟設定</string>
     <string name="update_action_retry">重試</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

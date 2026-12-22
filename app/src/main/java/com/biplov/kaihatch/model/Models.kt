@@ -472,6 +472,8 @@ data class ZipEntryInfo(
 @Immutable
 enum class PlanModeVerdict {
     FITS_SAFELY,
+    /** Probably fits, but uses up the safety reserve or relies on an approximate estimate. */
+    TIGHT,
     INSUFFICIENT_SPACE,
     CAPACITY_UNKNOWN,
     UNSUPPORTED_MODE
@@ -481,6 +483,7 @@ enum class PlanModeVerdict {
 enum class StoragePlannerRecommendation {
     BOTH_MODES_FIT,
     HATCH_MODE_RECOMMENDED,
+    TIGHT_FIT,
     INSUFFICIENT_FOR_BOTH,
     CAPACITY_UNKNOWN_PROCEED_WITH_CAUTION
 }
@@ -639,8 +642,27 @@ data class ExtractionProgress(
     val outputDirectory: String? = null,
     val startTime: Long = 0L,
     val elapsedTimeMs: Long = 0L,
-    val isPauseSupported: Boolean = true
+    val isPauseSupported: Boolean = true,
+    /** True once Stop has rebuilt a working archive from the files that were left. */
+    val isArchiveRebuilt: Boolean = false
 ) {
+    /** False as soon as unpacking in place has removed anything from the archive. */
+    val isArchiveUnchanged: Boolean
+        get() = !isHatchMode || (bytesReclaimed <= 0L && currentArchiveBytesOnDisk >= originalArchiveBytes)
+
+    val isOutOfSpace: Boolean
+        get() = status == ExtractionStatus.ERROR && errorMessage != null &&
+            (errorMessage.contains("ENOSPC") || errorMessage.contains("No space left", ignoreCase = true))
+
+    /** Keeps the totals from [previous] when a final error or stop report leaves them out. */
+    fun withTotalsFrom(previous: ExtractionProgress): ExtractionProgress {
+        if (archiveName != previous.archiveName) return this
+        return copy(
+            totalEntries = if (totalEntries > 0) totalEntries else previous.totalEntries,
+            outputDirectory = outputDirectory ?: previous.outputDirectory
+        )
+    }
+
     val overallProgressFraction: Float
         get() = when {
             status == ExtractionStatus.COMPLETED -> 1f

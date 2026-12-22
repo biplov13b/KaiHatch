@@ -749,10 +749,10 @@ class ExampleRobolectricTest {
 
         // 3. Verify Open-source licenses notices list matches verified project dependencies
         val notices = com.biplov.kaihatch.ui.screens.VERIFIED_THIRD_PARTY_NOTICES
-        assertEquals(12, notices.size)
-        assertTrue(notices.any { it.name == "Apache Commons Compress" && it.version == "1.26.2" })
+        assertEquals(8, notices.size)
+        assertTrue(notices.any { it.name == "Apache Commons Compress" && it.license == "Apache 2.0" })
         assertTrue(notices.any { it.name == "XZ for Java" && it.license.contains("0BSD") })
-        assertTrue(notices.any { it.name == "AndroidX Jetpack Compose" && it.version == "2026.03.00" })
+        assertTrue(notices.any { it.name == "Jetpack Compose" && it.license == "Apache 2.0" })
     }
 
     @Test

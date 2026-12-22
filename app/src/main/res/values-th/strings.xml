@@ -154,12 +154,13 @@
     <string name="cd_not_selected">ไม่ได้เลือก</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">หยุดการแตกไฟล์หรือไม่?</string>
-    <string name="stop_extraction_dialog_body_hatch">การแตกไฟล์ในที่เดียวอาจแก้ไขไฟล์อาร์ไคฟ์ต้นฉบับไปแล้ว การหยุดตอนนี้จะทำให้ไฟล์อาร์ไคฟ์ส่วนที่เหลืออ่านไม่ได้ และไฟล์ที่ยังไม่เสร็จอาจไม่สามารถกู้คืนได้</string>
-    <string name="stop_extraction_dialog_body_standard">การแตกไฟล์จะหยุดลง แต่ไฟล์อาร์ไคฟ์ต้นฉบับของคุณจะยังคงเดิม ไฟล์เอาต์พุตที่ยังไม่สมบูรณ์อาจต้องแตกไฟล์ใหม่อีกครั้ง</string>
-    <string name="stop_extraction_confirm_hatch">ยืนยันที่จะหยุด</string>
-    <string name="stop_extraction_confirm_standard">หยุดการแตกไฟล์</string>
-    <string name="stop_extraction_keep_extracting">แตกไฟล์ต่อไป</string>
+    <string name="stop_extraction_dialog_title">หยุดแตกไฟล์หรือไม่</string>
+    <string name="stop_extraction_body_unchanged">ไฟล์ที่แตกแล้วจะยังอยู่ %1$s จะไม่เปลี่ยนแปลง</string>
+    <string name="stop_extraction_body_rebuild">ไฟล์ที่แตกแล้วจะยังอยู่ จากนั้น %1$s จะถูกสร้างใหม่ด้วยไฟล์ที่เหลือ ซึ่งอาจใช้เวลาสักครู่</string>
+    <string name="stop_extraction_body_resume">ไฟล์ที่แตกแล้วจะยังอยู่ %1$s ถูกย่อลงแล้ว หากต้องการไฟล์ที่เหลือ ให้ใช้ “ดำเนินการแตกไฟล์ในที่เดียวต่อ” ในหน้าแตกไฟล์</string>
+    <string name="stop_extraction_body_lossy">%1$s ถูกย่อลงระหว่างแตกไฟล์และดำเนินการต่อไม่ได้ ไฟล์ที่ยังไม่ได้แตกอาจหายไปถาวร</string>
+    <string name="stop_extraction_confirm_anyway">หยุดต่อไป</string>
+    <string name="stop_extraction_keep_extracting">แตกไฟล์ต่อ</string>
 
     <string name="dialog_persistent_folder_extract_title">เลือกโฟลเดอร์ถาวรก่อน</string>
     <string name="dialog_persistent_folder_extract_body">ยังไม่ได้เลือกการเข้าถึงโฟลเดอร์ถาวร โปรดเลือกโฟลเดอร์ปลายทาง (เช่น Download หรือโฟลเดอร์ที่กำหนดเอง) เพื่อให้ KaiHatch สามารถแตกไฟล์ลงในพื้นที่จัดเก็บของคุณได้โดยตรง\n\nการแตกไฟล์จะเริ่มโดยอัตโนมัติทันทีหลังจากที่คุณเลือกโฟลเดอร์</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">การแตกไฟล์ในที่เดียวช่วยประหยัดพื้นที่ดิสก์โดยการย่อขนาดและลบไฟล์อาร์ไคฟ์ต้นฉบับ (\"%1$s\") ไปพร้อมกับที่แตกไฟล์ออกมา\n\nไฟล์อาร์ไคฟ์ต้นฉบับจะไม่เหลืออยู่หลังจากแตกไฟล์เสร็จสิ้น เลือก &quot;การแตกไฟล์มาตรฐาน&quot; หากคุณต้องการเก็บไฟล์อาร์ไคฟ์ต้นฉบับไว้ตามเดิม</string>
     <string name="dialog_inplace_use_standard">ใช้แบบมาตรฐาน</string>
     <string name="dialog_inplace_use_inplace">ใช้แบบในที่เดียว</string>
+    <string name="dialog_inplace_short_space">ต้องใช้ %1$s แต่ว่างเพียง %2$s จึงอาจหยุดกลางคัน</string>
+    <string name="dialog_inplace_no_recovery">หากเกิดขึ้น จะกู้คืนไฟล์ที่เหลือในอาร์ไคฟ์ไม่ได้</string>
 
-    <string name="dialog_diagnostics_title">การวินิจฉัยการแตกไฟล์</string>
+    <string name="dialog_diagnostics_title">การวินิจฉัย</string>
     <string name="dialog_diagnostics_default_archive">อาร์ไคฟ์</string>
-    <string name="dialog_diagnostics_close_cd">ปิดการวินิจฉัย</string>
-    <string name="dialog_diagnostics_status_badge">สถานะ: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">รวม: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">บันทึกเหตุการณ์ (%1$d รายการ)</string>
+    <string name="dialog_diagnostics_journal_header">บันทึกเหตุการณ์ · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">ยังไม่มีเหตุการณ์ที่บันทึกไว้สำหรับเซสชันนี้</string>
     <string name="dialog_diagnostics_clipboard_label">การวินิจฉัย KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">คัดลอกบันทึกการวินิจฉัยไปยังคลิปบอร์ดแล้ว</string>
-    <string name="dialog_diagnostics_copy_cd">คัดลอกรายงาน</string>
-    <string name="dialog_diagnostics_copy_button">คัดลอกบันทึก</string>
 
     <string name="sheet_preview_close_cd">ปิดตัวอย่าง</string>
     <string name="sheet_preview_open_in_explorer">เปิดในตัวสำรวจไฟล์</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">ส่งอีเมล</string>
     <string name="about_toast_no_email_app">ไม่มีแอปอีเมลที่พร้อมใช้งาน (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">สัญญาอนุญาต Apache 2.0 ของ KaiHatch และประกาศซอฟต์แวร์บุคคลที่สามที่ตรวจสอบแล้ว</string>
-    <string name="licenses_app_license_badge">สัญญาอนุญาตของแอปพลิเคชัน</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">ได้รับอนุญาตภายใต้ Apache License, Version 2.0 คุณสามารถดูสำเนาใบอนุญาตได้ที่ http://www.apache.org/licenses/LICENSE-2.0</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">เปิดสัญญาอนุญาต Apache 2.0</string>
-    <string name="licenses_inspiration_badge">แรงบันดาลใจเชิงแนวคิด</string>
+    <string name="licenses_app_body">ได้รับอนุญาตภายใต้ Apache License, Version 2.0</string>
+    <string name="licenses_apache_button">อ่าน Apache License 2.0</string>
+    <string name="licenses_inspiration_badge">แรงบันดาลใจ</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch ได้รับแรงบันดาลใจจากแนวคิดการแตกไฟล์อาร์ไคฟ์ในที่เดียวแบบต่อเนื่องที่สาธิตโดย HatchZip (https://github.com/Fabiannez/HatchZip) KaiHatch เป็นการพัฒนาบน Android อย่างอิสระที่เขียนด้วย Kotlin และ Jetpack Compose โดยไม่มีซอร์สโค้ดของ HatchZip และไม่มีความเกี่ยวข้องหรือการรับรองอย่างเป็นทางการจากโปรเจกต์ HatchZip</string>
-    <string name="licenses_third_party_header">ประกาศซอฟต์แวร์บุคคลที่สาม</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">ซอฟต์แวร์ของบุคคลที่สาม</string>
+    <string name="licenses_0bsd_title">ข้อความสัญญาอนุญาต 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">พื้นที่ว่างไม่เพียงพอสำหรับการแตกไฟล์มาตรฐาน</string>
     <string name="extract_low_storage_warning_body">ต้องการพื้นที่สูงสุด %1$s (ว่างอยู่ %2$s) โปรดเปลี่ยนเป็นแบบในที่เดียว</string>
     <string name="extract_low_storage_use_inplace">ใช้แบบในที่เดียว</string>
+    <string name="extract_tight_title">พื้นที่เหลือน้อย</string>
+    <string name="extract_tight_body">ต้องใช้ประมาณ %1$s ว่างอยู่ %2$s พื้นที่อาจหมดก่อนเสร็จ</string>
     <string name="extract_destination_path_format">%1$s / แตกไฟล์แล้ว</string>
     <string name="extract_destination_select_prompt">ยังไม่ได้เลือกโฟลเดอร์</string>
     <string name="extract_destination_label">ปลายทาง</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">ดูการเปรียบเทียบพื้นที่จัดเก็บโดยละเอียด</string>
     <string name="extract_error_title">การแตกไฟล์ล้มเหลว</string>
     <string name="extract_error_dismiss_cd">ปิดข้อความข้อผิดพลาด</string>
+    <string name="extract_stopped_title">หยุดแตกไฟล์แล้ว</string>
+    <string name="extract_stopped_files_of">%1$d จาก %2$d ไฟล์อยู่ใน %3$s</string>
+    <string name="extract_stopped_files">แตก %1$s ไปยัง %2$s แล้ว</string>
+    <string name="extract_archive_unchanged">ไฟล์อาร์ไคฟ์ไม่เปลี่ยนแปลง</string>
+    <string name="extract_archive_rebuilt">ตอนนี้ %1$s มีอีก %2$d ไฟล์ที่เหลือ</string>
+    <string name="extract_archive_resumable">การ์ดสำหรับดำเนินการ %1$s ต่ออยู่ด้านล่าง</string>
+    <string name="extract_archive_incomplete">%1$s ไม่สมบูรณ์และอาจเปิดไม่ได้</string>
+    <string name="extract_out_of_space_title">พื้นที่ในโทรศัพท์หมด</string>
+    <string name="extract_out_of_space_retry">เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="extract_out_of_space_resume">เพิ่มพื้นที่ว่าง แล้วแตะ “ดำเนินการแตกไฟล์ในที่เดียวต่อ”</string>
     <string name="extract_error_view_logs_cd">ดูบันทึกและการวินิจฉัย</string>
     <string name="extract_error_full_diagnostics">การวินิจฉัยแบบเต็ม</string>
     <string name="extract_error_clipboard_label">บันทึกการแตกไฟล์ KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">อัปเดตเป็น %1$s</string>
+    <string name="update_dialog_you_have">คุณใช้ %1$s</string>
+    <string name="update_dialog_whats_new">มีอะไรใหม่</string>
+    <string name="update_dialog_no_notes">มีการปรับปรุงความเสถียรและการอัปเดตจากรุ่นทางการของ KaiHatch</string>
+    <string name="update_dialog_cached_badge">ดาวน์โหลดและตรวจสอบแล้ว</string>
+    <string name="update_dialog_size_download">ดาวน์โหลด %1$s</string>
+    <string name="update_dialog_downloading_title">กำลังดาวน์โหลด %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s จาก %2$s</string>
+    <string name="update_downloading_preparing">กำลังดาวน์โหลด…</string>
+    <string name="update_dialog_permission_title">อนุญาตให้ KaiHatch ติดตั้งอัปเดต</string>
+    <string name="update_dialog_permission_body">Android จะขอให้อนุญาตเพียงครั้งเดียว หลังจากนั้นอัปเดตจะเปิดในตัวติดตั้งปกติ</string>
+    <string name="update_dialog_error_title">อัปเดตไม่สำเร็จ</string>
+    <string name="update_action_update">อัปเดต</string>
+    <string name="update_action_skip">ข้ามเวอร์ชันนี้</string>
+    <string name="update_action_later">ภายหลัง</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">ติดตั้ง</string>
+    <string name="update_action_open_settings">เปิดการตั้งค่า</string>
     <string name="update_action_retry">ลองอีกครั้ง</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

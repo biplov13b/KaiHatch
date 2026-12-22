@@ -1,5 +1,8 @@
 package com.biplov.kaihatch.ui.screens
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.filled.StopCircle
+import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -18,7 +21,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -74,7 +76,6 @@ import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.VideoFile
@@ -83,7 +84,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -139,7 +139,6 @@ import com.biplov.kaihatch.model.ArchiveSummary
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.PlanModeVerdict
-import com.biplov.kaihatch.model.StoragePlannerRecommendation
 import com.biplov.kaihatch.model.VerificationLevel
 import com.biplov.kaihatch.model.VerificationStatus
 import com.biplov.kaihatch.ui.CompletedExtractionTarget
@@ -147,7 +146,6 @@ import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ArchivePreviewerDialog
 import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
-import com.biplov.kaihatch.ui.components.ExpressiveCloverIcon
 import com.biplov.kaihatch.ui.components.ExpressiveGroupedCard
 import com.biplov.kaihatch.ui.components.ExpressiveMotion
 import com.biplov.kaihatch.ui.components.FileViewerDialog
@@ -467,6 +465,7 @@ fun HatchExtractScreen(
 
     // Unpacking in place consumes the archive, so every way to start it asks first
     val requestExtraction = {
+        viewModel.refreshStorageWhenIdle()
         if (isHatchMode && !skipInPlaceConfirmSession && grantedFolder != null) {
             showInPlaceConfirmDialog = true
         } else {
@@ -749,7 +748,15 @@ fun HatchExtractScreen(
         AlertDialog(
             onDismissRequest = { showInPlaceConfirmDialog = false },
             title = { Text(stringResource(R.string.dialog_inplace_confirm_title)) },
-            text = { Text(stringResource(R.string.dialog_inplace_confirm_body, archiveSummary!!.fileName)) },
+            text = {
+                val plan = archiveSummary!!.storagePlan
+                Text(
+                    listOfNotNull(
+                        stringResource(R.string.dialog_inplace_confirm_body, archiveSummary!!.fileName),
+                        shortSpaceWarning(plan, archiveSummary!!.fileName)
+                    ).joinToString("\n\n")
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -855,6 +862,29 @@ fun HatchExtractScreen(
                 badgeText = "",
                 title = stringResource(R.string.extract_header_title),
                 subtitle = stringResource(R.string.extract_header_subtitle)
+            )
+        }
+
+        // How the last run ended comes first, so it is never hidden below an open archive
+        val endedArchiveName by remember { derivedStateOf { progressState.value.archiveName } }
+        val hasResumeCard = pendingResumeStates.any { it.archiveName == endedArchiveName }
+
+        if (extractionStatus == ExtractionStatus.CANCELLED) {
+            ExtractionStoppedCard(
+                progress = progressState.value,
+                hasResumeCard = hasResumeCard,
+                onDismiss = { viewModel.dismissExtractionStatusCard() }
+            )
+        }
+
+        if (extractionStatus == ExtractionStatus.ERROR) {
+            ExtractionErrorCard(
+                progressState = progressState,
+                consoleLogsState = consoleLogsState,
+                archiveSummary = archiveSummary,
+                hasResumeCard = hasResumeCard,
+                onDismissError = { viewModel.dismissExtractionStatusCard() },
+                onShowDiagnostics = { showDiagnosticLogDialog = true }
             )
         }
 
@@ -1426,23 +1456,33 @@ fun HatchExtractScreen(
 
             // Pre-Extraction Storage Planner Warnings & SAF Telemetry Notice
             val storagePlan = summary.storagePlan
-            val showStandardLowStorageWarning = if (storagePlan != null) {
-                !isHatchMode && storagePlan.isDestinationCapacityReliable &&
-                    storagePlan.standardVerdict == PlanModeVerdict.INSUFFICIENT_SPACE &&
-                    storagePlan.hatchVerdict == PlanModeVerdict.FITS_SAFELY
+            val planIsReliable = storagePlan?.isDestinationCapacityReliable == true
+            val freeBytes = storagePlan?.destinationFreeBytes ?: 0L
+            val hatchVerdict = storagePlan?.hatchVerdict
+            val selectedVerdict = if (isHatchMode && hatchVerdict != PlanModeVerdict.UNSUPPORTED_MODE) {
+                hatchVerdict
             } else {
-                !isHatchMode && summary.deviceFreeSpace > 0L && summary.standardPeakSpaceRequired > summary.deviceFreeSpace
+                storagePlan?.standardVerdict
             }
-            val showBothModesInsufficientWarning = storagePlan != null &&
-                storagePlan.isDestinationCapacityReliable &&
-                storagePlan.recommendation == StoragePlannerRecommendation.INSUFFICIENT_FOR_BOTH
-            val showUnknownSafCapacityBanner = storagePlan != null &&
-                grantedFolder != null &&
-                !storagePlan.isDestinationCapacityReliable
+            val selectedNeedBytes = if (isHatchMode && hatchVerdict != PlanModeVerdict.UNSUPPORTED_MODE) {
+                storagePlan?.hatchPeakAdditionalBytes ?: 0L
+            } else {
+                storagePlan?.standardPeakAdditionalBytes ?: 0L
+            }
+            val canSwitchToInPlace = !isHatchMode && hatchVerdict == PlanModeVerdict.FITS_SAFELY
 
-            if (showStandardLowStorageWarning) {
-                val neededBytes = storagePlan?.standardRequiredWithReserveBytes ?: summary.standardPeakSpaceRequired
-                val freeBytes = storagePlan?.destinationFreeBytes ?: summary.deviceFreeSpace
+            if (storagePlan != null && !planIsReliable) {
+                if (grantedFolder != null) {
+                    StorageNotice(
+                        icon = Icons.Default.ErrorOutline,
+                        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        title = stringResource(R.string.extract_unknown_saf_capacity_title),
+                        body = stringResource(R.string.extract_unknown_saf_capacity_body),
+                        modifier = Modifier.testTag("unknown_saf_capacity_banner")
+                    )
+                }
+            } else if (selectedVerdict == PlanModeVerdict.INSUFFICIENT_SPACE && canSwitchToInPlace) {
                 StorageNotice(
                     icon = Icons.Default.Warning,
                     iconTint = MaterialTheme.colorScheme.tertiary,
@@ -1450,20 +1490,14 @@ fun HatchExtractScreen(
                     title = stringResource(R.string.extract_low_storage_warning_title),
                     body = stringResource(
                         R.string.extract_low_storage_warning_body,
-                        StorageHelper.formatBytesForDisplay(neededBytes),
+                        StorageHelper.formatBytesForDisplay(selectedNeedBytes),
                         StorageHelper.formatBytesForDisplay(freeBytes)
                     ),
                     actionLabel = stringResource(R.string.extract_low_storage_use_inplace),
                     onAction = { viewModel.setHatchMode(true) },
                     modifier = Modifier.testTag("low_storage_warning_banner")
                 )
-            } else if (showBothModesInsufficientWarning && storagePlan != null) {
-                val activeAdditionalBytes = if (isHatchMode && storagePlan.isHatchModeSupported) {
-                    storagePlan.hatchPeakAdditionalBytes
-                } else {
-                    storagePlan.standardPeakAdditionalBytes
-                }
-                val freeBytes = storagePlan.destinationFreeBytes ?: 0L
+            } else if (selectedVerdict == PlanModeVerdict.INSUFFICIENT_SPACE) {
                 StorageNotice(
                     icon = Icons.Default.ErrorOutline,
                     iconTint = MaterialTheme.colorScheme.error,
@@ -1471,20 +1505,30 @@ fun HatchExtractScreen(
                     title = stringResource(R.string.extract_insufficient_storage_both_title),
                     body = stringResource(
                         R.string.extract_insufficient_storage_both_body,
-                        StorageHelper.formatBytesForDisplay(activeAdditionalBytes),
-                        StorageHelper.formatBytesForDisplay(storagePlan.safetyReserveBytes),
+                        StorageHelper.formatBytesForDisplay(selectedNeedBytes),
+                        StorageHelper.formatBytesForDisplay(storagePlan?.safetyReserveBytes ?: 0L),
                         StorageHelper.formatBytesForDisplay(freeBytes)
                     ),
                     modifier = Modifier.testTag("insufficient_storage_both_modes_banner")
                 )
-            } else if (showUnknownSafCapacityBanner) {
+            } else if (selectedVerdict == PlanModeVerdict.TIGHT) {
                 StorageNotice(
-                    icon = Icons.Default.ErrorOutline,
-                    iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    title = stringResource(R.string.extract_unknown_saf_capacity_title),
-                    body = stringResource(R.string.extract_unknown_saf_capacity_body),
-                    modifier = Modifier.testTag("unknown_saf_capacity_banner")
+                    icon = Icons.Default.Warning,
+                    iconTint = MaterialTheme.colorScheme.tertiary,
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f),
+                    title = stringResource(R.string.extract_tight_title),
+                    body = stringResource(
+                        R.string.extract_tight_body,
+                        StorageHelper.formatBytesForDisplay(selectedNeedBytes),
+                        StorageHelper.formatBytesForDisplay(freeBytes)
+                    ),
+                    actionLabel = if (canSwitchToInPlace) {
+                        stringResource(R.string.extract_low_storage_use_inplace)
+                    } else {
+                        null
+                    },
+                    onAction = { viewModel.setHatchMode(true) },
+                    modifier = Modifier.testTag("tight_storage_banner")
                 )
             }
 
@@ -1654,17 +1698,6 @@ fun HatchExtractScreen(
                 }
             }
             }
-        }
-
-        // Error State Surface
-        if (extractionStatus == ExtractionStatus.ERROR) {
-            ExtractionErrorCard(
-                progressState = progressState,
-                consoleLogsState = consoleLogsState,
-                archiveSummary = archiveSummary,
-                onDismissError = { viewModel.dismissExtractionStatusCard() },
-                onShowDiagnostics = { showDiagnosticLogDialog = true }
-            )
         }
 
         // STATE 3: Once Extract is hit -> Full Live Extraction HUD + Live Log Console
@@ -2240,6 +2273,19 @@ internal fun CardActionButton(
     }
 }
 
+/** Said before unpacking in place when it does not look like it will fit, or null when it does. */
+@Composable
+private fun shortSpaceWarning(plan: PreExtractionStoragePlan?, archiveName: String): String? {
+    if (plan?.hatchVerdict != PlanModeVerdict.INSUFFICIENT_SPACE) return null
+    val shortage = stringResource(
+        R.string.dialog_inplace_short_space,
+        StorageHelper.formatBytesForDisplay(plan.hatchPeakAdditionalBytes),
+        StorageHelper.formatBytesForDisplay(plan.destinationFreeBytes ?: 0L)
+    )
+    if (!archiveName.endsWith(".7z", ignoreCase = true)) return shortage
+    return shortage + " " + stringResource(R.string.dialog_inplace_no_recovery)
+}
+
 /** Notice about free space, with an optional way to fix it. */
 @Composable
 private fun StorageNotice(
@@ -2514,10 +2560,66 @@ private fun IdleExpandedJournalConsole(
 }
 
 @Composable
+private fun ExtractionStoppedCard(
+    progress: ExtractionProgress,
+    hasResumeCard: Boolean,
+    onDismiss: () -> Unit
+) {
+    if (progress.archiveName.isEmpty()) return
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("extraction_stopped_card"),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Icon(
+                imageVector = Icons.Default.StopCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(24.dp)
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.extract_stopped_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = endedSummary(progress, hasResumeCard),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.action_close),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun ExtractionErrorCard(
     progressState: State<ExtractionProgress>,
     consoleLogsState: State<List<String>>,
     archiveSummary: ArchiveSummary?,
+    hasResumeCard: Boolean,
     onDismissError: () -> Unit,
     onShowDiagnostics: () -> Unit
 ) {
@@ -2551,16 +2653,28 @@ private fun ExtractionErrorCard(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.extract_error_title),
+                        text = stringResource(
+                            if (progress.isOutOfSpace) R.string.extract_out_of_space_title else R.string.extract_error_title
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = progress.errorMessage,
+                        text = if (progress.isOutOfSpace) {
+                            endedSummary(progress, hasResumeCard = false) + " " + stringResource(
+                                if (hasResumeCard) {
+                                    R.string.extract_out_of_space_resume
+                                } else {
+                                    R.string.extract_out_of_space_retry
+                                }
+                            )
+                        } else {
+                            progress.errorMessage
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 4,
+                        maxLines = if (progress.isOutOfSpace) Int.MAX_VALUE else 4,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -3254,7 +3368,6 @@ private fun buildDiagnosticReport(
     return sb.toString()
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DiagnosticLogDialog(
     progress: com.biplov.kaihatch.model.ExtractionProgress,
@@ -3264,10 +3377,30 @@ fun DiagnosticLogDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
+    val effectiveLogs = consoleLogs.ifEmpty { progress.journalLogs }
+    val archiveName = progress.archiveName.ifEmpty {
+        archiveSummary?.fileName ?: stringResource(R.string.dialog_diagnostics_default_archive)
+    }
+    val statusLabel = when (progress.status) {
+        ExtractionStatus.IDLE -> null
+        ExtractionStatus.ERROR -> stringResource(R.string.verify_badge_failed)
+        ExtractionStatus.CANCELLED -> stringResource(R.string.extract_stopped_title)
+        ExtractionStatus.COMPLETED -> stringResource(R.string.extract_completed_title)
+        ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_paused_title)
+        ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_pausing_title)
+        ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_title)
+        else -> stringResource(R.string.extract_hud_standard_title)
+    }
+    val details = listOfNotNull(
+        StorageHelper.isolateLtr(shortenMiddle(archiveName)),
+        statusLabel,
+        progress.totalUncompressedBytes.takeIf { it > 0L }?.let { StorageHelper.formatBytesForDisplay(it) },
+        if (progress.status != ExtractionStatus.IDLE && progress.isHatchMode) {
+            stringResource(R.string.extract_method_inplace_title)
+        } else {
+            null
+        }
+    ).joinToString(" · ")
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -3275,198 +3408,83 @@ fun DiagnosticLogDialog(
     ) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth(0.95f)
-                .padding(vertical = 24.dp)
+                .padding(horizontal = 16.dp, vertical = 24.dp)
+                .widthIn(max = 640.dp)
+                .fillMaxWidth()
                 .testTag("diagnostic_logs_dialog"),
-            shape = RoundedCornerShape(32.dp),
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 6.dp
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        ExpressiveCloverIcon(
-                            icon = Icons.Default.ReceiptLong,
-                            containerColor = if (progress.status == ExtractionStatus.ERROR) MaterialTheme.colorScheme.errorContainer else primaryContainer,
-                            iconColor = if (progress.status == ExtractionStatus.ERROR) MaterialTheme.colorScheme.error else primary,
-                            size = 46.dp
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.dialog_diagnostics_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = progress.archiveName.ifEmpty { archiveSummary?.fileName ?: stringResource(R.string.dialog_diagnostics_default_archive) },
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.dialog_diagnostics_close_cd),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    ExpressivePillBadge(
-                        text = stringResource(R.string.dialog_diagnostics_status_badge, progress.status.name),
-                        container = if (progress.status == ExtractionStatus.ERROR) MaterialTheme.colorScheme.errorContainer else primaryContainer,
-                        content = if (progress.status == ExtractionStatus.ERROR) MaterialTheme.colorScheme.onErrorContainer else onPrimaryContainer
-                    )
-                    archiveSummary?.format?.let { fmt ->
-                        ExpressivePillBadge(
-                            text = fmt.label,
-                            container = MaterialTheme.colorScheme.secondaryContainer,
-                            content = MaterialTheme.colorScheme.onSecondaryContainer
-                        )
-                    }
-                    if (progress.totalUncompressedBytes > 0L) {
-                        ExpressivePillBadge(
-                            text = stringResource(R.string.dialog_diagnostics_total_badge, StorageHelper.formatBytesForDisplay(progress.totalUncompressedBytes)),
-                            container = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            content = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    if (progress.isHatchMode) {
-                        ExpressivePillBadge(
-                            text = stringResource(R.string.dialog_diagnostics_hatch_badge),
-                            container = MaterialTheme.colorScheme.tertiaryContainer,
-                            content = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                    }
-                }
-
-                if (!progress.errorMessage.isNullOrEmpty()) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ErrorOutline,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = progress.errorMessage,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                val effectiveLogs = consoleLogs.ifEmpty { progress.journalLogs }
+            Column(modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 12.dp)) {
                 Text(
-                    text = stringResource(R.string.dialog_diagnostics_journal_header, effectiveLogs.size),
-                    fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Bold,
+                    text = stringResource(R.string.dialog_diagnostics_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = details,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(6.dp))
+                if (!progress.errorMessage.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = progress.errorMessage,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 6,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
 
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(R.string.dialog_diagnostics_journal_header, effectiveLogs.size),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(8.dp))
                 val emptyJournalMsg = stringResource(R.string.dialog_diagnostics_journal_empty)
                 JournalTerminal(
                     logs = if (effectiveLogs.isEmpty()) listOf(emptyJournalMsg) else effectiveLogs,
                     onClearLogs = onClearLogs,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .weight(1f, fill = false)
                         .height(280.dp)
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-
+                Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End)
                 ) {
-                    FilledTonalButton(
+                    TextButton(
                         onClick = {
                             val dump = buildDiagnosticReport(progress, archiveSummary, effectiveLogs)
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.dialog_diagnostics_clipboard_label), dump))
-                            Toast.makeText(context, context.getString(R.string.dialog_diagnostics_copied_toast), Toast.LENGTH_SHORT).show()
+                            clipboard.setPrimaryClip(
+                                ClipData.newPlainText(
+                                    context.getString(R.string.dialog_diagnostics_clipboard_label),
+                                    dump
+                                )
+                            )
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.dialog_diagnostics_copied_toast),
+                                Toast.LENGTH_SHORT
+                            ).show()
                         },
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(44.dp)
-                            .testTag("copy_diagnostics_button")
+                        modifier = Modifier.testTag("copy_diagnostics_button")
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.ContentCopy,
-                            contentDescription = stringResource(R.string.dialog_diagnostics_copy_cd),
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.dialog_diagnostics_copy_button),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp
-                        )
+                        Text(stringResource(R.string.extract_error_copy_cd))
                     }
-
-                    Button(
+                    TextButton(
                         onClick = onDismiss,
-                        shape = RoundedCornerShape(20.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = primary,
-                            contentColor = onPrimary
-                        ),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(44.dp)
-                            .testTag("dismiss_diagnostics_button")
+                        modifier = Modifier.testTag("dismiss_diagnostics_button")
                     ) {
-                        Text(
-                            text = stringResource(R.string.action_close),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp
-                        )
+                        Text(stringResource(R.string.action_close))
                     }
                 }
             }

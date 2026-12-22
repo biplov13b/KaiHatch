@@ -5026,7 +5026,8 @@ object KaiHatchEngine {
                                 outputDirectory = displayDir,
                                 startTime = startTime,
                                 elapsedTimeMs = System.currentTimeMillis() - startTime,
-                                isPauseSupported = false
+                                isPauseSupported = false,
+                                isArchiveRebuilt = !restoreOutcome.noRewriteNeeded
                             )
                         )
                         return@channelFlow

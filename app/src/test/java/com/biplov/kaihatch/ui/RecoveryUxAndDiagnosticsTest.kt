@@ -20,6 +20,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -273,7 +274,7 @@ class RecoveryUxAndDiagnosticsTest {
     }
 
     @Test
-    fun recoveryCardState_nonZipFormat_showsResumeOnlyAndUnsupportedRestoreReason() {
+    fun recoveryCardState_nonZipFormat_showsResumeOnlyWithoutRestoreNote() {
         val dummy7z = tempFolder.newFile("sample.7z").apply { writeBytes(ByteArray(1024)) }
         val dummyState = ResumeJournalState(
             stateFilePath = tempFolder.newFile("dummy.hatchstate.json").absolutePath,
@@ -295,8 +296,7 @@ class RecoveryUxAndDiagnosticsTest {
         assertEquals(RecoveryCardKind.RESUME_ONLY, card.kind)
         assertTrue(card.showResumeButton)
         assertFalse(card.showRestoreButton)
-        assertNotNull(card.secondaryReason)
-        assertTrue(card.secondaryReason!!.contains("7Z", ignoreCase = true))
+        assertNull("Only ZIP can be restored, so Resume needs no extra note", card.secondaryReason)
     }
 
     // =========================================================================

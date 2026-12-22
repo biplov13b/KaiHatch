@@ -155,10 +155,11 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Dừng giải nén?</string>
-    <string name="stop_extraction_dialog_body_hatch">Giải nén tại chỗ có thể đã sửa đổi tệp lưu trữ gốc. Dừng ngay bây giờ có thể khiến phần còn lại của tệp lưu trữ không thể đọc được và các tệp chưa hoàn tất có thể không khôi phục được.</string>
-    <string name="stop_extraction_dialog_body_standard">Quá trình giải nén sẽ dừng lại nhưng tệp lưu trữ gốc của bạn vẫn giữ nguyên. Các tệp đầu ra chưa hoàn chỉnh có thể cần được giải nén lại.</string>
-    <string name="stop_extraction_confirm_hatch">Vẫn dừng</string>
-    <string name="stop_extraction_confirm_standard">Dừng giải nén</string>
+    <string name="stop_extraction_body_unchanged">Các tệp đã giải nén được giữ lại. %1$s không thay đổi.</string>
+    <string name="stop_extraction_body_rebuild">Các tệp đã giải nén được giữ lại. Sau đó %1$s được tạo lại với các tệp còn lại, có thể mất một lúc.</string>
+    <string name="stop_extraction_body_resume">Các tệp đã giải nén được giữ lại. %1$s đã bị rút ngắn, nên để lấy phần còn lại, hãy dùng “Tiếp tục giải nén tại chỗ” trên màn hình Giải nén.</string>
+    <string name="stop_extraction_body_lossy">%1$s đã bị rút ngắn khi giải nén và không thể tiếp tục. Các tệp chưa giải nén có thể mất vĩnh viễn.</string>
+    <string name="stop_extraction_confirm_anyway">Vẫn dừng</string>
     <string name="stop_extraction_keep_extracting">Tiếp tục giải nén</string>
 
     <string name="dialog_persistent_folder_extract_title">Chọn thư mục cố định trước</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Giải nén tại chỗ giúp tiết kiệm dung lượng đĩa bằng cách thu nhỏ dần và xóa tệp lưu trữ nguồn (\"%1$s\") khi các tệp được giải nén.\n\nTệp lưu trữ gốc sẽ không còn sau khi giải nén xong. Hãy chọn Giải nén tiêu chuẩn nếu bạn muốn giữ nguyên tệp lưu trữ nguồn.</string>
     <string name="dialog_inplace_use_standard">Dùng Tiêu chuẩn</string>
     <string name="dialog_inplace_use_inplace">Dùng Tại chỗ</string>
+    <string name="dialog_inplace_short_space">Cần %1$s mà chỉ còn trống %2$s, nên có thể dừng giữa chừng.</string>
+    <string name="dialog_inplace_no_recovery">Nếu vậy, các tệp còn lại trong tệp lưu trữ không thể khôi phục.</string>
 
-    <string name="dialog_diagnostics_title">Chẩn đoán giải nén</string>
+    <string name="dialog_diagnostics_title">Chẩn đoán</string>
     <string name="dialog_diagnostics_default_archive">Tệp lưu trữ</string>
-    <string name="dialog_diagnostics_close_cd">Đóng chẩn đoán</string>
-    <string name="dialog_diagnostics_status_badge">TRẠNG THÁI: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">TỔNG: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">NHẬT KÝ SỰ KIỆN (%1$d MỤC)</string>
+    <string name="dialog_diagnostics_journal_header">Nhật ký sự kiện · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Chưa có sự kiện nào được ghi lại cho phiên này.</string>
     <string name="dialog_diagnostics_clipboard_label">Chẩn đoán KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Đã sao chép nhật ký chẩn đoán vào bảng nhớ tạm</string>
-    <string name="dialog_diagnostics_copy_cd">Sao chép báo cáo</string>
-    <string name="dialog_diagnostics_copy_button">Sao chép nhật ký</string>
 
     <string name="sheet_preview_close_cd">Đóng xem trước</string>
     <string name="sheet_preview_open_in_explorer">Mở trong Trình khám phá</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Gửi email</string>
     <string name="about_toast_no_email_app">Không có ứng dụng email nào khả dụng (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Giấy phép Apache 2.0 của KaiHatch và các thông báo bên thứ ba đã xác minh</string>
-    <string name="licenses_app_license_badge">GIẤY PHÉP ỨNG DỤNG</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Được cấp phép theo Giấy phép Apache, Phiên bản 2.0. Bạn có thể nhận bản sao Giấy phép tại http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Mở Giấy phép Apache 2.0</string>
-    <string name="licenses_inspiration_badge">CẢM HỨNG Ý TƯỞNG</string>
+    <string name="licenses_app_body">Được cấp phép theo Giấy phép Apache, Phiên bản 2.0.</string>
+    <string name="licenses_apache_button">Đọc Giấy phép Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Nguồn cảm hứng</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch được lấy cảm hứng từ ý tưởng giải nén tệp lưu trữ tại chỗ lũy tiến do HatchZip (https://github.com/Fabiannez/HatchZip) trình diễn. KaiHatch là một bản triển khai Android độc lập được viết bằng Kotlin và Jetpack Compose. Ứng dụng không chứa mã nguồn HatchZip và không có liên kết hay chứng thực chính thức nào từ dự án HatchZip.</string>
-    <string name="licenses_third_party_header">Thông báo phần mềm bên thứ ba</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Phần mềm bên thứ ba</string>
+    <string name="licenses_0bsd_title">Nội dung giấy phép 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Không đủ dung lượng trống cho Giải nén tiêu chuẩn</string>
     <string name="extract_low_storage_warning_body">Cần tối đa %1$s (còn trống %2$s). Hãy chuyển sang Giải nén tại chỗ.</string>
     <string name="extract_low_storage_use_inplace">Dùng Tại chỗ</string>
+    <string name="extract_tight_title">Dung lượng sát mức</string>
+    <string name="extract_tight_body">Cần khoảng %1$s, còn trống %2$s. Có thể hết dung lượng trước khi xong.</string>
     <string name="extract_destination_path_format">%1$s / Đã giải nén</string>
     <string name="extract_destination_select_prompt">Chưa chọn thư mục</string>
     <string name="extract_destination_label">Đích đến</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Xem so sánh dung lượng chi tiết</string>
     <string name="extract_error_title">Giải nén thất bại</string>
     <string name="extract_error_dismiss_cd">Đóng lỗi</string>
+    <string name="extract_stopped_title">Đã dừng giải nén</string>
+    <string name="extract_stopped_files_of">%1$d trên %2$d tệp nằm trong %3$s.</string>
+    <string name="extract_stopped_files">Đã giải nén %1$s vào %2$s.</string>
+    <string name="extract_archive_unchanged">Tệp lưu trữ không thay đổi.</string>
+    <string name="extract_archive_rebuilt">%1$s hiện chứa %2$d tệp còn lại.</string>
+    <string name="extract_archive_resumable">Thẻ để tiếp tục %1$s nằm bên dưới.</string>
+    <string name="extract_archive_incomplete">%1$s chưa đầy đủ và có thể không mở được.</string>
+    <string name="extract_out_of_space_title">Điện thoại đã hết dung lượng</string>
+    <string name="extract_out_of_space_retry">Giải phóng dung lượng rồi thử lại.</string>
+    <string name="extract_out_of_space_resume">Giải phóng dung lượng rồi nhấn “Tiếp tục giải nén tại chỗ”.</string>
     <string name="extract_error_view_logs_cd">Xem nhật ký &amp; chẩn đoán</string>
     <string name="extract_error_full_diagnostics">Chẩn đoán đầy đủ</string>
     <string name="extract_error_clipboard_label">Nhật ký giải nén KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Cập nhật lên %1$s</string>
+    <string name="update_dialog_you_have">Bạn đang dùng %1$s</string>
+    <string name="update_dialog_whats_new">Có gì mới</string>
+    <string name="update_dialog_no_notes">Bao gồm cải thiện độ ổn định và các cập nhật từ bản phát hành KaiHatch chính thức.</string>
+    <string name="update_dialog_cached_badge">đã tải xuống và kiểm tra</string>
+    <string name="update_dialog_size_download">tải xuống %1$s</string>
+    <string name="update_dialog_downloading_title">Đang tải xuống %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s trên %2$s</string>
+    <string name="update_downloading_preparing">Đang tải xuống…</string>
+    <string name="update_dialog_permission_title">Cho phép KaiHatch cài đặt bản cập nhật</string>
+    <string name="update_dialog_permission_body">Android chỉ yêu cầu bạn cho phép một lần. Sau đó, các bản cập nhật sẽ mở trong trình cài đặt thông thường.</string>
+    <string name="update_dialog_error_title">Không thể cập nhật</string>
+    <string name="update_action_update">Cập nhật</string>
+    <string name="update_action_skip">Bỏ qua phiên bản này</string>
+    <string name="update_action_later">Để sau</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Cài đặt</string>
+    <string name="update_action_open_settings">Mở cài đặt</string>
     <string name="update_action_retry">Thử lại</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

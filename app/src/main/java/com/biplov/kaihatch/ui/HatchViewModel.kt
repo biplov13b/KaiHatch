@@ -588,6 +588,16 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
+    private fun isSourceOnDestinationVolume(sourcePath: String?, sourceUri: Uri?): Boolean {
+        val app = getApplication<Application>()
+        return StorageHelper.isSourceOnDestinationVolume(
+            sourcePath = sourcePath,
+            sourceUri = sourceUri,
+            targetDir = StorageHelper.getExtractedDir(app),
+            targetTreeUri = _grantedFolder.value?.let { Uri.parse(it.uriString) }
+        )
+    }
+
     private fun refreshArchiveStoragePlanAsync() {
         val currentSummary = _archiveSummary.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
@@ -599,6 +609,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 destinationFreeBytes = cap.availableBytes,
                 isDestinationCapacityReliable = cap.isReliable,
                 isDirectPosixDestination = cap.isDirectPosix,
+                isSourceOnDestinationVolume = isSourceOnDestinationVolume(
+                    currentSummary.filePath,
+                    currentSummary.sourceUriString?.let { Uri.parse(it) }
+                ),
                 hasEncryptedEntries = currentSummary.hasEncryptedEntries
             )
             val latest = _archiveSummary.value
@@ -665,6 +679,11 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             _deviceTotalSpace.value = StorageHelper.getDeviceTotalBytes(app)
             refreshArchiveStoragePlanAsync()
         }
+    }
+
+    /** Reads the free space again unless a job is using it, so a warning clears once space is freed. */
+    fun refreshStorageWhenIdle() {
+        if (!_extractionProgress.value.status.isActiveSession) refreshStorage()
     }
 
     fun refreshPendingResumeStates() {
@@ -985,7 +1004,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                         file = actualFile,
                         deviceFreeBytes = cap.availableBytes ?: _deviceFreeSpace.value,
                         isDestinationCapacityReliable = cap.isReliable,
-                        isDirectPosixDestination = cap.isDirectPosix
+                        isDirectPosixDestination = cap.isDirectPosix,
+                        isSourceOnDestinationVolume = isSourceOnDestinationVolume(actualFile.absolutePath, null)
                     )
                 }
                 if (summary.entryCount == 0) {
@@ -1129,7 +1149,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                         uri = uri,
                         deviceFreeBytes = cap.availableBytes ?: _deviceFreeSpace.value,
                         isDestinationCapacityReliable = cap.isReliable,
-                        isDirectPosixDestination = cap.isDirectPosix
+                        isDirectPosixDestination = cap.isDirectPosix,
+                        isSourceOnDestinationVolume = isSourceOnDestinationVolume(null, uri)
                     )
                 }
                 if (zeroCopySummary != null) {
@@ -1790,7 +1811,13 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             refreshPendingResumeStates()
         }
 
-        val normalizedProgress = progress.copy(journalLogs = mergedLogs)
+        val normalizedProgress = progress.copy(journalLogs = mergedLogs).let {
+            if (it.status == ExtractionStatus.ERROR || it.status == ExtractionStatus.CANCELLED) {
+                it.withTotalsFrom(previous)
+            } else {
+                it
+            }
+        }
 
         if (!isIntermediateByteTickOnly || (nowNs - lastExtractionUiUpdateNs) >= UI_PROGRESS_MIN_INTERVAL_NS) {
             lastExtractionUiUpdateNs = nowNs
@@ -2000,7 +2027,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                                 file = file,
                                 deviceFreeBytes = cap.availableBytes ?: _deviceFreeSpace.value,
                                 isDestinationCapacityReliable = cap.isReliable,
-                                isDirectPosixDestination = cap.isDirectPosix
+                                isDirectPosixDestination = cap.isDirectPosix,
+                                isSourceOnDestinationVolume = isSourceOnDestinationVolume(file.absolutePath, null)
                             )
                         }
                         uri != null -> {
@@ -2010,7 +2038,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                                 uri = uri,
                                 deviceFreeBytes = cap.availableBytes ?: _deviceFreeSpace.value,
                                 isDestinationCapacityReliable = cap.isReliable,
-                                isDirectPosixDestination = cap.isDirectPosix
+                                isDirectPosixDestination = cap.isDirectPosix,
+                                isSourceOnDestinationVolume = isSourceOnDestinationVolume(null, uri)
                             )
                         }
                         else -> null

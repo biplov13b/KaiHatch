@@ -155,10 +155,11 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Entpacken stoppen?</string>
-    <string name="stop_extraction_dialog_body_hatch">Das In-Place-Entpacken hat das Originalarchiv möglicherweise bereits verändert. Ein Abbruch kann das verbleibende Archiv unlesbar machen, und unvollständige Dateien lassen sich eventuell nicht wiederherstellen.</string>
-    <string name="stop_extraction_dialog_body_standard">Das Entpacken wird gestoppt, Ihr Originalarchiv bleibt jedoch unverändert. Unvollständige Ausgabedateien müssen gegebenenfalls erneut entpackt werden.</string>
-    <string name="stop_extraction_confirm_hatch">Trotzdem stoppen</string>
-    <string name="stop_extraction_confirm_standard">Entpacken stoppen</string>
+    <string name="stop_extraction_body_unchanged">Bereits entpackte Dateien bleiben erhalten. %1$s wird nicht verändert.</string>
+    <string name="stop_extraction_body_rebuild">Bereits entpackte Dateien bleiben erhalten. %1$s wird dann aus den übrigen Dateien neu aufgebaut, was einen Moment dauern kann.</string>
+    <string name="stop_extraction_body_resume">Bereits entpackte Dateien bleiben erhalten. %1$s wurde verkürzt. Den Rest erhalten Sie mit „In-Place-Entpacken fortsetzen“ auf dem Bildschirm „Entpacken“.</string>
+    <string name="stop_extraction_body_lossy">%1$s wurde beim Entpacken verkürzt und kann nicht fortgesetzt werden. Noch nicht entpackte Dateien können endgültig verloren gehen.</string>
+    <string name="stop_extraction_confirm_anyway">Trotzdem stoppen</string>
     <string name="stop_extraction_keep_extracting">Weiter entpacken</string>
 
     <string name="dialog_persistent_folder_extract_title">Zuerst dauerhaften Ordner auswählen</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Das In-Place-Entpacken spart Speicherplatz, indem das Quellarchiv („%1$s“) während des Entpackens schrittweise verkleinert und schließlich entfernt wird.\n\nDas Originalarchiv bleibt nach Abschluss nicht erhalten. Wählen Sie das Standard-Entpacken, wenn Sie das Quellarchiv behalten möchten.</string>
     <string name="dialog_inplace_use_standard">Standard verwenden</string>
     <string name="dialog_inplace_use_inplace">In-Place verwenden</string>
+    <string name="dialog_inplace_short_space">Es werden %1$s benötigt, aber nur %2$s sind frei. Der Vorgang könnte mittendrin stoppen.</string>
+    <string name="dialog_inplace_no_recovery">In diesem Fall lassen sich die Dateien im Archiv nicht wiederherstellen.</string>
 
-    <string name="dialog_diagnostics_title">Entpackungsdiagnose</string>
+    <string name="dialog_diagnostics_title">Diagnose</string>
     <string name="dialog_diagnostics_default_archive">Archiv</string>
-    <string name="dialog_diagnostics_close_cd">Diagnose schließen</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">GESAMT: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">EREIGNISPROTOKOLL (%1$d EINTRÄGE)</string>
+    <string name="dialog_diagnostics_journal_header">Ereignisprotokoll · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Für diese Sitzung wurden noch keine Ereignisse protokolliert.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-Diagnose</string>
     <string name="dialog_diagnostics_copied_toast">Diagnoseprotokoll in die Zwischenablage kopiert</string>
-    <string name="dialog_diagnostics_copy_cd">Bericht kopieren</string>
-    <string name="dialog_diagnostics_copy_button">Protokolle kopieren</string>
 
     <string name="sheet_preview_close_cd">Vorschau schließen</string>
     <string name="sheet_preview_open_in_explorer">Im Explorer öffnen</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">E-Mail senden</string>
     <string name="about_toast_no_email_app">Keine E-Mail-App verfügbar (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Apache-2.0-Lizenz von KaiHatch und geprüfte Hinweise zu Drittanbietersoftware</string>
-    <string name="licenses_app_license_badge">ANWENDUNGSLIZENZ</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Lizenziert unter der Apache License, Version 2.0. Eine Kopie der Lizenz erhalten Sie unter http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Apache-2.0-Lizenz öffnen</string>
-    <string name="licenses_inspiration_badge">KONZEPTIONELLE INSPIRATION</string>
+    <string name="licenses_app_body">Lizenziert unter der Apache License, Version 2.0.</string>
+    <string name="licenses_apache_button">Apache-Lizenz 2.0 lesen</string>
+    <string name="licenses_inspiration_badge">Inspiration</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch wurde vom Konzept des progressiven In-Place-Entpackens inspiriert, das von HatchZip (https://github.com/Fabiannez/HatchZip) demonstriert wurde. KaiHatch ist eine unabhängige Android-Implementierung in Kotlin und Jetpack Compose. Sie enthält keinen Quellcode von HatchZip und steht in keiner offiziellen Verbindung oder Unterstützung zum HatchZip-Projekt.</string>
-    <string name="licenses_third_party_header">Hinweise zu Drittanbietersoftware</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Software von Drittanbietern</string>
+    <string name="licenses_0bsd_title">0BSD-Lizenztext (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Zu wenig freier Speicher für Standard-Entpacken</string>
     <string name="extract_low_storage_warning_body">Erfordert %1$s in der Spitze (%2$s frei). Wechseln Sie zum In-Place-Entpacken.</string>
     <string name="extract_low_storage_use_inplace">In-Place nutzen</string>
+    <string name="extract_tight_title">Der Platz ist knapp</string>
+    <string name="extract_tight_body">Benötigt etwa %1$s, %2$s frei. Der Platz könnte vor dem Ende ausgehen.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Noch kein Ordner ausgewählt</string>
     <string name="extract_destination_label">Zielordner</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Detaillierten Speichervergleich anzeigen</string>
     <string name="extract_error_title">Entpacken fehlgeschlagen</string>
     <string name="extract_error_dismiss_cd">Fehler ausblenden</string>
+    <string name="extract_stopped_title">Entpacken gestoppt</string>
+    <string name="extract_stopped_files_of">%1$d von %2$d Dateien sind in %3$s.</string>
+    <string name="extract_stopped_files">%1$s entpackt nach %2$s.</string>
+    <string name="extract_archive_unchanged">Das Archiv ist unverändert.</string>
+    <string name="extract_archive_rebuilt">%1$s enthält jetzt die übrigen %2$d.</string>
+    <string name="extract_archive_resumable">Die Karte zum Fortsetzen von %1$s erscheint unten.</string>
+    <string name="extract_archive_incomplete">%1$s ist unvollständig und lässt sich möglicherweise nicht öffnen.</string>
+    <string name="extract_out_of_space_title">Kein Speicherplatz mehr auf dem Handy</string>
+    <string name="extract_out_of_space_retry">Geben Sie Speicherplatz frei und versuchen Sie es erneut.</string>
+    <string name="extract_out_of_space_resume">Geben Sie Speicherplatz frei und tippen Sie dann auf „In-Place-Entpacken fortsetzen“.</string>
     <string name="extract_error_view_logs_cd">Protokolle &amp; Diagnose anzeigen</string>
     <string name="extract_error_full_diagnostics">Vollständige Diagnose</string>
     <string name="extract_error_clipboard_label">KaiHatch-Entpackungsprotokolle</string>
@@ -649,23 +655,25 @@
     <string name="update_toast_reusing_cache">Verifiziertes Update aus dem Cache wird verwendet</string>
     <string name="update_toast_install_permission_needed">Erlaube Installationen über KaiHatch, um fortzufahren</string>
     <string name="update_toast_installer_error">Android-Paketinstaller konnte nicht geöffnet werden</string>
-    <string name="update_dialog_title">Update verfügbar</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
+    <string name="update_dialog_title">Update auf %1$s</string>
+    <string name="update_dialog_you_have">Sie haben %1$s</string>
     <string name="update_dialog_whats_new">Neuerungen</string>
-    <string name="update_dialog_no_notes">Enthält Stabilitätsverbesserungen aus dem offiziellen KaiHatch-Release.</string>
-    <string name="update_dialog_cached_badge">Heruntergeladen &amp; verifiziert</string>
-    <string name="update_dialog_downloading_title">Update wird heruntergeladen</string>
+    <string name="update_dialog_no_notes">Enthält Stabilitätsverbesserungen und Aktualisierungen aus der offiziellen KaiHatch-Version.</string>
+    <string name="update_dialog_cached_badge">heruntergeladen und geprüft</string>
+    <string name="update_dialog_size_download">%1$s Download</string>
+    <string name="update_dialog_downloading_title">%1$s wird heruntergeladen</string>
     <string name="update_dialog_downloading_progress">%1$s von %2$s</string>
-    <string name="update_downloading_preparing">Verifizierte APK wird heruntergeladen…</string>
-    <string name="update_dialog_permission_title">Installationsberechtigung erforderlich</string>
-    <string name="update_dialog_permission_body">Android benötigt die Berechtigung, damit KaiHatch die verifizierte APK an den Systeminstaller übergeben kann.</string>
-    <string name="update_dialog_error_title">Update fehlgeschlagen</string>
+    <string name="update_downloading_preparing">Wird heruntergeladen…</string>
+    <string name="update_dialog_permission_title">KaiHatch das Installieren von Updates erlauben</string>
+    <string name="update_dialog_permission_body">Android fragt nur einmal danach. Danach öffnen sich Updates im normalen Installationsprogramm.</string>
+    <string name="update_dialog_error_title">Update nicht möglich</string>
     <string name="update_action_update">Aktualisieren</string>
-    <string name="update_action_skip">Überspringen</string>
+    <string name="update_action_skip">Diese Version überspringen</string>
+    <string name="update_action_later">Später</string>
     <string name="update_action_download">Herunterladen</string>
     <string name="update_action_install">Installieren</string>
-    <string name="update_action_open_settings">Installation erlauben</string>
-    <string name="update_action_retry">Erneut versuchen</string>
+    <string name="update_action_open_settings">Einstellungen öffnen</string>
+    <string name="update_action_retry">Wiederholen</string>
     <string name="update_notif_channel_name">App-Updates</string>
     <string name="update_notif_channel_desc">Benachrichtigungen bei neuen offiziellen KaiHatch-Versionen</string>
     <string name="update_notif_available_title">KaiHatch v%1$s ist verfügbar</string>

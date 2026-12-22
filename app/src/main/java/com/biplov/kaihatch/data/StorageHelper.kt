@@ -163,6 +163,58 @@ object StorageHelper {
         }
     }
 
+    /** Built-in storage. App folders, `/sdcard` and `/storage/emulated` all share its free space. */
+    private const val PRIMARY_VOLUME = "primary"
+
+    /** Names the storage volume behind [path]: [PRIMARY_VOLUME], or the id of an SD card or USB drive. */
+    internal fun volumeIdForPath(path: String): String {
+        val segments = path.split('/').filter { it.isNotEmpty() }
+        val mountedId = when {
+            segments.size >= 2 && segments[0] == "storage" -> segments[1]
+            segments.size >= 3 && segments[0] == "mnt" && segments[1] == "media_rw" -> segments[2]
+            else -> return PRIMARY_VOLUME
+        }
+        return if (mountedId == "emulated" || mountedId == "self") PRIMARY_VOLUME else mountedId.uppercase(Locale.ROOT)
+    }
+
+    /** Names the storage volume behind a picked document or folder, or null when its provider doesn't say. */
+    internal fun volumeIdForUri(uri: Uri): String? {
+        if (uri.scheme.equals("file", ignoreCase = true)) return uri.path?.let { volumeIdForPath(it) }
+        if (uri.authority != "com.android.externalstorage.documents") return null
+        val segments = uri.pathSegments
+        val documentId = segments.getOrNull(segments.indexOf("document") + 1)
+            ?.takeIf { "document" in segments }
+            ?: segments.getOrNull(segments.indexOf("tree") + 1)?.takeIf { "tree" in segments }
+            ?: return null
+        val root = documentId.substringBefore(':', missingDelimiterValue = "")
+        return when {
+            root.isEmpty() -> null
+            root.equals("primary", ignoreCase = true) || root.equals("home", ignoreCase = true) -> PRIMARY_VOLUME
+            else -> root.uppercase(Locale.ROOT)
+        }
+    }
+
+    /**
+     * Whether shrinking the archive frees space where the files are saved. Only says no when both
+     * volumes are known and differ, for example an archive on an SD card unpacked to the phone.
+     */
+    fun isSourceOnDestinationVolume(
+        sourcePath: String?,
+        sourceUri: Uri?,
+        targetDir: File?,
+        targetTreeUri: Uri?
+    ): Boolean {
+        val source = sourcePath?.takeIf { it.isNotEmpty() }?.let { volumeIdForPath(it) }
+            ?: sourceUri?.let { volumeIdForUri(it) }
+            ?: return true
+        val destination = if (targetTreeUri != null) {
+            volumeIdForUri(targetTreeUri)
+        } else {
+            targetDir?.let { volumeIdForPath(it.absolutePath) }
+        } ?: return true
+        return source == destination
+    }
+
     /**
      * Queries the available and total bytes of the selected extraction destination without
      * fabricating a fallback capacity when a SAF provider's underlying volume capacity cannot

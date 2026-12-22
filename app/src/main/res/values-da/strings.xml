@@ -154,11 +154,12 @@
     <string name="cd_not_selected">Ikke valgt</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Stop udpakning?</string>
-    <string name="stop_extraction_dialog_body_hatch">In-Place-udpakning har muligvis allerede ændret det oprindelige arkiv. Hvis du stopper nu, kan resten af arkivet blive ulæseligt, og ufærdige filer kan muligvis ikke gendannes.</string>
-    <string name="stop_extraction_dialog_body_standard">Udpakningen stopper, men dit oprindelige arkiv forbliver uændret. Ufuldstændige outputfiler skal muligvis udpakkes igen.</string>
-    <string name="stop_extraction_confirm_hatch">Stop alligevel</string>
-    <string name="stop_extraction_confirm_standard">Stop udpakning</string>
+    <string name="stop_extraction_dialog_title">Stop udpakningen?</string>
+    <string name="stop_extraction_body_unchanged">Allerede udpakkede filer beholdes. %1$s ændres ikke.</string>
+    <string name="stop_extraction_body_rebuild">Allerede udpakkede filer beholdes. %1$s genopbygges derefter med de resterende filer, hvilket kan tage et øjeblik.</string>
+    <string name="stop_extraction_body_resume">Allerede udpakkede filer beholdes. %1$s er blevet forkortet, så brug “Genoptag In-Place-udpakning” på skærmen Udpak for at få resten.</string>
+    <string name="stop_extraction_body_lossy">%1$s er blevet forkortet under udpakningen og kan ikke genoptages. Filer, der ikke er pakket ud endnu, kan gå tabt for altid.</string>
+    <string name="stop_extraction_confirm_anyway">Stop alligevel</string>
     <string name="stop_extraction_keep_extracting">Fortsæt udpakning</string>
 
     <string name="dialog_persistent_folder_extract_title">Vælg først en permanent mappe</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">In-Place-udpakning sparer diskplads ved gradvist at krympe og fjerne kildearkivet (\"%1$s\"), efterhånden som filerne udpakkes.\n\nDet oprindelige arkiv vil ikke være tilbage, når udpakningen er fuldført. Vælg Standardudpakning, hvis du vil beholde kildearkivet intakt.</string>
     <string name="dialog_inplace_use_standard">Brug Standard</string>
     <string name="dialog_inplace_use_inplace">Brug In-Place</string>
+    <string name="dialog_inplace_short_space">Det kræver %1$s, og kun %2$s er ledig, så det kan stoppe undervejs.</string>
+    <string name="dialog_inplace_no_recovery">Hvis det sker, kan filerne i arkivet ikke gendannes.</string>
 
-    <string name="dialog_diagnostics_title">Udpakningsdiagnostik</string>
+    <string name="dialog_diagnostics_title">Diagnosticering</string>
     <string name="dialog_diagnostics_default_archive">Arkiv</string>
-    <string name="dialog_diagnostics_close_cd">Luk diagnostik</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">I ALT: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">HÆNDELSESJOURNAL (%1$d POSTER)</string>
+    <string name="dialog_diagnostics_journal_header">Hændelseslog · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Der er endnu ikke logget nogen hændelser for denne session.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostik</string>
     <string name="dialog_diagnostics_copied_toast">Diagnostiklog kopieret til udklipsholder</string>
-    <string name="dialog_diagnostics_copy_cd">Kopier rapport</string>
-    <string name="dialog_diagnostics_copy_button">Kopier logfiler</string>
 
     <string name="sheet_preview_close_cd">Luk forhåndsvisning</string>
     <string name="sheet_preview_open_in_explorer">Åbn i Stifinder</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Send e-mail</string>
     <string name="about_toast_no_email_app">Ingen e-mailapp tilgængelig (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatch Apache 2.0-licens og verificerede tredjepartsmeddelelser</string>
-    <string name="licenses_app_license_badge">APPLIKATIONSLICENS</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Licenseret under Apache License, Version 2.0. Du kan hente en kopi af licensen på http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Åbn Apache 2.0-licens</string>
-    <string name="licenses_inspiration_badge">KONCEPTUEL INSPIRATION</string>
+    <string name="licenses_app_body">Licenseret under Apache License, Version 2.0.</string>
+    <string name="licenses_apache_button">Læs Apache-licensen 2.0</string>
+    <string name="licenses_inspiration_badge">Inspiration</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch blev inspireret af konceptet med progressiv In-Place-arkivudpakning demonstreret af HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch er en uafhængig Android-implementering skrevet i Kotlin og Jetpack Compose. Den indeholder ingen HatchZip-kildekode og har ingen officiel tilknytning til eller godkendelse fra HatchZip-projektet.</string>
-    <string name="licenses_third_party_header">Meddelelser om tredjepartssoftware</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Tredjepartssoftware</string>
+    <string name="licenses_0bsd_title">0BSD-licenstekst (XZ for Java)</string>
     <string name="licenses_0bsd_body">Tilladelse til at bruge, kopiere, ændre og/eller distribuere denne software til ethvert formål med eller uden gebyr gives hermed.\n\nSOFTWAREN LEVERES \"SOM DEN ER\", OG FORFATTEREN FRASKRIVER SIG ALLE GARANTIER VEDRØRENDE DENNE SOFTWARE, HERUNDER ALLE UNDERFORSTÅEDE GARANTIER OM SALGBARHED OG EGNETHED. FORFATTEREN ER UNDER INGEN OMSTÆNDIGHEDER ANSVARLIG FOR SÆRLIGE, DIREKTE, INDIREKTE ELLER FØLGESKADER ELLER NOGEN SOM HELST SKADER SOM FØLGE AF TAB AF BRUG, DATA ELLER FORTJENESTE, UANSET OM DET ER I EN KONTRAKTSHANDLING, UAGTSOMHED ELLER ANDEN SKADEVOLDENDE HANDLING, DER OPSTÅR AF ELLER I FORBINDELSE MED BRUGEN ELLER YDELSEN AF DENNE SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Utilstrækkelig ledig plads til standardudpakning</string>
     <string name="extract_low_storage_warning_body">Kræver maks. %1$s (%2$s ledig). Skift til In-Place-udpakning.</string>
     <string name="extract_low_storage_use_inplace">Brug In-Place</string>
+    <string name="extract_tight_title">Pladsen er knap</string>
+    <string name="extract_tight_body">Kræver ca. %1$s, %2$s ledig. Pladsen kan slippe op, før det er færdigt.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Ingen mappe valgt endnu</string>
     <string name="extract_destination_label">Destination</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Vis detaljeret lagersammenligning</string>
     <string name="extract_error_title">Udpakning mislykkedes</string>
     <string name="extract_error_dismiss_cd">Afvis fejl</string>
+    <string name="extract_stopped_title">Udpakning stoppet</string>
+    <string name="extract_stopped_files_of">%1$d af %2$d filer er i %3$s.</string>
+    <string name="extract_stopped_files">%1$s pakket ud til %2$s.</string>
+    <string name="extract_archive_unchanged">Arkivet er uændret.</string>
+    <string name="extract_archive_rebuilt">%1$s indeholder nu de resterende %2$d.</string>
+    <string name="extract_archive_resumable">Kortet til at genoptage %1$s vises nedenfor.</string>
+    <string name="extract_archive_incomplete">%1$s er ufuldstændigt og kan måske ikke åbnes.</string>
+    <string name="extract_out_of_space_title">Din telefon løb tør for plads</string>
+    <string name="extract_out_of_space_retry">Frigør plads, og prøv igen.</string>
+    <string name="extract_out_of_space_resume">Frigør plads, og tryk på “Genoptag In-Place-udpakning”.</string>
     <string name="extract_error_view_logs_cd">Se logfiler og diagnostik</string>
     <string name="extract_error_full_diagnostics">Fuld diagnostik</string>
     <string name="extract_error_clipboard_label">KaiHatch-udpakningslogfiler</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Opdater til %1$s</string>
+    <string name="update_dialog_you_have">Du har %1$s</string>
+    <string name="update_dialog_whats_new">Nyheder</string>
+    <string name="update_dialog_no_notes">Indeholder stabilitetsforbedringer og opdateringer fra den officielle KaiHatch-udgivelse.</string>
+    <string name="update_dialog_cached_badge">downloadet og kontrolleret</string>
+    <string name="update_dialog_size_download">%1$s download</string>
+    <string name="update_dialog_downloading_title">Downloader %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s af %2$s</string>
+    <string name="update_downloading_preparing">Downloader…</string>
+    <string name="update_dialog_permission_title">Tillad KaiHatch at installere opdateringer</string>
+    <string name="update_dialog_permission_body">Android beder dig om at tillade dette én gang. Derefter åbnes opdateringer i det normale installationsprogram.</string>
+    <string name="update_dialog_error_title">Kunne ikke opdatere</string>
+    <string name="update_action_update">Opdater</string>
+    <string name="update_action_skip">Spring denne version over</string>
+    <string name="update_action_later">Senere</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Installer</string>
+    <string name="update_action_open_settings">Åbn indstillinger</string>
     <string name="update_action_retry">Prøv igen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

@@ -154,12 +154,13 @@
     <string name="cd_not_selected">No seleccionado</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">¿Detener la extracción?</string>
-    <string name="stop_extraction_dialog_body_hatch">La extracción in situ puede haber modificado ya el archivo original. Detenerla ahora podría dejar ilegible el archivo restante y los archivos incompletos podrían no recuperarse.</string>
-    <string name="stop_extraction_dialog_body_standard">La extracción se detendrá, pero tu archivo original permanecerá intacto. Es posible que los archivos de salida incompletos deban extraerse de nuevo.</string>
-    <string name="stop_extraction_confirm_hatch">Detener de todos modos</string>
-    <string name="stop_extraction_confirm_standard">Detener extracción</string>
-    <string name="stop_extraction_keep_extracting">Seguir extrayendo</string>
+    <string name="stop_extraction_dialog_title">¿Detener la descompresión?</string>
+    <string name="stop_extraction_body_unchanged">Los archivos ya descomprimidos se conservan. %1$s no cambia.</string>
+    <string name="stop_extraction_body_rebuild">Los archivos ya descomprimidos se conservan. Después, %1$s se reconstruye con los archivos restantes, lo que puede tardar un momento.</string>
+    <string name="stop_extraction_body_resume">Los archivos ya descomprimidos se conservan. %1$s se ha acortado; para obtener el resto, usa «Reanudar extracción in situ» en la pantalla Descomprimir.</string>
+    <string name="stop_extraction_body_lossy">%1$s se ha acortado al descomprimirse y no se puede reanudar. Los archivos aún sin descomprimir podrían perderse para siempre.</string>
+    <string name="stop_extraction_confirm_anyway">Detener de todos modos</string>
+    <string name="stop_extraction_keep_extracting">Seguir descomprimiendo</string>
 
     <string name="dialog_persistent_folder_extract_title">Selecciona primero una carpeta persistente</string>
     <string name="dialog_persistent_folder_extract_body">El acceso persistente a carpetas aún no está seleccionado. Elige una carpeta de destino (por ejemplo, Descargas o una carpeta personalizada) para que KaiHatch pueda descomprimir archivos directamente en tu almacenamiento.\n\nLa extracción comenzará automáticamente justo después de seleccionar la carpeta.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">La extracción in situ ahorra espacio en disco reduciendo y eliminando progresivamente el archivo de origen (\"%1$s\") a medida que se descomprimen los archivos.\n\nEl archivo original no se conservará al finalizar la extracción. Elige Extracción estándar si deseas mantener intacto el archivo de origen.</string>
     <string name="dialog_inplace_use_standard">Usar estándar</string>
     <string name="dialog_inplace_use_inplace">Usar in situ</string>
+    <string name="dialog_inplace_short_space">Necesita %1$s y solo hay %2$s libres, así que podría detenerse a mitad.</string>
+    <string name="dialog_inplace_no_recovery">Si eso ocurre, los archivos que queden en el comprimido no se podrán recuperar.</string>
 
-    <string name="dialog_diagnostics_title">Diagnóstico de extracción</string>
+    <string name="dialog_diagnostics_title">Diagnóstico</string>
     <string name="dialog_diagnostics_default_archive">Archivo</string>
-    <string name="dialog_diagnostics_close_cd">Cerrar diagnóstico</string>
-    <string name="dialog_diagnostics_status_badge">ESTADO: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">TOTAL: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">HATCH IN SITU</string>
-    <string name="dialog_diagnostics_journal_header">REGISTRO DE EVENTOS (%1$d ENTRADAS)</string>
+    <string name="dialog_diagnostics_journal_header">Registro de eventos · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Aún no se han registrado eventos en esta sesión.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnóstico de KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Registro de diagnóstico copiado al portapapeles</string>
-    <string name="dialog_diagnostics_copy_cd">Copiar informe</string>
-    <string name="dialog_diagnostics_copy_button">Copiar registros</string>
 
     <string name="sheet_preview_close_cd">Cerrar vista previa</string>
     <string name="sheet_preview_open_in_explorer">Abrir en el explorador</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Enviar correo electrónico</string>
     <string name="about_toast_no_email_app">No hay ninguna aplicación de correo disponible (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Licencia Apache 2.0 de KaiHatch y avisos verificados de terceros</string>
-    <string name="licenses_app_license_badge">LICENCIA DE LA APLICACIÓN</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Licenciado bajo la Licencia Apache, Versión 2.0. Puedes obtener una copia de la licencia en http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Licencia Apache, Versión 2.0</string>
-    <string name="licenses_open_apache_cd">Abrir Licencia Apache 2.0</string>
-    <string name="licenses_inspiration_badge">INSPIRACIÓN CONCEPTUAL</string>
+    <string name="licenses_app_body">Licenciado bajo la Licencia Apache, Versión 2.0.</string>
+    <string name="licenses_apache_button">Leer la Licencia Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Inspiración</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch se inspiró en el concepto de extracción progresiva de archivos in situ demostrado por HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch es una implementación independiente para Android escrita en Kotlin y Jetpack Compose. No contiene código fuente de HatchZip y no tiene afiliación oficial ni respaldo del proyecto HatchZip.</string>
-    <string name="licenses_third_party_header">Avisos de software de terceros</string>
-    <string name="licenses_0bsd_title">BSD de cláusula cero (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Software de terceros</string>
+    <string name="licenses_0bsd_title">Texto de la licencia 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Por la presente se concede permiso para usar, copiar, modificar y/o distribuir este software para cualquier propósito, con o sin cargo.\n\nEL SOFTWARE SE PROPORCIONA \"TAL CUAL\" Y EL AUTOR RENUNCIA A TODAS LAS GARANTÍAS CON RESPECTO A ESTE SOFTWARE, INCLUIDAS TODAS LAS GARANTÍAS IMPLÍCITAS DE COMERCIABILIDAD E IDONEIDAD. EN NINGÚN CASO EL AUTOR SERÁ RESPONSABLE DE NINGÚN DAÑO ESPECIAL, DIRECTO, INDIRECTO O CONSECUENTE, NI DE NINGÚN DAÑO QUE RESULTE DE LA PÉRDIDA DE USO, DATOS O BENEFICIOS, YA SEA EN UNA ACCIÓN CONTRACTUAL, NEGLIGENCIA U OTRA ACCIÓN ILÍCITA, QUE SURJA DE O EN CONEXIÓN CON EL USO O EL RENDIMIENTO DE ESTE SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Espacio libre insuficiente para la extracción estándar</string>
     <string name="extract_low_storage_warning_body">Requiere un pico de %1$s (%2$s libres). Cambia a Extracción in situ.</string>
     <string name="extract_low_storage_use_inplace">Usar in situ</string>
+    <string name="extract_tight_title">El espacio es justo</string>
+    <string name="extract_tight_body">Necesita unos %1$s; hay %2$s libres. Podría agotarse antes de terminar.</string>
     <string name="extract_destination_path_format">%1$s / Extraído</string>
     <string name="extract_destination_select_prompt">Aún no hay carpeta elegida</string>
     <string name="extract_destination_label">Destino</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Ver comparación detallada de almacenamiento</string>
     <string name="extract_error_title">Error en la extracción</string>
     <string name="extract_error_dismiss_cd">Descartar error</string>
+    <string name="extract_stopped_title">Descompresión detenida</string>
+    <string name="extract_stopped_files_of">%1$d de %2$d archivos están en %3$s.</string>
+    <string name="extract_stopped_files">%1$s en %2$s.</string>
+    <string name="extract_archive_unchanged">El archivo comprimido no ha cambiado.</string>
+    <string name="extract_archive_rebuilt">%1$s contiene ahora los %2$d restantes.</string>
+    <string name="extract_archive_resumable">La tarjeta para reanudar %1$s aparece abajo.</string>
+    <string name="extract_archive_incomplete">%1$s está incompleto y puede que no se abra.</string>
+    <string name="extract_out_of_space_title">Tu teléfono se quedó sin espacio</string>
+    <string name="extract_out_of_space_retry">Libera espacio e inténtalo de nuevo.</string>
+    <string name="extract_out_of_space_resume">Libera espacio y toca «Reanudar extracción in situ».</string>
     <string name="extract_error_view_logs_cd">Ver registros y diagnóstico</string>
     <string name="extract_error_full_diagnostics">Diagnóstico completo</string>
     <string name="extract_error_clipboard_label">Registros de extracción de KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Usando actualización verificada en caché</string>
     <string name="update_toast_install_permission_needed">Permite instalar actualizaciones desde KaiHatch para continuar</string>
     <string name="update_toast_installer_error">No se pudo abrir el instalador de paquetes de Android</string>
-    <string name="update_dialog_title">Actualización disponible</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
+    <string name="update_dialog_title">Actualizar a %1$s</string>
+    <string name="update_dialog_you_have">Tienes %1$s</string>
     <string name="update_dialog_whats_new">Novedades</string>
-    <string name="update_dialog_no_notes">Incluye mejoras de estabilidad y novedades de la versión oficial de KaiHatch.</string>
-    <string name="update_dialog_cached_badge">Descargada y verificada</string>
-    <string name="update_dialog_downloading_title">Descargando actualización</string>
+    <string name="update_dialog_no_notes">Incluye mejoras de estabilidad y actualizaciones de la versión oficial de KaiHatch.</string>
+    <string name="update_dialog_cached_badge">descargada y comprobada</string>
+    <string name="update_dialog_size_download">descarga de %1$s</string>
+    <string name="update_dialog_downloading_title">Descargando %1$s</string>
     <string name="update_dialog_downloading_progress">%1$s de %2$s</string>
-    <string name="update_downloading_preparing">Descargando APK verificado…</string>
-    <string name="update_dialog_permission_title">Se requiere permiso de instalación</string>
-    <string name="update_dialog_permission_body">Android requiere permiso para que KaiHatch envíe el APK verificado al instalador del sistema.</string>
-    <string name="update_dialog_error_title">Error de actualización</string>
+    <string name="update_downloading_preparing">Descargando…</string>
+    <string name="update_dialog_permission_title">Permitir que KaiHatch instale actualizaciones</string>
+    <string name="update_dialog_permission_body">Android te pide permitirlo una sola vez. Después, las actualizaciones se abren en el instalador normal.</string>
+    <string name="update_dialog_error_title">No se pudo actualizar</string>
     <string name="update_action_update">Actualizar</string>
-    <string name="update_action_skip">Omitir</string>
+    <string name="update_action_skip">Omitir esta versión</string>
+    <string name="update_action_later">Más tarde</string>
     <string name="update_action_download">Descargar</string>
     <string name="update_action_install">Instalar</string>
-    <string name="update_action_open_settings">Permitir instalación</string>
+    <string name="update_action_open_settings">Abrir ajustes</string>
     <string name="update_action_retry">Reintentar</string>
     <string name="update_notif_channel_name">Actualizaciones de la app</string>
     <string name="update_notif_channel_desc">Notificaciones cuando haya una nueva versión oficial de KaiHatch</string>

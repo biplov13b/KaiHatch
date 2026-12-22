@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Nincs kiválasztva</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Leállítja a kibontást?</string>
-    <string name="stop_extraction_dialog_body_hatch">A helyben történő (In-Place) kibontás már módosíthatta az eredeti archívumot. A leállítás most olvashatatlanná teheti a fennmaradó archívumot, és a befejezetlen fájlok nem biztos, hogy helyreállíthatók.</string>
-    <string name="stop_extraction_dialog_body_standard">A kibontás leáll, de az eredeti archívum változatlan marad. A hiányos kimeneti fájlokat előfordulhat, hogy újra ki kell bontani.</string>
-    <string name="stop_extraction_confirm_hatch">Leállítás mindenképp</string>
-    <string name="stop_extraction_confirm_standard">Kibontás leállítása</string>
-    <string name="stop_extraction_keep_extracting">Kibontás folytatása</string>
+    <string name="stop_extraction_dialog_title">Leállítja a kicsomagolást?</string>
+    <string name="stop_extraction_body_unchanged">A már kicsomagolt fájlok megmaradnak. A(z) %1$s nem változik.</string>
+    <string name="stop_extraction_body_rebuild">A már kicsomagolt fájlok megmaradnak. A(z) %1$s ezután újraépül a maradék fájlokból, ami eltarthat egy pillanatig.</string>
+    <string name="stop_extraction_body_resume">A már kicsomagolt fájlok megmaradnak. A(z) %1$s rövidebb lett, ezért a többihez használja a „Helyben történő kibontás folytatása” gombot a Kicsomagolás képernyőn.</string>
+    <string name="stop_extraction_body_lossy">A(z) %1$s kicsomagolás közben rövidebb lett, és nem folytatható. A még ki nem csomagolt fájlok végleg elveszhetnek.</string>
+    <string name="stop_extraction_confirm_anyway">Leállítás mindenképp</string>
+    <string name="stop_extraction_keep_extracting">Kicsomagolás folytatása</string>
 
     <string name="dialog_persistent_folder_extract_title">Először válasszon állandó mappát</string>
     <string name="dialog_persistent_folder_extract_body">Az állandó mappahozzáférés még nincs kiválasztva. Válasszon egy célmappát (pl. Letöltések vagy egyéni mappa), hogy a KaiHatch közvetlenül a tárhelyre bontsa ki a fájlokat.\n\nA kibontás a mappa kiválasztása után azonnal automatikusan elindul.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">A helyben történő (In-Place) kibontás lemezterületet takarít meg azáltal, hogy a fájlok kibontása közben fokozatosan zsugorítja és eltávolítja a forrásarchívumot („%1$s”).\n\nAz eredeti archívum a kibontás befejezése után nem marad meg. Válassza a Normál kibontást, ha érintetlenül szeretné megtartani a forrásarchívumot.</string>
     <string name="dialog_inplace_use_standard">Normál használata</string>
     <string name="dialog_inplace_use_inplace">In-Place használata</string>
+    <string name="dialog_inplace_short_space">%1$s kell, de csak %2$s szabad, ezért félúton leállhat.</string>
+    <string name="dialog_inplace_no_recovery">Ebben az esetben az archívumban maradt fájlok nem állíthatók helyre.</string>
 
-    <string name="dialog_diagnostics_title">Kibontási diagnosztika</string>
+    <string name="dialog_diagnostics_title">Diagnosztika</string>
     <string name="dialog_diagnostics_default_archive">Archívum</string>
-    <string name="dialog_diagnostics_close_cd">Diagnosztika bezárása</string>
-    <string name="dialog_diagnostics_status_badge">ÁLLAPOT: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">ÖSSZESEN: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">ESEMÉNYNAPLÓ (%1$d BEJEGYZÉS)</string>
+    <string name="dialog_diagnostics_journal_header">Eseménynapló · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Ehhez a munkamenethez még nincs naplózott esemény.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch diagnosztika</string>
     <string name="dialog_diagnostics_copied_toast">Diagnosztikai napló a vágólapra másolva</string>
-    <string name="dialog_diagnostics_copy_cd">Jelentés másolása</string>
-    <string name="dialog_diagnostics_copy_button">Naplók másolása</string>
 
     <string name="sheet_preview_close_cd">Előnézet bezárása</string>
     <string name="sheet_preview_open_in_explorer">Megnyitás a Fájlkezelőben</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">E-mail küldése</string>
     <string name="about_toast_no_email_app">Nincs elérhető levelezőalkalmazás (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">A KaiHatch Apache 2.0 licence és ellenőrzött harmadik féltől származó nyilatkozatok</string>
-    <string name="licenses_app_license_badge">ALKALMAZÁSLICENC</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Az Apache License 2.0 verziója alatt licencelve. A licenc egy példányát a http://www.apache.org/licenses/LICENSE-2.0 címen tekintheti meg.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Apache 2.0 licenc megnyitása</string>
-    <string name="licenses_inspiration_badge">KONCEPCIONÁLIS INSPIRÁCIÓ</string>
+    <string name="licenses_app_body">Az Apache License 2.0 verziója alatt licencelve.</string>
+    <string name="licenses_apache_button">Az Apache License 2.0 elolvasása</string>
+    <string name="licenses_inspiration_badge">Inspiráció</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">A KaiHatch-et a HatchZip (https://github.com/Fabiannez/HatchZip) által bemutatott progresszív, helyben történő archívumkibontás koncepciója ihlette. A KaiHatch egy független Android-implementáció, amely Kotlinban és Jetpack Compose-ban íródott. Nem tartalmaz HatchZip forráskódot, és nincs hivatalos kapcsolatban a HatchZip projekttel.</string>
-    <string name="licenses_third_party_header">Harmadik féltől származó szoftverek nyilatkozatai</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Harmadik féltől származó szoftverek</string>
+    <string name="licenses_0bsd_title">0BSD licencszöveg (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Nincs elég szabad hely a normál kibontáshoz</string>
     <string name="extract_low_storage_warning_body">Csúcsértékben %1$s szükséges (%2$s szabad). Váltson In-Place kibontásra.</string>
     <string name="extract_low_storage_use_inplace">In-Place használata</string>
+    <string name="extract_tight_title">Kevés a hely</string>
+    <string name="extract_tight_body">Kb. %1$s kell, %2$s szabad. A hely a befejezés előtt elfogyhat.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Még nincs mappa kiválasztva</string>
     <string name="extract_destination_label">Célhely</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Részletes tárhely-összehasonlítás megtekintése</string>
     <string name="extract_error_title">A kibontás sikertelen</string>
     <string name="extract_error_dismiss_cd">Hiba bezárása</string>
+    <string name="extract_stopped_title">Kicsomagolás leállítva</string>
+    <string name="extract_stopped_files_of">%2$d fájlból %1$d itt van: %3$s.</string>
+    <string name="extract_stopped_files">%1$s kicsomagolva ide: %2$s.</string>
+    <string name="extract_archive_unchanged">Az archívum nem változott.</string>
+    <string name="extract_archive_rebuilt">A(z) %1$s most a többi %2$d fájlt tartalmazza.</string>
+    <string name="extract_archive_resumable">A(z) %1$s folytatásához a kártya lent látható.</string>
+    <string name="extract_archive_incomplete">A(z) %1$s hiányos, és lehet, hogy nem nyílik meg.</string>
+    <string name="extract_out_of_space_title">Elfogyott a hely a telefonon</string>
+    <string name="extract_out_of_space_retry">Szabadítson fel helyet, és próbálja újra.</string>
+    <string name="extract_out_of_space_resume">Szabadítson fel helyet, majd koppintson a „Helyben történő kibontás folytatása” gombra.</string>
     <string name="extract_error_view_logs_cd">Naplók és diagnosztika megtekintése</string>
     <string name="extract_error_full_diagnostics">Teljes diagnosztika</string>
     <string name="extract_error_clipboard_label">KaiHatch kibontási naplók</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Frissítés erre: %1$s</string>
+    <string name="update_dialog_you_have">Jelenlegi verzió: %1$s</string>
+    <string name="update_dialog_whats_new">Újdonságok</string>
+    <string name="update_dialog_no_notes">Stabilitási javításokat és a hivatalos KaiHatch-kiadás frissítéseit tartalmazza.</string>
+    <string name="update_dialog_cached_badge">letöltve és ellenőrizve</string>
+    <string name="update_dialog_size_download">%1$s letöltés</string>
+    <string name="update_dialog_downloading_title">%1$s letöltése</string>
+    <string name="update_dialog_downloading_progress">%1$s / %2$s</string>
+    <string name="update_downloading_preparing">Letöltés…</string>
+    <string name="update_dialog_permission_title">Engedélyezze a KaiHatchnek a frissítések telepítését</string>
+    <string name="update_dialog_permission_body">Az Android ezt egyszer kéri. Ezután a frissítések a szokásos telepítőben nyílnak meg.</string>
+    <string name="update_dialog_error_title">Nem sikerült frissíteni</string>
+    <string name="update_action_update">Frissítés</string>
+    <string name="update_action_skip">Verzió kihagyása</string>
+    <string name="update_action_later">Később</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Telepítés</string>
+    <string name="update_action_open_settings">Beállítások megnyitása</string>
     <string name="update_action_retry">Újra</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

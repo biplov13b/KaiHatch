@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Tidak dipilih</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Hentikan ekstraksi?</string>
-    <string name="stop_extraction_dialog_body_hatch">Ekstraksi Di Tempat mungkin sudah memodifikasi arsip asli. Menghentikan sekarang dapat membuat sisa arsip tidak dapat dibaca, dan file yang belum selesai mungkin tidak dapat dipulihkan.</string>
-    <string name="stop_extraction_dialog_body_standard">Ekstraksi akan berhenti, tetapi arsip asli Anda akan tetap utuh. File keluaran yang belum selesai mungkin perlu diekstrak kembali.</string>
-    <string name="stop_extraction_confirm_hatch">Tetap Hentikan</string>
-    <string name="stop_extraction_confirm_standard">Hentikan Ekstraksi</string>
-    <string name="stop_extraction_keep_extracting">Lanjutkan Ekstraksi</string>
+    <string name="stop_extraction_dialog_title">Hentikan pembongkaran?</string>
+    <string name="stop_extraction_body_unchanged">File yang sudah dibongkar tetap disimpan. %1$s tidak berubah.</string>
+    <string name="stop_extraction_body_rebuild">File yang sudah dibongkar tetap disimpan. %1$s lalu disusun ulang dengan file yang tersisa, yang mungkin perlu waktu sebentar.</string>
+    <string name="stop_extraction_body_resume">File yang sudah dibongkar tetap disimpan. %1$s sudah dipendekkan, jadi untuk mendapatkan sisanya, gunakan “Lanjutkan Ekstraksi Di Tempat” di layar Bongkar.</string>
+    <string name="stop_extraction_body_lossy">%1$s sudah dipendekkan saat dibongkar dan tidak dapat dilanjutkan. File yang belum dibongkar bisa hilang selamanya.</string>
+    <string name="stop_extraction_confirm_anyway">Tetap hentikan</string>
+    <string name="stop_extraction_keep_extracting">Lanjutkan membongkar</string>
 
     <string name="dialog_persistent_folder_extract_title">Pilih Folder Persisten Terlebih Dahulu</string>
     <string name="dialog_persistent_folder_extract_body">Akses Folder Persisten belum dipilih. Silakan pilih folder tujuan (misalnya Download atau folder khusus) agar KaiHatch dapat mengekstrak file langsung ke penyimpanan Anda.\n\nEkstraksi akan dimulai secara otomatis segera setelah Anda memilih folder.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Ekstraksi Di Tempat menghemat ruang disk dengan menyusutkan dan menghapus arsip sumber (\"%1$s\") secara bertahap saat file diekstrak.\n\nArsip asli tidak akan tersisa setelah ekstraksi selesai. Pilih Ekstraksi Standar jika Anda ingin menyimpan arsip sumber tetap utuh.</string>
     <string name="dialog_inplace_use_standard">Gunakan Standar</string>
     <string name="dialog_inplace_use_inplace">Gunakan Di Tempat</string>
+    <string name="dialog_inplace_short_space">Perlu %1$s dan hanya %2$s yang tersedia, jadi bisa berhenti di tengah jalan.</string>
+    <string name="dialog_inplace_no_recovery">Jika itu terjadi, file yang tersisa di arsip tidak dapat dipulihkan.</string>
 
-    <string name="dialog_diagnostics_title">Diagnostik Ekstraksi</string>
+    <string name="dialog_diagnostics_title">Diagnostik</string>
     <string name="dialog_diagnostics_default_archive">Arsip</string>
-    <string name="dialog_diagnostics_close_cd">Tutup diagnostik</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">TOTAL: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">JURNAL PERISTIWA (%1$d ENTRI)</string>
+    <string name="dialog_diagnostics_journal_header">Log peristiwa · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Belum ada peristiwa yang dicatat untuk sesi ini.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostik KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Log diagnostik disalin ke papan klip</string>
-    <string name="dialog_diagnostics_copy_cd">Salin laporan</string>
-    <string name="dialog_diagnostics_copy_button">Salin Log</string>
 
     <string name="sheet_preview_close_cd">Tutup pratinjau</string>
     <string name="sheet_preview_open_in_explorer">Buka di Penjelajah</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Kirim email</string>
     <string name="about_toast_no_email_app">Tidak ada aplikasi email yang tersedia (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Lisensi Apache 2.0 KaiHatch dan pemberitahuan pihak ketiga terverifikasi</string>
-    <string name="licenses_app_license_badge">LISENSI APLIKASI</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Dilisensikan di bawah Apache License, Versi 2.0. Anda dapat memperoleh salinan Lisensi di http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Buka Lisensi Apache 2.0</string>
-    <string name="licenses_inspiration_badge">INSPIRASI KONSEPTUAL</string>
+    <string name="licenses_app_body">Dilisensikan di bawah Apache License, Versi 2.0.</string>
+    <string name="licenses_apache_button">Baca Lisensi Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Inspirasi</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch terinspirasi oleh konsep ekstraksi arsip di tempat (in-place) progresif yang didemonstrasikan oleh HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch adalah implementasi Android independen yang ditulis dalam Kotlin dan Jetpack Compose. Aplikasi ini tidak mengandung kode sumber HatchZip dan tidak memiliki afiliasi resmi atau dukungan dari proyek HatchZip.</string>
-    <string name="licenses_third_party_header">Pemberitahuan Perangkat Lunak Pihak Ketiga</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Perangkat lunak pihak ketiga</string>
+    <string name="licenses_0bsd_title">Teks lisensi 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Ruang Kosong Tidak Cukup untuk Ekstraksi Standar</string>
     <string name="extract_low_storage_warning_body">Memerlukan puncak %1$s (%2$s tersedia). Beralihlah ke Ekstraksi Di Tempat.</string>
     <string name="extract_low_storage_use_inplace">Gunakan Di Tempat</string>
+    <string name="extract_tight_title">Ruang sangat terbatas</string>
+    <string name="extract_tight_body">Perlu sekitar %1$s, tersedia %2$s. Ruang bisa habis sebelum selesai.</string>
     <string name="extract_destination_path_format">%1$s / Diekstrak</string>
     <string name="extract_destination_select_prompt">Belum ada folder dipilih</string>
     <string name="extract_destination_label">Tujuan</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Lihat perbandingan penyimpanan detail</string>
     <string name="extract_error_title">Ekstraksi Gagal</string>
     <string name="extract_error_dismiss_cd">Tutup kesalahan</string>
+    <string name="extract_stopped_title">Pembongkaran dihentikan</string>
+    <string name="extract_stopped_files_of">%1$d dari %2$d file ada di %3$s.</string>
+    <string name="extract_stopped_files">%1$s dibongkar ke %2$s.</string>
+    <string name="extract_archive_unchanged">Arsip tidak berubah.</string>
+    <string name="extract_archive_rebuilt">%1$s kini berisi %2$d file sisanya.</string>
+    <string name="extract_archive_resumable">Kartu untuk melanjutkan %1$s muncul di bawah.</string>
+    <string name="extract_archive_incomplete">%1$s tidak lengkap dan mungkin tidak bisa dibuka.</string>
+    <string name="extract_out_of_space_title">Ruang ponsel Anda habis</string>
+    <string name="extract_out_of_space_retry">Kosongkan ruang lalu coba lagi.</string>
+    <string name="extract_out_of_space_resume">Kosongkan ruang, lalu ketuk “Lanjutkan Ekstraksi Di Tempat”.</string>
     <string name="extract_error_view_logs_cd">Lihat Log &amp; Diagnostik</string>
     <string name="extract_error_full_diagnostics">Diagnostik Lengkap</string>
     <string name="extract_error_clipboard_label">Log Ekstraksi KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Perbarui ke %1$s</string>
+    <string name="update_dialog_you_have">Anda memiliki %1$s</string>
+    <string name="update_dialog_whats_new">Yang baru</string>
+    <string name="update_dialog_no_notes">Mencakup peningkatan stabilitas dan pembaruan dari rilis resmi KaiHatch.</string>
+    <string name="update_dialog_cached_badge">sudah diunduh dan diperiksa</string>
+    <string name="update_dialog_size_download">unduhan %1$s</string>
+    <string name="update_dialog_downloading_title">Mengunduh %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s dari %2$s</string>
+    <string name="update_downloading_preparing">Mengunduh…</string>
+    <string name="update_dialog_permission_title">Izinkan KaiHatch memasang pembaruan</string>
+    <string name="update_dialog_permission_body">Android meminta izin ini sekali saja. Setelah itu, pembaruan terbuka di penginstal biasa.</string>
+    <string name="update_dialog_error_title">Tidak dapat memperbarui</string>
+    <string name="update_action_update">Perbarui</string>
+    <string name="update_action_skip">Lewati versi ini</string>
+    <string name="update_action_later">Nanti</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Pasang</string>
+    <string name="update_action_open_settings">Buka setelan</string>
     <string name="update_action_retry">Coba lagi</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

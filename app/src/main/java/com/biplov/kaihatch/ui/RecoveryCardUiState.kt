@@ -95,7 +95,9 @@ fun resolveRecoveryCardState(
     } else null
 
     val secondaryReason = when (kind) {
-        RecoveryCardKind.RESUME_ONLY -> restoreFailReason
+        // Only a ZIP can be restored, so for other formats the missing button needs no explanation
+        RecoveryCardKind.RESUME_ONLY ->
+            restoreFailReason.takeIf { restoreEligibility !is ResumeJournalManager.RestoreEligibility.UnsupportedFormat }
         RecoveryCardKind.RESTORE_ONLY -> resumeFailReason
         else -> null
     }

@@ -67,7 +67,6 @@ import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.History
@@ -131,6 +130,9 @@ import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ExpressiveMotion
 import com.biplov.kaihatch.ui.components.HapticUtil
+import com.biplov.kaihatch.ui.screens.stopQuestionBody
+import com.biplov.kaihatch.ui.screens.outcomeIfStopped
+import com.biplov.kaihatch.ui.screens.ArchiveOutcome
 import com.biplov.kaihatch.ui.screens.ArchiveExplorerScreen
 import com.biplov.kaihatch.ui.screens.CompressScreen
 import com.biplov.kaihatch.ui.screens.HatchExtractScreen
@@ -377,6 +379,7 @@ fun KaiHatchApp(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshPermissionsState()
+                viewModel.refreshStorageWhenIdle()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -883,13 +886,17 @@ private fun HatchStopConfirmationOverlay(viewModel: HatchViewModel) {
     val isActiveSession by remember {
         derivedStateOf { extractionProgressState.value.status.isActiveSession }
     }
-    val isHatchMode by remember {
-        derivedStateOf { extractionProgressState.value.isHatchMode }
+    val archiveName by remember {
+        derivedStateOf { extractionProgressState.value.archiveName }
+    }
+    val outcome by remember {
+        derivedStateOf { extractionProgressState.value.outcomeIfStopped() }
     }
 
     if (showStopConfirmDialog && isActiveSession) {
         StopExtractionConfirmationDialog(
-            isHatchMode = isHatchMode,
+            archiveName = archiveName,
+            outcome = outcome,
             onKeepExtracting = { viewModel.dismissStopExtractionConfirmation() },
             onConfirmStop = { viewModel.confirmStopExtraction() }
         )
@@ -1340,55 +1347,29 @@ private fun AnimatedExtractionFloatingControls(
 
 @Composable
 private fun StopExtractionConfirmationDialog(
-    isHatchMode: Boolean,
+    archiveName: String,
+    outcome: ArchiveOutcome,
     onKeepExtracting: () -> Unit,
     onConfirmStop: () -> Unit
 ) {
-    val bodyMessage = if (isHatchMode) {
-        stringResource(R.string.stop_extraction_dialog_body_hatch)
-    } else {
-        stringResource(R.string.stop_extraction_dialog_body_standard)
-    }
-    val confirmButtonLabel = if (isHatchMode) {
-        stringResource(R.string.stop_extraction_confirm_hatch)
-    } else {
-        stringResource(R.string.stop_extraction_confirm_standard)
-    }
-
     AlertDialog(
         onDismissRequest = onKeepExtracting,
-        icon = {
-            Icon(
-                imageVector = Icons.Default.Warning,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.error
-            )
-        },
-        title = {
-            Text(
-                text = stringResource(R.string.stop_extraction_dialog_title),
-                fontWeight = FontWeight.ExtraBold
-            )
-        },
-        text = {
-            Text(
-                text = bodyMessage,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
+        title = { Text(stringResource(R.string.stop_extraction_dialog_title)) },
+        text = { Text(stopQuestionBody(outcome, archiveName)) },
         confirmButton = {
-            Button(
+            TextButton(
                 onClick = onConfirmStop,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                ),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.testTag("confirm_stop_extraction_button")
             ) {
                 Text(
-                    text = confirmButtonLabel,
-                    fontWeight = FontWeight.Bold
+                    stringResource(
+                        if (outcome == ArchiveOutcome.INCOMPLETE) {
+                            R.string.stop_extraction_confirm_anyway
+                        } else {
+                            R.string.action_stop
+                        }
+                    )
                 )
             }
         },
@@ -1399,7 +1380,7 @@ private fun StopExtractionConfirmationDialog(
             ) {
                 Text(
                     text = stringResource(R.string.stop_extraction_keep_extracting),
-                    fontWeight = FontWeight.Bold
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         },

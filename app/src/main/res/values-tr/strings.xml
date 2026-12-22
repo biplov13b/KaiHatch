@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Seçilmedi</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Çıkartma durdurulsun mu?</string>
-    <string name="stop_extraction_dialog_body_hatch">Yerinde (In-Place) Çıkartma işlemi orijinal arşivi zaten değiştirmiş olabilir. Şimdi durdurmak kalan arşivi okunamaz hale getirebilir ve tamamlanmamış dosyalar kurtarılamayabilir.</string>
-    <string name="stop_extraction_dialog_body_standard">Çıkartma işlemi durdurulacak ancak orijinal arşiviniz değişmeden kalacaktır. Tamamlanmamış çıktı dosyalarının yeniden çıkartılması gerekebilir.</string>
-    <string name="stop_extraction_confirm_hatch">Yine de Durdur</string>
-    <string name="stop_extraction_confirm_standard">Çıkartmayı Durdur</string>
-    <string name="stop_extraction_keep_extracting">Çıkartmaya Devam Et</string>
+    <string name="stop_extraction_dialog_title">Açma işlemi durdurulsun mu?</string>
+    <string name="stop_extraction_body_unchanged">Açılmış dosyalar korunur. %1$s değişmez.</string>
+    <string name="stop_extraction_body_rebuild">Açılmış dosyalar korunur. Ardından %1$s kalan dosyalarla yeniden oluşturulur; bu biraz sürebilir.</string>
+    <string name="stop_extraction_body_resume">Açılmış dosyalar korunur. %1$s kısaltıldı; kalanını almak için açma ekranında “Yerinde Çıkartmaya Devam Et” düğmesini kullanın.</string>
+    <string name="stop_extraction_body_lossy">%1$s açılırken kısaltıldı ve işleme devam edilemez. Henüz açılmamış dosyalar kalıcı olarak kaybolabilir.</string>
+    <string name="stop_extraction_confirm_anyway">Yine de durdur</string>
+    <string name="stop_extraction_keep_extracting">Açmaya devam et</string>
 
     <string name="dialog_persistent_folder_extract_title">Önce Kalıcı Klasör Seçin</string>
     <string name="dialog_persistent_folder_extract_body">Kalıcı Klasör Erişimi henüz seçilmedi. KaiHatch\'in dosyaları doğrudan depolama alanınıza çıkartabilmesi için lütfen bir hedef klasör (ör. İndirilenler veya özel bir klasör) seçin.\n\nKlasörü seçtiğiniz anda çıkartma işlemi otomatik olarak başlayacaktır.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Yerinde (In-Place) Çıkartma, dosyalar çıkartıldıkça kaynak arşivi (\"%1$s\") aşamalı olarak küçülterek ve kaldırarak disk alanından tasarruf sağlar.\n\nÇıkartma tamamlandıktan sonra orijinal arşiv kalmayacaktır. Kaynak arşivi olduğu gibi korumak istiyorsanız Standart Çıkartma\'yı seçin.</string>
     <string name="dialog_inplace_use_standard">Standart Kullan</string>
     <string name="dialog_inplace_use_inplace">In-Place Kullan</string>
+    <string name="dialog_inplace_short_space">%1$s gerekiyor ve yalnızca %2$s boş; işlem yarıda durabilir.</string>
+    <string name="dialog_inplace_no_recovery">Bu olursa arşivde kalan dosyalar kurtarılamaz.</string>
 
-    <string name="dialog_diagnostics_title">Çıkartma Tanılaması</string>
+    <string name="dialog_diagnostics_title">Tanılama</string>
     <string name="dialog_diagnostics_default_archive">Arşiv</string>
-    <string name="dialog_diagnostics_close_cd">Tanılamayı kapat</string>
-    <string name="dialog_diagnostics_status_badge">DURUM: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">TOPLAM: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">OLAY GÜNLÜĞÜ (%1$d KAYIT)</string>
+    <string name="dialog_diagnostics_journal_header">Olay günlüğü · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Bu oturum için henüz kaydedilmiş bir olay yok.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch Tanılama</string>
     <string name="dialog_diagnostics_copied_toast">Tanılama günlüğü panoya kopyalandı</string>
-    <string name="dialog_diagnostics_copy_cd">Raporu kopyala</string>
-    <string name="dialog_diagnostics_copy_button">Günlükleri Kopyala</string>
 
     <string name="sheet_preview_close_cd">Önizlemeyi kapat</string>
     <string name="sheet_preview_open_in_explorer">Gezgin\'de Aç</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">E-posta gönder</string>
     <string name="about_toast_no_email_app">Kullanılabilir e-posta uygulaması yok (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatch Apache 2.0 lisansı ve doğrulanmış üçüncü taraf bildirimleri</string>
-    <string name="licenses_app_license_badge">UYGULAMA LİSANSI</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Apache Lisansı, Sürüm 2.0 altında lisanslanmıştır. Lisansın bir kopyasını http://www.apache.org/licenses/LICENSE-2.0 adresinden edinebilirsiniz.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Apache 2.0 Lisansını Aç</string>
-    <string name="licenses_inspiration_badge">KAVRAMSAL İLHAM</string>
+    <string name="licenses_app_body">Apache Lisansı, Sürüm 2.0 altında lisanslanmıştır.</string>
+    <string name="licenses_apache_button">Apache Lisansı 2.0\'ı oku</string>
+    <string name="licenses_inspiration_badge">İlham kaynağı</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch, HatchZip (https://github.com/Fabiannez/HatchZip) tarafından gösterilen aşamalı yerinde arşiv çıkartma kavramından ilham almıştır. KaiHatch, Kotlin ve Jetpack Compose ile yazılmış bağımsız bir Android uygulamasıdır. Hiçbir HatchZip kaynak kodu içermez ve HatchZip projesiyle resmi bir bağlantısı veya onayı yoktur.</string>
-    <string name="licenses_third_party_header">Üçüncü Taraf Yazılım Bildirimleri</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Üçüncü taraf yazılımlar</string>
+    <string name="licenses_0bsd_title">0BSD lisans metni (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Standart Çıkartma İçin Yetersiz Boş Alan</string>
     <string name="extract_low_storage_warning_body">Tepe noktada %1$s gerektirir (%2$s boş). Yerinde (In-Place) Çıkartma\'ya geçin.</string>
     <string name="extract_low_storage_use_inplace">In-Place Kullan</string>
+    <string name="extract_tight_title">Yer sınırda</string>
+    <string name="extract_tight_body">Yaklaşık %1$s gerekiyor, %2$s boş. İşlem bitmeden yer tükenebilir.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Henüz klasör seçilmedi</string>
     <string name="extract_destination_label">Hedef</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Ayrıntılı depolama karşılaştırmasını görüntüle</string>
     <string name="extract_error_title">Çıkartma Başarısız</string>
     <string name="extract_error_dismiss_cd">Hatayı kapat</string>
+    <string name="extract_stopped_title">Açma işlemi durduruldu</string>
+    <string name="extract_stopped_files_of">%2$d dosyadan %1$d tanesi %3$s içinde.</string>
+    <string name="extract_stopped_files">%1$s şuraya açıldı: %2$s.</string>
+    <string name="extract_archive_unchanged">Arşiv değişmedi.</string>
+    <string name="extract_archive_rebuilt">%1$s artık kalan %2$d dosyayı içeriyor.</string>
+    <string name="extract_archive_resumable">%1$s için devam etme kartı aşağıda.</string>
+    <string name="extract_archive_incomplete">%1$s eksik ve açılmayabilir.</string>
+    <string name="extract_out_of_space_title">Telefonunuzda yer kalmadı</string>
+    <string name="extract_out_of_space_retry">Yer açıp tekrar deneyin.</string>
+    <string name="extract_out_of_space_resume">Yer açın, ardından “Yerinde Çıkartmaya Devam Et” düğmesine dokunun.</string>
     <string name="extract_error_view_logs_cd">Günlükleri ve Tanılamayı Görüntüle</string>
     <string name="extract_error_full_diagnostics">Tam Tanılama</string>
     <string name="extract_error_clipboard_label">KaiHatch Çıkartma Günlükleri</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">%1$s sürümüne güncelle</string>
+    <string name="update_dialog_you_have">Sizdeki sürüm: %1$s</string>
+    <string name="update_dialog_whats_new">Yenilikler</string>
+    <string name="update_dialog_no_notes">Kararlılık iyileştirmeleri ve resmi KaiHatch sürümünden güncellemeler içerir.</string>
+    <string name="update_dialog_cached_badge">indirildi ve denetlendi</string>
+    <string name="update_dialog_size_download">%1$s indirme</string>
+    <string name="update_dialog_downloading_title">%1$s indiriliyor</string>
+    <string name="update_dialog_downloading_progress">%1$s / %2$s</string>
+    <string name="update_downloading_preparing">İndiriliyor…</string>
+    <string name="update_dialog_permission_title">KaiHatch\'in güncelleme yüklemesine izin ver</string>
+    <string name="update_dialog_permission_body">Android bunu bir kez onaylamanızı ister. Sonrasında güncellemeler normal yükleyicide açılır.</string>
+    <string name="update_dialog_error_title">Güncellenemedi</string>
+    <string name="update_action_update">Güncelle</string>
+    <string name="update_action_skip">Bu sürümü atla</string>
+    <string name="update_action_later">Daha sonra</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Yükle</string>
+    <string name="update_action_open_settings">Ayarları aç</string>
     <string name="update_action_retry">Yeniden dene</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

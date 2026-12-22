@@ -154,11 +154,12 @@
     <string name="cd_not_selected">Ei valittu</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Pysäytetäänkö purkaminen?</string>
-    <string name="stop_extraction_dialog_body_hatch">In-Place-purkaminen on saattanut jo muokata alkuperäistä arkistoa. Pysäyttäminen nyt voi jättää jäljellä olevan arkiston lukukelvottomaksi, eikä keskeneräisiä tiedostoja ehkä voida palauttaa.</string>
-    <string name="stop_extraction_dialog_body_standard">Purkaminen pysähtyy, mutta alkuperäinen arkisto säilyy ennallaan. Keskeneräiset tulostiedostot on ehkä purettava uudelleen.</string>
-    <string name="stop_extraction_confirm_hatch">Pysäytä silti</string>
-    <string name="stop_extraction_confirm_standard">Pysäytä purkaminen</string>
+    <string name="stop_extraction_dialog_title">Lopetetaanko purkaminen?</string>
+    <string name="stop_extraction_body_unchanged">Jo puretut tiedostot säilyvät. %1$s ei muutu.</string>
+    <string name="stop_extraction_body_rebuild">Jo puretut tiedostot säilyvät. Sen jälkeen %1$s kootaan uudelleen jäljellä olevista tiedostoista, mikä voi kestää hetken.</string>
+    <string name="stop_extraction_body_resume">Jo puretut tiedostot säilyvät. %1$s on lyhentynyt, joten saat loput valitsemalla Pura-näytössä ”Jatka In-Place-purkamista”.</string>
+    <string name="stop_extraction_body_lossy">%1$s lyheni purkamisen aikana, eikä sitä voi jatkaa. Vielä purkamattomat tiedostot voivat kadota pysyvästi.</string>
+    <string name="stop_extraction_confirm_anyway">Lopeta silti</string>
     <string name="stop_extraction_keep_extracting">Jatka purkamista</string>
 
     <string name="dialog_persistent_folder_extract_title">Valitse ensin pysyvä kansio</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">In-Place-purkaminen säästää levytilaa pienentämällä ja poistamalla lähdearkistoa (\"%1$s\") asteittain sitä mukaa, kun tiedostoja puretaan.\n\nAlkuperäistä arkistoa ei jää jäljelle purkamisen valmistuttua. Valitse Tavallinen purkaminen, jos haluat säilyttää lähdearkiston ehjänä.</string>
     <string name="dialog_inplace_use_standard">Käytä tavallista</string>
     <string name="dialog_inplace_use_inplace">Käytä In-Place-tapaa</string>
+    <string name="dialog_inplace_short_space">Tilaa tarvitaan %1$s ja vapaana on vain %2$s, joten purkaminen voi pysähtyä kesken.</string>
+    <string name="dialog_inplace_no_recovery">Jos niin käy, arkistossa jäljellä olevia tiedostoja ei voi palauttaa.</string>
 
-    <string name="dialog_diagnostics_title">Purkamisen diagnostiikka</string>
+    <string name="dialog_diagnostics_title">Diagnostiikka</string>
     <string name="dialog_diagnostics_default_archive">Arkisto</string>
-    <string name="dialog_diagnostics_close_cd">Sulje diagnostiikka</string>
-    <string name="dialog_diagnostics_status_badge">TILA: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">YHTEENSÄ: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">TAPAHTUMALOKI (%1$d MERKINTÄÄ)</string>
+    <string name="dialog_diagnostics_journal_header">Tapahtumaloki · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Tälle istunnolle ei ole vielä kirjattu tapahtumia.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch-diagnostiikka</string>
     <string name="dialog_diagnostics_copied_toast">Diagnostiikkaloki kopioitu leikepöydälle</string>
-    <string name="dialog_diagnostics_copy_cd">Kopioi raportti</string>
-    <string name="dialog_diagnostics_copy_button">Kopioi lokit</string>
 
     <string name="sheet_preview_close_cd">Sulje esikatselu</string>
     <string name="sheet_preview_open_in_explorer">Avaa Selailussa</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Lähetä sähköposti</string>
     <string name="about_toast_no_email_app">Sähköpostisovellusta ei ole saatavilla (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatchin Apache 2.0 -lisenssi ja vahvistetut kolmansien osapuolten ilmoitukset</string>
-    <string name="licenses_app_license_badge">SOVELLUKSEN LISENSSI</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Lisensoitu Apache-lisenssillä, versio 2.0. Voit hankkia kopion lisenssistä osoitteesta http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Avaa Apache 2.0 -lisenssi</string>
-    <string name="licenses_inspiration_badge">KONSEPTUAALINEN INSPIRAATIO</string>
+    <string name="licenses_app_body">Lisensoitu Apache-lisenssillä, versio 2.0.</string>
+    <string name="licenses_apache_button">Lue Apache License 2.0</string>
+    <string name="licenses_inspiration_badge">Innoitus</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch sai inspiraationsa HatchZipin (https://github.com/Fabiannez/HatchZip) esittelemästä asteittaisen paikallaan tapahtuvan arkistonpurkamisen konseptista. KaiHatch on itsenäinen Kotlinilla ja Jetpack Composella kirjoitettu Android-toteutus. Se ei sisällä HatchZipin lähdekoodia eikä sillä ole virallista yhteyttä HatchZip-projektiin tai sen tukea.</string>
-    <string name="licenses_third_party_header">Kolmansien osapuolten ohjelmistoilmoitukset</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Kolmannen osapuolen ohjelmistot</string>
+    <string name="licenses_0bsd_title">0BSD-lisenssin teksti (XZ for Java)</string>
     <string name="licenses_0bsd_body">Täten myönnetään lupa käyttää, kopioida, muokata ja/tai jakaa tätä ohjelmistoa mihin tahansa tarkoitukseen maksua vastaan tai maksutta.\n\nOHJELMISTO TOIMITETAAN \"SELLAISENAAN\" JA TEKIJÄ SANOUTUU IRTI KAIKISTA TÄHÄN OHJELMISTOON LIITTYVISTÄ TAKUISTA MUKAAN LUKIEN KAIKKI OLETETUT TAKUUT KAUPALLISESTA HYÖDYNNETTÄVYYDESTÄ JA SOPIVUUDESTA TIETTYYN TARKOITUKSEEN. TEKIJÄ EI MISSÄÄN TAPAUKSESSA OLE VASTUUSSA MISTÄÄN ERITYISISTÄ, SUORISTA, EPÄSUORISTA TAI VÄLILLISISTÄ VAHINGOISTA TAI MISTÄÄN VAHINGOISTA, JOTKA JOHTUVAT KÄYTÖN, TIETOJEN TAI VOITTOJEN MENETYKSESTÄ, OLIPA KYSEESSÄ SOPIMUSKANNE, HUOLIMATTOMUUS TAI MUU VAHINGONKORVAUSOIKEUDELLINEN TOIMI, JOKA AIHEUTUU TÄMÄN OHJELMISTON KÄYTÖSTÄ TAI SUORITUSKYVYSTÄ TAI LIITTYY SIIHEN.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Vapaa tila ei riitä tavalliseen purkamiseen</string>
     <string name="extract_low_storage_warning_body">Vaatii enimmillään %1$s (%2$s vapaana). Vaihda In-Place-purkamiseen.</string>
     <string name="extract_low_storage_use_inplace">Käytä In-Place-tapaa</string>
+    <string name="extract_tight_title">Tilaa on niukasti</string>
+    <string name="extract_tight_body">Tarvitsee noin %1$s, vapaana %2$s. Tila voi loppua ennen valmistumista.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Kansiota ei ole vielä valittu</string>
     <string name="extract_destination_label">Kohde</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Näytä yksityiskohtainen tilavertailu</string>
     <string name="extract_error_title">Purkaminen epäonnistui</string>
     <string name="extract_error_dismiss_cd">Hylkää virhe</string>
+    <string name="extract_stopped_title">Purkaminen lopetettu</string>
+    <string name="extract_stopped_files_of">%1$d/%2$d tiedostoa on kansiossa %3$s.</string>
+    <string name="extract_stopped_files">Purettu kansioon %2$s: %1$s.</string>
+    <string name="extract_archive_unchanged">Arkisto ei muuttunut.</string>
+    <string name="extract_archive_rebuilt">%1$s sisältää nyt loput %2$d.</string>
+    <string name="extract_archive_resumable">Kortti, jolla jatkat arkistoa %1$s, näkyy alla.</string>
+    <string name="extract_archive_incomplete">%1$s on vajaa eikä ehkä avaudu.</string>
+    <string name="extract_out_of_space_title">Puhelimen tila loppui</string>
+    <string name="extract_out_of_space_retry">Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="extract_out_of_space_resume">Vapauta tilaa ja napauta ”Jatka In-Place-purkamista”.</string>
     <string name="extract_error_view_logs_cd">Näytä lokit ja diagnostiikka</string>
     <string name="extract_error_full_diagnostics">Täysi diagnostiikka</string>
     <string name="extract_error_clipboard_label">KaiHatch-purkulokit</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Päivitä versioon %1$s</string>
+    <string name="update_dialog_you_have">Sinulla on %1$s</string>
+    <string name="update_dialog_whats_new">Uutta</string>
+    <string name="update_dialog_no_notes">Sisältää vakausparannuksia ja päivityksiä virallisesta KaiHatch-julkaisusta.</string>
+    <string name="update_dialog_cached_badge">ladattu ja tarkistettu</string>
+    <string name="update_dialog_size_download">lataus %1$s</string>
+    <string name="update_dialog_downloading_title">Ladataan versiota %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s / %2$s</string>
+    <string name="update_downloading_preparing">Ladataan…</string>
+    <string name="update_dialog_permission_title">Salli KaiHatchin asentaa päivityksiä</string>
+    <string name="update_dialog_permission_body">Android pyytää lupaa vain kerran. Sen jälkeen päivitykset avautuvat tavallisessa asennusohjelmassa.</string>
+    <string name="update_dialog_error_title">Päivitys epäonnistui</string>
+    <string name="update_action_update">Päivitä</string>
+    <string name="update_action_skip">Ohita tämä versio</string>
+    <string name="update_action_later">Myöhemmin</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Asenna</string>
+    <string name="update_action_open_settings">Avaa asetukset</string>
     <string name="update_action_retry">Yritä uudelleen</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

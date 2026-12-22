@@ -155,10 +155,11 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Zastavit rozbalování?</string>
-    <string name="stop_extraction_dialog_body_hatch">Rozbalování na místě (In-Place) již mohlo upravit původní archiv. Zastavení v tuto chvíli by mohlo zanechat zbývající archiv nečitelný a nedokončené soubory nemusí být možné obnovit.</string>
-    <string name="stop_extraction_dialog_body_standard">Rozbalování se zastaví, ale původní archiv zůstane beze změny. Neúplné výstupní soubory bude možná nutné rozbalit znovu.</string>
-    <string name="stop_extraction_confirm_hatch">Přesto zastavit</string>
-    <string name="stop_extraction_confirm_standard">Zastavit rozbalování</string>
+    <string name="stop_extraction_body_unchanged">Už rozbalené soubory zůstanou. %1$s se nezmění.</string>
+    <string name="stop_extraction_body_rebuild">Už rozbalené soubory zůstanou. %1$s se pak znovu sestaví ze zbývajících souborů, což může chvíli trvat.</string>
+    <string name="stop_extraction_body_resume">Už rozbalené soubory zůstanou. %1$s byl zkrácen, takže zbytek získáte pomocí „Obnovit rozbalování na místě“ na obrazovce Rozbalit.</string>
+    <string name="stop_extraction_body_lossy">%1$s byl při rozbalování zkrácen a nelze v něm pokračovat. Dosud nerozbalené soubory mohou být trvale ztraceny.</string>
+    <string name="stop_extraction_confirm_anyway">Přesto zastavit</string>
     <string name="stop_extraction_keep_extracting">Pokračovat v rozbalování</string>
 
     <string name="dialog_persistent_folder_extract_title">Nejprve vyberte trvalou složku</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Rozbalování na místě (In-Place) šetří místo na disku postupným zmenšováním a odstraňováním zdrojového archivu („%1$s“) během rozbalování souborů.\n\nPůvodní archiv po dokončení rozbalování nezůstane zachován. Pokud chcete zdrojový archiv ponechat nedotčený, zvolte standardní rozbalování.</string>
     <string name="dialog_inplace_use_standard">Použít standardní</string>
     <string name="dialog_inplace_use_inplace">Použít In-Place</string>
+    <string name="dialog_inplace_short_space">Potřebuje %1$s a volné je jen %2$s, takže se může zastavit v půlce.</string>
+    <string name="dialog_inplace_no_recovery">Pokud se to stane, soubory zbývající v archivu nelze obnovit.</string>
 
-    <string name="dialog_diagnostics_title">Diagnostika rozbalování</string>
+    <string name="dialog_diagnostics_title">Diagnostika</string>
     <string name="dialog_diagnostics_default_archive">Archiv</string>
-    <string name="dialog_diagnostics_close_cd">Zavřít diagnostiku</string>
-    <string name="dialog_diagnostics_status_badge">STAV: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">CELKEM: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">DENÍK UDÁLOSTÍ (%1$d ZÁZNAMŮ)</string>
+    <string name="dialog_diagnostics_journal_header">Protokol událostí · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Pro tuto relaci zatím nebyly zaznamenány žádné události.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostika KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Diagnostický protokol zkopírován do schránky</string>
-    <string name="dialog_diagnostics_copy_cd">Kopírovat zprávu</string>
-    <string name="dialog_diagnostics_copy_button">Kopírovat protokoly</string>
 
     <string name="sheet_preview_close_cd">Zavřít náhled</string>
     <string name="sheet_preview_open_in_explorer">Otevřít v Průzkumníku</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Odeslat e-mail</string>
     <string name="about_toast_no_email_app">Není k dispozici žádná e-mailová aplikace (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Licence Apache 2.0 aplikace KaiHatch a ověřená oznámení třetích stran</string>
-    <string name="licenses_app_license_badge">LICENCE APLIKACE</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Licencováno pod licencí Apache License, verze 2.0. Kopii licence můžete získat na adrese http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Otevřít licenci Apache 2.0</string>
-    <string name="licenses_inspiration_badge">KONCEPČNÍ INSPIRACE</string>
+    <string name="licenses_app_body">Licencováno pod licencí Apache License, verze 2.0.</string>
+    <string name="licenses_apache_button">Přečíst licenci Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Inspirace</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch byl inspirován konceptem progresivního rozbalování archivů na místě, který představil projekt HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch je nezávislá implementace pro Android napsaná v jazyce Kotlin a Jetpack Compose. Neobsahuje žádný zdrojový kód HatchZip a nemá žádné oficiální spojení ani podporu ze strany projektu HatchZip.</string>
-    <string name="licenses_third_party_header">Oznámení o softwaru třetích stran</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Software třetích stran</string>
+    <string name="licenses_0bsd_title">Text licence 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Nedostatek volného místa pro standardní rozbalování</string>
     <string name="extract_low_storage_warning_body">Vyžaduje %1$s ve špičce (%2$s volných). Přepněte na rozbalování In-Place.</string>
     <string name="extract_low_storage_use_inplace">Použít In-Place</string>
+    <string name="extract_tight_title">Místa je málo</string>
+    <string name="extract_tight_body">Potřebuje asi %1$s, volné je %2$s. Místo může dojít před dokončením.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Zatím není vybrána složka</string>
     <string name="extract_destination_label">Cíl</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Zobrazit podrobné porovnání úložiště</string>
     <string name="extract_error_title">Rozbalování selhalo</string>
     <string name="extract_error_dismiss_cd">Zavřít chybu</string>
+    <string name="extract_stopped_title">Rozbalování zastaveno</string>
+    <string name="extract_stopped_files_of">%1$d z %2$d souborů je ve složce %3$s.</string>
+    <string name="extract_stopped_files">Rozbaleno do %2$s: %1$s.</string>
+    <string name="extract_archive_unchanged">Archiv se nezměnil.</string>
+    <string name="extract_archive_rebuilt">%1$s teď obsahuje zbývající soubory (%2$d).</string>
+    <string name="extract_archive_resumable">Karta pro pokračování v %1$s je níže.</string>
+    <string name="extract_archive_incomplete">%1$s je neúplný a nemusí jít otevřít.</string>
+    <string name="extract_out_of_space_title">V telefonu došlo místo</string>
+    <string name="extract_out_of_space_retry">Uvolněte místo a zkuste to znovu.</string>
+    <string name="extract_out_of_space_resume">Uvolněte místo a klepněte na „Obnovit rozbalování na místě“.</string>
     <string name="extract_error_view_logs_cd">Zobrazit protokoly a diagnostiku</string>
     <string name="extract_error_full_diagnostics">Úplná diagnostika</string>
     <string name="extract_error_clipboard_label">Protokoly rozbalování KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Aktualizovat na %1$s</string>
+    <string name="update_dialog_you_have">Máte %1$s</string>
+    <string name="update_dialog_whats_new">Co je nového</string>
+    <string name="update_dialog_no_notes">Obsahuje vylepšení stability a aktualizace z oficiálního vydání KaiHatch.</string>
+    <string name="update_dialog_cached_badge">staženo a ověřeno</string>
+    <string name="update_dialog_size_download">stažení %1$s</string>
+    <string name="update_dialog_downloading_title">Stahuje se %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s z %2$s</string>
+    <string name="update_downloading_preparing">Stahování…</string>
+    <string name="update_dialog_permission_title">Povolit KaiHatch instalovat aktualizace</string>
+    <string name="update_dialog_permission_body">Android vás o povolení požádá jen jednou. Pak se aktualizace otevřou v běžném instalátoru.</string>
+    <string name="update_dialog_error_title">Aktualizace se nezdařila</string>
+    <string name="update_action_update">Aktualizovat</string>
+    <string name="update_action_skip">Přeskočit tuto verzi</string>
+    <string name="update_action_later">Později</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Instalovat</string>
+    <string name="update_action_open_settings">Otevřít nastavení</string>
     <string name="update_action_retry">Zkusit znovu</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

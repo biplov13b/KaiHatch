@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.model.PreExtractionStoragePlan
-import com.biplov.kaihatch.model.StoragePlannerRecommendation
+import com.biplov.kaihatch.model.PlanModeVerdict
 
 @Composable
 fun StorageGauge(
@@ -125,7 +125,8 @@ fun StorageGauge(
 
         val showHatchFitsNotice = if (storagePlan != null) {
             storagePlan.isDestinationCapacityReliable &&
-                storagePlan.recommendation == StoragePlannerRecommendation.HATCH_MODE_RECOMMENDED
+                storagePlan.standardVerdict == PlanModeVerdict.INSUFFICIENT_SPACE &&
+                storagePlan.hatchVerdict == PlanModeVerdict.FITS_SAFELY
         } else {
             deviceFreeBytes > 0L && standardPeakBytes > deviceFreeBytes && hatchPeakBytes <= deviceFreeBytes
         }

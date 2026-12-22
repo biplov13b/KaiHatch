@@ -155,10 +155,11 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">展開を停止しますか？</string>
-    <string name="stop_extraction_dialog_body_hatch">インプレース展開により、元のアーカイブがすでに変更されている可能性があります。今停止すると、残りのアーカイブが読み込めなくなり、未完了のファイルを復元できなくなる場合があります。</string>
-    <string name="stop_extraction_dialog_body_standard">展開は停止されますが、元のアーカイブはそのまま保持されます。未完了の出力ファイルは再度展開する必要がある場合があります。</string>
-    <string name="stop_extraction_confirm_hatch">強制停止</string>
-    <string name="stop_extraction_confirm_standard">展開を停止</string>
+    <string name="stop_extraction_body_unchanged">展開済みのファイルは残ります。%1$s は変更されません。</string>
+    <string name="stop_extraction_body_rebuild">展開済みのファイルは残ります。その後、%1$s は残りのファイルで再構築されます。少し時間がかかることがあります。</string>
+    <string name="stop_extraction_body_resume">展開済みのファイルは残ります。%1$s は短くなっているため、残りは展開画面の「インプレース展開を再開」で取り出してください。</string>
+    <string name="stop_extraction_body_lossy">%1$s は展開中に短くなっており、再開できません。まだ展開していないファイルは完全に失われる可能性があります。</string>
+    <string name="stop_extraction_confirm_anyway">それでも停止</string>
     <string name="stop_extraction_keep_extracting">展開を続ける</string>
 
     <string name="dialog_persistent_folder_extract_title">先に永続アクセスフォルダを選択してください</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">インプレース展開は、ファイルの展開に合わせて元のアーカイブ（「%1$s」）を段階的に縮小・削除することでディスク容量を節約します。\n\n展開が完了すると元のアーカイブは残りません。元のアーカイブをそのまま残したい場合は「標準展開」を選択してください。</string>
     <string name="dialog_inplace_use_standard">標準を使用</string>
     <string name="dialog_inplace_use_inplace">インプレースを使用</string>
+    <string name="dialog_inplace_short_space">%1$s 必要ですが空きは %2$s しかないため、途中で止まる可能性があります。</string>
+    <string name="dialog_inplace_no_recovery">その場合、アーカイブに残ったファイルは復元できません。</string>
 
-    <string name="dialog_diagnostics_title">展開診断</string>
+    <string name="dialog_diagnostics_title">診断</string>
     <string name="dialog_diagnostics_default_archive">アーカイブ</string>
-    <string name="dialog_diagnostics_close_cd">診断を閉じる</string>
-    <string name="dialog_diagnostics_status_badge">ステータス: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">合計: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">イベントジャーナル (%1$d 件)</string>
+    <string name="dialog_diagnostics_journal_header">イベントログ · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">このセッションのイベントはまだ記録されていません。</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch 診断</string>
     <string name="dialog_diagnostics_copied_toast">診断ログをクリップボードにコピーしました</string>
-    <string name="dialog_diagnostics_copy_cd">レポートをコピー</string>
-    <string name="dialog_diagnostics_copy_button">ログをコピー</string>
 
     <string name="sheet_preview_close_cd">プレビューを閉じる</string>
     <string name="sheet_preview_open_in_explorer">エクスプローラーで開く</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">メールを送信</string>
     <string name="about_toast_no_email_app">利用可能なメールアプリがありません (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">KaiHatch Apache 2.0 ライセンスおよび確認済みサードパーティ通知</string>
-    <string name="licenses_app_license_badge">アプリケーションライセンス</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Apache License, Version 2.0 に基づいてライセンスされています。ライセンスのコピーは http://www.apache.org/licenses/LICENSE-2.0 で入手できます。</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Apache 2.0 ライセンスを開く</string>
-    <string name="licenses_inspiration_badge">コンセプトの着想</string>
+    <string name="licenses_app_body">Apache License, Version 2.0 に基づいてライセンスされています。</string>
+    <string name="licenses_apache_button">Apache License 2.0 を読む</string>
+    <string name="licenses_inspiration_badge">着想元</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch は、HatchZip (https://github.com/Fabiannez/HatchZip) によって実証された段階的インプレース・アーカイブ展開のコンセプトから着想を得ています。KaiHatch は Kotlin と Jetpack Compose で記述された独立した Android 実装であり、HatchZip のソースコードは含まれておらず、HatchZip プロジェクトとの公式な提携や推奨関係はありません。</string>
-    <string name="licenses_third_party_header">サードパーティソフトウェア通知</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">サードパーティ ソフトウェア</string>
+    <string name="licenses_0bsd_title">0BSD ライセンス全文（XZ for Java）</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">標準展開に必要な空き容量が不足しています</string>
     <string name="extract_low_storage_warning_body">ピーク時に %1$s 必要です（空き容量 %2$s）。インプレース展開に切り替えてください。</string>
     <string name="extract_low_storage_use_inplace">インプレースを使用</string>
+    <string name="extract_tight_title">空き容量が残りわずかです</string>
+    <string name="extract_tight_body">約 %1$s 必要で、空きは %2$s です。完了前に足りなくなる可能性があります。</string>
     <string name="extract_destination_path_format">%1$s / 展開済み</string>
     <string name="extract_destination_select_prompt">フォルダが未選択です</string>
     <string name="extract_destination_label">保存先</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">詳細なストレージ比較を表示</string>
     <string name="extract_error_title">展開に失敗しました</string>
     <string name="extract_error_dismiss_cd">エラーを閉じる</string>
+    <string name="extract_stopped_title">展開を停止しました</string>
+    <string name="extract_stopped_files_of">%2$d 個中 %1$d 個のファイルが %3$s にあります。</string>
+    <string name="extract_stopped_files">%1$sを %2$s に展開しました。</string>
+    <string name="extract_archive_unchanged">アーカイブは変更されていません。</string>
+    <string name="extract_archive_rebuilt">%1$s には残りの %2$d 個が入っています。</string>
+    <string name="extract_archive_resumable">%1$s を再開するカードは下に表示されます。</string>
+    <string name="extract_archive_incomplete">%1$s は不完全で、開けない可能性があります。</string>
+    <string name="extract_out_of_space_title">スマートフォンの空き容量がなくなりました</string>
+    <string name="extract_out_of_space_retry">空き容量を増やして、もう一度お試しください。</string>
+    <string name="extract_out_of_space_resume">空き容量を増やしてから「インプレース展開を再開」をタップしてください。</string>
     <string name="extract_error_view_logs_cd">ログと診断を表示</string>
     <string name="extract_error_full_diagnostics">詳細診断</string>
     <string name="extract_error_clipboard_label">KaiHatch 展開ログ</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">%1$s に更新</string>
+    <string name="update_dialog_you_have">現在 %1$s</string>
+    <string name="update_dialog_whats_new">新機能</string>
+    <string name="update_dialog_no_notes">安定性の向上と、KaiHatch 公式リリースの更新が含まれます。</string>
+    <string name="update_dialog_cached_badge">ダウンロードと確認済み</string>
+    <string name="update_dialog_size_download">ダウンロード %1$s</string>
+    <string name="update_dialog_downloading_title">%1$s をダウンロード中</string>
+    <string name="update_dialog_downloading_progress">%1$s / %2$s</string>
+    <string name="update_downloading_preparing">ダウンロード中…</string>
+    <string name="update_dialog_permission_title">KaiHatch に更新のインストールを許可</string>
+    <string name="update_dialog_permission_body">Android での許可は一度だけです。その後、更新は通常のインストーラーで開きます。</string>
+    <string name="update_dialog_error_title">更新できませんでした</string>
+    <string name="update_action_update">更新</string>
+    <string name="update_action_skip">このバージョンをスキップ</string>
+    <string name="update_action_later">後で</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">インストール</string>
+    <string name="update_action_open_settings">設定を開く</string>
     <string name="update_action_retry">再試行</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

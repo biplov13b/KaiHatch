@@ -154,12 +154,13 @@
     <string name="cd_not_selected">غير محدد</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">إيقاف الاستخراج؟</string>
-    <string name="stop_extraction_dialog_body_hatch">ربما قام الاستخراج الموضعي بتعديل الأرشيف الأصلي بالفعل. قد يؤدي الإيقاف الآن إلى ترك الأرشيف المتبقي غير قابل للقراءة، وقد لا يمكن استرداد الملفات غير المكتملة.</string>
-    <string name="stop_extraction_dialog_body_standard">سيتوقف الاستخراج، لكن سيظل أرشيفك الأصلي دون تغيير. قد تحتاج إلى إعادة استخراج ملفات الإخراج غير المكتملة.</string>
-    <string name="stop_extraction_confirm_hatch">إيقاف على أي حال</string>
-    <string name="stop_extraction_confirm_standard">إيقاف الاستخراج</string>
-    <string name="stop_extraction_keep_extracting">مواصلة الاستخراج</string>
+    <string name="stop_extraction_dialog_title">إيقاف فك الضغط؟</string>
+    <string name="stop_extraction_body_unchanged">يتم الاحتفاظ بالملفات التي فُك ضغطها. لن يتغير %1$s.</string>
+    <string name="stop_extraction_body_rebuild">يتم الاحتفاظ بالملفات التي فُك ضغطها. ثم يُعاد بناء %1$s بالملفات المتبقية، وقد يستغرق ذلك لحظات.</string>
+    <string name="stop_extraction_body_resume">يتم الاحتفاظ بالملفات التي فُك ضغطها. تم تقليص %1$s، وللحصول على الباقي استخدم «استئناف الاستخراج الموضعي» في شاشة فك الضغط.</string>
+    <string name="stop_extraction_body_lossy">تم تقليص %1$s أثناء فك الضغط ولا يمكن استئنافه. قد تُفقد الملفات التي لم يُفك ضغطها بعد نهائيًا.</string>
+    <string name="stop_extraction_confirm_anyway">إيقاف على أي حال</string>
+    <string name="stop_extraction_keep_extracting">متابعة فك الضغط</string>
 
     <string name="dialog_persistent_folder_extract_title">حدد مجلدًا دائمًا أولاً</string>
     <string name="dialog_persistent_folder_extract_body">لم يتم تحديد الوصول الدائم للمجلد بعد. يرجى اختيار مجلد وجهة (مثل التنزيلات أو مجلد مخصص) حتى يتمكن KaiHatch من فك ضغط الملفات مباشرة إلى وحدة التخزين لديك.\n\nسيبدأ الاستخراج تلقائيًا فور اختيارك للمجلد.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">يوفر الاستخراج الموضعي مساحة القرص عن طريق تقليص وإزالة الأرشيف المصدر (\"%1$s\") تدريجيًا أثناء فك ضغط الملفات.\n\nلن يبقى الأرشيف الأصلي بعد اكتمال الاستخراج. اختر الاستخراج القياسي إذا كنت تريد الاحتفاظ بالأرشيف المصدر سليمًا.</string>
     <string name="dialog_inplace_use_standard">استخدام القياسي</string>
     <string name="dialog_inplace_use_inplace">استخدام الموضعي</string>
+    <string name="dialog_inplace_short_space">يحتاج إلى %1$s والمتاح %2$s فقط، لذا قد يتوقف قبل أن يكتمل.</string>
+    <string name="dialog_inplace_no_recovery">إذا حدث ذلك، فلا يمكن استرداد الملفات المتبقية في الأرشيف.</string>
 
-    <string name="dialog_diagnostics_title">تشخيصات الاستخراج</string>
+    <string name="dialog_diagnostics_title">التشخيص</string>
     <string name="dialog_diagnostics_default_archive">الأرشيف</string>
-    <string name="dialog_diagnostics_close_cd">إغلاق التشخيصات</string>
-    <string name="dialog_diagnostics_status_badge">الحالة: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">الإجمالي: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">سجل الأحداث (%1$d إدخالات)</string>
+    <string name="dialog_diagnostics_journal_header">سجل الأحداث · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">لم يتم تسجيل أي أحداث لهذه الجلسة بعد.</string>
     <string name="dialog_diagnostics_clipboard_label">تشخيصات KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">تم نسخ سجل التشخيص إلى الحافظة</string>
-    <string name="dialog_diagnostics_copy_cd">نسخ التقرير</string>
-    <string name="dialog_diagnostics_copy_button">نسخ السجلات</string>
 
     <string name="sheet_preview_close_cd">إغلاق المعاينة</string>
     <string name="sheet_preview_open_in_explorer">فتح في المستكشف</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">إرسال بريد إلكتروني</string>
     <string name="about_toast_no_email_app">لا يوجد تطبيق بريد إلكتروني متاح (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">ترخيص Apache 2.0 لتطبيق KaiHatch وإشعارات الأطراف الثالثة الموثقة</string>
-    <string name="licenses_app_license_badge">ترخيص التطبيق</string>
     <string name="licenses_app_copyright">حقوق النشر 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">مرخص بموجب ترخيص Apache، الإصدار 2.0. يمكنك الحصول على نسخة من الترخيص على http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">فتح ترخيص Apache 2.0</string>
-    <string name="licenses_inspiration_badge">إلهام مفاهيمي</string>
+    <string name="licenses_app_body">مرخص بموجب ترخيص Apache، الإصدار 2.0.</string>
+    <string name="licenses_apache_button">قراءة ترخيص Apache 2.0</string>
+    <string name="licenses_inspiration_badge">مصدر الإلهام</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">استُلهم KaiHatch من مفهوم استخراج الأرشيف الموضعي التدريجي الذي قدمه HatchZip (https://github.com/Fabiannez/HatchZip). يعد KaiHatch تطبيقًا مستقلاً لنظام Android مكتوبًا بلغة Kotlin و Jetpack Compose. لا يحتوي على أي كود مصدري من HatchZip وليس له أي ارتباط رسمي أو تأييد من مشروع HatchZip.</string>
-    <string name="licenses_third_party_header">إشعارات برمجيات الأطراف الثالثة</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">برامج الجهات الخارجية</string>
+    <string name="licenses_0bsd_title">نص ترخيص 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">يُمنح بموجب هذا الإذن لاستخدام هذا البرنامج ونسخه وتعديله و/أو توزيعه لأي غرض مقابل رسوم أو بدون رسوم.\n\nيُقدَّم البرنامج \"كما هو\" ويخلي المؤلف مسؤوليته عن جميع الضمانات المتعلقة بهذا البرنامج بما في ذلك جميع الضمانات الضمنية لقابلية التسويق والملاءمة لغرض معين. لن يكون المؤلف مسؤولاً بأي حال من الأحوال عن أي أضرار خاصة أو مباشرة أو غير مباشرة أو تبعية أو أي أضرار أياً كانت ناتجة عن فقدان الاستخدام أو البيانات أو الأرباح، سواء في دعوى عقد أو إهمال أو أي فعل ضار آخر، ينشأ عن أو فيما يتعلق باستخدام أو أداء هذا البرنامج.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">مساحة حرة غير كافية للاستخراج القياسي</string>
     <string name="extract_low_storage_warning_body">يتطلب ذروة %1$s (%2$s متاح). انتقل إلى الاستخراج الموضعي.</string>
     <string name="extract_low_storage_use_inplace">استخدام الموضعي</string>
+    <string name="extract_tight_title">المساحة ضيقة</string>
+    <string name="extract_tight_body">يحتاج إلى نحو %1$s، والمتاح %2$s. قد تنفد المساحة قبل الانتهاء.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">لم يتم اختيار مجلد بعد</string>
     <string name="extract_destination_label">الوجهة</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">عرض مقارنة التخزين التفصيلية</string>
     <string name="extract_error_title">فشل الاستخراج</string>
     <string name="extract_error_dismiss_cd">تجاهل الخطأ</string>
+    <string name="extract_stopped_title">توقف فك الضغط</string>
+    <string name="extract_stopped_files_of">%1$d من %2$d من الملفات موجودة في %3$s.</string>
+    <string name="extract_stopped_files">تم فك ضغط %1$s إلى %2$s.</string>
+    <string name="extract_archive_unchanged">لم يتغير الأرشيف.</string>
+    <string name="extract_archive_rebuilt">يحتوي %1$s الآن على الملفات المتبقية (%2$d).</string>
+    <string name="extract_archive_resumable">تظهر بطاقة استئناف %1$s أدناه.</string>
+    <string name="extract_archive_incomplete">%1$s غير مكتمل وقد لا يُفتح.</string>
+    <string name="extract_out_of_space_title">نفدت مساحة هاتفك</string>
+    <string name="extract_out_of_space_retry">وفّر مساحة ثم أعد المحاولة.</string>
+    <string name="extract_out_of_space_resume">وفّر مساحة ثم اضغط على «استئناف الاستخراج الموضعي».</string>
     <string name="extract_error_view_logs_cd">عرض السجلات والتشخيصات</string>
     <string name="extract_error_full_diagnostics">التشخيصات الكاملة</string>
     <string name="extract_error_clipboard_label">سجلات استخراج KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">التحديث إلى %1$s</string>
+    <string name="update_dialog_you_have">لديك %1$s</string>
+    <string name="update_dialog_whats_new">الجديد</string>
+    <string name="update_dialog_no_notes">يتضمن تحسينات في الاستقرار وتحديثات من إصدار KaiHatch الرسمي.</string>
+    <string name="update_dialog_cached_badge">تم التنزيل والتحقق</string>
+    <string name="update_dialog_size_download">تنزيل %1$s</string>
+    <string name="update_dialog_downloading_title">جارٍ تنزيل %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s من %2$s</string>
+    <string name="update_downloading_preparing">جارٍ التنزيل…</string>
+    <string name="update_dialog_permission_title">السماح لتطبيق KaiHatch بتثبيت التحديثات</string>
+    <string name="update_dialog_permission_body">يطلب منك Android السماح بذلك مرة واحدة. بعدها تُفتح التحديثات في برنامج التثبيت العادي.</string>
+    <string name="update_dialog_error_title">تعذّر التحديث</string>
+    <string name="update_action_update">تحديث</string>
+    <string name="update_action_skip">تخطي هذا الإصدار</string>
+    <string name="update_action_later">لاحقًا</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">تثبيت</string>
+    <string name="update_action_open_settings">فتح الإعدادات</string>
     <string name="update_action_retry">إعادة المحاولة</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

@@ -154,12 +154,13 @@
     <string name="cd_not_selected">انتخاب‌نشده</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">توقف استخراج؟</string>
-    <string name="stop_extraction_dialog_body_hatch">استخراج درجا ممکن است از قبل آرشیو اصلی را تغییر داده باشد. توقف در حال حاضر می‌تواند باقی‌مانده آرشیو را غیرقابل خواندن کند و فایل‌های ناتمام ممکن است قابل بازیابی نباشند.</string>
-    <string name="stop_extraction_dialog_body_standard">استخراج متوقف می‌شود، اما آرشیو اصلی شما بدون تغییر باقی می‌ماند. ممکن است لازم باشد فایل‌های خروجی ناقص دوباره استخراج شوند.</string>
-    <string name="stop_extraction_confirm_hatch">توقف در هر صورت</string>
-    <string name="stop_extraction_confirm_standard">توقف استخراج</string>
-    <string name="stop_extraction_keep_extracting">ادامه استخراج</string>
+    <string name="stop_extraction_dialog_title">باز کردن متوقف شود؟</string>
+    <string name="stop_extraction_body_unchanged">فایل‌هایی که باز شده‌اند نگه داشته می‌شوند. %1$s تغییر نمی‌کند.</string>
+    <string name="stop_extraction_body_rebuild">فایل‌هایی که باز شده‌اند نگه داشته می‌شوند. سپس %1$s با فایل‌های باقی‌مانده بازسازی می‌شود که ممکن است کمی طول بکشد.</string>
+    <string name="stop_extraction_body_resume">فایل‌هایی که باز شده‌اند نگه داشته می‌شوند. %1$s کوتاه شده است؛ برای دریافت بقیه، از «ادامه استخراج درجا» در صفحهٔ باز کردن استفاده کنید.</string>
+    <string name="stop_extraction_body_lossy">%1$s هنگام باز شدن کوتاه شده و قابل ادامه نیست. فایل‌هایی که هنوز باز نشده‌اند ممکن است برای همیشه از بین بروند.</string>
+    <string name="stop_extraction_confirm_anyway">در هر صورت متوقف شود</string>
+    <string name="stop_extraction_keep_extracting">ادامهٔ باز کردن</string>
 
     <string name="dialog_persistent_folder_extract_title">ابتدا پوشه دائمی را انتخاب کنید</string>
     <string name="dialog_persistent_folder_extract_body">دسترسی دائمی به پوشه هنوز انتخاب نشده است. لطفاً یک پوشه مقصد (مانند Download یا یک پوشه دلخواه) انتخاب کنید تا KaiHatch بتواند فایل‌ها را مستقیماً در حافظه شما باز کند.\n\nاستخراج بلافاصله پس از انتخاب پوشه به‌طور خودکار آغاز می‌شود.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">استخراج درجا با کوچک کردن و حذف تدریجی آرشیو مبدأ («%1$s») هم‌زمان با باز شدن فایل‌ها، فضای دیسک را ذخیره می‌کند.\n\nآرشیو اصلی پس از پایان استخراج باقی نخواهد ماند. اگر می‌خواهید آرشیو مبدأ دست‌نخورده باقی بماند، استخراج استاندارد را انتخاب کنید.</string>
     <string name="dialog_inplace_use_standard">استفاده از استاندارد</string>
     <string name="dialog_inplace_use_inplace">استفاده از درجا</string>
+    <string name="dialog_inplace_short_space">%1$s لازم است و فقط %2$s خالی است، پس ممکن است نیمه‌کاره متوقف شود.</string>
+    <string name="dialog_inplace_no_recovery">در این صورت، فایل‌های باقی‌مانده در آرشیو قابل بازیابی نیستند.</string>
 
-    <string name="dialog_diagnostics_title">عیب‌یابی استخراج</string>
+    <string name="dialog_diagnostics_title">عیب‌یابی</string>
     <string name="dialog_diagnostics_default_archive">آرشیو</string>
-    <string name="dialog_diagnostics_close_cd">بستن عیب‌یابی</string>
-    <string name="dialog_diagnostics_status_badge">وضعیت: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">مجموع: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">گزارش رویدادها (%1$d مورد)</string>
+    <string name="dialog_diagnostics_journal_header">گزارش رویدادها · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">هنوز هیچ رویدادی برای این نشست ثبت نشده است.</string>
     <string name="dialog_diagnostics_clipboard_label">عیب‌یابی KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">گزارش عیب‌یابی در کلیپ‌بورد کپی شد</string>
-    <string name="dialog_diagnostics_copy_cd">کپی گزارش</string>
-    <string name="dialog_diagnostics_copy_button">کپی گزارش‌ها</string>
 
     <string name="sheet_preview_close_cd">بستن پیش‌نمایش</string>
     <string name="sheet_preview_open_in_explorer">باز کردن در مرورگر</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">ارسال ایمیل</string>
     <string name="about_toast_no_email_app">هیچ برنامه ایمیلی در دسترس نیست (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">مجوز Apache 2.0 برنامه KaiHatch و اطلاعیه‌های تأییدشده شخص ثالث</string>
-    <string name="licenses_app_license_badge">مجوز برنامه</string>
     <string name="licenses_app_copyright">حق نشر 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">تحت مجوز Apache، نسخه 2.0 منتشر شده است. می‌توانید نسخه‌ای از این مجوز را در http://www.apache.org/licenses/LICENSE-2.0 دریافت کنید.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">باز کردن مجوز Apache 2.0</string>
-    <string name="licenses_inspiration_badge">الهام مفهومی</string>
+    <string name="licenses_app_body">تحت مجوز Apache، نسخه 2.0 منتشر شده است.</string>
+    <string name="licenses_apache_button">خواندن مجوز Apache 2.0</string>
+    <string name="licenses_inspiration_badge">الهام</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch با الهام از مفهوم استخراج تدریجی و درجای آرشیو که توسط HatchZip (https://github.com/Fabiannez/HatchZip) نمایش داده شد، شکل گرفته است. KaiHatch یک پیاده‌سازی مستقل اندروید است که با Kotlin و Jetpack Compose نوشته شده است. هیچ کد منبعی از HatchZip در آن وجود ندارد و هیچ وابستگی رسمی یا تأییدیه‌ای از پروژه HatchZip ندارد.</string>
-    <string name="licenses_third_party_header">اطلاعیه‌های نرم‌افزارهای شخص ثالث</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">نرم‌افزارهای شخص ثالث</string>
+    <string name="licenses_0bsd_title">متن مجوز 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">بدین‌وسیله اجازه استفاده، کپی، ویرایش و/یا توزیع این نرم‌افزار برای هر منظوری با یا بدون هزینه اعطا می‌شود.\n\nاین نرم‌افزار «همان‌طور که هست» ارائه می‌شود و نویسنده هرگونه ضمانت مرتبط با این نرم‌افزار از جمله تمام ضمانت‌های ضمنی قابلیت فروش و تناسب برای هدف خاص را سلب می‌کند. نویسنده در هیچ شرایطی در قبال خسارات خاص، مستقیم، غیرمستقیم یا تبعی یا هرگونه خسارت ناشی از دست دادن استفاده، داده یا سود، چه در دعوای قرارداد، قصور یا سایر اعمال حقوقی، که ناشی از یا در ارتباط با استفاده یا عملکرد این نرم‌افزار باشد، مسئول نخواهد بود.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">فضای خالی برای استخراج استاندارد کافی نیست</string>
     <string name="extract_low_storage_warning_body">نیازمند حداکثر %1$s (%2$s خالی). به استخراج درجا تغییر دهید.</string>
     <string name="extract_low_storage_use_inplace">استفاده از درجا</string>
+    <string name="extract_tight_title">فضا کم است</string>
+    <string name="extract_tight_body">حدود %1$s لازم است و %2$s خالی است. ممکن است پیش از پایان، فضا تمام شود.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">هنوز پوشه‌ای انتخاب نشده</string>
     <string name="extract_destination_label">مقصد</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">مشاهده مقایسه جزئیات حافظه</string>
     <string name="extract_error_title">استخراج ناموفق بود</string>
     <string name="extract_error_dismiss_cd">رد کردن خطا</string>
+    <string name="extract_stopped_title">باز کردن متوقف شد</string>
+    <string name="extract_stopped_files_of">%1$d از %2$d فایل در %3$s است.</string>
+    <string name="extract_stopped_files">%1$s در %2$s باز شد.</string>
+    <string name="extract_archive_unchanged">آرشیو تغییری نکرده است.</string>
+    <string name="extract_archive_rebuilt">%1$s اکنون %2$d فایل باقی‌مانده را دارد.</string>
+    <string name="extract_archive_resumable">کارت ادامهٔ %1$s در پایین نمایش داده می‌شود.</string>
+    <string name="extract_archive_incomplete">%1$s ناقص است و ممکن است باز نشود.</string>
+    <string name="extract_out_of_space_title">فضای تلفن شما تمام شد</string>
+    <string name="extract_out_of_space_retry">فضا آزاد کنید و دوباره امتحان کنید.</string>
+    <string name="extract_out_of_space_resume">فضا آزاد کنید، سپس روی «ادامه استخراج درجا» بزنید.</string>
     <string name="extract_error_view_logs_cd">مشاهده گزارش‌ها و عیب‌یابی</string>
     <string name="extract_error_full_diagnostics">عیب‌یابی کامل</string>
     <string name="extract_error_clipboard_label">گزارش‌های استخراج KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">به‌روزرسانی به %1$s</string>
+    <string name="update_dialog_you_have">نسخهٔ شما %1$s است</string>
+    <string name="update_dialog_whats_new">تازه‌ها</string>
+    <string name="update_dialog_no_notes">شامل بهبودهای پایداری و به‌روزرسانی‌های انتشار رسمی KaiHatch است.</string>
+    <string name="update_dialog_cached_badge">بارگیری و بررسی شد</string>
+    <string name="update_dialog_size_download">بارگیری %1$s</string>
+    <string name="update_dialog_downloading_title">در حال بارگیری %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s از %2$s</string>
+    <string name="update_downloading_preparing">در حال بارگیری…</string>
+    <string name="update_dialog_permission_title">اجازهٔ نصب به‌روزرسانی به KaiHatch</string>
+    <string name="update_dialog_permission_body">Android یک بار از شما اجازه می‌خواهد. پس از آن، به‌روزرسانی‌ها در نصب‌کنندهٔ معمولی باز می‌شوند.</string>
+    <string name="update_dialog_error_title">به‌روزرسانی نشد</string>
+    <string name="update_action_update">به‌روزرسانی</string>
+    <string name="update_action_skip">رد کردن این نسخه</string>
+    <string name="update_action_later">بعداً</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">نصب</string>
+    <string name="update_action_open_settings">باز کردن تنظیمات</string>
     <string name="update_action_retry">تلاش دوباره</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

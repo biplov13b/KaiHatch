@@ -155,11 +155,12 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Zatrzymać wypakowywanie?</string>
-    <string name="stop_extraction_dialog_body_hatch">Wypakowywanie w miejscu (In-Place) mogło już zmodyfikować oryginalne archiwum. Zatrzymanie teraz może sprawić, że pozostała część archiwum będzie nieczytelna, a niedokończonych plików nie da się odzyskać.</string>
-    <string name="stop_extraction_dialog_body_standard">Wypakowywanie zostanie zatrzymane, ale oryginalne archiwum pozostanie nienaruszone. Niekompletne pliki wyjściowe mogą wymagać ponownego wypakowania.</string>
-    <string name="stop_extraction_confirm_hatch">Zatrzymaj mimo to</string>
-    <string name="stop_extraction_confirm_standard">Zatrzymaj wypakowywanie</string>
-    <string name="stop_extraction_keep_extracting">Kontynuuj wypakowywanie</string>
+    <string name="stop_extraction_body_unchanged">Już wypakowane pliki zostaną zachowane. %1$s się nie zmieni.</string>
+    <string name="stop_extraction_body_rebuild">Już wypakowane pliki zostaną zachowane. Następnie %1$s zostanie odbudowany z pozostałych plików, co może chwilę potrwać.</string>
+    <string name="stop_extraction_body_resume">Już wypakowane pliki zostaną zachowane. %1$s został skrócony, więc aby uzyskać resztę, użyj „Wznów wypakowywanie w miejscu” na ekranie Wypakuj.</string>
+    <string name="stop_extraction_body_lossy">%1$s został skrócony podczas wypakowywania i nie można go wznowić. Niewypakowane jeszcze pliki mogą przepaść na zawsze.</string>
+    <string name="stop_extraction_confirm_anyway">Zatrzymaj mimo to</string>
+    <string name="stop_extraction_keep_extracting">Wypakowuj dalej</string>
 
     <string name="dialog_persistent_folder_extract_title">Najpierw wybierz stały folder</string>
     <string name="dialog_persistent_folder_extract_body">Stały dostęp do folderu nie został jeszcze wybrany. Wybierz folder docelowy (np. Pobrane lub własny folder), aby KaiHatch mógł wypakowywać pliki bezpośrednio do pamięci urządzenia.\n\nWypakowywanie rozpocznie się automatycznie zaraz po wybraniu folderu.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Wypakowywanie w miejscu (In-Place) oszczędza miejsce na dysku poprzez stopniowe zmniejszanie i usuwanie archiwum źródłowego („%1$s”) w miarę wypakowywania plików.\n\nOryginalne archiwum nie pozostanie po zakończeniu wypakowywania. Wybierz wypakowywanie standardowe, jeśli chcesz zachować nienaruszone archiwum źródłowe.</string>
     <string name="dialog_inplace_use_standard">Użyj standardowego</string>
     <string name="dialog_inplace_use_inplace">Użyj In-Place</string>
+    <string name="dialog_inplace_short_space">Potrzeba %1$s, a wolne jest tylko %2$s, więc może się zatrzymać w połowie.</string>
+    <string name="dialog_inplace_no_recovery">W takim razie plików pozostałych w archiwum nie da się odzyskać.</string>
 
-    <string name="dialog_diagnostics_title">Diagnostyka wypakowywania</string>
+    <string name="dialog_diagnostics_title">Diagnostyka</string>
     <string name="dialog_diagnostics_default_archive">Archiwum</string>
-    <string name="dialog_diagnostics_close_cd">Zamknij diagnostykę</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">ŁĄCZNIE: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">DZIENNIK ZDARZEŃ (%1$d WPISÓW)</string>
+    <string name="dialog_diagnostics_journal_header">Dziennik zdarzeń · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Brak zarejestrowanych zdarzeń dla tej sesji.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostyka KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Dziennik diagnostyczny skopiowany do schowka</string>
-    <string name="dialog_diagnostics_copy_cd">Kopiuj raport</string>
-    <string name="dialog_diagnostics_copy_button">Kopiuj logi</string>
 
     <string name="sheet_preview_close_cd">Zamknij podgląd</string>
     <string name="sheet_preview_open_in_explorer">Otwórz w Eksploratorze</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Wyślij e-mail</string>
     <string name="about_toast_no_email_app">Brak dostępnej aplikacji pocztowej (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Licencja Apache 2.0 aplikacji KaiHatch oraz zweryfikowane informacje o oprogramowaniu firm trzecich</string>
-    <string name="licenses_app_license_badge">LICENCJA APLIKACJI</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Licencjonowane na podstawie Licencji Apache w wersji 2.0. Kopię licencji można uzyskać pod adresem http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Otwórz licencję Apache 2.0</string>
-    <string name="licenses_inspiration_badge">INSPIRACJA KONCEPCYJNA</string>
+    <string name="licenses_app_body">Licencjonowane na podstawie Licencji Apache w wersji 2.0.</string>
+    <string name="licenses_apache_button">Przeczytaj licencję Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Inspiracja</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch został zainspirowany koncepcją progresywnego wypakowywania archiwów w miejscu zaprezentowaną w projekcie HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch to niezależna implementacja na system Android napisana w języku Kotlin i Jetpack Compose. Nie zawiera kodu źródłowego HatchZip i nie jest oficjalnie powiązana ani wspierana przez projekt HatchZip.</string>
-    <string name="licenses_third_party_header">Informacje o oprogramowaniu firm trzecich</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Oprogramowanie innych firm</string>
+    <string name="licenses_0bsd_title">Tekst licencji 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Za mało wolnego miejsca na wypakowywanie standardowe</string>
     <string name="extract_low_storage_warning_body">Wymaga %1$s w szczycie (%2$s wolne). Przełącz na wypakowywanie In-Place.</string>
     <string name="extract_low_storage_use_inplace">Użyj In-Place</string>
+    <string name="extract_tight_title">Miejsca jest mało</string>
+    <string name="extract_tight_body">Potrzeba ok. %1$s, wolne %2$s. Miejsce może się skończyć przed końcem.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Nie wybrano jeszcze folderu</string>
     <string name="extract_destination_label">Miejsce docelowe</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Pokaż szczegółowe porównanie pamięci</string>
     <string name="extract_error_title">Błąd wypakowywania</string>
     <string name="extract_error_dismiss_cd">Odrzuć błąd</string>
+    <string name="extract_stopped_title">Wypakowywanie zatrzymane</string>
+    <string name="extract_stopped_files_of">%1$d z %2$d plików jest w folderze %3$s.</string>
+    <string name="extract_stopped_files">Wypakowano do %2$s: %1$s.</string>
+    <string name="extract_archive_unchanged">Archiwum się nie zmieniło.</string>
+    <string name="extract_archive_rebuilt">%1$s zawiera teraz pozostałe pliki (%2$d).</string>
+    <string name="extract_archive_resumable">Karta wznowienia %1$s jest poniżej.</string>
+    <string name="extract_archive_incomplete">%1$s jest niekompletny i może się nie otworzyć.</string>
+    <string name="extract_out_of_space_title">W telefonie zabrakło miejsca</string>
+    <string name="extract_out_of_space_retry">Zwolnij miejsce i spróbuj ponownie.</string>
+    <string name="extract_out_of_space_resume">Zwolnij miejsce, a potem stuknij „Wznów wypakowywanie w miejscu”.</string>
     <string name="extract_error_view_logs_cd">Zobacz logi i diagnostykę</string>
     <string name="extract_error_full_diagnostics">Pełna diagnostyka</string>
     <string name="extract_error_clipboard_label">Logi wypakowywania KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Zaktualizuj do %1$s</string>
+    <string name="update_dialog_you_have">Masz %1$s</string>
+    <string name="update_dialog_whats_new">Co nowego</string>
+    <string name="update_dialog_no_notes">Zawiera poprawki stabilności i aktualizacje z oficjalnego wydania KaiHatch.</string>
+    <string name="update_dialog_cached_badge">pobrano i sprawdzono</string>
+    <string name="update_dialog_size_download">pobieranie %1$s</string>
+    <string name="update_dialog_downloading_title">Pobieranie %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s z %2$s</string>
+    <string name="update_downloading_preparing">Pobieranie…</string>
+    <string name="update_dialog_permission_title">Zezwól KaiHatch na instalowanie aktualizacji</string>
+    <string name="update_dialog_permission_body">Android poprosi o zgodę tylko raz. Potem aktualizacje będą otwierać się w zwykłym instalatorze.</string>
+    <string name="update_dialog_error_title">Nie udało się zaktualizować</string>
+    <string name="update_action_update">Aktualizuj</string>
+    <string name="update_action_skip">Pomiń tę wersję</string>
+    <string name="update_action_later">Później</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Zainstaluj</string>
+    <string name="update_action_open_settings">Otwórz ustawienia</string>
     <string name="update_action_retry">Ponów</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

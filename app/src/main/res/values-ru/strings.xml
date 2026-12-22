@@ -155,10 +155,11 @@
 
     <!-- Common Dialogs -->
     <string name="stop_extraction_dialog_title">Остановить распаковку?</string>
-    <string name="stop_extraction_dialog_body_hatch">Распаковка на месте (In-Place) уже могла изменить исходный архив. Остановка сейчас может сделать оставшуюся часть архива нечитаемой, а незавершённые файлы будет невозможно восстановить.</string>
-    <string name="stop_extraction_dialog_body_standard">Распаковка будет остановлена, но исходный архив останется без изменений. Неполные выходные файлы, возможно, придётся извлечь заново.</string>
-    <string name="stop_extraction_confirm_hatch">Всё равно остановить</string>
-    <string name="stop_extraction_confirm_standard">Остановить распаковку</string>
+    <string name="stop_extraction_body_unchanged">Уже распакованные файлы сохранятся. %1$s не изменится.</string>
+    <string name="stop_extraction_body_rebuild">Уже распакованные файлы сохранятся. Затем %1$s будет собран заново из оставшихся файлов, это может занять немного времени.</string>
+    <string name="stop_extraction_body_resume">Уже распакованные файлы сохранятся. %1$s укорочен, поэтому остальное можно получить кнопкой «Возобновить распаковку на месте» на экране распаковки.</string>
+    <string name="stop_extraction_body_lossy">%1$s укорочен при распаковке, и продолжить её нельзя. Ещё не распакованные файлы могут быть потеряны навсегда.</string>
+    <string name="stop_extraction_confirm_anyway">Всё равно остановить</string>
     <string name="stop_extraction_keep_extracting">Продолжить распаковку</string>
 
     <string name="dialog_persistent_folder_extract_title">Сначала выберите постоянную папку</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Распаковка на месте (In-Place) экономит место на диске, постепенно уменьшая и удаляя исходный архив («%1$s») по мере извлечения файлов.\n\nПосле завершения распаковки исходный архив не сохранится. Выберите стандартную распаковку, если хотите оставить исходный архив нетронутым.</string>
     <string name="dialog_inplace_use_standard">Использовать стандартную</string>
     <string name="dialog_inplace_use_inplace">Использовать In-Place</string>
+    <string name="dialog_inplace_short_space">Нужно %1$s, а свободно только %2$s, поэтому процесс может остановиться на полпути.</string>
+    <string name="dialog_inplace_no_recovery">В этом случае оставшиеся в архиве файлы нельзя будет восстановить.</string>
 
-    <string name="dialog_diagnostics_title">Диагностика распаковки</string>
+    <string name="dialog_diagnostics_title">Диагностика</string>
     <string name="dialog_diagnostics_default_archive">Архив</string>
-    <string name="dialog_diagnostics_close_cd">Закрыть диагностику</string>
-    <string name="dialog_diagnostics_status_badge">СТАТУС: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">ВСЕГО: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">ЖУРНАЛ СОБЫТИЙ (%1$d ЗАПИСЕЙ)</string>
+    <string name="dialog_diagnostics_journal_header">Журнал событий · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Для этой сессии пока нет записей о событиях.</string>
     <string name="dialog_diagnostics_clipboard_label">Диагностика KaiHatch</string>
     <string name="dialog_diagnostics_copied_toast">Журнал диагностики скопирован в буфер обмена</string>
-    <string name="dialog_diagnostics_copy_cd">Копировать отчёт</string>
-    <string name="dialog_diagnostics_copy_button">Копировать журнал</string>
 
     <string name="sheet_preview_close_cd">Закрыть предпросмотр</string>
     <string name="sheet_preview_open_in_explorer">Открыть в Проводнике</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Отправить письмо</string>
     <string name="about_toast_no_email_app">Почтовое приложение недоступно (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Лицензия Apache 2.0 приложения KaiHatch и проверенные уведомления о стороннем ПО</string>
-    <string name="licenses_app_license_badge">ЛИЦЕНЗИЯ ПРИЛОЖЕНИЯ</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Лицензировано в соответствии с Apache License, Version 2.0. Вы можете ознакомиться с копией лицензии по адресу http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Открыть лицензию Apache 2.0</string>
-    <string name="licenses_inspiration_badge">ИДЕЙНОЕ ВДОХНОВЕНИЕ</string>
+    <string name="licenses_app_body">Лицензировано в соответствии с Apache License, Version 2.0.</string>
+    <string name="licenses_apache_button">Прочитать лицензию Apache 2.0</string>
+    <string name="licenses_inspiration_badge">Вдохновение</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">KaiHatch вдохновлён концепцией прогрессивной распаковки архивов на месте, продемонстрированной в проекте HatchZip (https://github.com/Fabiannez/HatchZip). KaiHatch является независимой реализацией для Android, написанной на Kotlin и Jetpack Compose. Он не содержит исходного кода HatchZip и не имеет официальной связи с проектом HatchZip или его одобрения.</string>
-    <string name="licenses_third_party_header">Уведомления о стороннем ПО</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Стороннее ПО</string>
+    <string name="licenses_0bsd_title">Текст лицензии 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Недостаточно свободного места для стандартной распаковки</string>
     <string name="extract_low_storage_warning_body">Требуется %1$s в пике (свободно %2$s). Переключитесь на распаковку In-Place.</string>
     <string name="extract_low_storage_use_inplace">Использовать In-Place</string>
+    <string name="extract_tight_title">Места впритык</string>
+    <string name="extract_tight_body">Нужно около %1$s, свободно %2$s. Место может закончиться раньше времени.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Папка ещё не выбрана</string>
     <string name="extract_destination_label">Назначение</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Показать подробное сравнение памяти</string>
     <string name="extract_error_title">Ошибка распаковки</string>
     <string name="extract_error_dismiss_cd">Скрыть ошибку</string>
+    <string name="extract_stopped_title">Распаковка остановлена</string>
+    <string name="extract_stopped_files_of">%1$d из %2$d файлов в папке %3$s.</string>
+    <string name="extract_stopped_files">Распаковано в %2$s: %1$s.</string>
+    <string name="extract_archive_unchanged">Архив не изменился.</string>
+    <string name="extract_archive_rebuilt">В %1$s теперь остальные файлы (%2$d).</string>
+    <string name="extract_archive_resumable">Карточка для продолжения %1$s показана ниже.</string>
+    <string name="extract_archive_incomplete">%1$s неполный и может не открыться.</string>
+    <string name="extract_out_of_space_title">На телефоне закончилось место</string>
+    <string name="extract_out_of_space_retry">Освободите место и попробуйте снова.</string>
+    <string name="extract_out_of_space_resume">Освободите место и нажмите «Возобновить распаковку на месте».</string>
     <string name="extract_error_view_logs_cd">Просмотреть журнал и диагностику</string>
     <string name="extract_error_full_diagnostics">Полная диагностика</string>
     <string name="extract_error_clipboard_label">Журнал распаковки KaiHatch</string>
@@ -649,22 +655,24 @@
     <string name="update_toast_reusing_cache">Using verified cached update</string>
     <string name="update_toast_install_permission_needed">Allow installing updates from KaiHatch to continue</string>
     <string name="update_toast_installer_error">Could not open Android package installer</string>
-    <string name="update_dialog_title">Update Available</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">What\'s new</string>
-    <string name="update_dialog_no_notes">Includes stability improvements and updates from the official KaiHatch release.</string>
-    <string name="update_dialog_cached_badge">Downloaded &amp; verified</string>
-    <string name="update_dialog_downloading_title">Downloading Update</string>
-    <string name="update_dialog_downloading_progress">%1$s of %2$s</string>
-    <string name="update_downloading_preparing">Downloading verified APK…</string>
-    <string name="update_dialog_permission_title">Install Permission Needed</string>
-    <string name="update_dialog_permission_body">Android requires permission for KaiHatch to hand off the verified update APK to the system installer.</string>
-    <string name="update_dialog_error_title">Update Failed</string>
-    <string name="update_action_update">Update</string>
-    <string name="update_action_skip">Skip</string>
+    <string name="update_dialog_title">Обновить до %1$s</string>
+    <string name="update_dialog_you_have">У вас %1$s</string>
+    <string name="update_dialog_whats_new">Что нового</string>
+    <string name="update_dialog_no_notes">Включает улучшения стабильности и обновления из официального выпуска KaiHatch.</string>
+    <string name="update_dialog_cached_badge">загружено и проверено</string>
+    <string name="update_dialog_size_download">загрузка %1$s</string>
+    <string name="update_dialog_downloading_title">Загрузка %1$s</string>
+    <string name="update_dialog_downloading_progress">%1$s из %2$s</string>
+    <string name="update_downloading_preparing">Загрузка…</string>
+    <string name="update_dialog_permission_title">Разрешить KaiHatch устанавливать обновления</string>
+    <string name="update_dialog_permission_body">Android попросит разрешить это один раз. Затем обновления будут открываться в обычном установщике.</string>
+    <string name="update_dialog_error_title">Не удалось обновить</string>
+    <string name="update_action_update">Обновить</string>
+    <string name="update_action_skip">Пропустить эту версию</string>
+    <string name="update_action_later">Позже</string>
     <string name="update_action_download">Download</string>
-    <string name="update_action_install">Install</string>
-    <string name="update_action_open_settings">Allow Installs</string>
+    <string name="update_action_install">Установить</string>
+    <string name="update_action_open_settings">Открыть настройки</string>
     <string name="update_action_retry">Повторить</string>
     <string name="update_notif_channel_name">App Updates</string>
     <string name="update_notif_channel_desc">Notifications when a new official KaiHatch release is available</string>

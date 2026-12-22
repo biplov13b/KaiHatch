@@ -154,12 +154,13 @@
     <string name="cd_not_selected">Hindi napili</string>
 
     <!-- Common Dialogs -->
-    <string name="stop_extraction_dialog_title">Ihinto ang pag-extract?</string>
-    <string name="stop_extraction_dialog_body_hatch">Maaaring nabago na ng In-Place Extraction ang orihinal na archive. Ang paghinto ngayon ay maaaring mag-iwan sa natitirang archive na hindi na mabasa, at ang mga hindi pa tapos na file ay maaaring hindi na ma-recover.</string>
-    <string name="stop_extraction_dialog_body_standard">Hihinto ang pag-extract, ngunit mananatiling hindi nabago ang iyong orihinal na archive. Maaaring kailanganing i-extract ulit ang mga hindi kumpletong output file.</string>
-    <string name="stop_extraction_confirm_hatch">Ihinto Pa Rin</string>
-    <string name="stop_extraction_confirm_standard">Ihinto ang Pag-extract</string>
-    <string name="stop_extraction_keep_extracting">Ituloy ang Pag-extract</string>
+    <string name="stop_extraction_dialog_title">Ihinto ang pag-unpack?</string>
+    <string name="stop_extraction_body_unchanged">Mananatili ang mga file na na-unpack na. Hindi mababago ang %1$s.</string>
+    <string name="stop_extraction_body_rebuild">Mananatili ang mga file na na-unpack na. Pagkatapos ay bubuuin muli ang %1$s gamit ang mga natitirang file, na maaaring tumagal nang kaunti.</string>
+    <string name="stop_extraction_body_resume">Mananatili ang mga file na na-unpack na. Umikli na ang %1$s, kaya para makuha ang natitira, gamitin ang “Ituloy ang In-Place Extraction” sa screen ng Unpack.</string>
+    <string name="stop_extraction_body_lossy">Umikli na ang %1$s habang ina-unpack, at hindi na ito maitutuloy. Maaaring tuluyang mawala ang mga file na hindi pa na-unpack.</string>
+    <string name="stop_extraction_confirm_anyway">Ihinto pa rin</string>
+    <string name="stop_extraction_keep_extracting">Ituloy ang pag-unpack</string>
 
     <string name="dialog_persistent_folder_extract_title">Pumili Muna ng Permanenteng Folder</string>
     <string name="dialog_persistent_folder_extract_body">Hindi pa napipili ang Permanenteng Access sa Folder. Mangyaring pumili ng destination folder (hal. Download o custom na folder) para ma-unpack ng KaiHatch ang mga file diretso sa iyong storage.\n\nAwtomatikong magsisimula ang pag-extract pagkatapos mong piliin ang folder.</string>
@@ -173,19 +174,15 @@
     <string name="dialog_inplace_confirm_body">Nakakatipid ng espasyo sa disk ang In-Place Extraction sa pamamagitan ng unti-unting pagpaliit at pag-alis sa source archive (\"%1$s\") habang ina-unpack ang mga file.\n\nHindi na matitira ang orihinal na archive pagkatapos makumpleto ang pag-extract. Piliin ang Standard Extraction kung gusto mong panatilihing buo ang source archive.</string>
     <string name="dialog_inplace_use_standard">Gamitin ang Standard</string>
     <string name="dialog_inplace_use_inplace">Gamitin ang In-Place</string>
+    <string name="dialog_inplace_short_space">Kailangan nito ng %1$s at %2$s lang ang libre, kaya maaari itong huminto sa kalagitnaan.</string>
+    <string name="dialog_inplace_no_recovery">Kapag nangyari iyon, hindi na mababawi ang mga file na natitira sa archive.</string>
 
-    <string name="dialog_diagnostics_title">Diagnostics ng Pag-extract</string>
+    <string name="dialog_diagnostics_title">Diagnostics</string>
     <string name="dialog_diagnostics_default_archive">Archive</string>
-    <string name="dialog_diagnostics_close_cd">Isara ang diagnostics</string>
-    <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
-    <string name="dialog_diagnostics_total_badge">KABUUAN: %1$s</string>
-    <string name="dialog_diagnostics_hatch_badge">IN-PLACE HATCH</string>
-    <string name="dialog_diagnostics_journal_header">EVENT JOURNAL (%1$d ENTRY)</string>
+    <string name="dialog_diagnostics_journal_header">Log ng mga event · %1$d</string>
     <string name="dialog_diagnostics_journal_empty">Wala pang naka-log na event para sa session na ito.</string>
     <string name="dialog_diagnostics_clipboard_label">KaiHatch Diagnostics</string>
     <string name="dialog_diagnostics_copied_toast">Nakopya sa clipboard ang diagnostic log</string>
-    <string name="dialog_diagnostics_copy_cd">Kopyahin ang ulat</string>
-    <string name="dialog_diagnostics_copy_button">Kopyahin ang Mga Log</string>
 
     <string name="sheet_preview_close_cd">Isara ang preview</string>
     <string name="sheet_preview_open_in_explorer">Buksan sa Explorer</string>
@@ -302,17 +299,14 @@
     <string name="about_email_chooser_title">Magpadala ng email</string>
     <string name="about_toast_no_email_app">Walang available na email app (%1$s)</string>
 
-    <string name="licenses_dialog_subtitle">Lisensyang Apache 2.0 ng KaiHatch at mga beripikadong abiso ng third-party</string>
-    <string name="licenses_app_license_badge">LISENSYA NG APPLICATION</string>
     <string name="licenses_app_copyright">Copyright 2026 Biplov Biswas</string>
-    <string name="licenses_app_body">Lisensyado sa ilalim ng Apache License, Version 2.0. Maaari kang makakuha ng kopya ng Lisensya sa http://www.apache.org/licenses/LICENSE-2.0.</string>
-    <string name="licenses_apache_button">Apache License, Version 2.0</string>
-    <string name="licenses_open_apache_cd">Buksan ang Apache 2.0 License</string>
-    <string name="licenses_inspiration_badge">KONSEPTUWAL NA INSPIRASYON</string>
+    <string name="licenses_app_body">Lisensyado sa ilalim ng Apache License, Version 2.0.</string>
+    <string name="licenses_apache_button">Basahin ang Apache License 2.0</string>
+    <string name="licenses_inspiration_badge">Inspirasyon</string>
     <string name="licenses_inspiration_title">HatchZip</string>
     <string name="licenses_inspiration_body">Ang KaiHatch ay hango sa konsepto ng progresibong in-place archive extraction na ipinakita ng HatchZip (https://github.com/Fabiannez/HatchZip). Ang KaiHatch ay isang independiyenteng implementasyon sa Android na isinulat sa Kotlin at Jetpack Compose. Wala itong source code ng HatchZip at walang opisyal na kaugnayan o pag-endorso mula sa proyektong HatchZip.</string>
-    <string name="licenses_third_party_header">Mga Abiso sa Third-Party na Software</string>
-    <string name="licenses_0bsd_title">Zero-Clause BSD (0BSD) — XZ for Java (org.tukaani:xz)</string>
+    <string name="licenses_third_party_header">Software ng third party</string>
+    <string name="licenses_0bsd_title">Teksto ng lisensyang 0BSD (XZ for Java)</string>
     <string name="licenses_0bsd_body">Pinagkakalooban dito ng pahintulot na gamitin, kopyahin, baguhin, at/o ipamahagi ang software na ito para sa anumang layunin nang may bayad man o wala.\n\nANG SOFTWARE AY IBINIBIGAY \"AS IS\" AT ITINATANGGI NG MAY-AKDA ANG LAHAT NG WARRANTY KAUGNAY NG SOFTWARE NA ITO KASAMA ANG LAHAT NG IPINAHIWATIG NA WARRANTY NG KAKAYAHANG MAIBENTA AT KAANGKUPAN. SA ANUMANG PAGKAKATAON AY HINDI MANANAGOT ANG MAY-AKDA PARA SA ANUMANG ESPESYAL, DIREKTA, HINDI DIREKTA, O KINAHINATNANG PINSALA O ANUMANG PINSALA NA NAGMULA SA PAGKAWALA NG PAGGAMIT, DATA O KITA, SA AKSYON MAN NG KONTRATA, KAPABAYAAN O IBA PANG TORTIOUS NA AKSYON, NA NAGMULA SA O KAUGNAY NG PAGGAMIT O PAGGANAP NG SOFTWARE NA ITO.</string>
 
     <!-- Archive Formats -->
@@ -360,6 +354,8 @@
     <string name="extract_low_storage_warning_title">Hindi Sapat ang Libreng Espasyo para sa Standard Extraction</string>
     <string name="extract_low_storage_warning_body">Nangangailangan ng %1$s peak (%2$s libre). Lumipat sa In-Place Extraction.</string>
     <string name="extract_low_storage_use_inplace">Gamitin ang In-Place</string>
+    <string name="extract_tight_title">Kaunti na lang ang espasyo</string>
+    <string name="extract_tight_body">Kailangan ng humigit-kumulang %1$s, %2$s ang libre. Maaari itong maubusan bago matapos.</string>
     <string name="extract_destination_path_format">%1$s / Extracted</string>
     <string name="extract_destination_select_prompt">Wala pang napiling folder</string>
     <string name="extract_destination_label">Destinasyon</string>
@@ -374,6 +370,16 @@
     <string name="extract_view_storage_comparison">Tingnan ang detalyadong paghahambing ng storage</string>
     <string name="extract_error_title">Nabigo ang Pag-extract</string>
     <string name="extract_error_dismiss_cd">I-dismiss ang error</string>
+    <string name="extract_stopped_title">Inihinto ang pag-unpack</string>
+    <string name="extract_stopped_files_of">%1$d sa %2$d file ang nasa %3$s.</string>
+    <string name="extract_stopped_files">Na-unpack ang %1$s sa %2$s.</string>
+    <string name="extract_archive_unchanged">Hindi nabago ang archive.</string>
+    <string name="extract_archive_rebuilt">Nasa %1$s na ngayon ang natitirang %2$d.</string>
+    <string name="extract_archive_resumable">Nasa ibaba ang card para ituloy ang %1$s.</string>
+    <string name="extract_archive_incomplete">Hindi kumpleto ang %1$s at maaaring hindi mabuksan.</string>
+    <string name="extract_out_of_space_title">Naubusan ng espasyo ang iyong telepono</string>
+    <string name="extract_out_of_space_retry">Magbakante ng espasyo at subukang muli.</string>
+    <string name="extract_out_of_space_resume">Magbakante ng espasyo, saka i-tap ang “Ituloy ang In-Place Extraction”.</string>
     <string name="extract_error_view_logs_cd">Tingnan ang Mga Log at Diagnostics</string>
     <string name="extract_error_full_diagnostics">Buong Diagnostics</string>
     <string name="extract_error_clipboard_label">Mga Log ng Pag-extract ng KaiHatch</string>
@@ -649,23 +655,25 @@
     <string name="update_toast_reusing_cache">Ginagamit ang naberipikang naka-cache na update</string>
     <string name="update_toast_install_permission_needed">Payagan ang pag-install ng mga update mula sa KaiHatch upang magpatuloy</string>
     <string name="update_toast_installer_error">Hindi mabuksan ang Android package installer</string>
-    <string name="update_dialog_title">May Magagamit na Update</string>
-    <string name="update_dialog_version_transition">v%1$s → v%2$s</string>
-    <string name="update_dialog_whats_new">Mga bago</string>
-    <string name="update_dialog_no_notes">May kasamang mga pagpapabuti ng katatagan mula sa opisyal na release ng KaiHatch.</string>
-    <string name="update_dialog_cached_badge">Na-download at naberipika</string>
-    <string name="update_dialog_downloading_title">Dina-download ang Update</string>
+    <string name="update_dialog_title">Mag-update sa %1$s</string>
+    <string name="update_dialog_you_have">Mayroon kang %1$s</string>
+    <string name="update_dialog_whats_new">Ano ang bago</string>
+    <string name="update_dialog_no_notes">May kasamang mga pagpapahusay sa stability at update mula sa opisyal na release ng KaiHatch.</string>
+    <string name="update_dialog_cached_badge">na-download at nasuri na</string>
+    <string name="update_dialog_size_download">%1$s na download</string>
+    <string name="update_dialog_downloading_title">Dina-download ang %1$s</string>
     <string name="update_dialog_downloading_progress">%1$s ng %2$s</string>
-    <string name="update_downloading_preparing">Dina-download ang naberipikang APK…</string>
-    <string name="update_dialog_permission_title">Kailangan ng Pahintulot sa Pag-install</string>
-    <string name="update_dialog_permission_body">Kailangan ng Android ng pahintulot upang maipasa ng KaiHatch ang naberipikang APK sa system installer.</string>
-    <string name="update_dialog_error_title">Nabigo ang Update</string>
+    <string name="update_downloading_preparing">Nagda-download…</string>
+    <string name="update_dialog_permission_title">Payagan ang KaiHatch na mag-install ng mga update</string>
+    <string name="update_dialog_permission_body">Isang beses lang itong ipapapayag ng Android. Pagkatapos, bubukas ang mga update sa karaniwang installer.</string>
+    <string name="update_dialog_error_title">Hindi ma-update</string>
     <string name="update_action_update">I-update</string>
-    <string name="update_action_skip">Laktawan</string>
+    <string name="update_action_skip">Laktawan ang bersyong ito</string>
+    <string name="update_action_later">Mamaya</string>
     <string name="update_action_download">I-download</string>
     <string name="update_action_install">I-install</string>
-    <string name="update_action_open_settings">Payagan ang Pag-install</string>
-    <string name="update_action_retry">Subukan Muli</string>
+    <string name="update_action_open_settings">Buksan ang mga setting</string>
+    <string name="update_action_retry">Subukang muli</string>
     <string name="update_notif_channel_name">Mga Update ng App</string>
     <string name="update_notif_channel_desc">Mga abiso kapag may bagong opisyal na release ng KaiHatch</string>
     <string name="update_notif_available_title">Available na ang KaiHatch v%1$s</string>
