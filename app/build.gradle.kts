@@ -50,6 +50,12 @@ android {
     debug {
       signingConfig = signingConfigs.getByName("debugConfig")
     }
+    // Test build that installs next to the released app ("KaiHatch Dev", see src/dev).
+    create("dev") {
+      initWith(getByName("debug"))
+      applicationIdSuffix = ".dev"
+      matchingFallbacks += "debug"
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11

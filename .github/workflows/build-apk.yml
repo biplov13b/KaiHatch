@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Debug APK
+    name: Build Test APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -42,7 +42,16 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      # Keep one signing key between builds so a new test APK installs over the last one.
+      - name: Restore debug keystore
+        id: debug-keystore
+        uses: actions/cache/restore@v4
+        with:
+          path: debug.keystore
+          key: kaihatch-debug-keystore-v1
+
       - name: Generate debug keystore
+        if: steps.debug-keystore.outputs.cache-hit != 'true'
         run: |
           keytool -genkeypair \
             -v \
@@ -55,13 +64,33 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Save debug keystore
+        if: steps.debug-keystore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: debug.keystore
+          key: kaihatch-debug-keystore-v1
+
+      - name: Build test APK
+        run: ./gradlew :app:assembleDev --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
-          name: KaiHatch-Debug-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: KaiHatch-Dev-APK
+          path: app/build/outputs/apk/dev/*.apk
           if-no-files-found: error
+          retention-days: 30
+
+      # Runs after the upload, so the APK is available even when a test fails.
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: KaiHatch-Test-Report
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
           retention-days: 30
