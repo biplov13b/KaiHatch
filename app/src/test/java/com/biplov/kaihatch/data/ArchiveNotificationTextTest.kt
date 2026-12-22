@@ -61,6 +61,13 @@ class ArchiveNotificationTextTest {
     }
 
     @Test
+    fun foldersAreNotCountedAsFiles() {
+        val progress = unpacking(ExtractionStatus.EXTRACTING)
+            .copy(totalEntries = 14, completedEntries = 7, totalFolders = 4, completedFolders = 2)
+        assertTrue(ArchiveNotificationTexts.unpacking(app, progress, name)!!.line.startsWith("File 6 of 10"))
+    }
+
+    @Test
     fun timeLeftIsRounded() {
         fun left(seconds: Long) = ArchiveNotificationTexts.formatTimeLeft(app, seconds * mb, mb)
         assertNull(ArchiveNotificationTexts.formatTimeLeft(app, mb, 0L))

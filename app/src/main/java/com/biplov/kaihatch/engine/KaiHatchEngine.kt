@@ -185,7 +185,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: 0,
+                                totalFolders = completedSnapshot?.totalFolders ?: 0,
                                 completedEntries = completedSnapshot?.completedEntries ?: 0,
+                                completedFolders = completedSnapshot?.completedFolders ?: 0,
                                 originalArchiveBytes = originalArchiveSize,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
                                 bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -316,7 +318,9 @@ object KaiHatchEngine {
                             status = ExtractionStatus.ERROR,
                             isCrcValid = false,
                             totalEntries = completedSnapshot?.totalEntries ?: entriesToProcess.size,
+                            totalFolders = completedSnapshot?.totalFolders ?: entriesToProcess.count { it.isDirectory },
                             completedEntries = completedSnapshot?.completedEntries ?: 0,
+                            completedFolders = completedSnapshot?.completedFolders ?: 0,
                             originalArchiveBytes = originalArchiveSize,
                             currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
                             bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -601,7 +605,9 @@ object KaiHatchEngine {
                             status = ExtractionStatus.ERROR,
                             isCrcValid = false,
                             totalEntries = completedSnapshot?.totalEntries ?: 0,
+                            totalFolders = completedSnapshot?.totalFolders ?: 0,
                             completedEntries = completedSnapshot?.completedEntries ?: 0,
+                            completedFolders = completedSnapshot?.completedFolders ?: 0,
                             originalArchiveBytes = completedSnapshot?.originalArchiveBytes ?: 0L,
                             currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: 0L,
                             bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -689,7 +695,9 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         totalEntries = resumeState.totalEntries,
+                        totalFolders = resumeState.totalFolders,
                         completedEntries = resumeState.completedPaths.size,
+                        completedFolders = resumeState.completedFolders,
                         currentFileName = "Restoration failed",
                         originalArchiveBytes = resumeState.originalArchiveBytes,
                         currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -742,7 +750,9 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = resumeState.totalEntries,
+                    totalFolders = resumeState.totalFolders,
                     completedEntries = resumeState.completedPaths.size,
+                    completedFolders = resumeState.completedFolders,
                     currentFileName = "Restoration failed",
                     originalArchiveBytes = resumeState.originalArchiveBytes,
                     currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -766,7 +776,9 @@ object KaiHatchEngine {
                 isZip64 = resumeState.remainingEntries.any { it.isZip64 },
                 status = ExtractionStatus.FINALIZING,
                 totalEntries = resumeState.totalEntries,
+                totalFolders = resumeState.totalFolders,
                 completedEntries = resumeState.completedPaths.size,
+                completedFolders = resumeState.completedFolders,
                 currentFileName = "Finishing interrupted entry before restoring archive…",
                 originalArchiveBytes = resumeState.originalArchiveBytes,
                 currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -839,7 +851,9 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = resumeState.totalEntries,
+                    totalFolders = resumeState.totalFolders,
                     completedEntries = resumeState.completedPaths.size,
+                    completedFolders = resumeState.completedFolders,
                     currentFileName = "Restoration failed",
                     errorMessage = "Interrupted DEFLATED entry '$interruptedDeflateEntryPath' did not reach a verified completed journal state before ZIP restoration.",
                     outputDirectory = resumeState.targetDirPath,
@@ -1257,7 +1271,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: resumeState.totalEntries,
+                                totalFolders = completedSnapshot?.totalFolders ?: resumeState.totalFolders,
                                 completedEntries = completedSnapshot?.completedEntries ?: resumeState.completedPaths.size,
+                                completedFolders = completedSnapshot?.completedFolders ?: resumeState.completedFolders,
                                 errorMessage = errMsg,
                                 originalArchiveBytes = resumeState.originalArchiveBytes,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: resumeState.currentArchiveBytes,
@@ -1353,7 +1369,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: resumeState.totalEntries,
+                                totalFolders = completedSnapshot?.totalFolders ?: resumeState.totalFolders,
                                 completedEntries = completedSnapshot?.completedEntries ?: resumeState.completedPaths.size,
+                                completedFolders = completedSnapshot?.completedFolders ?: resumeState.completedFolders,
                                 errorMessage = errMsg,
                                 originalArchiveBytes = resumeState.originalArchiveBytes,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
@@ -1591,6 +1609,8 @@ object KaiHatchEngine {
         var activeEntryTargetOut: TargetOutput? = null
         var completedCount = 0
         var totalEntriesCount = 1
+        var completedFolderCount = 0
+        var totalFolderCount = 0
         var activeFileName = ""
         var activeEntryWritten = 0L
         var activeEntryTotal = 0L
@@ -1606,7 +1626,9 @@ object KaiHatchEngine {
                 isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                 status = statusOverride,
                 totalEntries = totalEntriesCount,
+                totalFolders = totalFolderCount,
                 completedEntries = completedCount,
+                completedFolders = completedFolderCount,
                 currentFileName = activeFileName,
                 currentFileBytesProcessed = activeEntryWritten,
                 currentFileTotalBytes = activeEntryTotal,
@@ -1648,6 +1670,7 @@ object KaiHatchEngine {
             archive.use { sevenZArchive ->
                 val allMeta = sevenZArchive.entries.toList()
                 totalEntriesCount = allMeta.size.coerceAtLeast(1)
+                totalFolderCount = allMeta.count { it.isDirectory }
                 totalUncompressedBytes = allMeta.sumOf { if (it.size > 0L) it.size else 0L }.coerceAtLeast(originalArchiveSize)
                 logJournal("7Z ARCHIVE OPENED: $totalEntriesCount entries, uncompressed total: ${formatSize(totalUncompressedBytes)}")
                 allMeta.take(3).forEach { e ->
@@ -1712,6 +1735,7 @@ object KaiHatchEngine {
                                 relativeDirPath = rawPath
                             )
                         }
+                        completedFolderCount++
                         completedCount++
                         continue
                     }
@@ -1836,7 +1860,9 @@ object KaiHatchEngine {
                                 isCrcValid = false,
                                 errorMessage = fullErr,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedCount,
+                                completedFolders = completedFolderCount,
                                 currentFileName = rawPath.substringAfterLast('/'),
                                 currentEntryCrc = actual7zCrc,
                                 originalArchiveBytes = originalArchiveSize,
@@ -1874,7 +1900,9 @@ object KaiHatchEngine {
                             isZeroCopySaf = isZeroCopySaf,
                             status = ExtractionStatus.CANCELLED,
                             totalEntries = totalEntriesCount,
+                            totalFolders = totalFolderCount,
                             completedEntries = completedCount,
+                            completedFolders = completedFolderCount,
                             totalUncompressedBytes = totalUncompressedBytes,
                             originalArchiveBytes = originalArchiveSize,
                             currentArchiveBytesOnDisk = currentDiskBytes,
@@ -1909,7 +1937,9 @@ object KaiHatchEngine {
                                 isCrcValid = false,
                                 errorMessage = syncErr,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedCount,
+                                completedFolders = completedFolderCount,
                                 originalArchiveBytes = originalArchiveSize,
                                 currentArchiveBytesOnDisk = currentDiskBytes,
                                 bytesExtracted = bytesExtracted,
@@ -1943,7 +1973,9 @@ object KaiHatchEngine {
                     isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                     status = ExtractionStatus.COMPLETED,
                     totalEntries = completedCount.coerceAtLeast(1),
+                    totalFolders = completedFolderCount,
                     completedEntries = completedCount.coerceAtLeast(1),
+                    completedFolders = completedFolderCount,
                     currentFileName = "Complete",
                     totalUncompressedBytes = bytesExtracted.coerceAtLeast(totalUncompressedBytes),
                     originalArchiveBytes = originalArchiveSize,
@@ -2050,6 +2082,7 @@ object KaiHatchEngine {
                     isCrcValid = false,
                     errorMessage = fullErrorMessage,
                     completedEntries = completedCount,
+                    completedFolders = completedFolderCount,
                     currentArchiveBytesOnDisk = currentDiskBytes,
                     bytesReclaimed = bytesReclaimed,
                     journalLogs = journalSnapshot,
@@ -2304,6 +2337,9 @@ object KaiHatchEngine {
         val journalCommitLock = Any()
         val totalEntriesCount = entries.size + initialCompletedPaths.size
         val atomicCompletedCount = AtomicInteger(initialCompletedPaths.size)
+        val initialFolderCount = initialCompletedPaths.count { it.endsWith("/") }
+        val totalFolderCount = entries.count { it.isDirectory } + initialFolderCount
+        val completedFolderCount = AtomicInteger(initialFolderCount)
         val atomicBytesExtracted = AtomicLong(0L)
         var bytesReclaimed = initialReclaimedBytes
         var payloadConsumedInPlace = initialCompletedPaths.isNotEmpty()
@@ -2412,7 +2448,9 @@ object KaiHatchEngine {
                 isZip64 = isZip64,
                 status = status,
                 totalEntries = totalEntriesCount,
+                totalFolders = totalFolderCount,
                 completedEntries = atomicCompletedCount.get(),
+                completedFolders = completedFolderCount.get(),
                 currentFileName = entryName,
                 currentFileBytesProcessed = entryWritten,
                 currentFileTotalBytes = entryTotal,
@@ -2569,6 +2607,7 @@ object KaiHatchEngine {
                         relativeDirPath = entry.path
                     )
                 }
+                completedFolderCount.incrementAndGet()
                 atomicCompletedCount.incrementAndGet()
                 completedPaths.add(entry.path)
                 return SingleEntryOutcome.Success(entry, entry.localHeaderOffset, entry.crc32, true)
@@ -3003,7 +3042,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -4597,7 +4638,9 @@ object KaiHatchEngine {
                             isZip64 = isZip64,
                             status = ExtractionStatus.FINALIZING,
                             totalEntries = totalEntriesCount,
+                            totalFolders = totalFolderCount,
                             completedEntries = atomicCompletedCount.get(),
+                            completedFolders = completedFolderCount.get(),
                             currentFileName = "Finalizing remaining archive…",
                             currentFileBytesProcessed = entry.uncompressedSize,
                             currentFileTotalBytes = entry.uncompressedSize,
@@ -4626,7 +4669,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.TRUNCATING,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = entry.name,
                         currentFileBytesProcessed = entry.uncompressedSize,
                         currentFileTotalBytes = entry.uncompressedSize,
@@ -4783,6 +4828,7 @@ object KaiHatchEngine {
                         isCrcValid = false,
                         errorMessage = fullErr,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentArchiveBytesOnDisk = currentDiskBytes,
                         originalArchiveBytes = originalArchiveSize,
                         bytesExtracted = atomicBytesExtracted.get(),
@@ -4806,7 +4852,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -4872,7 +4920,9 @@ object KaiHatchEngine {
                                 isZip64 = isZip64,
                                 status = ExtractionStatus.TRUNCATING,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = atomicCompletedCount.get(),
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = lastEntry.name,
                                 currentFileBytesProcessed = lastEntry.uncompressedSize,
                                 currentFileTotalBytes = lastEntry.uncompressedSize,
@@ -4911,7 +4961,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = "Cancelled",
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
@@ -5011,7 +5063,9 @@ object KaiHatchEngine {
                                 isZip64 = restoreOutcome.isZip64,
                                 status = ExtractionStatus.CANCELLED,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedPaths.size,
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = if (restoreOutcome.noRewriteNeeded) {
                                     "Stopped (archive untouched)"
                                 } else {
@@ -5044,7 +5098,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedPaths.size,
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = "Finalization failed",
                                 errorMessage = failMsg,
                                 totalUncompressedBytes = totalUncompressedBytes,
@@ -5075,7 +5131,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = completedPaths.size,
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = "Stopped at safe boundary",
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
@@ -5115,7 +5173,9 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = totalEntriesCount,
+                    totalFolders = totalFolderCount,
                     completedEntries = finalCompletedCount,
+                    completedFolders = completedFolderCount.get(),
                     errorMessage = errMsg,
                     originalArchiveBytes = originalArchiveSize,
                     currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5158,7 +5218,9 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = finalCompletedCount,
+                        completedFolders = completedFolderCount.get(),
                         errorMessage = syncErr,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5198,7 +5260,9 @@ object KaiHatchEngine {
             isZip64 = isZip64,
             status = ExtractionStatus.COMPLETED,
             totalEntries = totalEntriesCount,
+            totalFolders = totalFolderCount,
             completedEntries = finalCompletedCount,
+            completedFolders = completedFolderCount.get(),
             currentFileName = "Complete",
             currentFileBytesProcessed = 0L,
             currentFileTotalBytes = 0L,

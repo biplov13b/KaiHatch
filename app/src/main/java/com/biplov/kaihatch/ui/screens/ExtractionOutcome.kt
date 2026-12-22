@@ -72,8 +72,8 @@ internal fun stopQuestionBody(outcome: ArchiveOutcome, archiveName: String): Str
 @Composable
 internal fun endedSummary(progress: ExtractionProgress, hasResumeCard: Boolean): String {
     val name = StorageHelper.isolateLtr(shortenMiddle(progress.archiveName))
-    val done = progress.completedEntries
-    val total = progress.totalEntries
+    val done = progress.completedFiles
+    val total = progress.totalFiles
     val folder = progress.outputFolderName()?.let { StorageHelper.isolateLtr(shortenMiddle(it)) }
 
     val files = when {

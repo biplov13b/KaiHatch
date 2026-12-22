@@ -30,8 +30,8 @@ data class RecoveryCardState(
     val showResumeButton: Boolean,
     val showRestoreButton: Boolean,
     val isPendingRestoreRetry: Boolean,
-    val remainingEntriesCount: Int,
-    val restoreRemainingCount: Int,
+    val remainingFilesCount: Int,
+    val restoreFilesCount: Int,
     val pendingDeflateTailSwapEntryPath: String?,
     val unavailableReason: String? = null,
     val secondaryReason: String? = null,
@@ -56,6 +56,7 @@ fun resolveRecoveryCardState(
         .coerceAtLeast(resumeState.remainingEntries.size)
         .coerceAtLeast(0)
     val restoreRemainingCount = restorable?.remainingCount ?: remainingEntriesCount
+    val remainingFolders = resumeState.remainingEntries.count { it.isDirectory }
 
     val resumeFailReason = (resumeEligibility as? ResumeJournalManager.ResumeEligibility.Unrecoverable)?.reason
     val restoreFailReason = when (restoreEligibility) {
@@ -107,8 +108,8 @@ fun resolveRecoveryCardState(
         showResumeButton = canResume,
         showRestoreButton = canRestore,
         isPendingRestoreRetry = isPendingRestore,
-        remainingEntriesCount = remainingEntriesCount,
-        restoreRemainingCount = restoreRemainingCount,
+        remainingFilesCount = (remainingEntriesCount - remainingFolders).coerceAtLeast(0),
+        restoreFilesCount = (restoreRemainingCount - remainingFolders).coerceAtLeast(0),
         pendingDeflateTailSwapEntryPath = restorable?.pendingDeflateTailSwapEntryPath,
         unavailableReason = unavailableReason,
         secondaryReason = secondaryReason,

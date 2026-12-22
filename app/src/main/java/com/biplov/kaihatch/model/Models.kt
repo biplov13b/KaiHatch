@@ -532,7 +532,13 @@ data class ArchiveSummary(
     val spaceSavedWithHatch: Long,
     val deviceFreeSpace: Long,
     val storagePlan: PreExtractionStoragePlan? = null
-)
+) {
+    val folderCount: Int = entries.count { it.isDirectory }
+
+    /** The count to show: files only. [entryCount] includes folders. */
+    val fileCount: Int
+        get() = (entryCount - folderCount).coerceAtLeast(0)
+}
 
 @Immutable
 enum class VerificationLevel {
@@ -654,8 +660,18 @@ data class ExtractionProgress(
     /** True once Stop has rebuilt a working archive from the files that were left. */
     val isArchiveRebuilt: Boolean = false,
     /** Set when the archive couldn't be opened at all, so nothing was unpacked. */
-    val openFailure: ArchiveOpenFailure? = null
+    val openFailure: ArchiveOpenFailure? = null,
+    /** How many of [totalEntries] and [completedEntries] are folders. Both counts include them. */
+    val totalFolders: Int = 0,
+    val completedFolders: Int = 0
 ) {
+    /** The counts to show: files only. */
+    val totalFiles: Int
+        get() = (totalEntries - totalFolders).coerceAtLeast(0)
+
+    val completedFiles: Int
+        get() = (completedEntries - completedFolders).coerceAtLeast(0)
+
     /** False as soon as unpacking in place has removed anything from the archive. */
     val isArchiveUnchanged: Boolean
         get() = !isHatchMode || (bytesReclaimed <= 0L && currentArchiveBytesOnDisk >= originalArchiveBytes)
@@ -669,6 +685,7 @@ data class ExtractionProgress(
         if (archiveName != previous.archiveName) return this
         return copy(
             totalEntries = if (totalEntries > 0) totalEntries else previous.totalEntries,
+            totalFolders = if (totalEntries > 0) totalFolders else previous.totalFolders,
             outputDirectory = outputDirectory ?: previous.outputDirectory
         )
     }
@@ -706,7 +723,16 @@ data class ResumeJournalState(
     val targetTreeUriString: String? = null,
     val targetFolderDocUriString: String? = null,
     val hasPendingRestoration: Boolean = false
-)
+) {
+    val completedFolders: Int
+        get() = completedPaths.count { it.endsWith("/") }
+
+    val totalFolders: Int
+        get() = completedFolders + remainingEntries.count { it.isDirectory }
+
+    val totalFiles: Int
+        get() = (totalEntries - totalFolders).coerceAtLeast(0)
+}
 
 @Immutable
 enum class RestorationPhase(val code: Int) {

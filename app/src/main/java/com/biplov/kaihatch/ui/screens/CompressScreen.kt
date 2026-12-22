@@ -287,17 +287,6 @@ fun CompressScreen(
                                 addFolderButton(Modifier)
                             }
                         }
-                        if (packableFolders.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(12.dp))
-                            packableFolders.forEach { folder ->
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-                                ExtractedFolderPackRow(
-                                    folder = folder,
-                                    isAdded = false,
-                                    onAdd = { folder.localFile?.let { viewModel.addItemToCompress(it) } }
-                                )
-                            }
-                        }
                     }
                 }
             }
@@ -364,33 +353,6 @@ fun CompressScreen(
                         contentDescription = stringResource(R.string.compress_remove_item_cd),
                         onClick = { viewModel.removeItemToCompress(file) }
                     )
-                }
-            }
-
-            if (packableFolders.isNotEmpty()) {
-                item(key = "compress_recompress_header", contentType = "section_header") {
-                    SectionLabel(
-                        text = stringResource(R.string.compress_recompress_section_title),
-                        modifier = Modifier.padding(top = 14.dp, bottom = 8.dp)
-                    )
-                }
-                itemsIndexed(
-                    items = packableFolders,
-                    key = { _, folder -> "recompress_${folder.id}" },
-                    contentType = { _, _ -> "recompress_folder_item" }
-                ) { idx, folder ->
-                    Surface(
-                        shape = packRowShape(idx, packableFolders.size),
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.padding(bottom = 2.dp)
-                    ) {
-                        ExtractedFolderPackRow(
-                            folder = folder,
-                            isAdded = folder.localFile in queuedFiles,
-                            onAdd = { folder.localFile?.let { viewModel.addItemToCompress(it) } },
-                            modifier = Modifier.padding(start = 16.dp, end = 8.dp)
-                        )
-                    }
                 }
             }
         }
@@ -562,6 +524,33 @@ fun CompressScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
+        }
+
+        if (packableFolders.isNotEmpty()) {
+            item(key = "compress_recompress_header", contentType = "section_header") {
+                SectionLabel(
+                    text = stringResource(R.string.compress_recompress_section_title),
+                    modifier = Modifier.padding(top = 14.dp, bottom = 8.dp)
+                )
+            }
+            itemsIndexed(
+                items = packableFolders,
+                key = { _, folder -> "recompress_${folder.id}" },
+                contentType = { _, _ -> "recompress_folder_item" }
+            ) { idx, folder ->
+                Surface(
+                    shape = packRowShape(idx, packableFolders.size),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.padding(bottom = 2.dp)
+                ) {
+                    ExtractedFolderPackRow(
+                        folder = folder,
+                        isAdded = folder.localFile in queuedFiles,
+                        onAdd = { folder.localFile?.let { viewModel.addItemToCompress(it) } },
+                        modifier = Modifier.padding(start = 16.dp, end = 8.dp)
                     )
                 }
             }

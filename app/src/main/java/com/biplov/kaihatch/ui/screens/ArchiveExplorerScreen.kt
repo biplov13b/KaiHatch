@@ -64,6 +64,8 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -245,11 +247,15 @@ fun ArchiveExplorerScreen(
                 modifier = Modifier.weight(1f)
             )
             if (hasOpenedArchive) {
-                RowIconButton(
+                val closeDescription = stringResource(R.string.explorer_close_archive_cd)
+                QuietChip(
+                    text = stringResource(R.string.action_close),
                     icon = Icons.Default.Close,
-                    contentDescription = stringResource(R.string.explorer_close_archive_cd),
                     onClick = { viewModel.closeExplorerArchive() },
-                    modifier = Modifier.testTag("explorer_close_archive_button")
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .testTag("explorer_close_archive_button")
+                        .semantics { contentDescription = closeDescription }
                 )
             }
         }
@@ -680,13 +686,13 @@ private fun ExplorerExtractionFeedbackBanner(
                     text = if (isExtracting) {
                         stringResource(
                             R.string.explorer_extracting_position,
-                            (progress.completedEntries + 1).coerceAtMost(progress.totalEntries.coerceAtLeast(1)),
-                            progress.totalEntries.coerceAtLeast(1)
+                            (progress.completedFiles + 1).coerceAtMost(progress.totalFiles.coerceAtLeast(1)),
+                            progress.totalFiles.coerceAtLeast(1)
                         )
                     } else {
                         stringResource(
                             R.string.explorer_extracted_files,
-                            pluralStringResource(R.plurals.file_count, progress.totalEntries, progress.totalEntries)
+                            pluralStringResource(R.plurals.file_count, progress.totalFiles, progress.totalFiles)
                         )
                     },
                     style = MaterialTheme.typography.titleSmall,

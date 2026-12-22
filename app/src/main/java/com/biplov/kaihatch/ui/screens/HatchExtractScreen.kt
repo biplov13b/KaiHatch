@@ -929,20 +929,20 @@ fun HatchExtractScreen(
                     Column(modifier = Modifier.padding(16.dp)) {
                         val restoreSubtitle = when {
                             recoveryCard.isPendingRestoreRetry ->
-                                stringResource(R.string.extract_restore_retry_subtitle, recoveryCard.restoreRemainingCount)
+                                stringResource(R.string.extract_restore_retry_subtitle, recoveryCard.restoreFilesCount)
                             recoveryCard.pendingDeflateTailSwapEntryPath != null ->
                                 stringResource(
                                     R.string.extract_restore_finish_entry_then_zip_subtitle,
-                                    recoveryCard.restoreRemainingCount
+                                    recoveryCard.restoreFilesCount
                                 )
                             else ->
-                                stringResource(R.string.extract_restore_remaining_zip_subtitle, recoveryCard.restoreRemainingCount)
+                                stringResource(R.string.extract_restore_remaining_zip_subtitle, recoveryCard.restoreFilesCount)
                         }
                         val remainingText = stringResource(
                             R.string.extract_resume_ready_subtitle,
                             resumeState.archiveName,
-                            recoveryCard.remainingEntriesCount,
-                            resumeState.totalEntries
+                            recoveryCard.remainingFilesCount,
+                            resumeState.totalFiles
                         )
                         val cardSubtitle = when {
                             recoveryCard.showResumeButton && resumeState.bytesReclaimedSoFar > 0L ->
@@ -1165,7 +1165,7 @@ fun HatchExtractScreen(
                             Text(
                                 text = stringResource(
                                     R.string.extract_selected_archive_meta,
-                                    summary.entryCount,
+                                    summary.fileCount,
                                     StorageHelper.formatBytesForDisplay(summary.fileSizeBytes),
                                     summary.format.extension.uppercase()
                                 ),
@@ -2891,8 +2891,8 @@ private fun LiveExtractionHudCard(
                         Text(
                             text = " · " + stringResource(
                                 R.string.extract_hud_file_position,
-                                (progress.completedEntries + 1).coerceAtMost(progress.totalEntries),
-                                progress.totalEntries
+                                (progress.completedFiles + 1).coerceAtMost(progress.totalFiles),
+                                progress.totalFiles
                             ),
                             style = factStyle,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -2919,7 +2919,7 @@ private fun LiveExtractionHudCard(
             // TAR stores no checksums, so only claim passing checks for the formats that have them.
             val hasChecksums = !progress.archiveName.contains(Regex("\\.(tar(\\.\\w+)?|tgz)$", RegexOption.IGNORE_CASE))
             Text(
-                text = if (progress.isCrcValid && hasChecksums && progress.completedEntries > 0) {
+                text = if (progress.isCrcValid && hasChecksums && progress.completedFiles > 0) {
                     transferred + " · " + stringResource(R.string.extract_hud_crc_passing)
                 } else {
                     transferred
@@ -2992,14 +2992,14 @@ private fun ExtractionCompletedCard(
                             text = if (progress.isHatchMode) {
                                 stringResource(
                                     R.string.extract_completed_summary_reclaimed,
-                                    progress.totalEntries,
+                                    progress.totalFiles,
                                     StorageHelper.formatBytesForDisplay(progress.bytesExtracted),
                                     StorageHelper.formatBytesForDisplay(progress.bytesReclaimed)
                                 )
                             } else {
                                 stringResource(
                                     R.string.extract_completed_summary,
-                                    progress.totalEntries,
+                                    progress.totalFiles,
                                     StorageHelper.formatBytesForDisplay(progress.bytesExtracted)
                                 )
                             },

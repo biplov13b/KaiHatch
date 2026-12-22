@@ -157,7 +157,7 @@ class RecoveryUxAndDiagnosticsTest {
         assertTrue("Restore Remaining ZIP button must be visible", card.showRestoreButton)
         assertFalse(card.isPendingRestoreRetry)
         assertEquals("stream/large_deflate.bin", card.pendingDeflateTailSwapEntryPath)
-        assertEquals(1, card.restoreRemainingCount)
+        assertEquals(1, card.restoreFilesCount)
         assertFalse(card.isSafDirectPosixLimitation)
     }
 

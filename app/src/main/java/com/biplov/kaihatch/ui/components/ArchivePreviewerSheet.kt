@@ -85,7 +85,7 @@ fun ArchivePreviewerDialog(
     }
     val filesInFolder = remember(summary.entries) { countFilesPerFolder(summary.entries) }
     val fileCount = remember(summary) {
-        if (summary.entries.isEmpty()) summary.entryCount else summary.entries.count { !it.isDirectory }
+        summary.fileCount
     }
 
     activeEntry?.let { target ->

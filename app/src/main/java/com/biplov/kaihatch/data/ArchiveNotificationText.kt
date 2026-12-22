@@ -32,11 +32,11 @@ internal object ArchiveNotificationTexts {
             ExtractionStatus.ANALYZING -> preparing(context, R.string.notif_extracting_title, archiveName)
 
             ExtractionStatus.EXTRACTING, ExtractionStatus.TRUNCATING -> {
-                val position = if (progress.totalEntries > 0) {
+                val position = if (progress.totalFiles > 0) {
                     context.getString(
                         R.string.notif_file_position,
-                        (progress.completedEntries + 1).coerceAtMost(progress.totalEntries),
-                        progress.totalEntries
+                        (progress.completedFiles + 1).coerceAtMost(progress.totalFiles),
+                        progress.totalFiles
                     )
                 } else ""
                 running(
@@ -82,7 +82,7 @@ internal object ArchiveNotificationTexts {
 
     fun unpacked(context: Context, progress: ExtractionProgress, archiveName: String) = ArchiveNotificationText(
         title = context.getString(R.string.notif_extracted_title, archiveName),
-        line = countAndSize(context, progress.totalEntries, progress.bytesExtracted)
+        line = countAndSize(context, progress.totalFiles, progress.bytesExtracted)
     )
 
     fun unpackFailed(context: Context, archiveName: String, reason: String?) = ArchiveNotificationText(
