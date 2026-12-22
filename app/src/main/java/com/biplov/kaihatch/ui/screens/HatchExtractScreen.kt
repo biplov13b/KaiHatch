@@ -2357,7 +2357,7 @@ fun HatchExtractScreen(
                                         Icon(
                                             imageVector = Icons.Default.Delete,
                                             contentDescription = stringResource(R.string.extract_folder_delete_cd),
-                                            tint = MaterialTheme.colorScheme.error,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(15.dp)
                                         )
                                     }
@@ -3723,7 +3723,7 @@ private fun ExtractedDirectoryTreeNodeRow(
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = stringResource(R.string.extract_folder_delete_cd),
-                                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.75f),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(14.dp)
                                     )
                                 }
@@ -3824,7 +3824,7 @@ private fun ExtractedDirectoryTreeNodeRow(
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = stringResource(R.string.extract_file_delete_cd),
-                                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(14.dp)
                                     )
                                 }

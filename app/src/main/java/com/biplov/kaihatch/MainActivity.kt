@@ -1171,9 +1171,6 @@ private fun ExpressiveActionTile(
     }
 }
 
-private val PauseBlueContainer = Color(0xFF0C4A6E)
-private val PauseBlueContent = Color(0xFFE0F2FE)
-private val PauseBlueAccent = Color(0xFF38BDF8)
 
 internal fun areSystemAnimationsEnabled(context: Context): Boolean {
     return try {
@@ -1294,11 +1291,11 @@ private fun AnimatedExtractionFloatingControls(
                         .size(width = 68.dp, height = 68.dp)
                         .clip(ActionTileShape)
                         .background(
-                            if (pauseActionEnabled) PauseBlueContainer else PauseBlueContainer.copy(alpha = 0.6f)
+                            if (pauseActionEnabled) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f)
                         )
                         .border(
                             width = 1.dp,
-                            color = PauseBlueAccent.copy(alpha = if (pauseActionEnabled) 0.45f else 0.22f),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (pauseActionEnabled) 0.45f else 0.22f),
                             shape = ActionTileShape
                         )
                         .clickable(
@@ -1316,7 +1313,7 @@ private fun AnimatedExtractionFloatingControls(
                     Icon(
                         imageVector = pauseResumeIcon,
                         contentDescription = pauseResumeDesc,
-                        tint = if (pauseActionEnabled) PauseBlueContent else PauseBlueContent.copy(alpha = 0.65f),
+                        tint = if (pauseActionEnabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.height(3.dp))
@@ -1327,7 +1324,7 @@ private fun AnimatedExtractionFloatingControls(
                             letterSpacing = 0.5.sp
                         ),
                         fontWeight = FontWeight.ExtraBold,
-                        color = if (pauseActionEnabled) PauseBlueContent else PauseBlueContent.copy(alpha = 0.65f),
+                        color = if (pauseActionEnabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
