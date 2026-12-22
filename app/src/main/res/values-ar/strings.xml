@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">فك الضغط</string>
     <string name="nav_pack">ضغط</string>
-    <string name="nav_browse">تصفح</string>
     <string name="nav_history">السجل</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">فتح</string>
-    <string name="action_extract_count">استخراج (%1$d)</string>
     <string name="action_demo">تجربة</string>
     <string name="action_clear">مسح</string>
     <string name="action_pause">إيقاف مؤقت</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">استخرج بذكاء. استخدم مساحة أقل.</string>
     <string name="extract_empty_body">اضغط على «فتح» لاختيار ملف ZIP أو 7Z أو APK أو TAR أو TAR.GZ. تظهر هنا أيضًا الأرشيفات الموجودة في مجلد الاستخراج.</string>
     <string name="extract_empty_title">لا يوجد أرشيف مفتوح</string>
-    <string name="compress_header_badge">منشئ الأرشيف</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">أنشئ أرشيفات مضغوطة أو محمية بكلمة مرور مباشرة في مجلدك</string>
-    <string name="explorer_header_badge_preview">معاينة الأرشيف</string>
+    <string name="compress_header_subtitle">أنشئ ملف ZIP أو 7Z أو TAR أو TAR.GZ من ملفاتك.</string>
     <string name="explorer_header_title">المستكشف</string>
     <string name="explorer_header_subtitle_default">افحص المجلدات، وعاين الملفات، واستخرج ما تحتاجه فقط</string>
     <string name="explorer_empty_title">لم يتم تحميل أي أرشيف</string>
-    <string name="explorer_empty_subtitle">انقر على زر الفتح العائم أسفل اليسار لفحص ومعاينة أي حاوية ZIP أو ZIP64 أو 7Z أو APK أو TAR أو TAR.GZ دون استخراج الملف بالكامل.</string>
+    <string name="explorer_empty_subtitle">افتح ملف ZIP أو 7Z أو APK أو TAR أو TAR.GZ لتصفح محتواه واستخراج ما تحتاجه فقط.</string>
     <string name="history_header_badge">المساحة الموفّرة</string>
     <string name="history_header_title">دفتر التوفير</string>
     <string name="history_header_subtitle">تتبّع الأرشيفات المستخرجة وإجمالي مساحة التخزين الموفّرة</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">لم يتم تحديد الوصول الدائم للمجلد بعد. يرجى اختيار مجلد وجهة (مثل التنزيلات أو مجلد مخصص) حتى يتمكن KaiHatch من فك ضغط الملفات مباشرة إلى وحدة التخزين لديك.\n\nسيبدأ الاستخراج تلقائيًا فور اختيارك للمجلد.</string>
     <string name="dialog_persistent_folder_extract_confirm">تحديد المجلد والاستخراج</string>
 
-    <string name="dialog_output_folder_title">حدد مجلد الإخراج أولاً</string>
     <string name="dialog_output_folder_compress_body">يرجى اختيار مجلد وجهة (نفس مجلد الإخراج المستخدم للاستخراج) حتى يتمكن KaiHatch من حفظ الأرشيف الذي أنشأته تلقائيًا ومباشرة في وحدة تخزين جهازك.</string>
-    <string name="dialog_output_folder_compress_confirm">تحديد المجلد والضغط</string>
     <string name="dialog_output_folder_explorer_body">يرجى اختيار مجلد وجهة حتى يتمكن KaiHatch من فك ضغط ملفاتك المحددة مباشرة إلى وحدة التخزين لديك.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; جاهز\n&gt; حدد أرشيفًا لبدء فك الضغط.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">تنسيق الحاوية</string>
-    <string name="compress_format_desc_zip">.zip • ضغط Deflate عالمي مع كلمة مرور ZipCrypto اختيارية</string>
-    <string name="compress_format_desc_7z">.7z • ضغط أرشيف صلب LZMA2 بنسبة عالية</string>
-    <string name="compress_format_desc_rar">.rar • حاوية أرشيف متوافقة مع كلمة مرور اختيارية</string>
-    <string name="compress_format_desc_tar">.tar • أرشيف تدفق POSIX غير مضغوط</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • حزمة TAR متوافقة مع POSIX مضغوطة بـ Gzip</string>
-    <string name="compress_format_desc_default">.zip • أرشيف Deflate قياسي</string>
+    <string name="compress_container_format_label">التنسيق</string>
+    <string name="compress_format_desc_zip">يُفتح في أي مكان</string>
+    <string name="compress_format_desc_7z">ملفات أصغر، وضغط أبطأ</string>
+    <string name="compress_format_desc_tar">بدون ضغط، تبقى الملفات كما هي</string>
+    <string name="compress_format_desc_tar_gz">ملف TAR مضغوط، شائع على Linux</string>
     <string name="compress_output_name_label">اسم أرشيف الإخراج</string>
-    <string name="compress_level_label">مستوى الضغط</string>
-    <string name="compress_level_store">تخزين (0)</string>
-    <string name="compress_level_fast">سريع (1)</string>
-    <string name="compress_level_balanced">متوازن (6)</string>
-    <string name="compress_level_ultra">فائق (9)</string>
+    <string name="compress_level_label">الضغط</string>
+    <string name="compress_level_store">تخزين</string>
+    <string name="compress_level_fast">سريع</string>
+    <string name="compress_level_balanced">متوازن</string>
+    <string name="compress_level_ultra">فائق</string>
     <string name="compress_password_optional_label">حماية بكلمة مرور (اختياري)</string>
-    <string name="compress_save_to_format">حفظ في: %1$s</string>
-    <string name="compress_output_folder_not_selected">مجلد الإخراج: غير محدد</string>
-    <string name="compress_save_to_subtitle_granted">يتم الحفظ تلقائيًا ومباشرة في مجلد الاستخراج</string>
-    <string name="compress_save_to_subtitle_ungranted">تتم المطالبة عند الضغط</string>
-    <string name="compress_packing_title">جارٍ الضغط (%1$s)...</string>
-    <string name="compress_overall_progress_format">التقدم الإجمالي (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">حفظ في</string>
+    <string name="compress_packing_title">جارٍ الضغط (%1$s)</string>
     <string name="compress_working">جارٍ العمل...</string>
+    <string name="compress_added_label">أُضيف</string>
+    <string name="compress_add_action">إضافة</string>
+    <string name="compress_stopped_body">أُزيل الأرشيف غير المكتمل. ملفاتك لم تتغير.</string>
+    <string name="compress_stopped_title">توقّف الضغط</string>
+    <string name="compress_failed_body">لم يُحفظ أي شيء.</string>
+    <string name="compress_failed_title">تعذّر إنشاء الأرشيف</string>
+    <string name="compress_open_in_unpack">فتح في %1$s</string>
+    <string name="size_percent_smaller">أصغر بنسبة %1$d%%</string>
+    <string name="compress_password_set_action">تعيين</string>
+    <string name="compress_password_none">بدون</string>
     <string name="compress_output_bytes_format">الإخراج: %1$s</string>
-    <string name="compress_completed_title">تم إنشاء الأرشيف بنجاح!</string>
+    <string name="compress_completed_title">تم إنشاء الأرشيف بنجاح</string>
     <string name="compress_completed_saved_to">تم الحفظ في %1$s</string>
     <string name="compress_completed_default_folder">مجلد الإخراج</string>
-    <string name="compress_bento_input">الإدخال</string>
-    <string name="compress_bento_compressed">مضغوط</string>
-    <string name="compress_bento_reduced">مخفّض</string>
-    <string name="compress_share_archive">مشاركة الأرشيف</string>
-    <string name="compress_open_in_extractor">فتح في مستخرج KaiHatch</string>
     <string name="compress_files_section_title">ملفات للضغط</string>
     <string name="compress_add_files_chip">ملفات</string>
     <string name="compress_add_folder_chip">مجلد</string>
     <string name="compress_clear_chip">مسح</string>
     <string name="compress_empty_queue_title">لا توجد ملفات أو مجلدات في قائمة الانتظار</string>
-    <string name="compress_empty_queue_subtitle">أضف ملفات فردية أو مجلدًا كاملاً من وحدة تخزين جهازك لضغطها.</string>
     <string name="compress_add_files_button">إضافة ملفات</string>
     <string name="compress_add_folder_button">إضافة مجلد</string>
     <string name="compress_remove_item_cd">إزالة</string>
     <string name="compress_create_archive_button">إنشاء أرشيف %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d عناصر • يتم الحفظ تلقائيًا في %2$s</string>
     <string name="compress_recompress_section_title">إعادة ضغط المجلدات المستخرجة</string>
-    <string name="compress_folder_meta_saf">%1$s • مجلد تخزين</string>
-    <string name="compress_folder_meta_local">%1$s • انقر للإضافة</string>
-    <string name="compress_add_badge">+ إضافة</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d ملفات</string>
     <string name="explorer_close_archive_cd">إغلاق الأرشيف</string>
     <string name="explorer_search_placeholder">البحث عن ملفات داخل الأرشيف...</string>
     <string name="explorer_clear_search_cd">مسح</string>
-    <string name="explorer_extracting_banner">جارٍ الاستخراج (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">تم استخراج %1$d عناصر (%2$s)</string>
     <string name="explorer_view_files_button">عرض الملفات</string>
-    <string name="explorer_batch_selected_count">تم تحديد %1$d عناصر لفك الضغط الدفعي</string>
     <string name="explorer_invert_selection">عكس</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d نتائج</string>
-    <string name="explorer_select_all_cd">تحديد جميع الملفات في المجلد</string>
-    <string name="explorer_deselect_all">إلغاء تحديد الكل</string>
-    <string name="explorer_select_all_count">تحديد الكل (%1$d)</string>
+    <string name="explorer_root_crumb">كل الملفات</string>
+    <string name="explorer_select_all">تحديد الكل</string>
     <string name="explorer_folder_empty">المجلد فارغ</string>
-    <string name="explorer_entry_meta_saved">%1$s • تم توفير %2$d%%</string>
-    <string name="explorer_directory_subtitle">دليل • انقر للتصفح</string>
+    <string name="viewer_checksum">المجموع الاختباري (CRC32)</string>
+    <string name="viewer_method">الطريقة</string>
+    <string name="viewer_in_archive">في الأرشيف</string>
+    <string name="explorer_extract_files">استخراج %1$s</string>
+    <string name="explorer_extracted_files">تم استخراج %1$s</string>
+    <string name="explorer_extracting_position">جارٍ استخراج %1$d من %2$d</string>
+    <string name="explorer_entry_smaller">أصغر بنسبة %1$d%% في الأرشيف</string>
+    <string name="explorer_entry_protected">محمي بكلمة مرور</string>
+    <string name="explorer_search_none_hint">يشمل البحث كل مجلد في الأرشيف.</string>
+    <string name="explorer_search_none">لا توجد ملفات تطابق \"%1$s\"</string>
+    <string name="explorer_search_found">النتائج: %1$s</string>
+    <string name="explorer_selected_count">تم تحديد %1$d من %2$d</string>
     <string name="explorer_open_directory_cd">فتح الدليل</string>
     <string name="explorer_preview_file_cd">معاينة الملف</string>
 
@@ -691,4 +682,20 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="zero">%1$d ملف</item>
+        <item quantity="one">ملف واحد (%1$d)</item>
+        <item quantity="two">ملفان (%1$d)</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="zero">%1$d عنصر</item>
+        <item quantity="one">عنصر واحد (%1$d)</item>
+        <item quantity="two">عنصران (%1$d)</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
 </resources>

@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Розпакувати</string>
     <string name="nav_pack">Стиснути</string>
-    <string name="nav_browse">Огляд</string>
     <string name="nav_history">Історія</string>
     <string name="nav_settings">Налаштування</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Відкрити</string>
-    <string name="action_extract_count">Видобути (%1$d)</string>
     <string name="action_demo">Демо</string>
     <string name="action_clear">Очистити</string>
     <string name="action_pause">Пауза</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Розпаковуйте розумніше. Використовуйте менше місця.</string>
     <string name="extract_empty_body">Натисніть «Відкрити», щоб вибрати файл ZIP, 7Z, APK, TAR або TAR.GZ. Тут також з\'являються архіви з папки для розпакування.</string>
     <string name="extract_empty_title">Архів не відкрито</string>
-    <string name="compress_header_badge">СТВОРЕННЯ АРХІВІВ</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Створюйте стиснуті або захищені паролем архіви безпосередньо у вашій папці</string>
-    <string name="explorer_header_badge_preview">ПЕРЕГЛЯД АРХІВУ</string>
+    <string name="compress_header_subtitle">Створіть ZIP, 7Z, TAR або TAR.GZ зі своїх файлів.</string>
     <string name="explorer_header_title">Провідник</string>
     <string name="explorer_header_subtitle_default">Переглядайте папки, відкривайте файли та видобувайте лише потрібне</string>
     <string name="explorer_empty_title">Архів не завантажено</string>
-    <string name="explorer_empty_subtitle">Торкніться плаваючої кнопки «Відкрити» внизу праворуч, щоб переглянути будь-який контейнер ZIP, ZIP64, 7Z, APK, TAR або TAR.GZ без повного розпакування файлу.</string>
+    <string name="explorer_empty_subtitle">Відкрийте ZIP, 7Z, APK, TAR або TAR.GZ, щоб переглянути вміст і видобути лише потрібне.</string>
     <string name="history_header_badge">ЗАОЩАДЖЕНО МІСЦЯ</string>
     <string name="history_header_title">Журнал економії</string>
     <string name="history_header_subtitle">Відстежуйте розпаковані архіви та загальний обсяг заощадженої пам\'яті</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Постійний доступ до папки ще не налаштовано. Виберіть папку призначення (наприклад, Download або власну папку), щоб KaiHatch міг розпаковувати файли безпосередньо у вашу пам\'ять.\n\nРозпакування почнеться автоматично одразу після вибору папки.</string>
     <string name="dialog_persistent_folder_extract_confirm">Вибрати папку та видобути</string>
 
-    <string name="dialog_output_folder_title">Спочатку виберіть вихідну папку</string>
     <string name="dialog_output_folder_compress_body">Виберіть папку призначення (ту саму вихідну папку, що використовується для розпакування), щоб KaiHatch автоматично зберігав створений архів безпосередньо в пам\'ять пристрою.</string>
-    <string name="dialog_output_folder_compress_confirm">Вибрати папку та стиснути</string>
     <string name="dialog_output_folder_explorer_body">Виберіть папку призначення, щоб KaiHatch міг розпакувати вибрані файли безпосередньо у вашу пам\'ять.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Готово\n&gt; Виберіть архів, щоб почати розпакування.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">ФОРМАТ КОНТЕЙНЕРА</string>
-    <string name="compress_format_desc_zip">.zip • Універсальне стиснення Deflate з необов\'язковим паролем ZipCrypto</string>
-    <string name="compress_format_desc_7z">.7z • Безперервне стиснення LZMA2 з високим ступенем пакування</string>
-    <string name="compress_format_desc_rar">.rar • Сумісний архівний контейнер із необов\'язковим паролем</string>
-    <string name="compress_format_desc_tar">.tar • Нестиснений потоковий архів POSIX</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Стиснений Gzip архів POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Стандартний архів Deflate</string>
+    <string name="compress_container_format_label">Формат</string>
+    <string name="compress_format_desc_zip">Відкривається всюди</string>
+    <string name="compress_format_desc_7z">Менші файли, повільніше пакування</string>
+    <string name="compress_format_desc_tar">Без стиснення, файли лишаються як є</string>
+    <string name="compress_format_desc_tar_gz">Стиснутий TAR, поширений у Linux</string>
     <string name="compress_output_name_label">Назва вихідного архіву</string>
-    <string name="compress_level_label">РІВЕНЬ СТИСНЕННЯ</string>
-    <string name="compress_level_store">Без стиснення (0)</string>
-    <string name="compress_level_fast">Швидкий (1)</string>
-    <string name="compress_level_balanced">Збалансований (6)</string>
-    <string name="compress_level_ultra">Ультра (9)</string>
+    <string name="compress_level_label">Стиснення</string>
+    <string name="compress_level_store">Без стиснення</string>
+    <string name="compress_level_fast">Швидкий</string>
+    <string name="compress_level_balanced">Баланс</string>
+    <string name="compress_level_ultra">Ультра</string>
     <string name="compress_password_optional_label">Захист паролем (необов\'язково)</string>
-    <string name="compress_save_to_format">Зберегти в: %1$s</string>
-    <string name="compress_output_folder_not_selected">Вихідна папка: Не вибрано</string>
-    <string name="compress_save_to_subtitle_granted">Автоматично зберігається в папку розпакування</string>
-    <string name="compress_save_to_subtitle_ungranted">Буде запитано під час пакування</string>
-    <string name="compress_packing_title">Пакування (%1$s)...</string>
-    <string name="compress_overall_progress_format">ЗАГАЛЬНИЙ ПЕРЕБІГ (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Зберегти в</string>
+    <string name="compress_packing_title">Пакування (%1$s)</string>
     <string name="compress_working">Обробка...</string>
+    <string name="compress_added_label">Додано</string>
+    <string name="compress_add_action">Додати</string>
+    <string name="compress_stopped_body">Незавершений архів видалено. Ваші файли не змінилися.</string>
+    <string name="compress_stopped_title">Пакування зупинено</string>
+    <string name="compress_failed_body">Нічого не збережено.</string>
+    <string name="compress_failed_title">Не вдалося створити архів</string>
+    <string name="compress_open_in_unpack">Відкрити в: %1$s</string>
+    <string name="size_percent_smaller">на %1$d%% менше</string>
+    <string name="compress_password_set_action">Задати</string>
+    <string name="compress_password_none">Немає</string>
     <string name="compress_output_bytes_format">Вивід: %1$s</string>
-    <string name="compress_completed_title">Архів успішно створено!</string>
+    <string name="compress_completed_title">Архів успішно створено</string>
     <string name="compress_completed_saved_to">Збережено в %1$s</string>
     <string name="compress_completed_default_folder">Вихідна папка</string>
-    <string name="compress_bento_input">Вхід</string>
-    <string name="compress_bento_compressed">Стиснуто</string>
-    <string name="compress_bento_reduced">Зменшено</string>
-    <string name="compress_share_archive">Поділитися архівом</string>
-    <string name="compress_open_in_extractor">Відкрити в розпакувальнику KaiHatch</string>
     <string name="compress_files_section_title">Файли для стиснення</string>
     <string name="compress_add_files_chip">Файли</string>
     <string name="compress_add_folder_chip">Папка</string>
     <string name="compress_clear_chip">Очистити</string>
     <string name="compress_empty_queue_title">Черга файлів і папок порожня</string>
-    <string name="compress_empty_queue_subtitle">Додайте окремі файли або цілу папку з пам\'яті пристрою для пакування.</string>
     <string name="compress_add_files_button">Додати файли</string>
     <string name="compress_add_folder_button">Додати папку</string>
     <string name="compress_remove_item_cd">Видалити</string>
     <string name="compress_create_archive_button">Створити архів %1$s</string>
-    <string name="compress_create_archive_subtitle">Елементів: %1$d • Автозбереження в %2$s</string>
     <string name="compress_recompress_section_title">Повторно стиснути розпаковані папки</string>
-    <string name="compress_folder_meta_saf">%1$s • Папка в пам\'яті</string>
-    <string name="compress_folder_meta_local">%1$s • Торкніться, щоб додати</string>
-    <string name="compress_add_badge">+ ДОДАТИ</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">ФАЙЛІВ: %1$d</string>
     <string name="explorer_close_archive_cd">Закрити архів</string>
     <string name="explorer_search_placeholder">Пошук файлів усередині архіву...</string>
     <string name="explorer_clear_search_cd">Очистити</string>
-    <string name="explorer_extracting_banner">Видобування (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Видобуто елементів: %1$d (%2$s)</string>
     <string name="explorer_view_files_button">Переглянути файли</string>
-    <string name="explorer_batch_selected_count">Вибрано елементів для пакетного розпакування: %1$d</string>
     <string name="explorer_invert_selection">Інвертувати</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">Результатів: %1$d</string>
-    <string name="explorer_select_all_cd">Вибрати всі файли в папці</string>
-    <string name="explorer_deselect_all">Зняти виділення</string>
-    <string name="explorer_select_all_count">Вибрати всі (%1$d)</string>
+    <string name="explorer_root_crumb">Усі файли</string>
+    <string name="explorer_select_all">Вибрати всі</string>
     <string name="explorer_folder_empty">Папка порожня</string>
-    <string name="explorer_entry_meta_saved">%1$s • стиснуто на %2$d%%</string>
-    <string name="explorer_directory_subtitle">Каталог • Торкніться для огляду</string>
+    <string name="viewer_checksum">Контрольна сума (CRC32)</string>
+    <string name="viewer_method">Метод</string>
+    <string name="viewer_in_archive">В архіві</string>
+    <string name="explorer_extract_files">Видобути %1$s</string>
+    <string name="explorer_extracted_files">Видобуто: %1$s</string>
+    <string name="explorer_extracting_position">Видобування %1$d з %2$d</string>
+    <string name="explorer_entry_smaller">в архіві на %1$d%% менше</string>
+    <string name="explorer_entry_protected">захищено паролем</string>
+    <string name="explorer_search_none_hint">Пошук охоплює всі папки архіву.</string>
+    <string name="explorer_search_none">Немає файлів за запитом «%1$s»</string>
+    <string name="explorer_search_found">Знайдено: %1$s</string>
+    <string name="explorer_selected_count">Вибрано %1$d з %2$d</string>
     <string name="explorer_open_directory_cd">Відкрити каталог</string>
     <string name="explorer_preview_file_cd">Попередній перегляд файлу</string>
 
@@ -691,4 +682,16 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+        <item quantity="other">%1$d файлу</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d елемент</item>
+        <item quantity="few">%1$d елементи</item>
+        <item quantity="many">%1$d елементів</item>
+        <item quantity="other">%1$d елемента</item>
+    </plurals>
 </resources>

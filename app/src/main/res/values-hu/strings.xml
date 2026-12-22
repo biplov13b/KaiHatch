@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Kibontás</string>
     <string name="nav_pack">Tömörítés</string>
-    <string name="nav_browse">Tallózás</string>
     <string name="nav_history">Előzmények</string>
     <string name="nav_settings">Beállítások</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Megnyitás</string>
-    <string name="action_extract_count">Kibontás (%1$d)</string>
     <string name="action_demo">Demó</string>
     <string name="action_clear">Törlés</string>
     <string name="action_pause">Szünet</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Bontson ki okosabban. Használjon kevesebb helyet.</string>
     <string name="extract_empty_body">Koppintson a Megnyitás gombra ZIP, 7Z, APK, TAR vagy TAR.GZ fájl kiválasztásához. A kibontási mappa archívumai is itt jelennek meg.</string>
     <string name="extract_empty_title">Nincs megnyitott archívum</string>
-    <string name="compress_header_badge">ARCHÍVUMKÉSZÍTŐ</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Hozzon létre tömörített vagy jelszóval védett archívumokat közvetlenül a mappájába</string>
-    <string name="explorer_header_badge_preview">ARCHÍVUM ELŐNÉZETE</string>
+    <string name="compress_header_subtitle">Készítsen ZIP, 7Z, TAR vagy TAR.GZ archívumot a fájljaiból.</string>
     <string name="explorer_header_title">Fájlkezelő</string>
     <string name="explorer_header_subtitle_default">Vizsgáljon meg mappákat, tekintsen meg fájlokat, és csak azt bontsa ki, amire szüksége van</string>
     <string name="explorer_empty_title">Nincs betöltve archívum</string>
-    <string name="explorer_empty_subtitle">Koppintson a jobb alsó sarokban lévő lebegő Megnyitás gombra bármely ZIP, ZIP64, 7Z, APK, TAR vagy TAR.GZ tároló megvizsgálásához és előnézetéhez a teljes fájl kibontása nélkül.</string>
+    <string name="explorer_empty_subtitle">Nyisson meg egy ZIP, 7Z, APK, TAR vagy TAR.GZ fájlt, nézzen bele, és csak azt csomagolja ki, amire szüksége van.</string>
     <string name="history_header_badge">MEGTAKARÍTOTT TÁRHELY</string>
     <string name="history_header_title">Megtakarítási napló</string>
     <string name="history_header_subtitle">Kövesse nyomon a kibontott archívumokat és a megtakarított teljes tárhelyet</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Az állandó mappahozzáférés még nincs kiválasztva. Válasszon egy célmappát (pl. Letöltések vagy egyéni mappa), hogy a KaiHatch közvetlenül a tárhelyre bontsa ki a fájlokat.\n\nA kibontás a mappa kiválasztása után azonnal automatikusan elindul.</string>
     <string name="dialog_persistent_folder_extract_confirm">Mappa kiválasztása és kibontás</string>
 
-    <string name="dialog_output_folder_title">Először válassza ki a kimeneti mappát</string>
     <string name="dialog_output_folder_compress_body">Válasszon egy célmappát (ugyanazt a kimeneti mappát, amelyet a kibontáshoz használ), hogy a KaiHatch automatikusan közvetlenül az eszköz tárhelyére menthesse a létrehozott archívumot.</string>
-    <string name="dialog_output_folder_compress_confirm">Mappa kiválasztása és tömörítés</string>
     <string name="dialog_output_folder_explorer_body">Válasszon egy célmappát, hogy a KaiHatch közvetlenül a tárhelyre bontsa ki a kiválasztott fájlokat.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Kész\n&gt; Válasszon ki egy archívumot a kibontás megkezdéséhez.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">TÁROLÓ FORMÁTUMA</string>
-    <string name="compress_format_desc_zip">.zip • Univerzális Deflate tömörítés opcionális ZipCrypto jelszóval</string>
-    <string name="compress_format_desc_7z">.7z • Nagy arányú LZMA2 tömör (solid) archívum</string>
-    <string name="compress_format_desc_rar">.rar • Kompatibilis archívumtároló opcionális jelszóval</string>
-    <string name="compress_format_desc_tar">.tar • Tömörítetlen POSIX folyamarchívum</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip-tömörítésű POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Szabványos Deflate archívum</string>
+    <string name="compress_container_format_label">Formátum</string>
+    <string name="compress_format_desc_zip">Bárhol megnyitható</string>
+    <string name="compress_format_desc_7z">Kisebb fájlok, lassabb tömörítés</string>
+    <string name="compress_format_desc_tar">Nincs tömörítés, a fájlok változatlanok maradnak</string>
+    <string name="compress_format_desc_tar_gz">Tömörített TAR, Linuxon elterjedt</string>
     <string name="compress_output_name_label">Kimeneti archívum neve</string>
-    <string name="compress_level_label">TÖMÖRÍTÉSI SZINT</string>
-    <string name="compress_level_store">Tárolás (0)</string>
-    <string name="compress_level_fast">Gyors (1)</string>
-    <string name="compress_level_balanced">Kiegyensúlyozott (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Tömörítés</string>
+    <string name="compress_level_store">Tárolás</string>
+    <string name="compress_level_fast">Gyors</string>
+    <string name="compress_level_balanced">Közepes</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Jelszavas védelem (opcionális)</string>
-    <string name="compress_save_to_format">Mentés ide: %1$s</string>
-    <string name="compress_output_folder_not_selected">Kimeneti mappa: Nincs kiválasztva</string>
-    <string name="compress_save_to_subtitle_granted">Automatikusan mentve közvetlenül a kibontási mappába</string>
-    <string name="compress_save_to_subtitle_ungranted">Kérdés tömörítéskor</string>
-    <string name="compress_packing_title">Tömörítés (%1$s)...</string>
-    <string name="compress_overall_progress_format">TELJES FOLYAMAT (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Mentés ide</string>
+    <string name="compress_packing_title">Tömörítés (%1$s)</string>
     <string name="compress_working">Feldolgozás...</string>
+    <string name="compress_added_label">Hozzáadva</string>
+    <string name="compress_add_action">Hozzáadás</string>
+    <string name="compress_stopped_body">A befejezetlen archívum törölve. A fájljai változatlanok.</string>
+    <string name="compress_stopped_title">Tömörítés leállítva</string>
+    <string name="compress_failed_body">Semmi sem lett mentve.</string>
+    <string name="compress_failed_title">Nem sikerült létrehozni az archívumot</string>
+    <string name="compress_open_in_unpack">Megnyitás itt: %1$s</string>
+    <string name="size_percent_smaller">%1$d%%-kal kisebb</string>
+    <string name="compress_password_set_action">Beállítás</string>
+    <string name="compress_password_none">Nincs</string>
     <string name="compress_output_bytes_format">Kimenet: %1$s</string>
-    <string name="compress_completed_title">Az archívum sikeresen elkészült!</string>
+    <string name="compress_completed_title">Az archívum sikeresen elkészült</string>
     <string name="compress_completed_saved_to">Mentve ide: %1$s</string>
     <string name="compress_completed_default_folder">Kimeneti mappa</string>
-    <string name="compress_bento_input">Bemenet</string>
-    <string name="compress_bento_compressed">Tömörített</string>
-    <string name="compress_bento_reduced">Csökkentve</string>
-    <string name="compress_share_archive">Archívum megosztása</string>
-    <string name="compress_open_in_extractor">Megnyitás a KaiHatch kibontóban</string>
     <string name="compress_files_section_title">Tömörítendő fájlok</string>
     <string name="compress_add_files_chip">Fájlok</string>
     <string name="compress_add_folder_chip">Mappa</string>
     <string name="compress_clear_chip">Törlés</string>
     <string name="compress_empty_queue_title">Nincs fájl vagy mappa a várólistán</string>
-    <string name="compress_empty_queue_subtitle">Adjon hozzá egyedi fájlokat vagy egy teljes mappát az eszköz tárhelyéről a tömörítéshez.</string>
     <string name="compress_add_files_button">Fájlok hozzáadása</string>
     <string name="compress_add_folder_button">Mappa hozzáadása</string>
     <string name="compress_remove_item_cd">Eltávolítás</string>
     <string name="compress_create_archive_button">%1$s archívum létrehozása</string>
-    <string name="compress_create_archive_subtitle">%1$d elem • Automatikusan mentve ide: %2$s</string>
     <string name="compress_recompress_section_title">Kibontott mappák újratömörítése</string>
-    <string name="compress_folder_meta_saf">%1$s • Tárhelymappa</string>
-    <string name="compress_folder_meta_local">%1$s • Koppintson a hozzáadáshoz</string>
-    <string name="compress_add_badge">+ HOZZÁADÁS</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FÁJL</string>
     <string name="explorer_close_archive_cd">Archívum bezárása</string>
     <string name="explorer_search_placeholder">Fájlok keresése az archívumban...</string>
     <string name="explorer_clear_search_cd">Törlés</string>
-    <string name="explorer_extracting_banner">Kibontás (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d elem kibontva (%2$s)</string>
     <string name="explorer_view_files_button">Fájlok megtekintése</string>
-    <string name="explorer_batch_selected_count">%1$d elem kiválasztva kötegelt kibontáshoz</string>
     <string name="explorer_invert_selection">Megfordítás</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d találat</string>
-    <string name="explorer_select_all_cd">Minden fájl kijelölése a mappában</string>
-    <string name="explorer_deselect_all">Kijelölés megszüntetése</string>
-    <string name="explorer_select_all_count">Összes kijelölése (%1$d)</string>
+    <string name="explorer_root_crumb">Minden fájl</string>
+    <string name="explorer_select_all">Összes kijelölése</string>
     <string name="explorer_folder_empty">A mappa üres</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% megtakarítva</string>
-    <string name="explorer_directory_subtitle">Könyvtár • Koppintson a tallózáshoz</string>
+    <string name="viewer_checksum">Ellenőrzőösszeg (CRC32)</string>
+    <string name="viewer_method">Módszer</string>
+    <string name="viewer_in_archive">Az archívumban</string>
+    <string name="explorer_extract_files">%1$s kicsomagolása</string>
+    <string name="explorer_extracted_files">Kicsomagolva: %1$s</string>
+    <string name="explorer_extracting_position">Kicsomagolás: %1$d / %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%%-kal kisebb az archívumban</string>
+    <string name="explorer_entry_protected">jelszóval védett</string>
+    <string name="explorer_search_none_hint">A keresés az archívum minden mappájára kiterjed.</string>
+    <string name="explorer_search_none">Nincs „%1$s” kifejezésnek megfelelő fájl</string>
+    <string name="explorer_search_found">Találat: %1$s</string>
+    <string name="explorer_selected_count">%1$d kijelölve ennyiből: %2$d</string>
     <string name="explorer_open_directory_cd">Könyvtár megnyitása</string>
     <string name="explorer_preview_file_cd">Fájl előnézete</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d fájl</item>
+        <item quantity="other">%1$d fájl</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d elem</item>
+        <item quantity="other">%1$d elem</item>
+    </plurals>
 </resources>

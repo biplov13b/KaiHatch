@@ -2183,7 +2183,7 @@ private fun IdleLogsTogglePill(
 
 /** Small outlined button: 32 dp tall with a 48 dp touch target. */
 @Composable
-private fun QuietChip(
+internal fun QuietChip(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -2212,7 +2212,7 @@ private fun QuietChip(
 
 /** Quiet label above a group of cards or tiles. */
 @Composable
-private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
+internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -2242,7 +2242,7 @@ private fun withSmallUnit(size: String): AnnotatedString {
 
 /** Full-width pill button: filled for the main action of a card, outlined for the second choice. */
 @Composable
-private fun CardActionButton(
+internal fun CardActionButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -2673,7 +2673,7 @@ private fun ExtractionErrorCard(
 }
 
 /** Cuts a long file name in the middle so its extension stays visible. */
-private fun shortenMiddle(name: String, maxLength: Int = 36): String {
+internal fun shortenMiddle(name: String, maxLength: Int = 36): String {
     if (name.length <= maxLength) return name
     val tail = maxLength / 3
     return name.take(maxLength - tail - 1) + "\u2026" + name.takeLast(tail)
@@ -3088,7 +3088,7 @@ private fun RowScope.TreeRowText(icon: ImageVector, name: String, meta: String?)
 
 /** Muted icon button for list rows, with a 44 dp touch target. */
 @Composable
-private fun RowIconButton(
+internal fun RowIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,

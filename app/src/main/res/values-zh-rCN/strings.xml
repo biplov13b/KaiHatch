@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">解压</string>
     <string name="nav_pack">压缩</string>
-    <string name="nav_browse">浏览</string>
     <string name="nav_history">历史</string>
     <string name="nav_settings">设置</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">打开</string>
-    <string name="action_extract_count">解压 (%1$d)</string>
     <string name="action_demo">演示</string>
     <string name="action_clear">清空</string>
     <string name="action_pause">暂停</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">更聪明地解压，占用更少空间。</string>
     <string name="extract_empty_body">点按“打开”选择 ZIP、7Z、APK、TAR 或 TAR.GZ 文件。解压文件夹中的压缩包也会显示在这里。</string>
     <string name="extract_empty_title">未打开压缩包</string>
-    <string name="compress_header_badge">压缩包构建器</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">直接在您的文件夹中创建压缩或加密保护的压缩包</string>
-    <string name="explorer_header_badge_preview">压缩包预览</string>
+    <string name="compress_header_subtitle">将您的文件打包为 ZIP、7Z、TAR 或 TAR.GZ。</string>
     <string name="explorer_header_title">资源管理器</string>
     <string name="explorer_header_subtitle_default">检查文件夹、预览文件，并只提取您需要的内容</string>
     <string name="explorer_empty_title">未加载压缩包</string>
-    <string name="explorer_empty_subtitle">点击右下角的悬浮“打开”按钮，无需完整解压即可检查并预览任何 ZIP、ZIP64、7Z、APK、TAR 或 TAR.GZ 容器。</string>
+    <string name="explorer_empty_subtitle">打开 ZIP、7Z、APK、TAR 或 TAR.GZ 查看内容，只解压您需要的文件。</string>
     <string name="history_header_badge">已节省存储空间</string>
     <string name="history_header_title">空间节省账本</string>
     <string name="history_header_subtitle">记录已解压的压缩包和累计节省的存储空间</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">尚未选择持久文件夹访问权限。请选择一个目标文件夹（例如 Download 或自定义文件夹），以便 KaiHatch 直接将文件解压到您的存储空间。\n\n选择文件夹后将立即自动开始解压。</string>
     <string name="dialog_persistent_folder_extract_confirm">选择文件夹并解压</string>
 
-    <string name="dialog_output_folder_title">请先选择输出文件夹</string>
     <string name="dialog_output_folder_compress_body">请选择一个目标文件夹（与解压使用的输出文件夹相同），以便 KaiHatch 将创建的压缩包直接自动保存到您的设备存储中。</string>
-    <string name="dialog_output_folder_compress_confirm">选择文件夹并打包</string>
     <string name="dialog_output_folder_explorer_body">请选择一个目标文件夹，以便 KaiHatch 将您所选的文件直接解压到存储空间。</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; 就绪\n&gt; 请选择一个压缩包开始解压。</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">容器格式</string>
-    <string name="compress_format_desc_zip">.zip • 支持可选 ZipCrypto 密码的通用 Deflate 压缩</string>
-    <string name="compress_format_desc_7z">.7z • 高压缩比 LZMA2 固实压缩包</string>
-    <string name="compress_format_desc_rar">.rar • 支持可选密码的兼容压缩包容器</string>
-    <string name="compress_format_desc_tar">.tar • 未压缩的 POSIX 流式归档文件</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip 压缩的 POSIX 归档包</string>
-    <string name="compress_format_desc_default">.zip • 标准 Deflate 压缩包</string>
+    <string name="compress_container_format_label">格式</string>
+    <string name="compress_format_desc_zip">随处可打开</string>
+    <string name="compress_format_desc_7z">文件更小，打包更慢</string>
+    <string name="compress_format_desc_tar">不压缩，文件保持原样</string>
+    <string name="compress_format_desc_tar_gz">压缩的 TAR，常用于 Linux</string>
     <string name="compress_output_name_label">输出压缩包名称</string>
-    <string name="compress_level_label">压缩级别</string>
-    <string name="compress_level_store">仅存储 (0)</string>
-    <string name="compress_level_fast">快速 (1)</string>
-    <string name="compress_level_balanced">均衡 (6)</string>
-    <string name="compress_level_ultra">极限 (9)</string>
+    <string name="compress_level_label">压缩</string>
+    <string name="compress_level_store">仅存储</string>
+    <string name="compress_level_fast">快速</string>
+    <string name="compress_level_balanced">均衡</string>
+    <string name="compress_level_ultra">极限</string>
     <string name="compress_password_optional_label">密码保护（可选）</string>
-    <string name="compress_save_to_format">保存至：%1$s</string>
-    <string name="compress_output_folder_not_selected">输出文件夹：未选择</string>
-    <string name="compress_save_to_subtitle_granted">直接自动保存至解压文件夹</string>
-    <string name="compress_save_to_subtitle_ungranted">打包时提示选择</string>
-    <string name="compress_packing_title">正在打包 (%1$s)...</string>
-    <string name="compress_overall_progress_format">总进度 (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">保存至</string>
+    <string name="compress_packing_title">正在打包 (%1$s)</string>
     <string name="compress_working">正在处理...</string>
+    <string name="compress_added_label">已添加</string>
+    <string name="compress_add_action">添加</string>
+    <string name="compress_stopped_body">未完成的压缩包已删除。您的文件没有变化。</string>
+    <string name="compress_stopped_title">打包已停止</string>
+    <string name="compress_failed_body">未保存任何内容。</string>
+    <string name="compress_failed_title">无法创建压缩包</string>
+    <string name="compress_open_in_unpack">在“%1$s”中打开</string>
+    <string name="size_percent_smaller">缩小 %1$d%%</string>
+    <string name="compress_password_set_action">设置</string>
+    <string name="compress_password_none">无</string>
     <string name="compress_output_bytes_format">输出：%1$s</string>
-    <string name="compress_completed_title">压缩包创建成功！</string>
+    <string name="compress_completed_title">压缩包创建成功</string>
     <string name="compress_completed_saved_to">已保存至 %1$s</string>
     <string name="compress_completed_default_folder">输出文件夹</string>
-    <string name="compress_bento_input">原始大小</string>
-    <string name="compress_bento_compressed">压缩后</string>
-    <string name="compress_bento_reduced">缩减率</string>
-    <string name="compress_share_archive">分享压缩包</string>
-    <string name="compress_open_in_extractor">在 KaiHatch 解压器中打开</string>
     <string name="compress_files_section_title">待压缩文件</string>
     <string name="compress_add_files_chip">文件</string>
     <string name="compress_add_folder_chip">文件夹</string>
     <string name="compress_clear_chip">清空</string>
     <string name="compress_empty_queue_title">队列中没有文件或文件夹</string>
-    <string name="compress_empty_queue_subtitle">从设备存储中添加单个文件或整个文件夹进行打包。</string>
     <string name="compress_add_files_button">添加文件</string>
     <string name="compress_add_folder_button">添加文件夹</string>
     <string name="compress_remove_item_cd">移除</string>
     <string name="compress_create_archive_button">创建 %1$s 压缩包</string>
-    <string name="compress_create_archive_subtitle">%1$d 项 • 自动保存至 %2$s</string>
     <string name="compress_recompress_section_title">重新压缩已解压的文件夹</string>
-    <string name="compress_folder_meta_saf">%1$s • 存储文件夹</string>
-    <string name="compress_folder_meta_local">%1$s • 点击添加</string>
-    <string name="compress_add_badge">+ 添加</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d 个文件</string>
     <string name="explorer_close_archive_cd">关闭压缩包</string>
     <string name="explorer_search_placeholder">搜索压缩包内的文件...</string>
     <string name="explorer_clear_search_cd">清除</string>
-    <string name="explorer_extracting_banner">正在解压 (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">已解压 %1$d 项 (%2$s)</string>
     <string name="explorer_view_files_button">查看文件</string>
-    <string name="explorer_batch_selected_count">已选择 %1$d 项用于批量解压</string>
     <string name="explorer_invert_selection">反选</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d 个结果</string>
-    <string name="explorer_select_all_cd">全选文件夹内的文件</string>
-    <string name="explorer_deselect_all">取消全选</string>
-    <string name="explorer_select_all_count">全选 (%1$d)</string>
+    <string name="explorer_root_crumb">所有文件</string>
+    <string name="explorer_select_all">全选</string>
     <string name="explorer_folder_empty">文件夹为空</string>
-    <string name="explorer_entry_meta_saved">%1$s • 已省 %2$d%%</string>
-    <string name="explorer_directory_subtitle">目录 • 点击浏览</string>
+    <string name="viewer_checksum">校验和 (CRC32)</string>
+    <string name="viewer_method">方法</string>
+    <string name="viewer_in_archive">在压缩包中</string>
+    <string name="explorer_extract_files">解压 %1$s</string>
+    <string name="explorer_extracted_files">已解压 %1$s</string>
+    <string name="explorer_extracting_position">正在解压 %1$d/%2$d</string>
+    <string name="explorer_entry_smaller">在压缩包中缩小 %1$d%%</string>
+    <string name="explorer_entry_protected">受密码保护</string>
+    <string name="explorer_search_none_hint">搜索会涵盖压缩包中的所有文件夹。</string>
+    <string name="explorer_search_none">没有与“%1$s”匹配的文件</string>
+    <string name="explorer_search_found">找到 %1$s</string>
+    <string name="explorer_selected_count">已选择 %1$d/%2$d</string>
     <string name="explorer_open_directory_cd">打开目录</string>
     <string name="explorer_preview_file_cd">预览文件</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
 </resources>

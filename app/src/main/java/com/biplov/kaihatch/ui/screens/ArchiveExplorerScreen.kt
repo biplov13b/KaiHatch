@@ -4,55 +4,51 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.FolderSpecial
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -64,8 +60,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -82,17 +82,12 @@ import com.biplov.kaihatch.model.ZipEntryInfo
 import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
-import com.biplov.kaihatch.ui.components.ExpressiveCloverIcon
-import com.biplov.kaihatch.ui.components.ExpressiveGroupPosition
-import com.biplov.kaihatch.ui.components.ExpressiveGroupedCard
-import com.biplov.kaihatch.ui.components.ExpressiveShapes
 import com.biplov.kaihatch.ui.components.FileViewerDialog
-import com.biplov.kaihatch.ui.components.groupPositionFor
-import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ArchiveExplorerScreen(
     viewModel: HatchViewModel,
@@ -113,13 +108,6 @@ fun ArchiveExplorerScreen(
     val extractionProgressState = viewModel.extractionProgress.collectAsStateWithLifecycle()
     val showPersistentFolderPrompt by viewModel.showPersistentFolderPrompt.collectAsStateWithLifecycle()
 
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
-    val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
-    val onSecondaryContainer = MaterialTheme.colorScheme.onSecondaryContainer
-
     var activeEntry by remember { mutableStateOf<ZipEntryInfo?>(null) }
     var activePreview by remember { mutableStateOf<FilePreviewData?>(null) }
 
@@ -136,42 +124,16 @@ fun ArchiveExplorerScreen(
     if (showPersistentFolderPrompt) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.FolderSpecial,
-                    contentDescription = null,
-                    tint = primary
-                )
-            },
-            title = {
-                Text(
-                    text = stringResource(R.string.dialog_output_folder_title),
-                    fontWeight = FontWeight.ExtraBold
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.dialog_output_folder_explorer_body)
-                )
-            },
+            title = { Text(stringResource(R.string.dialog_persistent_folder_extract_title)) },
+            text = { Text(stringResource(R.string.dialog_output_folder_explorer_body)) },
             confirmButton = {
-                Button(
+                TextButton(
                     onClick = {
                         viewModel.onPersistentFolderPickerLaunched()
                         destinationFolderPickerLauncher.launch(null)
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimary
-                    )
+                    }
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.FolderOpen,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.dialog_persistent_folder_extract_confirm), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.dialog_persistent_folder_extract_confirm))
                 }
             },
             dismissButton = {
@@ -204,7 +166,7 @@ fun ArchiveExplorerScreen(
         val entryToExtract = activeEntry!!
         FileViewerDialog(
             previewData = activePreview!!,
-            crcHex = entryToExtract.crcHex,
+            archiveEntry = entryToExtract,
             onResolveFileForAction = {
                 StorageHelper.extractSingleArchiveEntry(
                     context = context,
@@ -271,371 +233,150 @@ fun ArchiveExplorerScreen(
     ) {
         Spacer(modifier = Modifier.height(4.dp))
 
-        // Clean, Minimal Material 3 Expressive Header
-        val defaultExplorerSubtitle = stringResource(R.string.explorer_header_subtitle_default)
-        ExpressiveCleanHeader(
-            badgeText = if (hasOpenedArchive) {
-                stringResource(R.string.explorer_header_files_badge, totalFileCount)
-            } else {
-                stringResource(R.string.explorer_header_badge_preview)
-            },
-            title = stringResource(R.string.explorer_header_title),
-            subtitle = exploringArchiveName.ifEmpty { defaultExplorerSubtitle }
-        )
+        Row(verticalAlignment = Alignment.Top) {
+            ExpressiveCleanHeader(
+                title = stringResource(R.string.explorer_header_title),
+                subtitle = if (hasOpenedArchive) {
+                    StorageHelper.isolateLtr(shortenMiddle(exploringArchiveName)) + " · " +
+                        pluralStringResource(R.plurals.file_count, totalFileCount, totalFileCount)
+                } else {
+                    stringResource(R.string.explorer_header_subtitle_default)
+                },
+                modifier = Modifier.weight(1f)
+            )
+            if (hasOpenedArchive) {
+                RowIconButton(
+                    icon = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.explorer_close_archive_cd),
+                    onClick = { viewModel.closeExplorerArchive() },
+                    modifier = Modifier.testTag("explorer_close_archive_button")
+                )
+            }
+        }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         if (!hasOpenedArchive) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                ExpressiveGroupedCard(
-                    position = ExpressiveGroupPosition.SINGLE,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        ExpressiveCloverIcon(
-                            icon = Icons.Default.Archive,
-                            containerColor = primaryContainer,
-                            iconColor = primary,
-                            size = 64.dp
-                        )
-                        Spacer(modifier = Modifier.height(14.dp))
-                        Text(
-                            text = stringResource(R.string.explorer_empty_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.explorer_empty_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
+            ExplorerMessage(
+                icon = Icons.Outlined.Inventory2,
+                title = stringResource(R.string.extract_empty_title),
+                body = stringResource(R.string.explorer_empty_subtitle),
+                modifier = Modifier.padding(top = 48.dp)
+            )
         } else {
-            // Active Archive Info Bar with Close / Deselect button
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Archive,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = exploringArchiveName,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1
-                        )
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .clickable { viewModel.closeExplorerArchive() }
-                            .testTag("explorer_close_archive_button")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Clear,
-                                contentDescription = stringResource(R.string.explorer_close_archive_cd),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.action_close),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Expressive Pill Search Bar
-            OutlinedTextField(
+            TextField(
                 value = searchQuery,
                 onValueChange = { viewModel.setSearchQuery(it) },
-                placeholder = { Text(stringResource(R.string.explorer_search_placeholder), fontSize = 13.sp) },
-                leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null, tint = primary) },
+                placeholder = { Text(stringResource(R.string.explorer_search_placeholder)) },
+                leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.setSearchQuery("") }) {
-                            Icon(
-                                imageVector = Icons.Default.Clear,
-                                contentDescription = stringResource(R.string.explorer_clear_search_cd),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        RowIconButton(
+                            icon = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.explorer_clear_search_cd),
+                            onClick = { viewModel.setSearchQuery("") }
+                        )
                     }
                 },
                 singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("explorer_search_input"),
-                shape = RoundedCornerShape(50),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                shape = CircleShape,
+                colors = TextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    focusedBorderColor = primary,
-                    unfocusedBorderColor = Color.Transparent
-                )
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("explorer_search_input")
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            // Live Partial / Full Extraction Feedback Banner in Explorer
             ExplorerExtractionFeedbackBanner(
                 extractionProgressState = extractionProgressState,
-                primary = primary,
-                onPrimary = onPrimary,
-                primaryContainer = primaryContainer,
-                onPrimaryContainer = onPrimaryContainer,
-                secondaryContainer = secondaryContainer,
-                onSecondaryContainer = onSecondaryContainer,
                 onViewExtractedClick = { viewModel.switchTab(ScreenTab.EXTRACT) }
             )
 
-            // Multi-select Pill Banner when items are checked
-            if (selectedPaths.isNotEmpty()) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = primaryContainer,
-                    modifier = Modifier.fillMaxWidth()
+            val isSearching = searchQuery.isNotEmpty()
+            if (!isSearching && currentFolderPath.isNotEmpty()) {
+                ExplorerPath(
+                    folderPath = currentFolderPath,
+                    onUp = { viewModel.navigateUpFolder() },
+                    onOpenFolder = { viewModel.navigateToFolder(it) }
+                )
+            }
+
+            val filesInView = remember(displayedEntries) { displayedEntries.filter { !it.isDirectory } }
+            if (filesInView.isNotEmpty() || selectedPaths.isNotEmpty()) {
+                val pathsInView = remember(filesInView) { filesInView.mapTo(HashSet()) { it.path } }
+                val fileCount = pluralStringResource(R.plurals.file_count, filesInView.size, filesInView.size)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(R.string.explorer_batch_selected_count, selectedPaths.size),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = onPrimaryContainer
-                        )
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.explorer_invert_selection),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = onPrimaryContainer,
-                                modifier = Modifier
-                                    .clickable { viewModel.invertExplorerSelection(displayedEntries) }
-                                    .testTag("explorer_invert_selection_button")
-                            )
-                            Text(
-                                text = stringResource(R.string.explorer_clear_search_cd),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = primary,
-                                modifier = Modifier.clickable { viewModel.clearExplorerSelection() }
-                            )
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // Expressive Pill Breadcrumbs Bar + Batch Select All (when not searching)
-            val selectableFilesInView = remember(displayedEntries) {
-                displayedEntries.filter { !it.isDirectory }
-            }
-            val allVisibleSelected = remember(selectableFilesInView, selectedPaths) {
-                selectableFilesInView.isNotEmpty() && selectableFilesInView.all { it.path in selectedPaths }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                if (searchQuery.isEmpty()) {
-                    val segments = remember(currentFolderPath) {
-                        currentFolderPath.split('/').filter { it.isNotEmpty() }
-                    }
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        if (currentFolderPath.isNotEmpty()) {
-                            IconButton(
-                                onClick = { viewModel.navigateUpFolder() },
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = stringResource(R.string.action_back),
-                                    tint = primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
-                        }
-
-                        LazyRow(
-                            modifier = Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            item(key = "crumb_root") {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = if (currentFolderPath.isEmpty()) primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-                                    modifier = Modifier.clickable { viewModel.navigateToFolder("") }
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.explorer_root_crumb),
-                                        color = if (currentFolderPath.isEmpty()) onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        fontSize = 12.sp,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                    )
-                                }
-                            }
-
-                            var accumulated = ""
-                            for (seg in segments) {
-                                accumulated += "$seg/"
-                                val target = accumulated
-                                item(key = "crumb_$target") {
-                                    Surface(
-                                        shape = CircleShape,
-                                        color = if (target == currentFolderPath) primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-                                        modifier = Modifier.clickable { viewModel.navigateToFolder(target) }
-                                    ) {
-                                        Text(
-                                            text = seg,
-                                            color = if (target == currentFolderPath) onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
                     Text(
-                        text = stringResource(R.string.explorer_results_count, displayedEntries.size),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                if (selectableFilesInView.isNotEmpty()) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = if (allVisibleSelected) primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .clickable { viewModel.selectAllInCurrentExplorerFolder(displayedEntries) }
-                            .testTag("explorer_select_all_button")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.SelectAll,
-                                contentDescription = stringResource(R.string.explorer_select_all_cd),
-                                tint = if (allVisibleSelected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
+                        text = when {
+                            selectedPaths.isNotEmpty() -> stringResource(
+                                R.string.explorer_selected_count,
+                                selectedPaths.size,
+                                // The selection can span folders, so then count it against the whole archive.
+                                if (pathsInView.containsAll(selectedPaths)) filesInView.size else totalFileCount
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = if (allVisibleSelected) {
-                                    stringResource(R.string.explorer_deselect_all)
-                                } else {
-                                    stringResource(R.string.explorer_select_all_count, selectableFilesInView.size)
-                                },
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (allVisibleSelected) onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                            isSearching -> stringResource(R.string.explorer_search_found, fileCount)
+                            else -> fileCount
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (selectedPaths.isNotEmpty()) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (selectedPaths.isNotEmpty()) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    )
+                    Row {
+                        if (!selectedPaths.containsAll(pathsInView)) {
+                            QuietTextButton(
+                                text = stringResource(R.string.explorer_select_all),
+                                onClick = { viewModel.selectAllInCurrentExplorerFolder(displayedEntries) },
+                                modifier = Modifier.testTag("explorer_select_all_button")
+                            )
+                        }
+                        if (selectedPaths.isNotEmpty()) {
+                            QuietTextButton(
+                                text = stringResource(R.string.explorer_invert_selection),
+                                onClick = { viewModel.invertExplorerSelection(displayedEntries) },
+                                modifier = Modifier.testTag("explorer_invert_selection_button")
+                            )
+                            QuietTextButton(
+                                text = stringResource(R.string.explorer_clear_search_cd),
+                                onClick = { viewModel.clearExplorerSelection() },
+                                modifier = Modifier.testTag("explorer_clear_selection_button")
                             )
                         }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Entries List (M3 Expressive Stacked Group)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 148.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                contentPadding = PaddingValues(top = 4.dp, bottom = 244.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 if (displayedEntries.isEmpty()) {
-                    item {
-                        ExpressiveGroupedCard(
-                            position = ExpressiveGroupPosition.SINGLE,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(32.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.explorer_folder_empty),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
+                    item(key = "explorer_empty_message") {
+                        if (isSearching) {
+                            ExplorerMessage(
+                                title = stringResource(R.string.explorer_search_none, searchQuery),
+                                body = stringResource(R.string.explorer_search_none_hint)
+                            )
+                        } else {
+                            ExplorerMessage(title = stringResource(R.string.explorer_folder_empty))
                         }
                     }
                 } else {
@@ -645,15 +386,26 @@ fun ArchiveExplorerScreen(
                         contentType = { index -> if (displayedEntries[index].isDirectory) "dir" else "file" }
                     ) { index ->
                         val entry = displayedEntries[index]
-                        val isChecked = selectedPaths.contains(entry.path)
-                        val pos = groupPositionFor(index, displayedEntries.size)
-
-                        ExpressiveGroupedCard(
-                            position = pos,
-                            isSelected = isChecked,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            selectedContainerColor = primaryContainer,
-                            onClick = {
+                        ExplorerEntryRow(
+                            entry = entry,
+                            isChecked = entry.path in selectedPaths,
+                            showFolder = isSearching,
+                            filesInside = if (entry.isDirectory) {
+                                remember(allEntries, entry.path) {
+                                    val prefix = entry.path.trimStart('/').trimEnd('/') + "/"
+                                    allEntries.count { !it.isDirectory && it.path.trimStart('/').startsWith(prefix) }
+                                }
+                            } else {
+                                0
+                            },
+                            shape = RoundedCornerShape(
+                                topStart = if (index == 0) 24.dp else 4.dp,
+                                topEnd = if (index == 0) 24.dp else 4.dp,
+                                bottomStart = if (index == displayedEntries.lastIndex) 24.dp else 4.dp,
+                                bottomEnd = if (index == displayedEntries.lastIndex) 24.dp else 4.dp
+                            ),
+                            onToggle = { viewModel.toggleExplorerSelection(entry.path) },
+                            onOpen = {
                                 if (entry.isDirectory) {
                                     viewModel.navigateToFolder(entry.path)
                                 } else {
@@ -671,148 +423,88 @@ fun ArchiveExplorerScreen(
                                         activePreview = preview
                                     }
                                 }
-                            },
-                            modifier = Modifier.testTag("explorer_entry_${entry.name}")
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Row(
-                                    modifier = Modifier.weight(1f),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    if (!entry.isDirectory) {
-                                        Checkbox(
-                                            checked = isChecked,
-                                            onCheckedChange = { viewModel.toggleExplorerSelection(entry.path) },
-                                            colors = CheckboxDefaults.colors(
-                                                checkedColor = primary,
-                                                checkmarkColor = onPrimary,
-                                                uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                            ),
-                                            modifier = Modifier.size(36.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                    } else {
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                    }
-
-                                    Box(
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .clip(ExpressiveShapes.IconBox)
-                                            .background(
-                                                if (entry.isDirectory) secondaryContainer else primaryContainer
-                                            ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = if (entry.isDirectory) Icons.Default.Folder else Icons.AutoMirrored.Filled.InsertDriveFile,
-                                            contentDescription = null,
-                                            tint = if (entry.isDirectory) onSecondaryContainer else primary,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Column {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                text = entry.name,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                fontSize = 14.sp,
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                            if (entry.isEncrypted) {
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                                Icon(
-                                                    imageVector = Icons.Default.Lock,
-                                                    contentDescription = stringResource(R.string.sheet_preview_encrypted_cd),
-                                                    tint = primary,
-                                                    modifier = Modifier.size(13.dp)
-                                                )
-                                            }
-                                        }
-
-                                        if (!entry.isDirectory) {
-                                            val formattedUncompressedSize = remember(entry.uncompressedSize) {
-                                                StorageHelper.formatBytes(entry.uncompressedSize)
-                                            }
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Text(
-                                                    text = stringResource(
-                                                        R.string.explorer_entry_meta_saved,
-                                                        formattedUncompressedSize,
-                                                        entry.ratio.toInt()
-                                                    ),
-                                                    fontSize = 11.sp,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                Text(
-                                                    text = entry.crcHex,
-                                                    fontSize = 10.sp,
-                                                    fontFamily = JetBrainsMonoFontFamily,
-                                                    color = primary
-                                                )
-                                            }
-                                        } else {
-                                            Text(
-                                                text = stringResource(R.string.explorer_directory_subtitle),
-                                                fontSize = 11.sp,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                    }
-                                }
-
-                                if (entry.isDirectory) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = stringResource(R.string.explorer_open_directory_cd),
-                                        tint = primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                } else {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Surface(
-                                            shape = CircleShape,
-                                            color = MaterialTheme.colorScheme.surfaceContainerHigh
-                                        ) {
-                                            Text(
-                                                text = when {
-                                                    entry.isZip64 -> "ZIP64"
-                                                    entry.compressionMethod == 0 -> "STORE"
-                                                    else -> "DEFLATE"
-                                                },
-                                                fontSize = 9.sp,
-                                                fontFamily = JetBrainsMonoFontFamily,
-                                                fontWeight = FontWeight.Bold,
-                                                color = primary,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Icon(
-                                            imageVector = Icons.Default.Visibility,
-                                            contentDescription = stringResource(R.string.explorer_preview_file_cd),
-                                            tint = primary,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                    }
-                                }
                             }
-                        }
+                        )
                     }
                 }
+            }
+        }
+    }
+}
 
-                item {
-                    Spacer(modifier = Modifier.height(96.dp))
+/** Centered note for an empty screen, folder or search. */
+@Composable
+private fun ExplorerMessage(
+    title: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    body: String? = null
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(40.dp)
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center
+        )
+        if (body != null) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+/** Back button and tappable folder path, such as "All files › DCIM". */
+@Composable
+private fun ExplorerPath(folderPath: String, onUp: () -> Unit, onOpenFolder: (String) -> Unit) {
+    val segments = remember(folderPath) { folderPath.split('/').filter { it.isNotEmpty() } }
+    val pathState = rememberLazyListState()
+    LaunchedEffect(folderPath) { pathState.scrollToItem(segments.size) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        RowIconButton(
+            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = stringResource(R.string.action_back),
+            onClick = onUp,
+            modifier = Modifier.testTag("explorer_up_button")
+        )
+        LazyRow(
+            state = pathState,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f)
+        ) {
+            item(key = "crumb_root") {
+                ExplorerCrumb(stringResource(R.string.explorer_root_crumb), isCurrent = false) { onOpenFolder("") }
+            }
+            itemsIndexed(segments, key = { index, _ -> "crumb_$index" }) { index, name ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    ExplorerCrumb(name, isCurrent = index == segments.lastIndex) {
+                        onOpenFolder(segments.take(index + 1).joinToString("/", postfix = "/"))
+                    }
                 }
             }
         }
@@ -820,112 +512,220 @@ fun ArchiveExplorerScreen(
 }
 
 @Composable
+private fun ExplorerCrumb(text: String, isCurrent: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(enabled = !isCurrent, onClick = onClick)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal,
+            color = if (isCurrent) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun ExplorerEntryRow(
+    entry: ZipEntryInfo,
+    isChecked: Boolean,
+    showFolder: Boolean,
+    filesInside: Int,
+    shape: Shape,
+    onToggle: () -> Unit,
+    onOpen: () -> Unit
+) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Surface(
+        onClick = onOpen,
+        shape = shape,
+        color = if (isChecked) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                .compositeOver(MaterialTheme.colorScheme.surfaceContainer)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("explorer_entry_${entry.name}")
+    ) {
+        Row(
+            modifier = Modifier
+                .heightIn(min = 64.dp)
+                .padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                if (entry.isDirectory) {
+                    Icon(
+                        imageVector = Icons.Default.Folder,
+                        contentDescription = null,
+                        tint = muted,
+                        modifier = Modifier.size(24.dp)
+                    )
+                } else {
+                    Checkbox(
+                        checked = isChecked,
+                        onCheckedChange = { onToggle() },
+                        colors = CheckboxDefaults.colors(uncheckedColor = muted)
+                    )
+                }
+            }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 4.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = shortenMiddle(entry.name, 28),
+                        style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (entry.isEncrypted) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            imageVector = Icons.Default.Lock,
+                            contentDescription = null,
+                            tint = muted,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
+                }
+                val facts = if (entry.isDirectory) {
+                    pluralStringResource(R.plurals.file_count, filesInside, filesInside)
+                } else {
+                    val folder = entry.path.trim('/').substringBeforeLast('/', "").substringAfterLast('/')
+                    val percent = if (entry.compressedSize > 0L) entry.ratio.toInt() else 0
+                    listOfNotNull(
+                        StorageHelper.formatBytesForDisplay(entry.uncompressedSize),
+                        folder.takeIf { showFolder && it.isNotEmpty() },
+                        when {
+                            entry.isEncrypted -> stringResource(R.string.explorer_entry_protected)
+                            // Photos and videos barely shrink, so only mention a saving worth reading.
+                            !showFolder && percent >= MIN_NOTABLE_SAVING_PERCENT ->
+                                stringResource(R.string.explorer_entry_smaller, percent)
+                            else -> null
+                        }
+                    ).joinToString(" · ")
+                }
+                Text(
+                    text = facts,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"),
+                    color = muted
+                )
+            }
+            Icon(
+                imageVector = if (entry.isDirectory) {
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight
+                } else {
+                    Icons.Outlined.Visibility
+                },
+                contentDescription = stringResource(
+                    if (entry.isDirectory) R.string.explorer_open_directory_cd else R.string.explorer_preview_file_cd
+                ),
+                tint = muted,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+    }
+}
+
+internal const val MIN_NOTABLE_SAVING_PERCENT = 5
+
+@Composable
 private fun ExplorerExtractionFeedbackBanner(
     extractionProgressState: State<ExtractionProgress>,
-    primary: Color,
-    onPrimary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color,
-    secondaryContainer: Color,
-    onSecondaryContainer: Color,
     onViewExtractedClick: () -> Unit
 ) {
     val status by remember {
         derivedStateOf { extractionProgressState.value.status }
     }
-    val isExplorerExtracting = status == ExtractionStatus.ANALYZING ||
+    val isExtracting = status == ExtractionStatus.ANALYZING ||
         status == ExtractionStatus.EXTRACTING ||
         status == ExtractionStatus.VERIFYING_CRC ||
         status == ExtractionStatus.TRUNCATING
+    if (!isExtracting && status != ExtractionStatus.COMPLETED) return
 
-    if (isExplorerExtracting || status == ExtractionStatus.COMPLETED) {
-        val extractionProgress = extractionProgressState.value
-        Surface(
-            shape = RoundedCornerShape(22.dp),
-            color = if (status == ExtractionStatus.COMPLETED) primaryContainer else secondaryContainer,
+    val progress = extractionProgressState.value
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp)
+            .testTag("explorer_extraction_feedback_banner")
+    ) {
+        Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .testTag("explorer_extraction_feedback_banner")
+                .heightIn(min = 64.dp)
+                .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (isExplorerExtracting) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            color = primary,
-                            strokeWidth = 2.5.dp
+            if (isExtracting) {
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.5.dp)
+            } else {
+                Icon(
+                    imageVector = Icons.Default.CheckCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (isExtracting) {
+                        stringResource(
+                            R.string.explorer_extracting_position,
+                            (progress.completedEntries + 1).coerceAtMost(progress.totalEntries.coerceAtLeast(1)),
+                            progress.totalEntries.coerceAtLeast(1)
                         )
                     } else {
-                        Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(18.dp)
+                        stringResource(
+                            R.string.explorer_extracted_files,
+                            pluralStringResource(R.plurals.file_count, progress.totalEntries, progress.totalEntries)
                         )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = if (isExplorerExtracting) {
-                                stringResource(
-                                    R.string.explorer_extracting_banner,
-                                    (extractionProgress.overallProgressFraction * 100).toInt(),
-                                    extractionProgress.completedEntries,
-                                    extractionProgress.totalEntries
-                                )
-                            } else {
-                                stringResource(
-                                    R.string.explorer_extracted_banner,
-                                    extractionProgress.totalEntries,
-                                    StorageHelper.formatBytes(extractionProgress.bytesExtracted)
-                                )
-                            },
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = if (status == ExtractionStatus.COMPLETED) onPrimaryContainer else onSecondaryContainer
-                        )
-                        if (isExplorerExtracting && extractionProgress.currentFileName.isNotEmpty()) {
-                            Text(
-                                text = extractionProgress.currentFileName,
-                                fontSize = 10.sp,
-                                color = onSecondaryContainer.copy(alpha = 0.8f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = if (isExtracting) {
+                        val percent = "${(progress.overallProgressFraction * 100).toInt()}%"
+                        if (progress.currentFileName.isEmpty()) {
+                            percent
+                        } else {
+                            shortenMiddle(progress.currentFileName, 28) + " · " + percent
                         }
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = primary,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .clickable(onClick = onViewExtractedClick)
-                        .testTag("explorer_view_extracted_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.explorer_view_files_button),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = onPrimary,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                    )
-                }
+                    } else {
+                        StorageHelper.formatBytesForDisplay(progress.bytesExtracted)
+                    },
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
+            QuietTextButton(
+                text = stringResource(R.string.explorer_view_files_button),
+                onClick = onViewExtractedClick,
+                modifier = Modifier.testTag("explorer_view_extracted_button")
+            )
         }
-        Spacer(modifier = Modifier.height(8.dp))
     }
 }
-

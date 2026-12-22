@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">I-unpack</string>
     <string name="nav_pack">I-pack</string>
-    <string name="nav_browse">Mag-browse</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Mga Setting</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Buksan</string>
-    <string name="action_extract_count">I-extract (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">I-clear</string>
     <string name="action_pause">I-pause</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Mag-extract nang mas matalino. Gumamit ng mas kaunting espasyo.</string>
     <string name="extract_empty_body">I-tap ang Buksan para pumili ng ZIP, 7Z, APK, TAR o TAR.GZ na file. Lalabas din dito ang mga archive sa iyong folder ng pag-extract.</string>
     <string name="extract_empty_title">Walang nakabukas na archive</string>
-    <string name="compress_header_badge">TAGAGAWA NG ARCHIVE</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Gumawa ng naka-compress o may password na archive diretso sa iyong folder</string>
-    <string name="explorer_header_badge_preview">PREVIEW NG ARCHIVE</string>
+    <string name="compress_header_subtitle">Gumawa ng ZIP, 7Z, TAR o TAR.GZ mula sa iyong mga file.</string>
     <string name="explorer_header_title">Explorer</string>
     <string name="explorer_header_subtitle_default">Suriin ang mga folder, i-preview ang mga file, at i-extract lang ang kailangan mo</string>
     <string name="explorer_empty_title">Walang Naka-load na Archive</string>
-    <string name="explorer_empty_subtitle">I-tap ang lumulutang na button na Buksan sa kanang ibaba para suriin at i-preview ang anumang ZIP, ZIP64, 7Z, APK, TAR, o TAR.GZ container nang hindi ini-extract ang buong file.</string>
+    <string name="explorer_empty_subtitle">Magbukas ng ZIP, 7Z, APK, TAR o TAR.GZ para tingnan ang laman at i-extract lang ang kailangan mo.</string>
     <string name="history_header_badge">NATIPID NA STORAGE</string>
     <string name="history_header_title">Savings Ledger</string>
     <string name="history_header_subtitle">Subaybayan ang mga na-unpack na archive at kabuuang natipid na espasyo sa storage</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Hindi pa napipili ang Permanenteng Access sa Folder. Mangyaring pumili ng destination folder (hal. Download o custom na folder) para ma-unpack ng KaiHatch ang mga file diretso sa iyong storage.\n\nAwtomatikong magsisimula ang pag-extract pagkatapos mong piliin ang folder.</string>
     <string name="dialog_persistent_folder_extract_confirm">Pumili ng Folder at I-extract</string>
 
-    <string name="dialog_output_folder_title">Pumili Muna ng Output Folder</string>
     <string name="dialog_output_folder_compress_body">Mangyaring pumili ng destination folder (ang parehong output folder na ginagamit sa pag-extract) para awtomatikong ma-save ng KaiHatch ang ginawa mong archive diretso sa storage ng iyong device.</string>
-    <string name="dialog_output_folder_compress_confirm">Pumili ng Folder at I-pack</string>
     <string name="dialog_output_folder_explorer_body">Mangyaring pumili ng destination folder para ma-unpack ng KaiHatch ang iyong mga napiling file diretso sa iyong storage.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Handa\n&gt; Pumili ng archive para simulan ang pag-unpack.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMAT NG CONTAINER</string>
-    <string name="compress_format_desc_zip">.zip • Pangkalahatang Deflate compression na may opsyonal na ZipCrypto password</string>
-    <string name="compress_format_desc_7z">.7z • Mataas na ratio na LZMA2 solid archive compression</string>
-    <string name="compress_format_desc_rar">.rar • Compatible na archive container na may opsyonal na password</string>
-    <string name="compress_format_desc_tar">.tar • Hindi naka-compress na POSIX stream archive</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip-compressed na POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Standard na Deflate archive</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">Nabubuksan kahit saan</string>
+    <string name="compress_format_desc_7z">Mas maliliit na file, mas mabagal i-pack</string>
+    <string name="compress_format_desc_tar">Walang compression, hindi binabago ang mga file</string>
+    <string name="compress_format_desc_tar_gz">Naka-compress na TAR, karaniwan sa Linux</string>
     <string name="compress_output_name_label">Pangalan ng Output Archive</string>
-    <string name="compress_level_label">ANTAS NG COMPRESSION</string>
-    <string name="compress_level_store">Store (0)</string>
-    <string name="compress_level_fast">Mabilis (1)</string>
-    <string name="compress_level_balanced">Balanse (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Compression</string>
+    <string name="compress_level_store">Store</string>
+    <string name="compress_level_fast">Mabilis</string>
+    <string name="compress_level_balanced">Balanse</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Proteksyon ng Password (Opsyonal)</string>
-    <string name="compress_save_to_format">I-save sa: %1$s</string>
-    <string name="compress_output_folder_not_selected">Output Folder: Hindi Napili</string>
-    <string name="compress_save_to_subtitle_granted">Awtomatikong na-save diretso sa folder ng pag-extract</string>
-    <string name="compress_save_to_subtitle_ungranted">Tatanungin kapag Nag-pack</string>
-    <string name="compress_packing_title">Pina-pack (%1$s)...</string>
-    <string name="compress_overall_progress_format">KABUUANG PROGRESO (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">I-save sa</string>
+    <string name="compress_packing_title">Pina-pack (%1$s)</string>
     <string name="compress_working">Gumagawa...</string>
+    <string name="compress_added_label">Naidagdag</string>
+    <string name="compress_add_action">Idagdag</string>
+    <string name="compress_stopped_body">Inalis ang hindi natapos na archive. Hindi nagbago ang iyong mga file.</string>
+    <string name="compress_stopped_title">Itinigil ang pag-pack</string>
+    <string name="compress_failed_body">Walang na-save.</string>
+    <string name="compress_failed_title">Hindi nagawa ang archive</string>
+    <string name="compress_open_in_unpack">Buksan sa %1$s</string>
+    <string name="size_percent_smaller">%1$d%% na mas maliit</string>
+    <string name="compress_password_set_action">Itakda</string>
+    <string name="compress_password_none">Wala</string>
     <string name="compress_output_bytes_format">Output: %1$s</string>
-    <string name="compress_completed_title">Matagumpay na Nagawa ang Archive!</string>
+    <string name="compress_completed_title">Matagumpay na Nagawa ang Archive</string>
     <string name="compress_completed_saved_to">Na-save sa %1$s</string>
     <string name="compress_completed_default_folder">Output Folder</string>
-    <string name="compress_bento_input">Input</string>
-    <string name="compress_bento_compressed">Na-compress</string>
-    <string name="compress_bento_reduced">Nabawasan</string>
-    <string name="compress_share_archive">Ibahagi ang Archive</string>
-    <string name="compress_open_in_extractor">Buksan sa KaiHatch Extractor</string>
     <string name="compress_files_section_title">Mga File na Iko-compress</string>
     <string name="compress_add_files_chip">Mga File</string>
     <string name="compress_add_folder_chip">Folder</string>
     <string name="compress_clear_chip">I-clear</string>
     <string name="compress_empty_queue_title">Walang nakapilang file o folder</string>
-    <string name="compress_empty_queue_subtitle">Magdagdag ng mga indibidwal na file o isang buong folder mula sa storage ng iyong device para i-pack.</string>
     <string name="compress_add_files_button">Magdagdag ng Mga File</string>
     <string name="compress_add_folder_button">Magdagdag ng Folder</string>
     <string name="compress_remove_item_cd">Alisin</string>
     <string name="compress_create_archive_button">Gumawa ng %1$s Archive</string>
-    <string name="compress_create_archive_subtitle">%1$d item • Awtomatikong na-save sa %2$s</string>
     <string name="compress_recompress_section_title">I-compress Ulit ang Mga Na-extract na Folder</string>
-    <string name="compress_folder_meta_saf">%1$s • Folder sa Storage</string>
-    <string name="compress_folder_meta_local">%1$s • I-tap para idagdag</string>
-    <string name="compress_add_badge">+ IDAGDAG</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FILE</string>
     <string name="explorer_close_archive_cd">Isara ang archive</string>
     <string name="explorer_search_placeholder">Maghanap ng mga file sa loob ng archive...</string>
     <string name="explorer_clear_search_cd">I-clear</string>
-    <string name="explorer_extracting_banner">Ini-extract (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Na-extract ang %1$d item (%2$s)</string>
     <string name="explorer_view_files_button">Tingnan ang Mga File</string>
-    <string name="explorer_batch_selected_count">%1$d item ang napili para sa batch unpack</string>
     <string name="explorer_invert_selection">Baligtarin</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d resulta</string>
-    <string name="explorer_select_all_cd">Piliin ang lahat ng file sa folder</string>
-    <string name="explorer_deselect_all">Alisin sa Pagkakapili Lahat</string>
-    <string name="explorer_select_all_count">Piliin Lahat (%1$d)</string>
+    <string name="explorer_root_crumb">Lahat ng file</string>
+    <string name="explorer_select_all">Piliin Lahat</string>
     <string name="explorer_folder_empty">Walang laman ang folder</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% ang natipid</string>
-    <string name="explorer_directory_subtitle">Directory • I-tap para mag-browse</string>
+    <string name="viewer_checksum">Checksum (CRC32)</string>
+    <string name="viewer_method">Paraan</string>
+    <string name="viewer_in_archive">Sa archive</string>
+    <string name="explorer_extract_files">I-extract ang %1$s</string>
+    <string name="explorer_extracted_files">Na-extract: %1$s</string>
+    <string name="explorer_extracting_position">Ini-extract ang %1$d sa %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%% na mas maliit sa archive</string>
+    <string name="explorer_entry_protected">may password</string>
+    <string name="explorer_search_none_hint">Hinahanap sa bawat folder ng archive.</string>
+    <string name="explorer_search_none">Walang file na tumutugma sa \"%1$s\"</string>
+    <string name="explorer_search_found">Nakita: %1$s</string>
+    <string name="explorer_selected_count">%1$d napili sa %2$d</string>
     <string name="explorer_open_directory_cd">Buksan ang directory</string>
     <string name="explorer_preview_file_cd">I-preview ang file</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">Handa nang i-install ang KaiHatch v%1$s</string>
     <string name="update_notif_ready_body">Naberipika at handa na. I-tap upang suriin at i-install.</string>
     <string name="update_notif_failed_title">Nabigo ang pag-download ng update</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d item</item>
+    </plurals>
 </resources>

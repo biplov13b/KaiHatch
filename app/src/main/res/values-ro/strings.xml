@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Dezarhivează</string>
     <string name="nav_pack">Arhivează</string>
-    <string name="nav_browse">Explorează</string>
     <string name="nav_history">Istoric</string>
     <string name="nav_settings">Setări</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Deschide</string>
-    <string name="action_extract_count">Extrage (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Șterge</string>
     <string name="action_pause">Pauză</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Extrage mai inteligent. Folosește mai puțin spațiu.</string>
     <string name="extract_empty_body">Atinge Deschide pentru a alege un fișier ZIP, 7Z, APK, TAR sau TAR.GZ. Arhivele din folderul de extragere apar și ele aici.</string>
     <string name="extract_empty_title">Nicio arhivă deschisă</string>
-    <string name="compress_header_badge">CREATOR DE ARHIVE</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Creează arhive comprimate sau protejate cu parolă direct în dosarul tău</string>
-    <string name="explorer_header_badge_preview">PREVIZUALIZARE ARHIVĂ</string>
+    <string name="compress_header_subtitle">Creează un ZIP, 7Z, TAR sau TAR.GZ din fișierele tale.</string>
     <string name="explorer_header_title">Explorator</string>
     <string name="explorer_header_subtitle_default">Inspectează dosare, previzualizează fișiere și extrage doar ceea ce ai nevoie</string>
     <string name="explorer_empty_title">Nicio arhivă încărcată</string>
-    <string name="explorer_empty_subtitle">Atinge butonul plutitor Deschide din dreapta jos pentru a inspecta și previzualiza orice container ZIP, ZIP64, 7Z, APK, TAR sau TAR.GZ fără a extrage întregul fișier.</string>
+    <string name="explorer_empty_subtitle">Deschide un ZIP, 7Z, APK, TAR sau TAR.GZ ca să vezi conținutul și să extragi doar ce ai nevoie.</string>
     <string name="history_header_badge">SPAȚIU ECONOMISIT</string>
     <string name="history_header_title">Registru de Economii</string>
     <string name="history_header_subtitle">Urmărește arhivele dezarhivate și spațiul total de stocare economisit</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Accesul persistent la dosar nu este încă selectat. Alege un dosar de destinație (de ex. Download sau un dosar personalizat) pentru ca KaiHatch să poată dezarhiva fișierele direct în spațiul tău de stocare.\n\nExtragerea va începe automat imediat după ce selectezi dosarul.</string>
     <string name="dialog_persistent_folder_extract_confirm">Selectează dosarul și extrage</string>
 
-    <string name="dialog_output_folder_title">Selectează mai întâi dosarul de ieșire</string>
     <string name="dialog_output_folder_compress_body">Alege un dosar de destinație (același dosar de ieșire folosit pentru extragere) pentru ca KaiHatch să poată salva automat arhiva creată direct în stocarea dispozitivului.</string>
-    <string name="dialog_output_folder_compress_confirm">Selectează dosarul și arhivează</string>
     <string name="dialog_output_folder_explorer_body">Alege un dosar de destinație pentru ca KaiHatch să poată dezarhiva fișierele selectate direct în stocarea ta.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Pregătit\n&gt; Selectează o arhivă pentru a începe dezarhivarea.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMAT CONTAINER</string>
-    <string name="compress_format_desc_zip">.zip • Comprimare universală Deflate cu parolă ZipCrypto opțională</string>
-    <string name="compress_format_desc_7z">.7z • Comprimare solidă LZMA2 cu raport ridicat</string>
-    <string name="compress_format_desc_rar">.rar • Container de arhivă compatibil cu parolă opțională</string>
-    <string name="compress_format_desc_tar">.tar • Arhivă de flux POSIX necomprimată</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Arhivă tar POSIX comprimată cu Gzip</string>
-    <string name="compress_format_desc_default">.zip • Arhivă Deflate standard</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">Se deschide oriunde</string>
+    <string name="compress_format_desc_7z">Fișiere mai mici, arhivare mai lentă</string>
+    <string name="compress_format_desc_tar">Fără compresie, păstrează fișierele așa cum sunt</string>
+    <string name="compress_format_desc_tar_gz">TAR comprimat, obișnuit pe Linux</string>
     <string name="compress_output_name_label">Numele arhivei de ieșire</string>
-    <string name="compress_level_label">NIVEL DE COMPRIMARE</string>
-    <string name="compress_level_store">Stocare (0)</string>
-    <string name="compress_level_fast">Rapid (1)</string>
-    <string name="compress_level_balanced">Echilibrat (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Compresie</string>
+    <string name="compress_level_store">Stocare</string>
+    <string name="compress_level_fast">Rapid</string>
+    <string name="compress_level_balanced">Echilibrat</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Protecție cu parolă (opțional)</string>
-    <string name="compress_save_to_format">Salvează în: %1$s</string>
-    <string name="compress_output_folder_not_selected">Dosar de ieșire: Neselectat</string>
-    <string name="compress_save_to_subtitle_granted">Salvat automat direct în dosarul de extragere</string>
-    <string name="compress_save_to_subtitle_ungranted">Solicitat la arhivare</string>
-    <string name="compress_packing_title">Se arhivează (%1$s)...</string>
-    <string name="compress_overall_progress_format">PROGRES GENERAL (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Salvează în</string>
+    <string name="compress_packing_title">Se arhivează (%1$s)</string>
     <string name="compress_working">Se procesează...</string>
+    <string name="compress_added_label">Adăugat</string>
+    <string name="compress_add_action">Adaugă</string>
+    <string name="compress_stopped_body">Arhiva neterminată a fost eliminată. Fișierele tale sunt neschimbate.</string>
+    <string name="compress_stopped_title">Arhivare oprită</string>
+    <string name="compress_failed_body">Nu s-a salvat nimic.</string>
+    <string name="compress_failed_title">Arhiva nu a putut fi creată</string>
+    <string name="compress_open_in_unpack">Deschide în %1$s</string>
+    <string name="size_percent_smaller">cu %1$d%% mai mic</string>
+    <string name="compress_password_set_action">Setează</string>
+    <string name="compress_password_none">Niciuna</string>
     <string name="compress_output_bytes_format">Ieșire: %1$s</string>
-    <string name="compress_completed_title">Arhivă creată cu succes!</string>
+    <string name="compress_completed_title">Arhivă creată cu succes</string>
     <string name="compress_completed_saved_to">Salvat în %1$s</string>
     <string name="compress_completed_default_folder">Dosar de Ieșire</string>
-    <string name="compress_bento_input">Intrare</string>
-    <string name="compress_bento_compressed">Comprimat</string>
-    <string name="compress_bento_reduced">Redus</string>
-    <string name="compress_share_archive">Distribuie arhiva</string>
-    <string name="compress_open_in_extractor">Deschide în extractorul KaiHatch</string>
     <string name="compress_files_section_title">Fișiere de comprimat</string>
     <string name="compress_add_files_chip">Fișiere</string>
     <string name="compress_add_folder_chip">Dosar</string>
     <string name="compress_clear_chip">Șterge</string>
     <string name="compress_empty_queue_title">Niciun fișier sau dosar în coadă</string>
-    <string name="compress_empty_queue_subtitle">Adaugă fișiere individuale sau un întreg dosar din stocarea dispozitivului pentru a le arhiva.</string>
     <string name="compress_add_files_button">Adaugă fișiere</string>
     <string name="compress_add_folder_button">Adaugă dosar</string>
     <string name="compress_remove_item_cd">Elimină</string>
     <string name="compress_create_archive_button">Creează arhivă %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d element(e) • Salvat automat în %2$s</string>
     <string name="compress_recompress_section_title">Recomprimă dosarele extrase</string>
-    <string name="compress_folder_meta_saf">%1$s • Dosar de stocare</string>
-    <string name="compress_folder_meta_local">%1$s • Atinge pentru a adăuga</string>
-    <string name="compress_add_badge">+ ADAUGĂ</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FIȘIERE</string>
     <string name="explorer_close_archive_cd">Închide arhiva</string>
     <string name="explorer_search_placeholder">Caută fișiere în interiorul arhivei...</string>
     <string name="explorer_clear_search_cd">Șterge</string>
-    <string name="explorer_extracting_banner">Se extrage (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">S-au extras %1$d element(e) (%2$s)</string>
     <string name="explorer_view_files_button">Vezi fișierele</string>
-    <string name="explorer_batch_selected_count">%1$d element(e) selectat(e) pentru dezarhivare în lot</string>
     <string name="explorer_invert_selection">Inversează</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d rezultat(e)</string>
-    <string name="explorer_select_all_cd">Selectează toate fișierele din dosar</string>
-    <string name="explorer_deselect_all">Deselectează tot</string>
-    <string name="explorer_select_all_count">Selectează tot (%1$d)</string>
+    <string name="explorer_root_crumb">Toate fișierele</string>
+    <string name="explorer_select_all">Selectează tot</string>
     <string name="explorer_folder_empty">Dosarul este gol</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% economisit</string>
-    <string name="explorer_directory_subtitle">Director • Atinge pentru a explora</string>
+    <string name="viewer_checksum">Sumă de control (CRC32)</string>
+    <string name="viewer_method">Metodă</string>
+    <string name="viewer_in_archive">În arhivă</string>
+    <string name="explorer_extract_files">Extrage %1$s</string>
+    <string name="explorer_extracted_files">Extrase: %1$s</string>
+    <string name="explorer_extracting_position">Se extrage %1$d din %2$d</string>
+    <string name="explorer_entry_smaller">cu %1$d%% mai mic în arhivă</string>
+    <string name="explorer_entry_protected">protejat cu parolă</string>
+    <string name="explorer_search_none_hint">Căutarea include toate folderele din arhivă.</string>
+    <string name="explorer_search_none">Niciun fișier nu corespunde cu „%1$s”</string>
+    <string name="explorer_search_found">Găsite: %1$s</string>
+    <string name="explorer_selected_count">%1$d din %2$d selectate</string>
     <string name="explorer_open_directory_cd">Deschide directorul</string>
     <string name="explorer_preview_file_cd">Previzualizează fișierul</string>
 
@@ -691,4 +682,14 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d fișier</item>
+        <item quantity="few">%1$d fișiere</item>
+        <item quantity="other">%1$d de fișiere</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elemente</item>
+        <item quantity="other">%1$d de elemente</item>
+    </plurals>
 </resources>

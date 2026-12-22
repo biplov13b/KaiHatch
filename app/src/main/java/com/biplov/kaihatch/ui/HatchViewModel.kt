@@ -2370,6 +2370,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         }
         val updated = if (settings.format != _compressionSettings.value.format) {
             settings.copy(
+                // Only ZIP output is encrypted, so a password must not carry over to other formats.
+                password = if (settings.format == ArchiveFormat.ZIP) settings.password else "",
                 archiveName = normalizeArchiveNameForFormat(settings.archiveName, settings.format),
                 splitVolumeSizeMb = 0,
                 comment = ""
@@ -2381,6 +2383,14 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             )
         }
         _compressionSettings.value = updated
+    }
+
+    /** Hides the finished, failed or stopped card on the Pack screen. */
+    fun dismissCompressionResult() {
+        if (ArchiveJobRunner.isCompressionActive()) return
+        val idle = CompressionProgress()
+        _compressionProgress.value = idle
+        ArchiveJobRunner.updateCompressionProgress(idle)
     }
 
     fun startCompression(requirePersistentFolder: Boolean = true) {
@@ -2631,9 +2641,16 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                         )
                     }
                 }
+                // After a failure or a stop the queue stays as it was, so packing can be tried again.
+                val finishedItems = if (compressionSucceeded) {
+                    items
+                } else {
+                    val stillQueued = _itemsToCompress.value.toSet()
+                    items.filter { it !in stillQueued || !StorageHelper.isCompressionStagingFile(app, it) }
+                }
                 val cleanedStagedCount = StorageHelper.cleanupStagedCompressionItems(
                     context = app,
-                    items = items,
+                    items = finishedItems,
                     reason = "startCompression_finally"
                 )
                 if (cleanedStagedCount > 0) {

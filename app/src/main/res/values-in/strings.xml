@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Ekstrak</string>
     <string name="nav_pack">Kemas</string>
-    <string name="nav_browse">Jelajahi</string>
     <string name="nav_history">Riwayat</string>
     <string name="nav_settings">Setelan</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Buka</string>
-    <string name="action_extract_count">Ekstrak (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Hapus</string>
     <string name="action_pause">Jeda</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Ekstrak lebih cerdas. Gunakan lebih sedikit ruang.</string>
     <string name="extract_empty_body">Ketuk Buka untuk memilih file ZIP, 7Z, APK, TAR, atau TAR.GZ. Arsip di folder ekstraksi juga muncul di sini.</string>
     <string name="extract_empty_title">Tidak ada arsip terbuka</string>
-    <string name="compress_header_badge">PEMBUAT ARSIP</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Buat arsip terkompresi atau dilindungi kata sandi langsung ke folder Anda</string>
-    <string name="explorer_header_badge_preview">PRATINJAU ARSIP</string>
+    <string name="compress_header_subtitle">Buat ZIP, 7Z, TAR, atau TAR.GZ dari file Anda.</string>
     <string name="explorer_header_title">Penjelajah</string>
     <string name="explorer_header_subtitle_default">Periksa folder, pratinjau file, dan ekstrak hanya yang Anda butuhkan</string>
     <string name="explorer_empty_title">Belum Ada Arsip Dimuat</string>
-    <string name="explorer_empty_subtitle">Ketuk tombol mengambang Buka di kanan bawah untuk memeriksa dan melihat pratinjau kontainer ZIP, ZIP64, 7Z, APK, TAR, atau TAR.GZ tanpa mengekstrak seluruh file.</string>
+    <string name="explorer_empty_subtitle">Buka ZIP, 7Z, APK, TAR, atau TAR.GZ untuk melihat isinya dan ekstrak hanya yang Anda perlukan.</string>
     <string name="history_header_badge">RUANG DIHEMAT</string>
     <string name="history_header_title">Catatan Penghematan</string>
     <string name="history_header_subtitle">Lacak arsip yang diekstrak dan total ruang penyimpanan yang dihemat</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Akses Folder Persisten belum dipilih. Silakan pilih folder tujuan (misalnya Download atau folder khusus) agar KaiHatch dapat mengekstrak file langsung ke penyimpanan Anda.\n\nEkstraksi akan dimulai secara otomatis segera setelah Anda memilih folder.</string>
     <string name="dialog_persistent_folder_extract_confirm">Pilih Folder &amp; Ekstrak</string>
 
-    <string name="dialog_output_folder_title">Pilih Folder Keluaran Terlebih Dahulu</string>
     <string name="dialog_output_folder_compress_body">Silakan pilih folder tujuan (folder keluaran yang sama yang digunakan untuk ekstraksi) agar KaiHatch dapat menyimpan arsip yang dibuat secara otomatis langsung ke penyimpanan perangkat Anda.</string>
-    <string name="dialog_output_folder_compress_confirm">Pilih Folder &amp; Kemas</string>
     <string name="dialog_output_folder_explorer_body">Silakan pilih folder tujuan agar KaiHatch dapat mengekstrak file pilihan Anda langsung ke penyimpanan Anda.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Siap\n&gt; Pilih arsip untuk mulai mengekstrak.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMAT KONTAINER</string>
-    <string name="compress_format_desc_zip">.zip • Kompresi Deflate universal dengan kata sandi ZipCrypto opsional</string>
-    <string name="compress_format_desc_7z">.7z • Kompresi arsip solid LZMA2 rasio tinggi</string>
-    <string name="compress_format_desc_rar">.rar • Kontainer arsip kompatibel dengan kata sandi opsional</string>
-    <string name="compress_format_desc_tar">.tar • Arsip aliran POSIX tanpa kompresi</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Tarball POSIX terkompresi Gzip</string>
-    <string name="compress_format_desc_default">.zip • Arsip Deflate standar</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">Bisa dibuka di mana saja</string>
+    <string name="compress_format_desc_7z">File lebih kecil, lebih lama dikemas</string>
+    <string name="compress_format_desc_tar">Tanpa kompresi, file tetap apa adanya</string>
+    <string name="compress_format_desc_tar_gz">TAR terkompresi, umum di Linux</string>
     <string name="compress_output_name_label">Nama Arsip Keluaran</string>
-    <string name="compress_level_label">TINGKAT KOMPRESI</string>
-    <string name="compress_level_store">Simpan (0)</string>
-    <string name="compress_level_fast">Cepat (1)</string>
-    <string name="compress_level_balanced">Seimbang (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Kompresi</string>
+    <string name="compress_level_store">Simpan</string>
+    <string name="compress_level_fast">Cepat</string>
+    <string name="compress_level_balanced">Seimbang</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Perlindungan Kata Sandi (Opsional)</string>
-    <string name="compress_save_to_format">Simpan ke: %1$s</string>
-    <string name="compress_output_folder_not_selected">Folder Keluaran: Belum Dipilih</string>
-    <string name="compress_save_to_subtitle_granted">Disimpan otomatis langsung ke folder ekstraksi</string>
-    <string name="compress_save_to_subtitle_ungranted">Diminta saat Mengemas</string>
-    <string name="compress_packing_title">Mengemas (%1$s)...</string>
-    <string name="compress_overall_progress_format">PROGRES KESELURUHAN (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Simpan ke</string>
+    <string name="compress_packing_title">Mengemas (%1$s)</string>
     <string name="compress_working">Memproses...</string>
+    <string name="compress_added_label">Ditambahkan</string>
+    <string name="compress_add_action">Tambah</string>
+    <string name="compress_stopped_body">Arsip yang belum selesai dihapus. File Anda tidak berubah.</string>
+    <string name="compress_stopped_title">Pengemasan dihentikan</string>
+    <string name="compress_failed_body">Tidak ada yang disimpan.</string>
+    <string name="compress_failed_title">Arsip tidak dapat dibuat</string>
+    <string name="compress_open_in_unpack">Buka di %1$s</string>
+    <string name="size_percent_smaller">%1$d%% lebih kecil</string>
+    <string name="compress_password_set_action">Setel</string>
+    <string name="compress_password_none">Tidak ada</string>
     <string name="compress_output_bytes_format">Keluaran: %1$s</string>
-    <string name="compress_completed_title">Arsip Berhasil Dibuat!</string>
+    <string name="compress_completed_title">Arsip Berhasil Dibuat</string>
     <string name="compress_completed_saved_to">Disimpan ke %1$s</string>
     <string name="compress_completed_default_folder">Folder Keluaran</string>
-    <string name="compress_bento_input">Masukan</string>
-    <string name="compress_bento_compressed">Terkompresi</string>
-    <string name="compress_bento_reduced">Berkurang</string>
-    <string name="compress_share_archive">Bagikan Arsip</string>
-    <string name="compress_open_in_extractor">Buka di Ekstraktor KaiHatch</string>
     <string name="compress_files_section_title">File untuk Dikompresi</string>
     <string name="compress_add_files_chip">File</string>
     <string name="compress_add_folder_chip">Folder</string>
     <string name="compress_clear_chip">Hapus</string>
     <string name="compress_empty_queue_title">Belum ada file atau folder dalam antrean</string>
-    <string name="compress_empty_queue_subtitle">Tambahkan file satu per satu atau seluruh folder dari penyimpanan perangkat untuk dikemas.</string>
     <string name="compress_add_files_button">Tambah File</string>
     <string name="compress_add_folder_button">Tambah Folder</string>
     <string name="compress_remove_item_cd">Hapus</string>
     <string name="compress_create_archive_button">Buat Arsip %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d item • Disimpan otomatis ke %2$s</string>
     <string name="compress_recompress_section_title">Kompres Ulang Folder Hasil Ekstraksi</string>
-    <string name="compress_folder_meta_saf">%1$s • Folder Penyimpanan</string>
-    <string name="compress_folder_meta_local">%1$s • Ketuk untuk menambahkan</string>
-    <string name="compress_add_badge">+ TAMBAH</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FILE</string>
     <string name="explorer_close_archive_cd">Tutup arsip</string>
     <string name="explorer_search_placeholder">Cari file di dalam arsip...</string>
     <string name="explorer_clear_search_cd">Hapus</string>
-    <string name="explorer_extracting_banner">Mengekstrak (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d item diekstrak (%2$s)</string>
     <string name="explorer_view_files_button">Lihat File</string>
-    <string name="explorer_batch_selected_count">%1$d item dipilih untuk ekstraksi massal</string>
     <string name="explorer_invert_selection">Balikkan</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d hasil</string>
-    <string name="explorer_select_all_cd">Pilih semua file di folder</string>
-    <string name="explorer_deselect_all">Batal Pilih Semua</string>
-    <string name="explorer_select_all_count">Pilih Semua (%1$d)</string>
+    <string name="explorer_root_crumb">Semua file</string>
+    <string name="explorer_select_all">Pilih Semua</string>
     <string name="explorer_folder_empty">Folder kosong</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% dihemat</string>
-    <string name="explorer_directory_subtitle">Direktori • Ketuk untuk menjelajahi</string>
+    <string name="viewer_checksum">Checksum (CRC32)</string>
+    <string name="viewer_method">Metode</string>
+    <string name="viewer_in_archive">Di dalam arsip</string>
+    <string name="explorer_extract_files">Ekstrak %1$s</string>
+    <string name="explorer_extracted_files">%1$s diekstrak</string>
+    <string name="explorer_extracting_position">Mengekstrak %1$d dari %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%% lebih kecil di arsip</string>
+    <string name="explorer_entry_protected">dilindungi kata sandi</string>
+    <string name="explorer_search_none_hint">Pencarian mencakup semua folder dalam arsip.</string>
+    <string name="explorer_search_none">Tidak ada file yang cocok dengan \"%1$s\"</string>
+    <string name="explorer_search_found">Ditemukan: %1$s</string>
+    <string name="explorer_selected_count">%1$d dari %2$d dipilih</string>
     <string name="explorer_open_directory_cd">Buka direktori</string>
     <string name="explorer_preview_file_cd">Pratinjau file</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d item</item>
+    </plurals>
 </resources>

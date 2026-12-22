@@ -14,6 +14,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.ArchiveJobRunner
+import com.biplov.kaihatch.data.GrantedFolderInfo
 import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.model.ArchiveFormat
@@ -25,6 +26,7 @@ import com.biplov.kaihatch.ui.HatchViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -716,5 +718,67 @@ class TemporaryStorageCleanupTest {
         assertTrue(viewModel.itemsToCompress.value.isEmpty())
         assertFalse("Cleared staged item 2 must be deleted from compress_staging", stagedItem2.exists())
         assertTrue("User local item outside compress_staging must never be deleted", userLocalItem.exists())
+    }
+
+    /**
+     * 11. A failed pack keeps the queue and its staged copies, so the user can try again,
+     *     and the result card can be dismissed.
+     */
+    @Test
+    fun failedPacking_keepsQueueAndStagedFilesForRetry() {
+        val stagedItem = File(StorageHelper.getCompressStagingDir(context), "retry_me.txt").apply {
+            writeBytes("Staged content".toByteArray())
+        }
+        val viewModel = HatchViewModel(context)
+        viewModel.addItemToCompress(stagedItem)
+        setGrantedFolder(viewModel)
+
+        CleanupTestSafDocumentsProvider.failCreateDocument = true
+        viewModel.startCompression()
+        awaitPacking { viewModel.compressionProgress.value.status == CompressionStatus.ERROR }
+
+        assertTrue("Staged copy must survive a failed pack", stagedItem.exists())
+        assertEquals(listOf(stagedItem), viewModel.itemsToCompress.value)
+
+        viewModel.dismissCompressionResult()
+        assertEquals(CompressionStatus.IDLE, viewModel.compressionProgress.value.status)
+        assertEquals(listOf(stagedItem), viewModel.itemsToCompress.value)
+
+        // Trying again works, and only then is the staged copy cleaned up.
+        CleanupTestSafDocumentsProvider.failCreateDocument = false
+        viewModel.startCompression()
+        awaitPacking { viewModel.compressionProgress.value.status == CompressionStatus.COMPLETED }
+        assertFalse("Staged copy must be removed after a successful pack", stagedItem.exists())
+    }
+
+    /** 12. Only ZIP output is encrypted, so a password must not carry over to another format. */
+    @Test
+    fun changingFormatAwayFromZip_clearsPassword() {
+        val viewModel = HatchViewModel(context)
+        viewModel.updateCompressionSettings(viewModel.compressionSettings.value.copy(password = "secret"))
+        assertEquals("secret", viewModel.compressionSettings.value.password)
+        viewModel.updateCompressionSettings(viewModel.compressionSettings.value.copy(format = ArchiveFormat.TAR))
+        assertEquals("", viewModel.compressionSettings.value.password)
+        viewModel.updateCompressionSettings(viewModel.compressionSettings.value.copy(format = ArchiveFormat.ZIP))
+        assertEquals("", viewModel.compressionSettings.value.password)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun setGrantedFolder(viewModel: HatchViewModel) {
+        val field = HatchViewModel::class.java.getDeclaredField("_grantedFolder").apply { isAccessible = true }
+        (field.get(viewModel) as MutableStateFlow<GrantedFolderInfo?>).value = GrantedFolderInfo(
+            uriString = buildSafTreeUri().toString(),
+            displayName = "Content",
+            readablePath = "Content"
+        )
+    }
+
+    private fun awaitPacking(reached: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 15_000L
+        while ((!reached() || ArchiveJobRunner.isCompressionActive()) && System.currentTimeMillis() < deadline) {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            Thread.sleep(20)
+        }
+        assertTrue("Packing did not reach the expected state in time", reached())
     }
 }

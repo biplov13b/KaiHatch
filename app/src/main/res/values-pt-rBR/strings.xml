@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Descompactar</string>
     <string name="nav_pack">Compactar</string>
-    <string name="nav_browse">Explorar</string>
     <string name="nav_history">Histórico</string>
     <string name="nav_settings">Configurações</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Abrir</string>
-    <string name="action_extract_count">Extrair (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Limpar</string>
     <string name="action_pause">Pausar</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Extraia com mais inteligência. Use menos espaço.</string>
     <string name="extract_empty_body">Toque em Abrir para escolher um arquivo ZIP, 7Z, APK, TAR ou TAR.GZ. Os pacotes da sua pasta de extração também aparecem aqui.</string>
     <string name="extract_empty_title">Nenhum pacote aberto</string>
-    <string name="compress_header_badge">CRIADOR DE ARQUIVOS</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Crie pacotes compactados ou protegidos por senha diretamente na sua pasta</string>
-    <string name="explorer_header_badge_preview">PRÉVIA DO PACOTE</string>
+    <string name="compress_header_subtitle">Crie um ZIP, 7Z, TAR ou TAR.GZ com seus arquivos.</string>
     <string name="explorer_header_title">Explorador</string>
     <string name="explorer_header_subtitle_default">Inspecione pastas, visualize arquivos e extraia apenas o que você precisa</string>
     <string name="explorer_empty_title">Nenhum arquivo carregado</string>
-    <string name="explorer_empty_subtitle">Toque no botão flutuante Abrir no canto inferior direito para inspecionar e visualizar qualquer pacote ZIP, ZIP64, 7Z, APK, TAR ou TAR.GZ sem extrair tudo.</string>
+    <string name="explorer_empty_subtitle">Abra um ZIP, 7Z, APK, TAR ou TAR.GZ para ver o conteúdo e extrair só o que precisar.</string>
     <string name="history_header_badge">ESPAÇO ECONOMIZADO</string>
     <string name="history_header_title">Registro de Economia</string>
     <string name="history_header_subtitle">Acompanhe pacotes descompactados e o espaço total economizado</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">O acesso persistente à pasta ainda não foi configurado. Escolha uma pasta de destino (ex.: Download ou uma pasta personalizada) para que o KaiHatch possa descompactar os arquivos diretamente no seu armazenamento.\n\nA extração começará automaticamente logo após você selecionar a pasta.</string>
     <string name="dialog_persistent_folder_extract_confirm">Selecionar pasta e extrair</string>
 
-    <string name="dialog_output_folder_title">Selecione a pasta de saída primeiro</string>
     <string name="dialog_output_folder_compress_body">Escolha uma pasta de destino (a mesma pasta de saída usada na extração) para que o KaiHatch salve automaticamente o pacote criado diretamente no armazenamento do dispositivo.</string>
-    <string name="dialog_output_folder_compress_confirm">Selecionar pasta e compactar</string>
     <string name="dialog_output_folder_explorer_body">Escolha uma pasta de destino para que o KaiHatch possa descompactar os arquivos selecionados diretamente no seu armazenamento.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Pronto\n&gt; Selecione um pacote para iniciar a descompactação.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMATO DO CONTÊINER</string>
-    <string name="compress_format_desc_zip">.zip • Compactação Deflate universal com senha ZipCrypto opcional</string>
-    <string name="compress_format_desc_7z">.7z • Compactação sólida LZMA2 de alta taxa</string>
-    <string name="compress_format_desc_rar">.rar • Contêiner de arquivo compatível com senha opcional</string>
-    <string name="compress_format_desc_tar">.tar • Pacote de fluxo POSIX sem compactação</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Tarball POSIX compactado com Gzip</string>
-    <string name="compress_format_desc_default">.zip • Pacote Deflate padrão</string>
+    <string name="compress_container_format_label">Formato</string>
+    <string name="compress_format_desc_zip">Abre em qualquer lugar</string>
+    <string name="compress_format_desc_7z">Arquivos menores, mais lento para compactar</string>
+    <string name="compress_format_desc_tar">Sem compressão, mantém os arquivos como estão</string>
+    <string name="compress_format_desc_tar_gz">TAR compactado, comum no Linux</string>
     <string name="compress_output_name_label">Nome do pacote de saída</string>
-    <string name="compress_level_label">NÍVEL DE COMPACTAÇÃO</string>
-    <string name="compress_level_store">Armazenar (0)</string>
-    <string name="compress_level_fast">Rápido (1)</string>
-    <string name="compress_level_balanced">Equilibrado (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Compressão</string>
+    <string name="compress_level_store">Armazenar</string>
+    <string name="compress_level_fast">Rápido</string>
+    <string name="compress_level_balanced">Equilibrado</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Proteção por senha (opcional)</string>
-    <string name="compress_save_to_format">Salvar em: %1$s</string>
-    <string name="compress_output_folder_not_selected">Pasta de saída: Não selecionada</string>
-    <string name="compress_save_to_subtitle_granted">Salvo automaticamente na pasta de extração</string>
-    <string name="compress_save_to_subtitle_ungranted">Solicitado ao compactar</string>
-    <string name="compress_packing_title">Compactando (%1$s)...</string>
-    <string name="compress_overall_progress_format">PROGRESSO GERAL (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Salvar em</string>
+    <string name="compress_packing_title">Compactando (%1$s)</string>
     <string name="compress_working">Processando...</string>
+    <string name="compress_added_label">Adicionado</string>
+    <string name="compress_add_action">Adicionar</string>
+    <string name="compress_stopped_body">O pacote incompleto foi removido. Seus arquivos não mudaram.</string>
+    <string name="compress_stopped_title">Compactação interrompida</string>
+    <string name="compress_failed_body">Nada foi salvo.</string>
+    <string name="compress_failed_title">Não foi possível criar o pacote</string>
+    <string name="compress_open_in_unpack">Abrir em %1$s</string>
+    <string name="size_percent_smaller">%1$d%% menor</string>
+    <string name="compress_password_set_action">Definir</string>
+    <string name="compress_password_none">Nenhuma</string>
     <string name="compress_output_bytes_format">Saída: %1$s</string>
-    <string name="compress_completed_title">Pacote criado com sucesso!</string>
+    <string name="compress_completed_title">Pacote criado com sucesso</string>
     <string name="compress_completed_saved_to">Salvo em %1$s</string>
     <string name="compress_completed_default_folder">Pasta de Saída</string>
-    <string name="compress_bento_input">Entrada</string>
-    <string name="compress_bento_compressed">Compactado</string>
-    <string name="compress_bento_reduced">Reduzido</string>
-    <string name="compress_share_archive">Compartilhar pacote</string>
-    <string name="compress_open_in_extractor">Abrir no extrator KaiHatch</string>
     <string name="compress_files_section_title">Arquivos para compactar</string>
     <string name="compress_add_files_chip">Arquivos</string>
     <string name="compress_add_folder_chip">Pasta</string>
     <string name="compress_clear_chip">Limpar</string>
     <string name="compress_empty_queue_title">Nenhum arquivo ou pasta na fila</string>
-    <string name="compress_empty_queue_subtitle">Adicione arquivos individuais ou uma pasta inteira do armazenamento do dispositivo para compactar.</string>
     <string name="compress_add_files_button">Adicionar arquivos</string>
     <string name="compress_add_folder_button">Adicionar pasta</string>
     <string name="compress_remove_item_cd">Remover</string>
     <string name="compress_create_archive_button">Criar pacote %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d item(ns) • Salvo automaticamente em %2$s</string>
     <string name="compress_recompress_section_title">Recompactar pastas extraídas</string>
-    <string name="compress_folder_meta_saf">%1$s • Pasta de armazenamento</string>
-    <string name="compress_folder_meta_local">%1$s • Toque para adicionar</string>
-    <string name="compress_add_badge">+ ADICIONAR</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d ARQUIVOS</string>
     <string name="explorer_close_archive_cd">Fechar pacote</string>
     <string name="explorer_search_placeholder">Pesquisar arquivos dentro do pacote...</string>
     <string name="explorer_clear_search_cd">Limpar</string>
-    <string name="explorer_extracting_banner">Extraindo (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d item(ns) extraído(s) (%2$s)</string>
     <string name="explorer_view_files_button">Ver arquivos</string>
-    <string name="explorer_batch_selected_count">%1$d item(ns) selecionado(s) para extração em lote</string>
     <string name="explorer_invert_selection">Inverter</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d resultado(s)</string>
-    <string name="explorer_select_all_cd">Selecionar todos os arquivos da pasta</string>
-    <string name="explorer_deselect_all">Desmarcar tudo</string>
-    <string name="explorer_select_all_count">Selecionar tudo (%1$d)</string>
+    <string name="explorer_root_crumb">Todos os arquivos</string>
+    <string name="explorer_select_all">Selecionar tudo</string>
     <string name="explorer_folder_empty">A pasta está vazia</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% economizado</string>
-    <string name="explorer_directory_subtitle">Diretório • Toque para explorar</string>
+    <string name="viewer_checksum">Soma de verificação (CRC32)</string>
+    <string name="viewer_method">Método</string>
+    <string name="viewer_in_archive">No pacote</string>
+    <string name="explorer_extract_files">Extrair %1$s</string>
+    <string name="explorer_extracted_files">Extraído: %1$s</string>
+    <string name="explorer_extracting_position">Extraindo %1$d de %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%% menor no pacote</string>
+    <string name="explorer_entry_protected">protegido por senha</string>
+    <string name="explorer_search_none_hint">A busca inclui todas as pastas do pacote.</string>
+    <string name="explorer_search_none">Nenhum arquivo corresponde a \"%1$s\"</string>
+    <string name="explorer_search_found">Encontrados: %1$s</string>
+    <string name="explorer_selected_count">%1$d de %2$d selecionados</string>
     <string name="explorer_open_directory_cd">Abrir diretório</string>
     <string name="explorer_preview_file_cd">Visualizar arquivo</string>
 
@@ -691,4 +682,14 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d de arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="many">%1$d de itens</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
 </resources>

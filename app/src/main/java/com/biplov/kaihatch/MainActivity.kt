@@ -82,6 +82,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.pluralStringResource
 import com.biplov.kaihatch.data.HatchNotificationHelper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -187,7 +188,7 @@ private val PagerDockTabs = listOf(
     DockTabSpec(
         tab = ScreenTab.EXPLORER,
         title = "Browse",
-        titleResId = R.string.nav_browse,
+        titleResId = R.string.explorer_header_title,
         testTag = "nav_explorer",
         selectedIcon = Icons.Filled.FolderOpen,
         unselectedIcon = Icons.Outlined.FolderOpen
@@ -1032,7 +1033,10 @@ private fun ExplorerTabFabs(
     if (hasExplorerLoaded && selectedExplorerPaths.isNotEmpty()) {
         ExpressiveActionTile(
             icon = Icons.Default.Unarchive,
-            label = stringResource(R.string.action_extract_count, selectedExplorerPaths.size),
+            label = stringResource(
+                R.string.explorer_extract_files,
+                pluralStringResource(R.plurals.file_count, selectedExplorerPaths.size, selectedExplorerPaths.size)
+            ),
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
             onClick = {

@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Uitpakken</string>
     <string name="nav_pack">Inpakken</string>
-    <string name="nav_browse">Bladeren</string>
     <string name="nav_history">Geschiedenis</string>
     <string name="nav_settings">Instellingen</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Openen</string>
-    <string name="action_extract_count">Uitpakken (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Wissen</string>
     <string name="action_pause">Pauze</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Slimmer uitpakken. Gebruik minder ruimte.</string>
     <string name="extract_empty_body">Tik op Openen om een ZIP-, 7Z-, APK-, TAR- of TAR.GZ-bestand te kiezen. Archieven in uw uitpakmap staan hier ook.</string>
     <string name="extract_empty_title">Geen archief geopend</string>
-    <string name="compress_header_badge">ARCHIEFBOUWER</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Maak gecomprimeerde of met wachtwoord beveiligde archieven rechtstreeks in uw map</string>
-    <string name="explorer_header_badge_preview">ARCHIEFVOORBEELD</string>
+    <string name="compress_header_subtitle">Maak een ZIP, 7Z, TAR of TAR.GZ van je bestanden.</string>
     <string name="explorer_header_title">Verkenner</string>
     <string name="explorer_header_subtitle_default">Inspecteer mappen, bekijk bestanden vooraf en pak alleen uit wat u nodig hebt</string>
     <string name="explorer_empty_title">Geen archief geladen</string>
-    <string name="explorer_empty_subtitle">Tik rechtsonder op de zwevende knop Openen om een ZIP-, ZIP64-, 7Z-, APK-, TAR- of TAR.GZ-archief te inspecteren en bekijken zonder het volledige bestand uit te pakken.</string>
+    <string name="explorer_empty_subtitle">Open een ZIP, 7Z, APK, TAR of TAR.GZ om de inhoud te bekijken en alleen uit te pakken wat je nodig hebt.</string>
     <string name="history_header_badge">OPSLAG BESPAARD</string>
     <string name="history_header_title">Besparingsoverzicht</string>
     <string name="history_header_subtitle">Houd uitgepakte archieven en de totale bespaarde opslagruimte bij</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Permanente maptoegang is nog niet ingesteld. Kies een doelmap (bijv. Download of een aangepaste map) zodat KaiHatch bestanden rechtstreeks naar uw opslag kan uitpakken.\n\nHet uitpakken start automatisch zodra u de map hebt geselecteerd.</string>
     <string name="dialog_persistent_folder_extract_confirm">Map kiezen &amp; uitpakken</string>
 
-    <string name="dialog_output_folder_title">Selecteer eerst een uitvoermap</string>
     <string name="dialog_output_folder_compress_body">Kies een doelmap (dezelfde uitvoermap die wordt gebruikt voor uitpakken) zodat KaiHatch uw gemaakte archief automatisch rechtstreeks op uw apparaatopslag kan opslaan.</string>
-    <string name="dialog_output_folder_compress_confirm">Map kiezen &amp; inpakken</string>
     <string name="dialog_output_folder_explorer_body">Kies een doelmap zodat KaiHatch uw geselecteerde bestanden rechtstreeks naar uw opslag kan uitpakken.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Gereed\n&gt; Selecteer een archief om te beginnen met uitpakken.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">CONTAINERFORMAAT</string>
-    <string name="compress_format_desc_zip">.zip • Universele Deflate-compressie met optioneel ZipCrypto-wachtwoord</string>
-    <string name="compress_format_desc_7z">.7z • Solide LZMA2-archiefcompressie met hoge verhouding</string>
-    <string name="compress_format_desc_rar">.rar • Compatibele archiefcontainer met optioneel wachtwoord</string>
-    <string name="compress_format_desc_tar">.tar • Ongecomprimeerd POSIX-stroomarchief</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Met Gzip gecomprimeerde POSIX-tarball</string>
-    <string name="compress_format_desc_default">.zip • Standaard Deflate-archief</string>
+    <string name="compress_container_format_label">Indeling</string>
+    <string name="compress_format_desc_zip">Overal te openen</string>
+    <string name="compress_format_desc_7z">Kleinere bestanden, trager inpakken</string>
+    <string name="compress_format_desc_tar">Geen compressie, bestanden blijven zoals ze zijn</string>
+    <string name="compress_format_desc_tar_gz">Gecomprimeerde TAR, gangbaar op Linux</string>
     <string name="compress_output_name_label">Naam van uitvoerarchief</string>
-    <string name="compress_level_label">COMPRESSIENIVEAU</string>
-    <string name="compress_level_store">Opslaan (0)</string>
-    <string name="compress_level_fast">Snel (1)</string>
-    <string name="compress_level_balanced">Gebalanceerd (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Compressie</string>
+    <string name="compress_level_store">Opslaan</string>
+    <string name="compress_level_fast">Snel</string>
+    <string name="compress_level_balanced">Normaal</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Wachtwoordbeveiliging (optioneel)</string>
-    <string name="compress_save_to_format">Opslaan in: %1$s</string>
-    <string name="compress_output_folder_not_selected">Uitvoermap: Niet geselecteerd</string>
-    <string name="compress_save_to_subtitle_granted">Automatisch opgeslagen in de uitpakmap</string>
-    <string name="compress_save_to_subtitle_ungranted">Gevraagd bij het inpakken</string>
-    <string name="compress_packing_title">Inpakken (%1$s)...</string>
-    <string name="compress_overall_progress_format">TOTALE VOORTGANG (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Opslaan in</string>
+    <string name="compress_packing_title">Inpakken (%1$s)</string>
     <string name="compress_working">Bezig met verwerken...</string>
+    <string name="compress_added_label">Toegevoegd</string>
+    <string name="compress_add_action">Toevoegen</string>
+    <string name="compress_stopped_body">Het onvoltooide archief is verwijderd. Je bestanden zijn ongewijzigd.</string>
+    <string name="compress_stopped_title">Inpakken gestopt</string>
+    <string name="compress_failed_body">Er is niets opgeslagen.</string>
+    <string name="compress_failed_title">Kan het archief niet maken</string>
+    <string name="compress_open_in_unpack">Openen in %1$s</string>
+    <string name="size_percent_smaller">%1$d%% kleiner</string>
+    <string name="compress_password_set_action">Instellen</string>
+    <string name="compress_password_none">Geen</string>
     <string name="compress_output_bytes_format">Uitvoer: %1$s</string>
-    <string name="compress_completed_title">Archief succesvol aangemaakt!</string>
+    <string name="compress_completed_title">Archief succesvol aangemaakt</string>
     <string name="compress_completed_saved_to">Opgeslagen in %1$s</string>
     <string name="compress_completed_default_folder">Uitvoermap</string>
-    <string name="compress_bento_input">Invoer</string>
-    <string name="compress_bento_compressed">Gecomprimeerd</string>
-    <string name="compress_bento_reduced">Verkleind</string>
-    <string name="compress_share_archive">Archief delen</string>
-    <string name="compress_open_in_extractor">Openen in KaiHatch-uitpakker</string>
     <string name="compress_files_section_title">Te comprimeren bestanden</string>
     <string name="compress_add_files_chip">Bestanden</string>
     <string name="compress_add_folder_chip">Map</string>
     <string name="compress_clear_chip">Wissen</string>
     <string name="compress_empty_queue_title">Geen bestanden of mappen in de wachtrij</string>
-    <string name="compress_empty_queue_subtitle">Voeg losse bestanden of een volledige map van uw apparaatopslag toe om in te pakken.</string>
     <string name="compress_add_files_button">Bestanden toevoegen</string>
     <string name="compress_add_folder_button">Map toevoegen</string>
     <string name="compress_remove_item_cd">Verwijderen</string>
     <string name="compress_create_archive_button">%1$s-archief maken</string>
-    <string name="compress_create_archive_subtitle">%1$d item(s) • Automatisch opgeslagen in %2$s</string>
     <string name="compress_recompress_section_title">Uitgepakte mappen opnieuw comprimeren</string>
-    <string name="compress_folder_meta_saf">%1$s • Opslagmap</string>
-    <string name="compress_folder_meta_local">%1$s • Tik om toe te voegen</string>
-    <string name="compress_add_badge">+ TOEVOEGEN</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d BESTANDEN</string>
     <string name="explorer_close_archive_cd">Archief sluiten</string>
     <string name="explorer_search_placeholder">Bestanden in archief zoeken...</string>
     <string name="explorer_clear_search_cd">Wissen</string>
-    <string name="explorer_extracting_banner">Uitpakken (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d item(s) uitgepakt (%2$s)</string>
     <string name="explorer_view_files_button">Bestanden bekijken</string>
-    <string name="explorer_batch_selected_count">%1$d item(s) geselecteerd voor batch-uitpakken</string>
     <string name="explorer_invert_selection">Omkeren</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d resulta(a)t(en)</string>
-    <string name="explorer_select_all_cd">Alle bestanden in map selecteren</string>
-    <string name="explorer_deselect_all">Alles deselecteren</string>
-    <string name="explorer_select_all_count">Alles selecteren (%1$d)</string>
+    <string name="explorer_root_crumb">Alle bestanden</string>
+    <string name="explorer_select_all">Alles selecteren</string>
     <string name="explorer_folder_empty">Map is leeg</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% bespaard</string>
-    <string name="explorer_directory_subtitle">Map • Tik om te bladeren</string>
+    <string name="viewer_checksum">Controlegetal (CRC32)</string>
+    <string name="viewer_method">Methode</string>
+    <string name="viewer_in_archive">In het archief</string>
+    <string name="explorer_extract_files">%1$s uitpakken</string>
+    <string name="explorer_extracted_files">%1$s uitgepakt</string>
+    <string name="explorer_extracting_position">%1$d van %2$d uitpakken</string>
+    <string name="explorer_entry_smaller">%1$d%% kleiner in het archief</string>
+    <string name="explorer_entry_protected">beveiligd met wachtwoord</string>
+    <string name="explorer_search_none_hint">Er wordt in alle mappen van het archief gezocht.</string>
+    <string name="explorer_search_none">Geen bestanden komen overeen met \"%1$s\"</string>
+    <string name="explorer_search_found">Gevonden: %1$s</string>
+    <string name="explorer_selected_count">%1$d van %2$d geselecteerd</string>
     <string name="explorer_open_directory_cd">Map openen</string>
     <string name="explorer_preview_file_cd">Bestand bekijken</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d bestand</item>
+        <item quantity="other">%1$d bestanden</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
 </resources>

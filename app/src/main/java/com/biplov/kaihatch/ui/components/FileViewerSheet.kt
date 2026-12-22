@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.Hexagon
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +46,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
@@ -51,6 +54,7 @@ import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.ExtractedFileEntry
 import com.biplov.kaihatch.data.FilePreviewData
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.model.ZipEntryInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,6 +66,7 @@ fun FileViewerDialog(
     previewData: FilePreviewData,
     fileEntry: ExtractedFileEntry? = null,
     crcHex: String? = null,
+    archiveEntry: ZipEntryInfo? = null,
     onResolveFileForAction: (suspend () -> File?)? = null,
     onDismiss: () -> Unit
 ) {
@@ -83,6 +88,7 @@ fun FileViewerDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
+                .verticalScroll(rememberScrollState())
                 .padding(bottom = 28.dp)
                 .testTag("file_viewer_sheet")
         ) {
@@ -247,6 +253,59 @@ fun FileViewerDialog(
                         lineHeight = 17.sp
                     )
                 }
+            }
+
+            if (archiveEntry != null) {
+                ArchiveEntryDetails(archiveEntry)
+            }
+        }
+    }
+}
+
+/** How the file is stored in the archive: the facts that do not fit in the file list. */
+@Composable
+private fun ArchiveEntryDetails(entry: ZipEntryInfo) {
+    val percent = entry.ratio.toInt()
+    val folder = entry.path.trim('/').substringBeforeLast('/', "")
+    val details = buildList {
+        if (entry.compressedSize > 0L) {
+            val size = StorageHelper.formatBytesForDisplay(entry.compressedSize)
+            add(
+                stringResource(R.string.viewer_in_archive) to if (percent > 0) {
+                    size + " · " + stringResource(R.string.size_percent_smaller, percent)
+                } else {
+                    size
+                }
+            )
+        }
+        when (entry.compressionMethod) {
+            0 -> add(stringResource(R.string.viewer_method) to "Store")
+            8 -> add(stringResource(R.string.viewer_method) to "Deflate")
+            70 -> add(stringResource(R.string.viewer_method) to "LZMA")
+        }
+        if (entry.crc32 != 0L) add(stringResource(R.string.viewer_checksum) to entry.crcHex)
+        if (folder.isNotEmpty()) add(stringResource(R.string.compress_add_folder_chip) to folder)
+    }
+    Column(modifier = Modifier.padding(top = 8.dp).testTag("file_viewer_archive_details")) {
+        details.forEachIndexed { index, (label, value) ->
+            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.weight(1f)
+                )
             }
         }
     }

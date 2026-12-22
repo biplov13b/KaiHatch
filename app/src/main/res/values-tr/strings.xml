@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Çıkart</string>
     <string name="nav_pack">Paketle</string>
-    <string name="nav_browse">Göz At</string>
     <string name="nav_history">Geçmiş</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Aç</string>
-    <string name="action_extract_count">Çıkart (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Temizle</string>
     <string name="action_pause">Duraklat</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Daha akıllıca çıkartın. Daha az yer kullanın.</string>
     <string name="extract_empty_body">ZIP, 7Z, APK, TAR veya TAR.GZ dosyası seçmek için Aç\'a dokunun. Çıkartma klasörünüzdeki arşivler de burada görünür.</string>
     <string name="extract_empty_title">Açık arşiv yok</string>
-    <string name="compress_header_badge">ARŞİV OLUŞTURUCU</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Doğrudan klasörünüze sıkıştırılmış veya parolalı arşivler oluşturun</string>
-    <string name="explorer_header_badge_preview">ARŞİV ÖNİZLEME</string>
+    <string name="compress_header_subtitle">Dosyalarınızdan ZIP, 7Z, TAR veya TAR.GZ oluşturun.</string>
     <string name="explorer_header_title">Gezgin</string>
     <string name="explorer_header_subtitle_default">Klasörleri inceleyin, dosyaları önizleyin ve yalnızca ihtiyacınız olanı çıkartın</string>
     <string name="explorer_empty_title">Yüklü Arşiv Yok</string>
-    <string name="explorer_empty_subtitle">Tam dosyayı çıkartmadan herhangi bir ZIP, ZIP64, 7Z, APK, TAR veya TAR.GZ arşivini incelemek ve önizlemek için sağ alttaki yüzen Aç düğmesine dokunun.</string>
+    <string name="explorer_empty_subtitle">İçine bakmak ve yalnızca gerekeni çıkarmak için ZIP, 7Z, APK, TAR veya TAR.GZ açın.</string>
     <string name="history_header_badge">KURTARILAN ALAN</string>
     <string name="history_header_title">Tasarruf Kayıtları</string>
     <string name="history_header_subtitle">Çıkartılan arşivleri ve kurtarılan toplam depolama alanını takip edin</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Kalıcı Klasör Erişimi henüz seçilmedi. KaiHatch\'in dosyaları doğrudan depolama alanınıza çıkartabilmesi için lütfen bir hedef klasör (ör. İndirilenler veya özel bir klasör) seçin.\n\nKlasörü seçtiğiniz anda çıkartma işlemi otomatik olarak başlayacaktır.</string>
     <string name="dialog_persistent_folder_extract_confirm">Klasör Seç ve Çıkart</string>
 
-    <string name="dialog_output_folder_title">Önce Çıktı Klasörünü Seçin</string>
     <string name="dialog_output_folder_compress_body">KaiHatch\'in oluşturulan arşivi doğrudan cihaz depolama alanınıza otomatik olarak kaydedebilmesi için lütfen bir hedef klasör (çıkartma için kullanılan aynı çıktı klasörü) seçin.</string>
-    <string name="dialog_output_folder_compress_confirm">Klasör Seç ve Paketle</string>
     <string name="dialog_output_folder_explorer_body">KaiHatch\'in seçilen dosyaları doğrudan depolama alanınıza çıkartabilmesi için lütfen bir hedef klasör seçin.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Hazır\n&gt; Çıkartmaya başlamak için bir arşiv seçin.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">KAPSAYICI FORMATI</string>
-    <string name="compress_format_desc_zip">.zip • İsteğe bağlı ZipCrypto parolalı evrensel Deflate sıkıştırması</string>
-    <string name="compress_format_desc_7z">.7z • Yüksek oranlı LZMA2 katı (solid) arşiv sıkıştırması</string>
-    <string name="compress_format_desc_rar">.rar • İsteğe bağlı parolalı uyumlu arşiv kapsayıcısı</string>
-    <string name="compress_format_desc_tar">.tar • Sıkıştırılmamış POSIX akış arşivi</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip ile sıkıştırılmış POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Standart Deflate arşivi</string>
+    <string name="compress_container_format_label">Biçim</string>
+    <string name="compress_format_desc_zip">Her yerde açılır</string>
+    <string name="compress_format_desc_7z">Daha küçük dosyalar, daha yavaş paketleme</string>
+    <string name="compress_format_desc_tar">Sıkıştırma yok, dosyalar olduğu gibi kalır</string>
+    <string name="compress_format_desc_tar_gz">Sıkıştırılmış TAR, Linux\'ta yaygındır</string>
     <string name="compress_output_name_label">Çıktı Arşivi Adı</string>
-    <string name="compress_level_label">SIKIŞTIRMA DÜZEYİ</string>
-    <string name="compress_level_store">Depola (0)</string>
-    <string name="compress_level_fast">Hızlı (1)</string>
-    <string name="compress_level_balanced">Dengeli (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Sıkıştırma</string>
+    <string name="compress_level_store">Depola</string>
+    <string name="compress_level_fast">Hızlı</string>
+    <string name="compress_level_balanced">Dengeli</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Parola Koruması (İsteğe Bağlı)</string>
-    <string name="compress_save_to_format">Şuraya kaydet: %1$s</string>
-    <string name="compress_output_folder_not_selected">Çıktı Klasörü: Seçilmedi</string>
-    <string name="compress_save_to_subtitle_granted">Doğrudan çıkartma klasörüne otomatik kaydedilir</string>
-    <string name="compress_save_to_subtitle_ungranted">Paketlerken sorulur</string>
-    <string name="compress_packing_title">Paketleniyor (%1$s)...</string>
-    <string name="compress_overall_progress_format">GENEL İLERLEME (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Şuraya kaydet</string>
+    <string name="compress_packing_title">Paketleniyor (%1$s)</string>
     <string name="compress_working">İşleniyor...</string>
+    <string name="compress_added_label">Eklendi</string>
+    <string name="compress_add_action">Ekle</string>
+    <string name="compress_stopped_body">Tamamlanmamış arşiv kaldırıldı. Dosyalarınız değişmedi.</string>
+    <string name="compress_stopped_title">Paketleme durduruldu</string>
+    <string name="compress_failed_body">Hiçbir şey kaydedilmedi.</string>
+    <string name="compress_failed_title">Arşiv oluşturulamadı</string>
+    <string name="compress_open_in_unpack">Şurada aç: %1$s</string>
+    <string name="size_percent_smaller">%%%1$d daha küçük</string>
+    <string name="compress_password_set_action">Ayarla</string>
+    <string name="compress_password_none">Yok</string>
     <string name="compress_output_bytes_format">Çıktı: %1$s</string>
-    <string name="compress_completed_title">Arşiv Başarıyla Oluşturuldu!</string>
+    <string name="compress_completed_title">Arşiv Başarıyla Oluşturuldu</string>
     <string name="compress_completed_saved_to">%1$s konumuna kaydedildi</string>
     <string name="compress_completed_default_folder">Çıktı Klasörü</string>
-    <string name="compress_bento_input">Girdi</string>
-    <string name="compress_bento_compressed">Sıkıştırılmış</string>
-    <string name="compress_bento_reduced">Azaltılan</string>
-    <string name="compress_share_archive">Arşivi Paylaş</string>
-    <string name="compress_open_in_extractor">KaiHatch Çıkartıcıda Aç</string>
     <string name="compress_files_section_title">Sıkıştırılacak Dosyalar</string>
     <string name="compress_add_files_chip">Dosyalar</string>
     <string name="compress_add_folder_chip">Klasör</string>
     <string name="compress_clear_chip">Temizle</string>
     <string name="compress_empty_queue_title">Sırada dosya veya klasör yok</string>
-    <string name="compress_empty_queue_subtitle">Paketlemek için cihaz depolamanızdan tek tek dosyalar veya tam bir klasör ekleyin.</string>
     <string name="compress_add_files_button">Dosya Ekle</string>
     <string name="compress_add_folder_button">Klasör Ekle</string>
     <string name="compress_remove_item_cd">Kaldır</string>
     <string name="compress_create_archive_button">%1$s Arşivi Oluştur</string>
-    <string name="compress_create_archive_subtitle">%1$d öğe • %2$s konumuna otomatik kaydedilir</string>
     <string name="compress_recompress_section_title">Çıkartılan Klasörleri Yeniden Sıkıştır</string>
-    <string name="compress_folder_meta_saf">%1$s • Depolama Klasörü</string>
-    <string name="compress_folder_meta_local">%1$s • Eklemek için dokunun</string>
-    <string name="compress_add_badge">+ EKLE</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d DOSYA</string>
     <string name="explorer_close_archive_cd">Arşivi kapat</string>
     <string name="explorer_search_placeholder">Arşiv içindeki dosyalarda ara...</string>
     <string name="explorer_clear_search_cd">Temizle</string>
-    <string name="explorer_extracting_banner">Çıkartılıyor (%%%1$d) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d öğe çıkartıldı (%2$s)</string>
     <string name="explorer_view_files_button">Dosyaları Gör</string>
-    <string name="explorer_batch_selected_count">Toplu çıkartma için %1$d öğe seçildi</string>
     <string name="explorer_invert_selection">Tersine Çevir</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d sonuç</string>
-    <string name="explorer_select_all_cd">Klasördeki tüm dosyaları seç</string>
-    <string name="explorer_deselect_all">Tümünün Seçimini Kaldır</string>
-    <string name="explorer_select_all_count">Tümünü Seç (%1$d)</string>
+    <string name="explorer_root_crumb">Tüm dosyalar</string>
+    <string name="explorer_select_all">Tümünü Seç</string>
     <string name="explorer_folder_empty">Klasör boş</string>
-    <string name="explorer_entry_meta_saved">%1$s • %%%2$d tasarruf</string>
-    <string name="explorer_directory_subtitle">Dizin • Göz atmak için dokunun</string>
+    <string name="viewer_checksum">Sağlama toplamı (CRC32)</string>
+    <string name="viewer_method">Yöntem</string>
+    <string name="viewer_in_archive">Arşivde</string>
+    <string name="explorer_extract_files">%1$s çıkar</string>
+    <string name="explorer_extracted_files">%1$s çıkarıldı</string>
+    <string name="explorer_extracting_position">Çıkarılıyor: %1$d / %2$d</string>
+    <string name="explorer_entry_smaller">arşivde %%%1$d daha küçük</string>
+    <string name="explorer_entry_protected">parola korumalı</string>
+    <string name="explorer_search_none_hint">Arama, arşivdeki tüm klasörleri kapsar.</string>
+    <string name="explorer_search_none">\"%1$s\" ile eşleşen dosya yok</string>
+    <string name="explorer_search_found">Bulunan: %1$s</string>
+    <string name="explorer_selected_count">%2$d içinden %1$d seçildi</string>
     <string name="explorer_open_directory_cd">Dizini aç</string>
     <string name="explorer_preview_file_cd">Dosyayı önizle</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d öğe</item>
+        <item quantity="other">%1$d öğe</item>
+    </plurals>
 </resources>

@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">압축 해제</string>
     <string name="nav_pack">압축</string>
-    <string name="nav_browse">탐색</string>
     <string name="nav_history">기록</string>
     <string name="nav_settings">설정</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">열기</string>
-    <string name="action_extract_count">압축 해제 (%1$d)</string>
     <string name="action_demo">데모</string>
     <string name="action_clear">지우기</string>
     <string name="action_pause">일시중지</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">더 스마트하게 압축을 풀고, 공간은 더 적게 사용하세요.</string>
     <string name="extract_empty_body">열기를 눌러 ZIP, 7Z, APK, TAR 또는 TAR.GZ 파일을 선택하세요. 압축 해제 폴더의 아카이브도 여기에 표시됩니다.</string>
     <string name="extract_empty_title">열린 아카이브 없음</string>
-    <string name="compress_header_badge">아카이브 빌더</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">압축되거나 비밀번호로 보호된 아카이브를 폴더에 직접 생성합니다</string>
-    <string name="explorer_header_badge_preview">아카이브 미리보기</string>
+    <string name="compress_header_subtitle">파일로 ZIP, 7Z, TAR 또는 TAR.GZ를 만듭니다.</string>
     <string name="explorer_header_title">탐색기</string>
     <string name="explorer_header_subtitle_default">폴더를 검사하고 파일을 미리 보며 필요한 항목만 추출하세요</string>
     <string name="explorer_empty_title">불러온 아카이브 없음</string>
-    <string name="explorer_empty_subtitle">오른쪽 하단의 열기 버튼을 탭하면 전체 파일을 추출하지 않고도 ZIP, ZIP64, 7Z, APK, TAR 또는 TAR.GZ 컨테이너를 검사하고 미리 볼 수 있습니다.</string>
+    <string name="explorer_empty_subtitle">ZIP, 7Z, APK, TAR 또는 TAR.GZ를 열어 내용을 확인하고 필요한 것만 추출하세요.</string>
     <string name="history_header_badge">절약된 저장 공간</string>
     <string name="history_header_title">절약 장부</string>
     <string name="history_header_subtitle">압축 해제된 아카이브와 절약된 총 저장 공간을 추적합니다</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">영구 폴더 액세스가 아직 선택되지 않았습니다. KaiHatch가 저장소에 직접 파일을 풀 수 있도록 대상 폴더(예: Download 또는 사용자 지정 폴더)를 선택해 주세요.\n\n폴더를 선택하면 즉시 압축 해제가 자동으로 시작됩니다.</string>
     <string name="dialog_persistent_folder_extract_confirm">폴더 선택 및 압축 해제</string>
 
-    <string name="dialog_output_folder_title">먼저 출력 폴더를 선택하세요</string>
     <string name="dialog_output_folder_compress_body">KaiHatch가 생성된 아카이브를 기기 저장소에 직접 자동 저장할 수 있도록 대상 폴더(압축 해제에 사용되는 것과 동일한 출력 폴더)를 선택해 주세요.</string>
-    <string name="dialog_output_folder_compress_confirm">폴더 선택 및 압축</string>
     <string name="dialog_output_folder_explorer_body">선택한 파일을 KaiHatch가 저장소에 직접 풀 수 있도록 대상 폴더를 선택해 주세요.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; 준비 완료\n&gt; 압축 해제를 시작할 아카이브를 선택하세요.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">컨테이너 형식</string>
-    <string name="compress_format_desc_zip">.zip • 선택적 ZipCrypto 비밀번호를 지원하는 범용 Deflate 압축</string>
-    <string name="compress_format_desc_7z">.7z • 고압축률 LZMA2 솔리드 아카이브 압축</string>
-    <string name="compress_format_desc_rar">.rar • 선택적 비밀번호를 지원하는 호환 아카이브 컨테이너</string>
-    <string name="compress_format_desc_tar">.tar • 무압축 POSIX 스트림 아카이브</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip으로 압축된 POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • 표준 Deflate 아카이브</string>
+    <string name="compress_container_format_label">형식</string>
+    <string name="compress_format_desc_zip">어디서나 열림</string>
+    <string name="compress_format_desc_7z">더 작은 파일, 더 느린 압축</string>
+    <string name="compress_format_desc_tar">압축 없이 파일을 그대로 유지</string>
+    <string name="compress_format_desc_tar_gz">압축된 TAR, Linux에서 흔히 사용</string>
     <string name="compress_output_name_label">출력 아카이브 이름</string>
-    <string name="compress_level_label">압축 수준</string>
-    <string name="compress_level_store">저장 (0)</string>
-    <string name="compress_level_fast">빠름 (1)</string>
-    <string name="compress_level_balanced">균형 (6)</string>
-    <string name="compress_level_ultra">최대 (9)</string>
+    <string name="compress_level_label">압축</string>
+    <string name="compress_level_store">저장</string>
+    <string name="compress_level_fast">빠름</string>
+    <string name="compress_level_balanced">균형</string>
+    <string name="compress_level_ultra">최대</string>
     <string name="compress_password_optional_label">비밀번호 보호 (선택사항)</string>
-    <string name="compress_save_to_format">저장 위치: %1$s</string>
-    <string name="compress_output_folder_not_selected">출력 폴더: 선택 안 됨</string>
-    <string name="compress_save_to_subtitle_granted">압축 해제 폴더에 직접 자동 저장됨</string>
-    <string name="compress_save_to_subtitle_ungranted">압축 시 위치 선택 요청</string>
-    <string name="compress_packing_title">압축 중 (%1$s)...</string>
-    <string name="compress_overall_progress_format">전체 진행률 (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">저장 위치</string>
+    <string name="compress_packing_title">압축 중 (%1$s)</string>
     <string name="compress_working">작업 중...</string>
+    <string name="compress_added_label">추가됨</string>
+    <string name="compress_add_action">추가</string>
+    <string name="compress_stopped_body">완료되지 않은 아카이브를 삭제했습니다. 원본 파일은 그대로입니다.</string>
+    <string name="compress_stopped_title">압축 중지됨</string>
+    <string name="compress_failed_body">저장된 항목이 없습니다.</string>
+    <string name="compress_failed_title">아카이브를 만들 수 없음</string>
+    <string name="compress_open_in_unpack">%1$s에서 열기</string>
+    <string name="size_percent_smaller">%1$d%% 작아짐</string>
+    <string name="compress_password_set_action">설정</string>
+    <string name="compress_password_none">없음</string>
     <string name="compress_output_bytes_format">출력: %1$s</string>
-    <string name="compress_completed_title">아카이브가 성공적으로 생성되었습니다!</string>
+    <string name="compress_completed_title">아카이브가 성공적으로 생성되었습니다</string>
     <string name="compress_completed_saved_to">%1$s에 저장됨</string>
     <string name="compress_completed_default_folder">출력 폴더</string>
-    <string name="compress_bento_input">입력</string>
-    <string name="compress_bento_compressed">압축됨</string>
-    <string name="compress_bento_reduced">감소율</string>
-    <string name="compress_share_archive">아카이브 공유</string>
-    <string name="compress_open_in_extractor">KaiHatch 추출기에서 열기</string>
     <string name="compress_files_section_title">압축할 파일</string>
     <string name="compress_add_files_chip">파일</string>
     <string name="compress_add_folder_chip">폴더</string>
     <string name="compress_clear_chip">지우기</string>
     <string name="compress_empty_queue_title">대기열에 파일이나 폴더가 없습니다</string>
-    <string name="compress_empty_queue_subtitle">기기 저장소에서 개별 파일이나 전체 폴더를 추가하여 압축하세요.</string>
     <string name="compress_add_files_button">파일 추가</string>
     <string name="compress_add_folder_button">폴더 추가</string>
     <string name="compress_remove_item_cd">제거</string>
     <string name="compress_create_archive_button">%1$s 아카이브 생성</string>
-    <string name="compress_create_archive_subtitle">항목 %1$d개 • %2$s에 자동 저장</string>
     <string name="compress_recompress_section_title">압축 해제된 폴더 다시 압축</string>
-    <string name="compress_folder_meta_saf">%1$s • 저장소 폴더</string>
-    <string name="compress_folder_meta_local">%1$s • 탭하여 추가</string>
-    <string name="compress_add_badge">+ 추가</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">파일 %1$d개</string>
     <string name="explorer_close_archive_cd">아카이브 닫기</string>
     <string name="explorer_search_placeholder">아카이브 내 파일 검색...</string>
     <string name="explorer_clear_search_cd">지우기</string>
-    <string name="explorer_extracting_banner">압축 해제 중 (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">항목 %1$d개 압축 해제됨 (%2$s)</string>
     <string name="explorer_view_files_button">파일 보기</string>
-    <string name="explorer_batch_selected_count">일괄 압축 해제를 위해 %1$d개 항목 선택됨</string>
     <string name="explorer_invert_selection">반전</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">결과 %1$d개</string>
-    <string name="explorer_select_all_cd">폴더 내 모든 파일 선택</string>
-    <string name="explorer_deselect_all">모두 선택 해제</string>
-    <string name="explorer_select_all_count">모두 선택 (%1$d)</string>
+    <string name="explorer_root_crumb">모든 파일</string>
+    <string name="explorer_select_all">모두 선택</string>
     <string name="explorer_folder_empty">폴더가 비어 있습니다</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% 절약</string>
-    <string name="explorer_directory_subtitle">디렉터리 • 탭하여 탐색</string>
+    <string name="viewer_checksum">체크섬 (CRC32)</string>
+    <string name="viewer_method">방식</string>
+    <string name="viewer_in_archive">아카이브 내 크기</string>
+    <string name="explorer_extract_files">%1$s 추출</string>
+    <string name="explorer_extracted_files">%1$s 추출됨</string>
+    <string name="explorer_extracting_position">추출 중 %1$d/%2$d</string>
+    <string name="explorer_entry_smaller">아카이브에서 %1$d%% 작아짐</string>
+    <string name="explorer_entry_protected">비밀번호로 보호됨</string>
+    <string name="explorer_search_none_hint">아카이브의 모든 폴더를 검색합니다.</string>
+    <string name="explorer_search_none">\"%1$s\"와 일치하는 파일 없음</string>
+    <string name="explorer_search_found">검색 결과: %1$s</string>
+    <string name="explorer_selected_count">%2$d개 중 %1$d개 선택됨</string>
     <string name="explorer_open_directory_cd">디렉터리 열기</string>
     <string name="explorer_preview_file_cd">파일 미리보기</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">파일 %1$d개</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">항목 %1$d개</item>
+    </plurals>
 </resources>

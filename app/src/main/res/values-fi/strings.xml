@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Pura</string>
     <string name="nav_pack">Pakkaa</string>
-    <string name="nav_browse">Selaa</string>
     <string name="nav_history">Historia</string>
     <string name="nav_settings">Asetukset</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Avaa</string>
-    <string name="action_extract_count">Pura (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Tyhjennä</string>
     <string name="action_pause">Keskeytä</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Pura fiksummin. Käytä vähemmän tilaa.</string>
     <string name="extract_empty_body">Valitse ZIP-, 7Z-, APK-, TAR- tai TAR.GZ-tiedosto napauttamalla Avaa. Myös purkukansion arkistot näkyvät täällä.</string>
     <string name="extract_empty_title">Ei avointa arkistoa</string>
-    <string name="compress_header_badge">ARKISTONLUONTI</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Luo pakattuja tai salasanalla suojattuja arkistoja suoraan kansioosi</string>
-    <string name="explorer_header_badge_preview">ARKISTON ESIKATSELU</string>
+    <string name="compress_header_subtitle">Tee tiedostoistasi ZIP, 7Z, TAR tai TAR.GZ.</string>
     <string name="explorer_header_title">Selailu</string>
     <string name="explorer_header_subtitle_default">Tutki kansioita, esikatsele tiedostoja ja pura vain tarvitsemasi</string>
     <string name="explorer_empty_title">Arkistoa ei ole ladattu</string>
-    <string name="explorer_empty_subtitle">Napauta oikeassa alakulmassa olevaa kelluvaa Avaa-painiketta tutkiaksesi ja esikatsellaksesi mitä tahansa ZIP-, ZIP64-, 7Z-, APK-, TAR- tai TAR.GZ-pakettia purkamatta koko tiedostoa.</string>
+    <string name="explorer_empty_subtitle">Avaa ZIP, 7Z, APK, TAR tai TAR.GZ, katso sisälle ja pura vain tarvitsemasi.</string>
     <string name="history_header_badge">SÄÄSTETTY TALLENNUSTILA</string>
     <string name="history_header_title">Säästökirjanpito</string>
     <string name="history_header_subtitle">Seuraa purettuja arkistoja ja säästettyä tallennustilaa yhteensä</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Pysyvää kansion käyttöoikeutta ei ole vielä valittu. Valitse kohdekansio (esim. Lataukset tai mukautettu kansio), jotta KaiHatch voi purkaa tiedostot suoraan tallennustilaasi.\n\nPurkaminen käynnistyy automaattisesti heti kansion valinnan jälkeen.</string>
     <string name="dialog_persistent_folder_extract_confirm">Valitse kansio ja pura</string>
 
-    <string name="dialog_output_folder_title">Valitse ensin tulostuskansio</string>
     <string name="dialog_output_folder_compress_body">Valitse kohdekansio (sama tulostuskansio, jota käytetään purkamiseen), jotta KaiHatch voi tallentaa luomasi arkiston automaattisesti suoraan laitteen tallennustilaan.</string>
-    <string name="dialog_output_folder_compress_confirm">Valitse kansio ja pakkaa</string>
     <string name="dialog_output_folder_explorer_body">Valitse kohdekansio, jotta KaiHatch voi purkaa valitsemasi tiedostot suoraan tallennustilaasi.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Valmis\n&gt; Valitse arkisto aloittaaksesi purkamisen.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">SÄILIÖMUOTO</string>
-    <string name="compress_format_desc_zip">.zip • Yleinen Deflate-pakkaus valinnaisella ZipCrypto-salasanalla</string>
-    <string name="compress_format_desc_7z">.7z • Korkean tiivistysasteen yhtenäinen LZMA2-arkistopakkaus</string>
-    <string name="compress_format_desc_rar">.rar • Yhteensopiva arkistosäiliö valinnaisella salasanalla</string>
-    <string name="compress_format_desc_tar">.tar • Pakkaamaton POSIX-virta-arkisto</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip-pakattu POSIX-tar-paketti</string>
-    <string name="compress_format_desc_default">.zip • Tavallinen Deflate-arkisto</string>
+    <string name="compress_container_format_label">Muoto</string>
+    <string name="compress_format_desc_zip">Avautuu kaikkialla</string>
+    <string name="compress_format_desc_7z">Pienemmät tiedostot, hitaampi pakkaus</string>
+    <string name="compress_format_desc_tar">Ei pakkausta, tiedostot säilyvät ennallaan</string>
+    <string name="compress_format_desc_tar_gz">Pakattu TAR, yleinen Linuxissa</string>
     <string name="compress_output_name_label">Tulostettavan arkiston nimi</string>
-    <string name="compress_level_label">PAKKAUSTASO</string>
-    <string name="compress_level_store">Säilö (0)</string>
-    <string name="compress_level_fast">Nopea (1)</string>
-    <string name="compress_level_balanced">Tasapainoinen (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Pakkaus</string>
+    <string name="compress_level_store">Säilö</string>
+    <string name="compress_level_fast">Nopea</string>
+    <string name="compress_level_balanced">Normaali</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Salasanasuojaus (valinnainen)</string>
-    <string name="compress_save_to_format">Tallenna kohteeseen: %1$s</string>
-    <string name="compress_output_folder_not_selected">Tulostuskansio: Ei valittu</string>
-    <string name="compress_save_to_subtitle_granted">Tallennetaan automaattisesti suoraan purkukansioon</string>
-    <string name="compress_save_to_subtitle_ungranted">Kysytään pakattaessa</string>
-    <string name="compress_packing_title">Pakataan (%1$s)...</string>
-    <string name="compress_overall_progress_format">KOKONAISVALMIUS (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Tallenna kohteeseen</string>
+    <string name="compress_packing_title">Pakataan (%1$s)</string>
     <string name="compress_working">Työstetään...</string>
+    <string name="compress_added_label">Lisätty</string>
+    <string name="compress_add_action">Lisää</string>
+    <string name="compress_stopped_body">Keskeneräinen arkisto poistettiin. Tiedostosi ovat ennallaan.</string>
+    <string name="compress_stopped_title">Pakkaus pysäytetty</string>
+    <string name="compress_failed_body">Mitään ei tallennettu.</string>
+    <string name="compress_failed_title">Arkistoa ei voitu luoda</string>
+    <string name="compress_open_in_unpack">Avaa: %1$s</string>
+    <string name="size_percent_smaller">%1$d %% pienempi</string>
+    <string name="compress_password_set_action">Aseta</string>
+    <string name="compress_password_none">Ei mitään</string>
     <string name="compress_output_bytes_format">Tulos: %1$s</string>
-    <string name="compress_completed_title">Arkisto luotu onnistuneesti!</string>
+    <string name="compress_completed_title">Arkisto luotu onnistuneesti</string>
     <string name="compress_completed_saved_to">Tallennettu kohteeseen %1$s</string>
     <string name="compress_completed_default_folder">Tulostuskansio</string>
-    <string name="compress_bento_input">Lähtö</string>
-    <string name="compress_bento_compressed">Pakattu</string>
-    <string name="compress_bento_reduced">Pienennetty</string>
-    <string name="compress_share_archive">Jaa arkisto</string>
-    <string name="compress_open_in_extractor">Avaa KaiHatch-purkajassa</string>
     <string name="compress_files_section_title">Pakattavat tiedostot</string>
     <string name="compress_add_files_chip">Tiedostot</string>
     <string name="compress_add_folder_chip">Kansio</string>
     <string name="compress_clear_chip">Tyhjennä</string>
     <string name="compress_empty_queue_title">Ei tiedostoja tai kansioita jonossa</string>
-    <string name="compress_empty_queue_subtitle">Lisää yksittäisiä tiedostoja tai kokonainen kansio laitteesi tallennustilasta pakattavaksi.</string>
     <string name="compress_add_files_button">Lisää tiedostoja</string>
     <string name="compress_add_folder_button">Lisää kansio</string>
     <string name="compress_remove_item_cd">Poista</string>
     <string name="compress_create_archive_button">Luo %1$s-arkisto</string>
-    <string name="compress_create_archive_subtitle">%1$d kohde(tta) • Tallennetaan automaattisesti kohteeseen %2$s</string>
     <string name="compress_recompress_section_title">Pakkaa puretut kansiot uudelleen</string>
-    <string name="compress_folder_meta_saf">%1$s • Tallennuskansio</string>
-    <string name="compress_folder_meta_local">%1$s • Lisää napauttamalla</string>
-    <string name="compress_add_badge">+ LISÄÄ</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d TIEDOSTOA</string>
     <string name="explorer_close_archive_cd">Sulje arkisto</string>
     <string name="explorer_search_placeholder">Hae tiedostoja arkiston sisältä...</string>
     <string name="explorer_clear_search_cd">Tyhjennä</string>
-    <string name="explorer_extracting_banner">Puretaan (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Purettu %1$d kohde(tta) (%2$s)</string>
     <string name="explorer_view_files_button">Näytä tiedostot</string>
-    <string name="explorer_batch_selected_count">%1$d kohde(tta) valittu eräpurkuun</string>
     <string name="explorer_invert_selection">Käännä</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d tulos(ta)</string>
-    <string name="explorer_select_all_cd">Valitse kaikki kansion tiedostot</string>
-    <string name="explorer_deselect_all">Poista kaikki valinnat</string>
-    <string name="explorer_select_all_count">Valitse kaikki (%1$d)</string>
+    <string name="explorer_root_crumb">Kaikki tiedostot</string>
+    <string name="explorer_select_all">Valitse kaikki</string>
     <string name="explorer_folder_empty">Kansio on tyhjä</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% säästetty</string>
-    <string name="explorer_directory_subtitle">Hakemisto • Selaa napauttamalla</string>
+    <string name="viewer_checksum">Tarkistussumma (CRC32)</string>
+    <string name="viewer_method">Menetelmä</string>
+    <string name="viewer_in_archive">Arkistossa</string>
+    <string name="explorer_extract_files">Pura %1$s</string>
+    <string name="explorer_extracted_files">Purettu: %1$s</string>
+    <string name="explorer_extracting_position">Puretaan %1$d/%2$d</string>
+    <string name="explorer_entry_smaller">%1$d %% pienempi arkistossa</string>
+    <string name="explorer_entry_protected">salasanasuojattu</string>
+    <string name="explorer_search_none_hint">Haku kattaa kaikki arkiston kansiot.</string>
+    <string name="explorer_search_none">Mikään tiedosto ei vastaa hakua \"%1$s\"</string>
+    <string name="explorer_search_found">Löytyi: %1$s</string>
+    <string name="explorer_selected_count">%1$d/%2$d valittu</string>
     <string name="explorer_open_directory_cd">Avaa hakemisto</string>
     <string name="explorer_preview_file_cd">Esikatsele tiedosto</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d tiedosto</item>
+        <item quantity="other">%1$d tiedostoa</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d kohde</item>
+        <item quantity="other">%1$d kohdetta</item>
+    </plurals>
 </resources>

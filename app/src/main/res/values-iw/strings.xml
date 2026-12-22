@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">חילוץ</string>
     <string name="nav_pack">דחיסה</string>
-    <string name="nav_browse">עיון</string>
     <string name="nav_history">היסטוריה</string>
     <string name="nav_settings">הגדרות</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">פתיחה</string>
-    <string name="action_extract_count">חילוץ (%1$d)</string>
     <string name="action_demo">הדגמה</string>
     <string name="action_clear">ניקוי</string>
     <string name="action_pause">השהיה</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">לחלץ חכם יותר. לתפוס פחות מקום.</string>
     <string name="extract_empty_body">הקש על פתיחה כדי לבחור קובץ ZIP, 7Z, APK, TAR או TAR.GZ. גם ארכיונים בתיקיית החילוץ מופיעים כאן.</string>
     <string name="extract_empty_title">אין ארכיון פתוח</string>
-    <string name="compress_header_badge">בונה ארכיונים</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">יצירת ארכיונים דחוסים או מוגני סיסמה ישירות לתיקייה שלך</string>
-    <string name="explorer_header_badge_preview">תצוגה מקדימה של ארכיון</string>
+    <string name="compress_header_subtitle">יצירת ZIP, ‏7Z, ‏TAR או TAR.GZ מהקבצים שלך.</string>
     <string name="explorer_header_title">סייר</string>
     <string name="explorer_header_subtitle_default">בדיקת תיקיות, תצוגה מקדימה של קבצים וחילוץ של מה שנחוץ בלבד</string>
     <string name="explorer_empty_title">לא נטען ארכיון</string>
-    <string name="explorer_empty_subtitle">הקש על לחצן הפתיחה הצף למטה כדי לבדוק ולהציג בתצוגה מקדימה כל קובץ מכל של ZIP, ZIP64, 7Z, APK, TAR או TAR.GZ מבלי לחלץ את הקובץ המלא.</string>
+    <string name="explorer_empty_subtitle">פתח ZIP, ‏7Z, ‏APK, ‏TAR או TAR.GZ כדי לראות מה יש בפנים ולחלץ רק את מה שצריך.</string>
     <string name="history_header_badge">אחסון שנחסך</string>
     <string name="history_header_title">יומן חיסכון</string>
     <string name="history_header_subtitle">מעקב אחר ארכיונים שחולצו וסך שטח האחסון שנחסך</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">גישה קבועה לתיקייה טרם נבחרה. נא לבחור תיקיית יעד (למשל Download או תיקייה מותאמת אישית) כדי ש-KaiHatch יוכל לחלץ קבצים ישירות לאחסון שלך.\n\nהחילוץ יתחיל אוטומטית מיד לאחר בחירת התיקייה.</string>
     <string name="dialog_persistent_folder_extract_confirm">בחירת תיקייה וחילוץ</string>
 
-    <string name="dialog_output_folder_title">יש לבחור תחילה תיקיית פלט</string>
     <string name="dialog_output_folder_compress_body">נא לבחור תיקיית יעד (אותה תיקיית פלט המשמשת לחילוץ) כדי ש-KaiHatch יוכל לשמור אוטומטית את הארכיון שיצרת ישירות לאחסון המכשיר.</string>
-    <string name="dialog_output_folder_compress_confirm">בחירת תיקייה ודחיסה</string>
     <string name="dialog_output_folder_explorer_body">נא לבחור תיקיית יעד כדי ש-KaiHatch יוכל לחלץ את הקבצים שבחרת ישירות לאחסון שלך.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; מוכן\n&gt; בחר ארכיון כדי להתחיל בחילוץ.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">פורמט מכל</string>
-    <string name="compress_format_desc_zip">.zip • דחיסת Deflate אוניברסלית עם סיסמת ZipCrypto אופציונלית</string>
-    <string name="compress_format_desc_7z">.7z • דחיסת ארכיון מוצק LZMA2 ביחס דחיסה גבוה</string>
-    <string name="compress_format_desc_rar">.rar • מכל ארכיון תואם עם סיסמה אופציונלית</string>
-    <string name="compress_format_desc_tar">.tar • ארכיון זרם POSIX לא דחוס</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • חבילת TAR של POSIX דחוסה ב-Gzip</string>
-    <string name="compress_format_desc_default">.zip • ארכיון Deflate תקני</string>
+    <string name="compress_container_format_label">פורמט</string>
+    <string name="compress_format_desc_zip">נפתח בכל מקום</string>
+    <string name="compress_format_desc_7z">קבצים קטנים יותר, דחיסה איטית יותר</string>
+    <string name="compress_format_desc_tar">ללא דחיסה, הקבצים נשארים כפי שהם</string>
+    <string name="compress_format_desc_tar_gz">TAR דחוס, נפוץ ב-Linux</string>
     <string name="compress_output_name_label">שם ארכיון הפלט</string>
-    <string name="compress_level_label">רמת דחיסה</string>
-    <string name="compress_level_store">ללא דחיסה (0)</string>
-    <string name="compress_level_fast">מהירה (1)</string>
-    <string name="compress_level_balanced">מאוזנת (6)</string>
-    <string name="compress_level_ultra">אולטרה (9)</string>
+    <string name="compress_level_label">דחיסה</string>
+    <string name="compress_level_store">ללא דחיסה</string>
+    <string name="compress_level_fast">מהירה</string>
+    <string name="compress_level_balanced">מאוזנת</string>
+    <string name="compress_level_ultra">אולטרה</string>
     <string name="compress_password_optional_label">הגנה בסיסמה (אופציונלי)</string>
-    <string name="compress_save_to_format">שמירה אל: %1$s</string>
-    <string name="compress_output_folder_not_selected">תיקיית פלט: לא נבחרה</string>
-    <string name="compress_save_to_subtitle_granted">נשמר אוטומטית ישירות לתיקיית החילוץ</string>
-    <string name="compress_save_to_subtitle_ungranted">יתבקש בעת הדחיסה</string>
-    <string name="compress_packing_title">דוחס (%1$s)...</string>
-    <string name="compress_overall_progress_format">התקדמות כוללת (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">שמירה אל</string>
+    <string name="compress_packing_title">דוחס (%1$s)</string>
     <string name="compress_working">מעבד...</string>
+    <string name="compress_added_label">נוסף</string>
+    <string name="compress_add_action">הוספה</string>
+    <string name="compress_stopped_body">הארכיון החלקי הוסר. הקבצים שלך לא השתנו.</string>
+    <string name="compress_stopped_title">הדחיסה נעצרה</string>
+    <string name="compress_failed_body">שום דבר לא נשמר.</string>
+    <string name="compress_failed_title">לא ניתן ליצור את הארכיון</string>
+    <string name="compress_open_in_unpack">פתיחה ב: %1$s</string>
+    <string name="size_percent_smaller">קטן ב-%1$d%%</string>
+    <string name="compress_password_set_action">הגדרה</string>
+    <string name="compress_password_none">ללא</string>
     <string name="compress_output_bytes_format">פלט: %1$s</string>
-    <string name="compress_completed_title">הארכיון נוצר בהצלחה!</string>
+    <string name="compress_completed_title">הארכיון נוצר בהצלחה</string>
     <string name="compress_completed_saved_to">נשמר אל %1$s</string>
     <string name="compress_completed_default_folder">תיקיית פלט</string>
-    <string name="compress_bento_input">קלט</string>
-    <string name="compress_bento_compressed">דחוס</string>
-    <string name="compress_bento_reduced">הופחת</string>
-    <string name="compress_share_archive">שיתוף ארכיון</string>
-    <string name="compress_open_in_extractor">פתיחה במחלץ KaiHatch</string>
     <string name="compress_files_section_title">קבצים לדחיסה</string>
     <string name="compress_add_files_chip">קבצים</string>
     <string name="compress_add_folder_chip">תיקייה</string>
     <string name="compress_clear_chip">ניקוי</string>
     <string name="compress_empty_queue_title">אין קבצים או תיקיות בתור</string>
-    <string name="compress_empty_queue_subtitle">הוסף קבצים בודדים או תיקייה שלמה מאחסון המכשיר שלך לצורך דחיסה.</string>
     <string name="compress_add_files_button">הוספת קבצים</string>
     <string name="compress_add_folder_button">הוספת תיקייה</string>
     <string name="compress_remove_item_cd">הסרה</string>
     <string name="compress_create_archive_button">יצירת ארכיון %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d פריטים • נשמר אוטומטית אל %2$s</string>
     <string name="compress_recompress_section_title">דחיסה מחדש של תיקיות שחולצו</string>
-    <string name="compress_folder_meta_saf">%1$s • תיקיית אחסון</string>
-    <string name="compress_folder_meta_local">%1$s • הקש להוספה</string>
-    <string name="compress_add_badge">+ הוספה</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d קבצים</string>
     <string name="explorer_close_archive_cd">סגירת ארכיון</string>
     <string name="explorer_search_placeholder">חיפוש קבצים בתוך הארכיון...</string>
     <string name="explorer_clear_search_cd">ניקוי</string>
-    <string name="explorer_extracting_banner">מחלץ (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">חולצו %1$d פריטים (%2$s)</string>
     <string name="explorer_view_files_button">הצגת קבצים</string>
-    <string name="explorer_batch_selected_count">%1$d פריטים נבחרו לחילוץ אצווה</string>
     <string name="explorer_invert_selection">היפוך</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d תוצאות</string>
-    <string name="explorer_select_all_cd">בחירת כל הקבצים בתיקייה</string>
-    <string name="explorer_deselect_all">ביטול בחירת הכול</string>
-    <string name="explorer_select_all_count">בחירת הכול (%1$d)</string>
+    <string name="explorer_root_crumb">כל הקבצים</string>
+    <string name="explorer_select_all">בחירת הכול</string>
     <string name="explorer_folder_empty">התיקייה ריקה</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% נחסכו</string>
-    <string name="explorer_directory_subtitle">ספרייה • הקש לעיון</string>
+    <string name="viewer_checksum">סכום ביקורת (CRC32)</string>
+    <string name="viewer_method">שיטה</string>
+    <string name="viewer_in_archive">בארכיון</string>
+    <string name="explorer_extract_files">חילוץ %1$s</string>
+    <string name="explorer_extracted_files">חולצו: %1$s</string>
+    <string name="explorer_extracting_position">מחלץ %1$d מתוך %2$d</string>
+    <string name="explorer_entry_smaller">קטן ב-%1$d%% בארכיון</string>
+    <string name="explorer_entry_protected">מוגן בסיסמה</string>
+    <string name="explorer_search_none_hint">החיפוש כולל את כל התיקיות בארכיון.</string>
+    <string name="explorer_search_none">אין קבצים שתואמים ל-\"%1$s\"</string>
+    <string name="explorer_search_found">נמצאו: %1$s</string>
+    <string name="explorer_selected_count">נבחרו %1$d מתוך %2$d</string>
     <string name="explorer_open_directory_cd">פתיחת ספרייה</string>
     <string name="explorer_preview_file_cd">תצוגה מקדימה של קובץ</string>
 
@@ -691,4 +682,14 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">קובץ אחד (%1$d)</item>
+        <item quantity="two">%1$d קבצים</item>
+        <item quantity="other">%1$d קבצים</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">פריט אחד (%1$d)</item>
+        <item quantity="two">%1$d פריטים</item>
+        <item quantity="other">%1$d פריטים</item>
+    </plurals>
 </resources>

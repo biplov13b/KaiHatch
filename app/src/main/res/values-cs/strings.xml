@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Rozbalit</string>
     <string name="nav_pack">Zabalit</string>
-    <string name="nav_browse">Procházet</string>
     <string name="nav_history">Historie</string>
     <string name="nav_settings">Nastavení</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Otevřít</string>
-    <string name="action_extract_count">Rozbalit (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Vyčistit</string>
     <string name="action_pause">Pauza</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Rozbalujte chytřeji. Zabírejte méně místa.</string>
     <string name="extract_empty_body">Klepnutím na Otevřít vyberte soubor ZIP, 7Z, APK, TAR nebo TAR.GZ. Zobrazí se tu i archivy ze složky pro rozbalení.</string>
     <string name="extract_empty_title">Není otevřen žádný archiv</string>
-    <string name="compress_header_badge">TVŮRCE ARCHIVŮ</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Vytvářejte komprimované nebo heslem chráněné archivy přímo ve své složce</string>
-    <string name="explorer_header_badge_preview">NÁHLED ARCHIVU</string>
+    <string name="compress_header_subtitle">Vytvořte ze svých souborů ZIP, 7Z, TAR nebo TAR.GZ.</string>
     <string name="explorer_header_title">Průzkumník</string>
     <string name="explorer_header_subtitle_default">Prohlížejte složky, zobrazujte náhledy souborů a rozbalujte jen to, co potřebujete</string>
     <string name="explorer_empty_title">Žádný archiv není načten</string>
-    <string name="explorer_empty_subtitle">Klepněte na plovoucí tlačítko Otevřít vpravo dole a prohlédněte si libovolný kontejner ZIP, ZIP64, 7Z, APK, TAR nebo TAR.GZ bez rozbalování celého souboru.</string>
+    <string name="explorer_empty_subtitle">Otevřete ZIP, 7Z, APK, TAR nebo TAR.GZ, podívejte se dovnitř a rozbalte jen to, co potřebujete.</string>
     <string name="history_header_badge">UŠETŘENÉ MÍSTO</string>
     <string name="history_header_title">Přehled úspor</string>
     <string name="history_header_subtitle">Sledujte rozbalené archivy a celkově ušetřené místo v úložišti</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Trvalý přístup ke složce ještě není vybrán. Zvolte cílovou složku (např. Stažené soubory nebo vlastní složku), aby KaiHatch mohl rozbalovat soubory přímo do vašeho úložiště.\n\nRozbalování začne automaticky ihned po výběru složky.</string>
     <string name="dialog_persistent_folder_extract_confirm">Vybrat složku a rozbalit</string>
 
-    <string name="dialog_output_folder_title">Nejprve vyberte výstupní složku</string>
     <string name="dialog_output_folder_compress_body">Zvolte cílovou složku (stejnou výstupní složku jako pro rozbalování), aby KaiHatch mohl vytvořený archiv automaticky uložit přímo do úložiště zařízení.</string>
-    <string name="dialog_output_folder_compress_confirm">Vybrat složku a zabalit</string>
     <string name="dialog_output_folder_explorer_body">Zvolte cílovou složku, aby KaiHatch mohl vybrané soubory rozbalit přímo do vašeho úložiště.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Připraveno\n&gt; Vyberte archiv a začněte rozbalovat.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMÁT KONTEJNERU</string>
-    <string name="compress_format_desc_zip">.zip • Univerzální komprese Deflate s volitelným heslem ZipCrypto</string>
-    <string name="compress_format_desc_7z">.7z • Vysokopoměrová solidní komprese LZMA2</string>
-    <string name="compress_format_desc_rar">.rar • Kompatibilní kontejner archivu s volitelným heslem</string>
-    <string name="compress_format_desc_tar">.tar • Nekomprimovaný proudový archiv POSIX</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzipem komprimovaný archiv POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Standardní archiv Deflate</string>
+    <string name="compress_container_format_label">Formát</string>
+    <string name="compress_format_desc_zip">Otevře se všude</string>
+    <string name="compress_format_desc_7z">Menší soubory, pomalejší balení</string>
+    <string name="compress_format_desc_tar">Bez komprese, soubory zůstanou beze změny</string>
+    <string name="compress_format_desc_tar_gz">Komprimovaný TAR, běžný v Linuxu</string>
     <string name="compress_output_name_label">Název výstupního archivu</string>
-    <string name="compress_level_label">ÚROVEŇ KOMPRESE</string>
-    <string name="compress_level_store">Bez komprese (0)</string>
-    <string name="compress_level_fast">Rychlá (1)</string>
-    <string name="compress_level_balanced">Vyvážená (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Komprese</string>
+    <string name="compress_level_store">Bez komprese</string>
+    <string name="compress_level_fast">Rychlá</string>
+    <string name="compress_level_balanced">Vyvážená</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Ochrana heslem (volitelné)</string>
-    <string name="compress_save_to_format">Uložit do: %1$s</string>
-    <string name="compress_output_folder_not_selected">Výstupní složka: Nevybrána</string>
-    <string name="compress_save_to_subtitle_granted">Automaticky uloženo přímo do složky pro rozbalování</string>
-    <string name="compress_save_to_subtitle_ungranted">Dotaz při zabalení</string>
-    <string name="compress_packing_title">Balení (%1$s)...</string>
-    <string name="compress_overall_progress_format">CELKOVÝ PRŮBĚH (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Uložit do</string>
+    <string name="compress_packing_title">Balení (%1$s)</string>
     <string name="compress_working">Zpracování...</string>
+    <string name="compress_added_label">Přidáno</string>
+    <string name="compress_add_action">Přidat</string>
+    <string name="compress_stopped_body">Nedokončený archiv byl odstraněn. Vaše soubory zůstaly beze změny.</string>
+    <string name="compress_stopped_title">Balení zastaveno</string>
+    <string name="compress_failed_body">Nic nebylo uloženo.</string>
+    <string name="compress_failed_title">Archiv se nepodařilo vytvořit</string>
+    <string name="compress_open_in_unpack">Otevřít v: %1$s</string>
+    <string name="size_percent_smaller">o %1$d %% menší</string>
+    <string name="compress_password_set_action">Nastavit</string>
+    <string name="compress_password_none">Žádné</string>
     <string name="compress_output_bytes_format">Výstup: %1$s</string>
-    <string name="compress_completed_title">Archiv byl úspěšně vytvořen!</string>
+    <string name="compress_completed_title">Archiv byl úspěšně vytvořen</string>
     <string name="compress_completed_saved_to">Uloženo do %1$s</string>
     <string name="compress_completed_default_folder">Výstupní složka</string>
-    <string name="compress_bento_input">Vstup</string>
-    <string name="compress_bento_compressed">Zkomprimováno</string>
-    <string name="compress_bento_reduced">Zmenšeno</string>
-    <string name="compress_share_archive">Sdílet archiv</string>
-    <string name="compress_open_in_extractor">Otevřít v rozbalovači KaiHatch</string>
     <string name="compress_files_section_title">Soubory ke kompresi</string>
     <string name="compress_add_files_chip">Soubory</string>
     <string name="compress_add_folder_chip">Složka</string>
     <string name="compress_clear_chip">Vyčistit</string>
     <string name="compress_empty_queue_title">Žádné soubory ani složky ve frontě</string>
-    <string name="compress_empty_queue_subtitle">Přidejte jednotlivé soubory nebo celou složku z úložiště zařízení k zabalení.</string>
     <string name="compress_add_files_button">Přidat soubory</string>
     <string name="compress_add_folder_button">Přidat složku</string>
     <string name="compress_remove_item_cd">Odebrat</string>
     <string name="compress_create_archive_button">Vytvořit archiv %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d položek • Automaticky uloženo do %2$s</string>
     <string name="compress_recompress_section_title">Znovu zkomprimovat rozbalené složky</string>
-    <string name="compress_folder_meta_saf">%1$s • Složka úložiště</string>
-    <string name="compress_folder_meta_local">%1$s • Klepnutím přidáte</string>
-    <string name="compress_add_badge">+ PŘIDAT</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d SOUBORŮ</string>
     <string name="explorer_close_archive_cd">Zavřít archiv</string>
     <string name="explorer_search_placeholder">Hledat soubory uvnitř archivu...</string>
     <string name="explorer_clear_search_cd">Vyčistit</string>
-    <string name="explorer_extracting_banner">Rozbalování (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Rozbaleno %1$d položek (%2$s)</string>
     <string name="explorer_view_files_button">Zobrazit soubory</string>
-    <string name="explorer_batch_selected_count">Vybráno %1$d položek pro dávkové rozbalení</string>
     <string name="explorer_invert_selection">Invertovat</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d výsledků</string>
-    <string name="explorer_select_all_cd">Vybrat všechny soubory ve složce</string>
-    <string name="explorer_deselect_all">Zrušit výběr všech</string>
-    <string name="explorer_select_all_count">Vybrat vše (%1$d)</string>
+    <string name="explorer_root_crumb">Všechny soubory</string>
+    <string name="explorer_select_all">Vybrat vše</string>
     <string name="explorer_folder_empty">Složka je prázdná</string>
-    <string name="explorer_entry_meta_saved">%1$s • ušetřeno %2$d%%</string>
-    <string name="explorer_directory_subtitle">Adresář • Klepnutím otevřete</string>
+    <string name="viewer_checksum">Kontrolní součet (CRC32)</string>
+    <string name="viewer_method">Metoda</string>
+    <string name="viewer_in_archive">V archivu</string>
+    <string name="explorer_extract_files">Rozbalit %1$s</string>
+    <string name="explorer_extracted_files">Rozbaleno: %1$s</string>
+    <string name="explorer_extracting_position">Rozbaluje se %1$d z %2$d</string>
+    <string name="explorer_entry_smaller">v archivu o %1$d %% menší</string>
+    <string name="explorer_entry_protected">chráněno heslem</string>
+    <string name="explorer_search_none_hint">Hledá se ve všech složkách archivu.</string>
+    <string name="explorer_search_none">Hledání „%1$s“ neodpovídá žádný soubor</string>
+    <string name="explorer_search_found">Nalezeno: %1$s</string>
+    <string name="explorer_selected_count">Vybráno %1$d z %2$d</string>
     <string name="explorer_open_directory_cd">Otevřít adresář</string>
     <string name="explorer_preview_file_cd">Náhled souboru</string>
 
@@ -691,4 +682,16 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d soubor</item>
+        <item quantity="few">%1$d soubory</item>
+        <item quantity="many">%1$d souboru</item>
+        <item quantity="other">%1$d souborů</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d položka</item>
+        <item quantity="few">%1$d položky</item>
+        <item quantity="many">%1$d položky</item>
+        <item quantity="other">%1$d položek</item>
+    </plurals>
 </resources>

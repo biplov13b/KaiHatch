@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">解壓縮</string>
     <string name="nav_pack">壓縮</string>
-    <string name="nav_browse">瀏覽</string>
     <string name="nav_history">紀錄</string>
     <string name="nav_settings">設定</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">開啟</string>
-    <string name="action_extract_count">解壓縮 (%1$d)</string>
     <string name="action_demo">示範</string>
     <string name="action_clear">清除</string>
     <string name="action_pause">暫停</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">更聰明地解壓縮，佔用更少空間。</string>
     <string name="extract_empty_body">輕觸「開啟」以選擇 ZIP、7Z、APK、TAR 或 TAR.GZ 檔案。解壓縮資料夾中的封存檔也會顯示在這裡。</string>
     <string name="extract_empty_title">未開啟封存檔</string>
-    <string name="compress_header_badge">封存檔建立工具</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">直接在您的資料夾中建立壓縮或密碼保護的封存檔</string>
-    <string name="explorer_header_badge_preview">封存檔預覽</string>
+    <string name="compress_header_subtitle">將您的檔案打包成 ZIP、7Z、TAR 或 TAR.GZ。</string>
     <string name="explorer_header_title">檔案總管</string>
     <string name="explorer_header_subtitle_default">檢查資料夾、預覽檔案，並只擷取您需要的內容</string>
     <string name="explorer_empty_title">未載入封存檔</string>
-    <string name="explorer_empty_subtitle">輕觸右下角的懸浮「開啟」按鈕，無需完整解壓縮即可檢查並預覽任何 ZIP、ZIP64、7Z、APK、TAR 或 TAR.GZ 容器。</string>
+    <string name="explorer_empty_subtitle">開啟 ZIP、7Z、APK、TAR 或 TAR.GZ 查看內容，只解壓縮您需要的檔案。</string>
     <string name="history_header_badge">已節省儲存空間</string>
     <string name="history_header_title">空間節省帳本</string>
     <string name="history_header_subtitle">追蹤已解壓縮的封存檔與累計節省的儲存空間</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">尚未選取永久資料夾存取權限。請選擇一個目標資料夾（例如 Download 或自訂資料夾），以便 KaiHatch 直接將檔案解壓縮到您的儲存空間。\n\n選取資料夾後將立即自動開始解壓縮。</string>
     <string name="dialog_persistent_folder_extract_confirm">選取資料夾並解壓縮</string>
 
-    <string name="dialog_output_folder_title">請先選取輸出資料夾</string>
     <string name="dialog_output_folder_compress_body">請選擇一個目標資料夾（與解壓縮使用的輸出資料夾相同），以便 KaiHatch 將建立的封存檔直接自動儲存到您的裝置儲存空間中。</string>
-    <string name="dialog_output_folder_compress_confirm">選取資料夾並打包</string>
     <string name="dialog_output_folder_explorer_body">請選擇一個目標資料夾，以便 KaiHatch 將您選取的檔案直接解壓縮到儲存空間。</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; 就緒\n&gt; 請選取一個封存檔以開始解壓縮。</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">容器格式</string>
-    <string name="compress_format_desc_zip">.zip • 支援選用 ZipCrypto 密碼的通用 Deflate 壓縮</string>
-    <string name="compress_format_desc_7z">.7z • 高壓縮率 LZMA2 固實封存壓縮</string>
-    <string name="compress_format_desc_rar">.rar • 支援選用密碼的相容封存容器</string>
-    <string name="compress_format_desc_tar">.tar • 未壓縮的 POSIX 串流封存檔</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip 壓縮的 POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • 標準 Deflate 封存檔</string>
+    <string name="compress_container_format_label">格式</string>
+    <string name="compress_format_desc_zip">隨處可開啟</string>
+    <string name="compress_format_desc_7z">檔案更小，打包較慢</string>
+    <string name="compress_format_desc_tar">不壓縮，檔案保持原樣</string>
+    <string name="compress_format_desc_tar_gz">壓縮的 TAR，常用於 Linux</string>
     <string name="compress_output_name_label">輸出封存檔名稱</string>
-    <string name="compress_level_label">壓縮等級</string>
-    <string name="compress_level_store">僅儲存 (0)</string>
-    <string name="compress_level_fast">快速 (1)</string>
-    <string name="compress_level_balanced">平衡 (6)</string>
-    <string name="compress_level_ultra">極限 (9)</string>
+    <string name="compress_level_label">壓縮</string>
+    <string name="compress_level_store">僅儲存</string>
+    <string name="compress_level_fast">快速</string>
+    <string name="compress_level_balanced">平衡</string>
+    <string name="compress_level_ultra">極限</string>
     <string name="compress_password_optional_label">密碼保護（選用）</string>
-    <string name="compress_save_to_format">儲存至：%1$s</string>
-    <string name="compress_output_folder_not_selected">輸出資料夾：未選取</string>
-    <string name="compress_save_to_subtitle_granted">直接自動儲存至解壓縮資料夾</string>
-    <string name="compress_save_to_subtitle_ungranted">打包時提示選取</string>
-    <string name="compress_packing_title">正在打包 (%1$s)...</string>
-    <string name="compress_overall_progress_format">整體進度 (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">儲存至</string>
+    <string name="compress_packing_title">正在打包 (%1$s)</string>
     <string name="compress_working">處理中...</string>
+    <string name="compress_added_label">已新增</string>
+    <string name="compress_add_action">新增</string>
+    <string name="compress_stopped_body">未完成的封存檔已移除。您的檔案沒有變更。</string>
+    <string name="compress_stopped_title">打包已停止</string>
+    <string name="compress_failed_body">未儲存任何內容。</string>
+    <string name="compress_failed_title">無法建立封存檔</string>
+    <string name="compress_open_in_unpack">在「%1$s」中開啟</string>
+    <string name="size_percent_smaller">縮小 %1$d%%</string>
+    <string name="compress_password_set_action">設定</string>
+    <string name="compress_password_none">無</string>
     <string name="compress_output_bytes_format">輸出：%1$s</string>
-    <string name="compress_completed_title">成功建立封存檔！</string>
+    <string name="compress_completed_title">成功建立封存檔</string>
     <string name="compress_completed_saved_to">已儲存至 %1$s</string>
     <string name="compress_completed_default_folder">輸出資料夾</string>
-    <string name="compress_bento_input">輸入大小</string>
-    <string name="compress_bento_compressed">壓縮後</string>
-    <string name="compress_bento_reduced">縮減率</string>
-    <string name="compress_share_archive">分享封存檔</string>
-    <string name="compress_open_in_extractor">在 KaiHatch 解壓縮工具中開啟</string>
     <string name="compress_files_section_title">待壓縮檔案</string>
     <string name="compress_add_files_chip">檔案</string>
     <string name="compress_add_folder_chip">資料夾</string>
     <string name="compress_clear_chip">清除</string>
     <string name="compress_empty_queue_title">佇列中沒有檔案或資料夾</string>
-    <string name="compress_empty_queue_subtitle">從裝置儲存空間中加入個別檔案或整個資料夾以進行打包。</string>
     <string name="compress_add_files_button">新增檔案</string>
     <string name="compress_add_folder_button">新增資料夾</string>
     <string name="compress_remove_item_cd">移除</string>
     <string name="compress_create_archive_button">建立 %1$s 封存檔</string>
-    <string name="compress_create_archive_subtitle">%1$d 個項目 • 自動儲存至 %2$s</string>
     <string name="compress_recompress_section_title">重新壓縮已解壓縮的資料夾</string>
-    <string name="compress_folder_meta_saf">%1$s • 儲存空間資料夾</string>
-    <string name="compress_folder_meta_local">%1$s • 輕觸以新增</string>
-    <string name="compress_add_badge">+ 新增</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d 個檔案</string>
     <string name="explorer_close_archive_cd">關閉封存檔</string>
     <string name="explorer_search_placeholder">搜尋封存檔內的檔案...</string>
     <string name="explorer_clear_search_cd">清除</string>
-    <string name="explorer_extracting_banner">正在解壓縮 (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">已解壓縮 %1$d 個項目 (%2$s)</string>
     <string name="explorer_view_files_button">檢視檔案</string>
-    <string name="explorer_batch_selected_count">已選取 %1$d 個項目進行批次解壓縮</string>
     <string name="explorer_invert_selection">反向選取</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d 筆結果</string>
-    <string name="explorer_select_all_cd">全選資料夾內的檔案</string>
-    <string name="explorer_deselect_all">取消全選</string>
-    <string name="explorer_select_all_count">全選 (%1$d)</string>
+    <string name="explorer_root_crumb">所有檔案</string>
+    <string name="explorer_select_all">全選</string>
     <string name="explorer_folder_empty">資料夾是空的</string>
-    <string name="explorer_entry_meta_saved">%1$s • 已省 %2$d%%</string>
-    <string name="explorer_directory_subtitle">目錄 • 輕觸以瀏覽</string>
+    <string name="viewer_checksum">總和檢查碼 (CRC32)</string>
+    <string name="viewer_method">方法</string>
+    <string name="viewer_in_archive">在封存檔中</string>
+    <string name="explorer_extract_files">解壓縮 %1$s</string>
+    <string name="explorer_extracted_files">已解壓縮 %1$s</string>
+    <string name="explorer_extracting_position">正在解壓縮 %1$d/%2$d</string>
+    <string name="explorer_entry_smaller">在封存檔中縮小 %1$d%%</string>
+    <string name="explorer_entry_protected">受密碼保護</string>
+    <string name="explorer_search_none_hint">搜尋範圍包含封存檔中的所有資料夾。</string>
+    <string name="explorer_search_none">沒有符合「%1$s」的檔案</string>
+    <string name="explorer_search_found">找到 %1$s</string>
+    <string name="explorer_selected_count">已選取 %1$d/%2$d</string>
     <string name="explorer_open_directory_cd">開啟目錄</string>
     <string name="explorer_preview_file_cd">預覽檔案</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d 個檔案</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d 個項目</item>
+    </plurals>
 </resources>

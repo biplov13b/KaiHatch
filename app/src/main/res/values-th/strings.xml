@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">แตกไฟล์</string>
     <string name="nav_pack">บีบอัด</string>
-    <string name="nav_browse">เรียกดู</string>
     <string name="nav_history">ประวัติ</string>
     <string name="nav_settings">การตั้งค่า</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">เปิด</string>
-    <string name="action_extract_count">แตกไฟล์ (%1$d)</string>
     <string name="action_demo">เดโม</string>
     <string name="action_clear">ล้าง</string>
     <string name="action_pause">หยุดชั่วคราว</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">แตกไฟล์อย่างชาญฉลาด ใช้พื้นที่น้อยลง</string>
     <string name="extract_empty_body">แตะเปิดเพื่อเลือกไฟล์ ZIP, 7Z, APK, TAR หรือ TAR.GZ ไฟล์อาร์ไคฟ์ในโฟลเดอร์สำหรับแตกไฟล์จะแสดงที่นี่ด้วย</string>
     <string name="extract_empty_title">ยังไม่ได้เปิดไฟล์อาร์ไคฟ์</string>
-    <string name="compress_header_badge">เครื่องมือสร้างอาร์ไคฟ์</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">สร้างไฟล์อาร์ไคฟ์ที่บีบอัดหรือป้องกันด้วยรหัสผ่านลงในโฟลเดอร์ของคุณโดยตรง</string>
-    <string name="explorer_header_badge_preview">ดูตัวอย่างอาร์ไคฟ์</string>
+    <string name="compress_header_subtitle">สร้าง ZIP, 7Z, TAR หรือ TAR.GZ จากไฟล์ของคุณ</string>
     <string name="explorer_header_title">ตัวสำรวจไฟล์</string>
     <string name="explorer_header_subtitle_default">ตรวจสอบโฟลเดอร์ ดูตัวอย่างไฟล์ และแตกเฉพาะสิ่งที่คุณต้องการ</string>
     <string name="explorer_empty_title">ยังไม่ได้โหลดไฟล์อาร์ไคฟ์</string>
-    <string name="explorer_empty_subtitle">แตะปุ่มลอย &quot;เปิด&quot; ที่ด้านล่างขวาเพื่อตรวจสอบและดูตัวอย่างไฟล์ ZIP, ZIP64, 7Z, APK, TAR หรือ TAR.GZ โดยไม่ต้องแตกไฟล์ทั้งหมด</string>
+    <string name="explorer_empty_subtitle">เปิด ZIP, 7Z, APK, TAR หรือ TAR.GZ เพื่อดูข้างในและแตกเฉพาะไฟล์ที่ต้องการ</string>
     <string name="history_header_badge">พื้นที่ที่ประหยัดได้</string>
     <string name="history_header_title">สมุดบันทึกการประหยัดพื้นที่</string>
     <string name="history_header_subtitle">ติดตามไฟล์อาร์ไคฟ์ที่แตกแล้วและพื้นที่จัดเก็บทั้งหมดที่ประหยัดได้</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">ยังไม่ได้เลือกการเข้าถึงโฟลเดอร์ถาวร โปรดเลือกโฟลเดอร์ปลายทาง (เช่น Download หรือโฟลเดอร์ที่กำหนดเอง) เพื่อให้ KaiHatch สามารถแตกไฟล์ลงในพื้นที่จัดเก็บของคุณได้โดยตรง\n\nการแตกไฟล์จะเริ่มโดยอัตโนมัติทันทีหลังจากที่คุณเลือกโฟลเดอร์</string>
     <string name="dialog_persistent_folder_extract_confirm">เลือกโฟลเดอร์และแตกไฟล์</string>
 
-    <string name="dialog_output_folder_title">เลือกโฟลเดอร์เอาต์พุตก่อน</string>
     <string name="dialog_output_folder_compress_body">โปรดเลือกโฟลเดอร์ปลายทาง (โฟลเดอร์เอาต์พุตเดียวกับที่ใช้สำหรับการแตกไฟล์) เพื่อให้ KaiHatch สามารถบันทึกไฟล์อาร์ไคฟ์ที่สร้างขึ้นลงในพื้นที่จัดเก็บของอุปกรณ์โดยอัตโนมัติ</string>
-    <string name="dialog_output_folder_compress_confirm">เลือกโฟลเดอร์และบีบอัด</string>
     <string name="dialog_output_folder_explorer_body">โปรดเลือกโฟลเดอร์ปลายทางเพื่อให้ KaiHatch สามารถแตกไฟล์ที่คุณเลือกลงในพื้นที่จัดเก็บของคุณได้โดยตรง</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; พร้อมทำงาน\n&gt; เลือกไฟล์อาร์ไคฟ์เพื่อเริ่มการแตกไฟล์</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">รูปแบบคอนเทนเนอร์</string>
-    <string name="compress_format_desc_zip">.zip • การบีบอัด Deflate มาตรฐานสากลพร้อมรหัสผ่าน ZipCrypto แบบเลือกได้</string>
-    <string name="compress_format_desc_7z">.7z • การบีบอัดอาร์ไคฟ์แบบ Solid LZMA2 อัตราส่วนสูง</string>
-    <string name="compress_format_desc_rar">.rar • คอนเทนเนอร์อาร์ไคฟ์ที่เข้ากันได้พร้อมรหัสผ่านแบบเลือกได้</string>
-    <string name="compress_format_desc_tar">.tar • อาร์ไคฟ์สตรีม POSIX แบบไม่บีบอัด</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • ทาร์บอล POSIX ที่บีบอัดด้วย Gzip</string>
-    <string name="compress_format_desc_default">.zip • อาร์ไคฟ์ Deflate มาตรฐาน</string>
+    <string name="compress_container_format_label">รูปแบบ</string>
+    <string name="compress_format_desc_zip">เปิดได้ทุกที่</string>
+    <string name="compress_format_desc_7z">ไฟล์เล็กลง แต่บีบอัดช้ากว่า</string>
+    <string name="compress_format_desc_tar">ไม่บีบอัด เก็บไฟล์ไว้ตามเดิม</string>
+    <string name="compress_format_desc_tar_gz">TAR แบบบีบอัด ใช้ทั่วไปบน Linux</string>
     <string name="compress_output_name_label">ชื่อไฟล์อาร์ไคฟ์เอาต์พุต</string>
-    <string name="compress_level_label">ระดับการบีบอัด</string>
-    <string name="compress_level_store">เก็บอย่างเดียว (0)</string>
-    <string name="compress_level_fast">เร็ว (1)</string>
-    <string name="compress_level_balanced">สมดุล (6)</string>
-    <string name="compress_level_ultra">สูงสุด (9)</string>
+    <string name="compress_level_label">การบีบอัด</string>
+    <string name="compress_level_store">เก็บอย่างเดียว</string>
+    <string name="compress_level_fast">เร็ว</string>
+    <string name="compress_level_balanced">สมดุล</string>
+    <string name="compress_level_ultra">สูงสุด</string>
     <string name="compress_password_optional_label">การป้องกันด้วยรหัสผ่าน (ไม่บังคับ)</string>
-    <string name="compress_save_to_format">บันทึกไปยัง: %1$s</string>
-    <string name="compress_output_folder_not_selected">โฟลเดอร์เอาต์พุต: ยังไม่ได้เลือก</string>
-    <string name="compress_save_to_subtitle_granted">บันทึกอัตโนมัติลงในโฟลเดอร์แตกไฟล์โดยตรง</string>
-    <string name="compress_save_to_subtitle_ungranted">ถามเมื่อเริ่มบีบอัด</string>
-    <string name="compress_packing_title">กำลังบีบอัด (%1$s)...</string>
-    <string name="compress_overall_progress_format">ความคืบหน้าทั้งหมด (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">บันทึกไปยัง</string>
+    <string name="compress_packing_title">กำลังบีบอัด (%1$s)</string>
     <string name="compress_working">กำลังทำงาน...</string>
+    <string name="compress_added_label">เพิ่มแล้ว</string>
+    <string name="compress_add_action">เพิ่ม</string>
+    <string name="compress_stopped_body">ลบไฟล์อาร์ไคฟ์ที่ยังไม่เสร็จแล้ว ไฟล์ของคุณไม่เปลี่ยนแปลง</string>
+    <string name="compress_stopped_title">หยุดบีบอัดแล้ว</string>
+    <string name="compress_failed_body">ไม่มีการบันทึกข้อมูล</string>
+    <string name="compress_failed_title">สร้างไฟล์อาร์ไคฟ์ไม่ได้</string>
+    <string name="compress_open_in_unpack">เปิดใน%1$s</string>
+    <string name="size_percent_smaller">เล็กลง %1$d%%</string>
+    <string name="compress_password_set_action">ตั้งค่า</string>
+    <string name="compress_password_none">ไม่มี</string>
     <string name="compress_output_bytes_format">เอาต์พุต: %1$s</string>
-    <string name="compress_completed_title">สร้างไฟล์อาร์ไคฟ์สำเร็จแล้ว!</string>
+    <string name="compress_completed_title">สร้างไฟล์อาร์ไคฟ์สำเร็จแล้ว</string>
     <string name="compress_completed_saved_to">บันทึกไปยัง %1$s แล้ว</string>
     <string name="compress_completed_default_folder">โฟลเดอร์เอาต์พุต</string>
-    <string name="compress_bento_input">ขนาดต้นฉบับ</string>
-    <string name="compress_bento_compressed">บีบอัดแล้ว</string>
-    <string name="compress_bento_reduced">ลดลง</string>
-    <string name="compress_share_archive">แชร์อาร์ไคฟ์</string>
-    <string name="compress_open_in_extractor">เปิดในเครื่องมือแตกไฟล์ KaiHatch</string>
     <string name="compress_files_section_title">ไฟล์ที่จะบีบอัด</string>
     <string name="compress_add_files_chip">ไฟล์</string>
     <string name="compress_add_folder_chip">โฟลเดอร์</string>
     <string name="compress_clear_chip">ล้าง</string>
     <string name="compress_empty_queue_title">ยังไม่มีไฟล์หรือโฟลเดอร์ในคิว</string>
-    <string name="compress_empty_queue_subtitle">เพิ่มไฟล์แยกเดี่ยวหรือทั้งโฟลเดอร์จากพื้นที่จัดเก็บของอุปกรณ์เพื่อนำมาบีบอัด</string>
     <string name="compress_add_files_button">เพิ่มไฟล์</string>
     <string name="compress_add_folder_button">เพิ่มโฟลเดอร์</string>
     <string name="compress_remove_item_cd">นำออก</string>
     <string name="compress_create_archive_button">สร้างอาร์ไคฟ์ %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d รายการ • บันทึกอัตโนมัติไปยัง %2$s</string>
     <string name="compress_recompress_section_title">บีบอัดโฟลเดอร์ที่แตกไฟล์แล้วอีกครั้ง</string>
-    <string name="compress_folder_meta_saf">%1$s • โฟลเดอร์พื้นที่จัดเก็บ</string>
-    <string name="compress_folder_meta_local">%1$s • แตะเพื่อเพิ่ม</string>
-    <string name="compress_add_badge">+ เพิ่ม</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d ไฟล์</string>
     <string name="explorer_close_archive_cd">ปิดอาร์ไคฟ์</string>
     <string name="explorer_search_placeholder">ค้นหาไฟล์ภายในอาร์ไคฟ์...</string>
     <string name="explorer_clear_search_cd">ล้าง</string>
-    <string name="explorer_extracting_banner">กำลังแตกไฟล์ (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">แตกไฟล์แล้ว %1$d รายการ (%2$s)</string>
     <string name="explorer_view_files_button">ดูไฟล์</string>
-    <string name="explorer_batch_selected_count">เลือกไว้ %1$d รายการสำหรับการแตกไฟล์แบบกลุ่ม</string>
     <string name="explorer_invert_selection">สลับการเลือก</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d ผลลัพธ์</string>
-    <string name="explorer_select_all_cd">เลือกไฟล์ทั้งหมดในโฟลเดอร์</string>
-    <string name="explorer_deselect_all">ยกเลิกการเลือกทั้งหมด</string>
-    <string name="explorer_select_all_count">เลือกทั้งหมด (%1$d)</string>
+    <string name="explorer_root_crumb">ไฟล์ทั้งหมด</string>
+    <string name="explorer_select_all">เลือกทั้งหมด</string>
     <string name="explorer_folder_empty">โฟลเดอร์ว่างเปล่า</string>
-    <string name="explorer_entry_meta_saved">%1$s • ประหยัดได้ %2$d%%</string>
-    <string name="explorer_directory_subtitle">ไดเรกทอรี • แตะเพื่อเรียกดู</string>
+    <string name="viewer_checksum">ค่าตรวจสอบ (CRC32)</string>
+    <string name="viewer_method">วิธี</string>
+    <string name="viewer_in_archive">ในไฟล์อาร์ไคฟ์</string>
+    <string name="explorer_extract_files">แตก %1$s</string>
+    <string name="explorer_extracted_files">แตกแล้ว %1$s</string>
+    <string name="explorer_extracting_position">กำลังแตกไฟล์ %1$d จาก %2$d</string>
+    <string name="explorer_entry_smaller">เล็กลง %1$d%% ในไฟล์อาร์ไคฟ์</string>
+    <string name="explorer_entry_protected">ป้องกันด้วยรหัสผ่าน</string>
+    <string name="explorer_search_none_hint">ค้นหาในทุกโฟลเดอร์ของไฟล์อาร์ไคฟ์</string>
+    <string name="explorer_search_none">ไม่มีไฟล์ที่ตรงกับ \"%1$s\"</string>
+    <string name="explorer_search_found">พบ %1$s</string>
+    <string name="explorer_selected_count">เลือกแล้ว %1$d จาก %2$d</string>
     <string name="explorer_open_directory_cd">เปิดไดเรกทอรี</string>
     <string name="explorer_preview_file_cd">ดูตัวอย่างไฟล์</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d ไฟล์</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d รายการ</item>
+    </plurals>
 </resources>

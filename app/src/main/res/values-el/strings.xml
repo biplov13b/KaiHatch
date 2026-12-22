@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Εξαγωγή</string>
     <string name="nav_pack">Συμπίεση</string>
-    <string name="nav_browse">Περιήγηση</string>
     <string name="nav_history">Ιστορικό</string>
     <string name="nav_settings">Ρυθμίσεις</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Άνοιγμα</string>
-    <string name="action_extract_count">Εξαγωγή (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Εκκαθάριση</string>
     <string name="action_pause">Παύση</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Πιο έξυπνη εξαγωγή. Λιγότερος χώρος.</string>
     <string name="extract_empty_body">Πατήστε Άνοιγμα για να επιλέξετε αρχείο ZIP, 7Z, APK, TAR ή TAR.GZ. Εδώ εμφανίζονται και τα αρχεία του φακέλου εξαγωγής.</string>
     <string name="extract_empty_title">Δεν υπάρχει ανοιχτό αρχείο</string>
-    <string name="compress_header_badge">ΔΗΜΙΟΥΡΓΟΣ ΑΡΧΕΙΩΝ</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Δημιουργήστε συμπιεσμένα ή προστατευμένα με κωδικό αρχεία απευθείας στον φάκελό σας</string>
-    <string name="explorer_header_badge_preview">ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΑΡΧΕΙΟΥ</string>
+    <string name="compress_header_subtitle">Φτιάξτε ZIP, 7Z, TAR ή TAR.GZ από τα αρχεία σας.</string>
     <string name="explorer_header_title">Εξερευνητής</string>
     <string name="explorer_header_subtitle_default">Επιθεωρήστε φακέλους, κάντε προεπισκόπηση αρχείων και εξαγάγετε μόνο όσα χρειάζεστε</string>
     <string name="explorer_empty_title">Δεν φορτώθηκε αρχείο</string>
-    <string name="explorer_empty_subtitle">Πατήστε το αιωρούμενο κουμπί Άνοιγμα κάτω δεξιά για να επιθεωρήσετε και να κάνετε προεπισκόπηση οποιουδήποτε αρχείου ZIP, ZIP64, 7Z, APK, TAR ή TAR.GZ χωρίς πλήρη εξαγωγή.</string>
+    <string name="explorer_empty_subtitle">Ανοίξτε ZIP, 7Z, APK, TAR ή TAR.GZ για να δείτε το περιεχόμενο και να εξαγάγετε μόνο ό,τι χρειάζεστε.</string>
     <string name="history_header_badge">ΕΞΟΙΚΟΝΟΜΗΣΗ ΧΩΡΟΥ</string>
     <string name="history_header_title">Μητρώο Εξοικονόμησης</string>
     <string name="history_header_subtitle">Παρακολουθήστε τα εξαγόμενα αρχεία και τον συνολικό αποθηκευτικό χώρο που εξοικονομήθηκε</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Δεν έχει επιλεγεί ακόμη μόνιμη πρόσβαση φακέλου. Επιλέξτε έναν φάκελο προορισμού (π.χ. Λήψεις ή έναν προσαρμοσμένο φάκελο) ώστε το KaiHatch να εξαγάγει αρχεία απευθείας στον χώρο αποθήκευσής σας.\n\nΗ εξαγωγή θα ξεκινήσει αυτόματα αμέσως μετά την επιλογή του φακέλου.</string>
     <string name="dialog_persistent_folder_extract_confirm">Επιλογή φακέλου &amp; εξαγωγή</string>
 
-    <string name="dialog_output_folder_title">Επιλέξτε πρώτα φάκελο εξόδου</string>
     <string name="dialog_output_folder_compress_body">Επιλέξτε έναν φάκελο προορισμού (τον ίδιο φάκελο εξόδου που χρησιμοποιείται για την εξαγωγή) ώστε το KaiHatch να αποθηκεύσει αυτόματα το δημιουργημένο αρχείο απευθείας στη συσκευή σας.</string>
-    <string name="dialog_output_folder_compress_confirm">Επιλογή φακέλου &amp; συμπίεση</string>
     <string name="dialog_output_folder_explorer_body">Επιλέξτε έναν φάκελο προορισμού ώστε το KaiHatch να εξαγάγει τα επιλεγμένα αρχεία απευθείας στον χώρο αποθήκευσής σας.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Έτοιμο\n&gt; Επιλέξτε ένα αρχείο για να ξεκινήσει η εξαγωγή.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">ΜΟΡΦΗ ΚΟΝΤΕΙΝΕΡ</string>
-    <string name="compress_format_desc_zip">.zip • Καθολική συμπίεση Deflate με προαιρετικό κωδικό ZipCrypto</string>
-    <string name="compress_format_desc_7z">.7z • Συμπαγής συμπίεση LZMA2 υψηλής αναλογίας</string>
-    <string name="compress_format_desc_rar">.rar • Συμβατό κοντέινερ αρχείου με προαιρετικό κωδικό</string>
-    <string name="compress_format_desc_tar">.tar • Ασυμπίεστο αρχείο ροής POSIX</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Συμπιεσμένο με Gzip αρχείο POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Τυπικό αρχείο Deflate</string>
+    <string name="compress_container_format_label">Μορφή</string>
+    <string name="compress_format_desc_zip">Ανοίγει παντού</string>
+    <string name="compress_format_desc_7z">Μικρότερα αρχεία, πιο αργή συμπίεση</string>
+    <string name="compress_format_desc_tar">Χωρίς συμπίεση, τα αρχεία μένουν ως έχουν</string>
+    <string name="compress_format_desc_tar_gz">Συμπιεσμένο TAR, συνηθισμένο στο Linux</string>
     <string name="compress_output_name_label">Όνομα αρχείου εξόδου</string>
-    <string name="compress_level_label">ΕΠΙΠΕΔΟ ΣΥΜΠΙΕΣΗΣ</string>
-    <string name="compress_level_store">Αποθήκευση (0)</string>
-    <string name="compress_level_fast">Γρήγορη (1)</string>
-    <string name="compress_level_balanced">Ισορροπημένη (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Συμπίεση</string>
+    <string name="compress_level_store">Αποθήκευση</string>
+    <string name="compress_level_fast">Γρήγορη</string>
+    <string name="compress_level_balanced">Μεσαία</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Προστασία με κωδικό (προαιρετικό)</string>
-    <string name="compress_save_to_format">Αποθήκευση σε: %1$s</string>
-    <string name="compress_output_folder_not_selected">Φάκελος εξόδου: Δεν επιλέχθηκε</string>
-    <string name="compress_save_to_subtitle_granted">Αυτόματη αποθήκευση απευθείας στον φάκελο εξαγωγής</string>
-    <string name="compress_save_to_subtitle_ungranted">Ερώτηση κατά τη συμπίεση</string>
-    <string name="compress_packing_title">Συμπίεση (%1$s)...</string>
-    <string name="compress_overall_progress_format">ΣΥΝΟΛΙΚΗ ΠΡΟΟΔΟΣ (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Αποθήκευση σε</string>
+    <string name="compress_packing_title">Συμπίεση (%1$s)</string>
     <string name="compress_working">Επεξεργασία...</string>
+    <string name="compress_added_label">Προστέθηκε</string>
+    <string name="compress_add_action">Προσθήκη</string>
+    <string name="compress_stopped_body">Το ημιτελές αρχείο αφαιρέθηκε. Τα αρχεία σας δεν άλλαξαν.</string>
+    <string name="compress_stopped_title">Η συμπίεση σταμάτησε</string>
+    <string name="compress_failed_body">Δεν αποθηκεύτηκε τίποτα.</string>
+    <string name="compress_failed_title">Δεν ήταν δυνατή η δημιουργία του αρχείου</string>
+    <string name="compress_open_in_unpack">Άνοιγμα σε: %1$s</string>
+    <string name="size_percent_smaller">%1$d%% μικρότερο</string>
+    <string name="compress_password_set_action">Ορισμός</string>
+    <string name="compress_password_none">Κανένας</string>
     <string name="compress_output_bytes_format">Έξοδος: %1$s</string>
-    <string name="compress_completed_title">Το αρχείο δημιουργήθηκε με επιτυχία!</string>
+    <string name="compress_completed_title">Το αρχείο δημιουργήθηκε με επιτυχία</string>
     <string name="compress_completed_saved_to">Αποθηκεύτηκε στο %1$s</string>
     <string name="compress_completed_default_folder">Φάκελος Εξόδου</string>
-    <string name="compress_bento_input">Είσοδος</string>
-    <string name="compress_bento_compressed">Συμπιεσμένο</string>
-    <string name="compress_bento_reduced">Μειώθηκε</string>
-    <string name="compress_share_archive">Κοινοποίηση αρχείου</string>
-    <string name="compress_open_in_extractor">Άνοιγμα στον εξαγωγέα KaiHatch</string>
     <string name="compress_files_section_title">Αρχεία προς συμπίεση</string>
     <string name="compress_add_files_chip">Αρχεία</string>
     <string name="compress_add_folder_chip">Φάκελος</string>
     <string name="compress_clear_chip">Εκκαθάριση</string>
     <string name="compress_empty_queue_title">Δεν υπάρχουν αρχεία ή φάκελοι στην ουρά</string>
-    <string name="compress_empty_queue_subtitle">Προσθέστε μεμονωμένα αρχεία ή έναν ολόκληρο φάκελο από τη συσκευή σας για συμπίεση.</string>
     <string name="compress_add_files_button">Προσθήκη αρχείων</string>
     <string name="compress_add_folder_button">Προσθήκη φακέλου</string>
     <string name="compress_remove_item_cd">Αφαίρεση</string>
     <string name="compress_create_archive_button">Δημιουργία αρχείου %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d στοιχείο(α) • Αυτόματη αποθήκευση στο %2$s</string>
     <string name="compress_recompress_section_title">Επανασυμπίεση εξαχθέντων φακέλων</string>
-    <string name="compress_folder_meta_saf">%1$s • Φάκελος αποθήκευσης</string>
-    <string name="compress_folder_meta_local">%1$s • Πατήστε για προσθήκη</string>
-    <string name="compress_add_badge">+ ΠΡΟΣΘΗΚΗ</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d ΑΡΧΕΙΑ</string>
     <string name="explorer_close_archive_cd">Κλείσιμο αρχείου</string>
     <string name="explorer_search_placeholder">Αναζήτηση αρχείων μέσα στο αρχείο...</string>
     <string name="explorer_clear_search_cd">Εκκαθάριση</string>
-    <string name="explorer_extracting_banner">Εξαγωγή (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Εξήχθησαν %1$d στοιχείο(α) (%2$s)</string>
     <string name="explorer_view_files_button">Προβολή αρχείων</string>
-    <string name="explorer_batch_selected_count">%1$d στοιχείο(α) επιλέχθηκαν για μαζική εξαγωγή</string>
     <string name="explorer_invert_selection">Αντιστροφή</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d αποτέλεσμα(τα)</string>
-    <string name="explorer_select_all_cd">Επιλογή όλων των αρχείων στον φάκελο</string>
-    <string name="explorer_deselect_all">Αποεπιλογή όλων</string>
-    <string name="explorer_select_all_count">Επιλογή όλων (%1$d)</string>
+    <string name="explorer_root_crumb">Όλα τα αρχεία</string>
+    <string name="explorer_select_all">Επιλογή όλων</string>
     <string name="explorer_folder_empty">Ο φάκελος είναι κενός</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% εξοικονόμηση</string>
-    <string name="explorer_directory_subtitle">Κατάλογος • Πατήστε για περιήγηση</string>
+    <string name="viewer_checksum">Άθροισμα ελέγχου (CRC32)</string>
+    <string name="viewer_method">Μέθοδος</string>
+    <string name="viewer_in_archive">Στο συμπιεσμένο αρχείο</string>
+    <string name="explorer_extract_files">Εξαγωγή: %1$s</string>
+    <string name="explorer_extracted_files">Εξήχθησαν: %1$s</string>
+    <string name="explorer_extracting_position">Εξαγωγή %1$d από %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%% μικρότερο στο συμπιεσμένο αρχείο</string>
+    <string name="explorer_entry_protected">με κωδικό πρόσβασης</string>
+    <string name="explorer_search_none_hint">Η αναζήτηση γίνεται σε όλους τους φακέλους.</string>
+    <string name="explorer_search_none">Κανένα αρχείο δεν ταιριάζει με «%1$s»</string>
+    <string name="explorer_search_found">Βρέθηκαν: %1$s</string>
+    <string name="explorer_selected_count">Επιλέχθηκαν %1$d από %2$d</string>
     <string name="explorer_open_directory_cd">Άνοιγμα καταλόγου</string>
     <string name="explorer_preview_file_cd">Προεπισκόπηση αρχείου</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d στοιχείο</item>
+        <item quantity="other">%1$d στοιχεία</item>
+    </plurals>
 </resources>

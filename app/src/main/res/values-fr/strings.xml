@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Extraire</string>
     <string name="nav_pack">Compresser</string>
-    <string name="nav_browse">Parcourir</string>
     <string name="nav_history">Historique</string>
     <string name="nav_settings">Paramètres</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Ouvrir</string>
-    <string name="action_extract_count">Extraire (%1$d)</string>
     <string name="action_demo">Démo</string>
     <string name="action_clear">Effacer</string>
     <string name="action_pause">Pause</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Extrayez plus intelligemment. Utilisez moins d\'espace.</string>
     <string name="extract_empty_body">Touchez Ouvrir pour choisir un fichier ZIP, 7Z, APK, TAR ou TAR.GZ. Les archives de votre dossier d\'extraction apparaissent aussi ici.</string>
     <string name="extract_empty_title">Aucune archive ouverte</string>
-    <string name="compress_header_badge">CRÉATEUR D\'ARCHIVES</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Créez des archives compressées ou protégées par mot de passe directement dans votre dossier</string>
-    <string name="explorer_header_badge_preview">APERÇU DE L\'ARCHIVE</string>
+    <string name="compress_header_subtitle">Créez un ZIP, 7Z, TAR ou TAR.GZ à partir de vos fichiers.</string>
     <string name="explorer_header_title">Explorateur</string>
     <string name="explorer_header_subtitle_default">Inspectez les dossiers, prévisualisez les fichiers et n\'extrayez que le nécessaire</string>
     <string name="explorer_empty_title">Aucune archive chargée</string>
-    <string name="explorer_empty_subtitle">Appuyez sur le bouton flottant Ouvrir en bas à droite pour inspecter et prévisualiser tout conteneur ZIP, ZIP64, 7Z, APK, TAR ou TAR.GZ sans extraire le fichier complet.</string>
+    <string name="explorer_empty_subtitle">Ouvrez un ZIP, 7Z, APK, TAR ou TAR.GZ pour voir son contenu et n\'extraire que le nécessaire.</string>
     <string name="history_header_badge">ESPACE ÉCONOMISÉ</string>
     <string name="history_header_title">Registre d\'économies</string>
     <string name="history_header_subtitle">Suivez les archives décompressées et l\'espace de stockage total économisé</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">L\'accès persistant au dossier n\'est pas encore sélectionné. Veuillez choisir un dossier de destination (par ex. Téléchargements ou un dossier personnalisé) afin que KaiHatch puisse extraire les fichiers directement sur votre stockage.\n\nL\'extraction démarrera automatiquement juste après la sélection du dossier.</string>
     <string name="dialog_persistent_folder_extract_confirm">Sélectionner le dossier et extraire</string>
 
-    <string name="dialog_output_folder_title">Sélectionnez d\'abord un dossier de sortie</string>
     <string name="dialog_output_folder_compress_body">Veuillez choisir un dossier de destination (le même dossier de sortie que pour l\'extraction) afin que KaiHatch puisse enregistrer automatiquement votre archive créée directement sur le stockage de votre appareil.</string>
-    <string name="dialog_output_folder_compress_confirm">Sélectionner le dossier et compresser</string>
     <string name="dialog_output_folder_explorer_body">Veuillez choisir un dossier de destination afin que KaiHatch puisse extraire vos fichiers sélectionnés directement sur votre stockage.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Prêt\n&gt; Sélectionnez une archive pour commencer la décompression.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMAT DU CONTENEUR</string>
-    <string name="compress_format_desc_zip">.zip • Compression Deflate universelle avec mot de passe ZipCrypto facultatif</string>
-    <string name="compress_format_desc_7z">.7z • Compression d\'archive solide LZMA2 à taux élevé</string>
-    <string name="compress_format_desc_rar">.rar • Conteneur d\'archive compatible avec mot de passe facultatif</string>
-    <string name="compress_format_desc_tar">.tar • Archive de flux POSIX non compressée</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Archive tar POSIX compressée avec Gzip</string>
-    <string name="compress_format_desc_default">.zip • Archive Deflate standard</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">S\'ouvre partout</string>
+    <string name="compress_format_desc_7z">Fichiers plus petits, plus lent à créer</string>
+    <string name="compress_format_desc_tar">Sans compression, garde les fichiers tels quels</string>
+    <string name="compress_format_desc_tar_gz">TAR compressé, courant sous Linux</string>
     <string name="compress_output_name_label">Nom de l\'archive de sortie</string>
-    <string name="compress_level_label">NIVEAU DE COMPRESSION</string>
-    <string name="compress_level_store">Stockage (0)</string>
-    <string name="compress_level_fast">Rapide (1)</string>
-    <string name="compress_level_balanced">Équilibré (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Compression</string>
+    <string name="compress_level_store">Stockage</string>
+    <string name="compress_level_fast">Rapide</string>
+    <string name="compress_level_balanced">Équilibré</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Protection par mot de passe (facultatif)</string>
-    <string name="compress_save_to_format">Enregistrer dans : %1$s</string>
-    <string name="compress_output_folder_not_selected">Dossier de sortie : Non sélectionné</string>
-    <string name="compress_save_to_subtitle_granted">Enregistré automatiquement dans le dossier d\'extraction</string>
-    <string name="compress_save_to_subtitle_ungranted">Demandé lors de la compression</string>
-    <string name="compress_packing_title">Compression (%1$s)...</string>
-    <string name="compress_overall_progress_format">PROGRESSION GLOBALE (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Enregistrer dans</string>
+    <string name="compress_packing_title">Compression (%1$s)</string>
     <string name="compress_working">Traitement en cours...</string>
+    <string name="compress_added_label">Ajouté</string>
+    <string name="compress_add_action">Ajouter</string>
+    <string name="compress_stopped_body">L\'archive incomplète a été supprimée. Vos fichiers sont inchangés.</string>
+    <string name="compress_stopped_title">Compression arrêtée</string>
+    <string name="compress_failed_body">Rien n\'a été enregistré.</string>
+    <string name="compress_failed_title">Impossible de créer l\'archive</string>
+    <string name="compress_open_in_unpack">Ouvrir dans %1$s</string>
+    <string name="size_percent_smaller">%1$d %% plus petit</string>
+    <string name="compress_password_set_action">Définir</string>
+    <string name="compress_password_none">Aucun</string>
     <string name="compress_output_bytes_format">Sortie : %1$s</string>
-    <string name="compress_completed_title">Archive créée avec succès !</string>
+    <string name="compress_completed_title">Archive créée avec succès</string>
     <string name="compress_completed_saved_to">Enregistrée dans %1$s</string>
     <string name="compress_completed_default_folder">Dossier de sortie</string>
-    <string name="compress_bento_input">Entrée</string>
-    <string name="compress_bento_compressed">Compressé</string>
-    <string name="compress_bento_reduced">Réduit</string>
-    <string name="compress_share_archive">Partager l\'archive</string>
-    <string name="compress_open_in_extractor">Ouvrir dans l\'extracteur KaiHatch</string>
     <string name="compress_files_section_title">Fichiers à compresser</string>
     <string name="compress_add_files_chip">Fichiers</string>
     <string name="compress_add_folder_chip">Dossier</string>
     <string name="compress_clear_chip">Effacer</string>
     <string name="compress_empty_queue_title">Aucun fichier ou dossier en file d\'attente</string>
-    <string name="compress_empty_queue_subtitle">Ajoutez des fichiers individuels ou un dossier entier depuis le stockage de votre appareil pour les compresser.</string>
     <string name="compress_add_files_button">Ajouter des fichiers</string>
     <string name="compress_add_folder_button">Ajouter un dossier</string>
     <string name="compress_remove_item_cd">Retirer</string>
     <string name="compress_create_archive_button">Créer une archive %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d élément(s) • Enregistré automatiquement dans %2$s</string>
     <string name="compress_recompress_section_title">Recompresser les dossiers extraits</string>
-    <string name="compress_folder_meta_saf">%1$s • Dossier de stockage</string>
-    <string name="compress_folder_meta_local">%1$s • Appuyez pour ajouter</string>
-    <string name="compress_add_badge">+ AJOUTER</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FICHIERS</string>
     <string name="explorer_close_archive_cd">Fermer l\'archive</string>
     <string name="explorer_search_placeholder">Rechercher des fichiers dans l\'archive...</string>
     <string name="explorer_clear_search_cd">Effacer</string>
-    <string name="explorer_extracting_banner">Extraction (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d élément(s) extrait(s) (%2$s)</string>
     <string name="explorer_view_files_button">Voir les fichiers</string>
-    <string name="explorer_batch_selected_count">%1$d élément(s) sélectionné(s) pour l\'extraction par lots</string>
     <string name="explorer_invert_selection">Inverser</string>
-    <string name="explorer_root_crumb">racine</string>
-    <string name="explorer_results_count">%1$d résultat(s)</string>
-    <string name="explorer_select_all_cd">Sélectionner tous les fichiers du dossier</string>
-    <string name="explorer_deselect_all">Tout désélectionner</string>
-    <string name="explorer_select_all_count">Tout sélectionner (%1$d)</string>
+    <string name="explorer_root_crumb">Tous les fichiers</string>
+    <string name="explorer_select_all">Tout sélectionner</string>
     <string name="explorer_folder_empty">Le dossier est vide</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% économisés</string>
-    <string name="explorer_directory_subtitle">Répertoire • Appuyez pour parcourir</string>
+    <string name="viewer_checksum">Somme de contrôle (CRC32)</string>
+    <string name="viewer_method">Méthode</string>
+    <string name="viewer_in_archive">Dans l\'archive</string>
+    <string name="explorer_extract_files">Extraire %1$s</string>
+    <string name="explorer_extracted_files">Extrait : %1$s</string>
+    <string name="explorer_extracting_position">Extraction %1$d sur %2$d</string>
+    <string name="explorer_entry_smaller">%1$d %% plus petit dans l\'archive</string>
+    <string name="explorer_entry_protected">protégé par mot de passe</string>
+    <string name="explorer_search_none_hint">La recherche porte sur tous les dossiers de l\'archive.</string>
+    <string name="explorer_search_none">Aucun fichier ne correspond à « %1$s »</string>
+    <string name="explorer_search_found">Trouvé : %1$s</string>
+    <string name="explorer_selected_count">%1$d sur %2$d sélectionnés</string>
     <string name="explorer_open_directory_cd">Ouvrir le répertoire</string>
     <string name="explorer_preview_file_cd">Prévisualiser le fichier</string>
 
@@ -691,4 +682,14 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s prêt à être installé</string>
     <string name="update_notif_ready_body">Vérifié et prêt. Appuyez pour consulter et installer.</string>
     <string name="update_notif_failed_title">Échec du téléchargement de la mise à jour</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d fichier</item>
+        <item quantity="many">%1$d de fichiers</item>
+        <item quantity="other">%1$d fichiers</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d élément</item>
+        <item quantity="many">%1$d d\'éléments</item>
+        <item quantity="other">%1$d éléments</item>
+    </plurals>
 </resources>

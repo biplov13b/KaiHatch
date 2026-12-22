@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Wypakuj</string>
     <string name="nav_pack">Pakuj</string>
-    <string name="nav_browse">Przeglądaj</string>
     <string name="nav_history">Historia</string>
     <string name="nav_settings">Ustawienia</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Otwórz</string>
-    <string name="action_extract_count">Wypakuj (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Wyczyść</string>
     <string name="action_pause">Wstrzymaj</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Wypakowuj mądrzej. Zajmuj mniej miejsca.</string>
     <string name="extract_empty_body">Dotknij Otwórz, aby wybrać plik ZIP, 7Z, APK, TAR lub TAR.GZ. Pojawiają się tu też archiwa z folderu wypakowywania.</string>
     <string name="extract_empty_title">Brak otwartego archiwum</string>
-    <string name="compress_header_badge">KREATOR ARCHIWÓW</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Twórz skompresowane lub chronione hasłem archiwa bezpośrednio w swoim folderze</string>
-    <string name="explorer_header_badge_preview">PODGLĄD ARCHIWUM</string>
+    <string name="compress_header_subtitle">Utwórz ZIP, 7Z, TAR lub TAR.GZ ze swoich plików.</string>
     <string name="explorer_header_title">Eksplorator</string>
     <string name="explorer_header_subtitle_default">Przeglądaj foldery, sprawdzaj pliki i wypakowuj tylko to, czego potrzebujesz</string>
     <string name="explorer_empty_title">Nie wczytano archiwum</string>
-    <string name="explorer_empty_subtitle">Stuknij pływający przycisk Otwórz w prawym dolnym rogu, aby sprawdzić i podejrzeć dowolny kontener ZIP, ZIP64, 7Z, APK, TAR lub TAR.GZ bez wypakowywania całego pliku.</string>
+    <string name="explorer_empty_subtitle">Otwórz ZIP, 7Z, APK, TAR lub TAR.GZ, aby zobaczyć zawartość i wypakować tylko to, czego potrzebujesz.</string>
     <string name="history_header_badge">ZAOSZCZĘDZONE MIEJSCE</string>
     <string name="history_header_title">Rejestr Oszczędności</string>
     <string name="history_header_subtitle">Śledź wypakowane archiwa i łączną ilość zaoszczędzonego miejsca</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Stały dostęp do folderu nie został jeszcze wybrany. Wybierz folder docelowy (np. Pobrane lub własny folder), aby KaiHatch mógł wypakowywać pliki bezpośrednio do pamięci urządzenia.\n\nWypakowywanie rozpocznie się automatycznie zaraz po wybraniu folderu.</string>
     <string name="dialog_persistent_folder_extract_confirm">Wybierz folder i wypakuj</string>
 
-    <string name="dialog_output_folder_title">Najpierw wybierz folder wyjściowy</string>
     <string name="dialog_output_folder_compress_body">Wybierz folder docelowy (ten sam folder wyjściowy, który służy do wypakowywania), aby KaiHatch mógł automatycznie zapisać utworzone archiwum bezpośrednio w pamięci urządzenia.</string>
-    <string name="dialog_output_folder_compress_confirm">Wybierz folder i spakuj</string>
     <string name="dialog_output_folder_explorer_body">Wybierz folder docelowy, aby KaiHatch mógł wypakować wybrane pliki bezpośrednio do pamięci urządzenia.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Gotowe\n&gt; Wybierz archiwum, aby rozpocząć wypakowywanie.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">FORMAT KONTENERA</string>
-    <string name="compress_format_desc_zip">.zip • Uniwersalna kompresja Deflate z opcjonalnym hasłem ZipCrypto</string>
-    <string name="compress_format_desc_7z">.7z • Wysokowydajna kompresja ciągła LZMA2</string>
-    <string name="compress_format_desc_rar">.rar • Kompatybilny kontener archiwum z opcjonalnym hasłem</string>
-    <string name="compress_format_desc_tar">.tar • Nieskompresowane archiwum strumieniowe POSIX</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Skompresowane Gzip archiwum POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • Standardowe archiwum Deflate</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">Otwiera się wszędzie</string>
+    <string name="compress_format_desc_7z">Mniejsze pliki, wolniejsze pakowanie</string>
+    <string name="compress_format_desc_tar">Bez kompresji, pliki pozostają bez zmian</string>
+    <string name="compress_format_desc_tar_gz">Skompresowany TAR, popularny w Linuksie</string>
     <string name="compress_output_name_label">Nazwa archiwum wyjściowego</string>
-    <string name="compress_level_label">POZIOM KOMPRESJI</string>
-    <string name="compress_level_store">Bez kompresji (0)</string>
-    <string name="compress_level_fast">Szybka (1)</string>
-    <string name="compress_level_balanced">Zrównoważona (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Kompresja</string>
+    <string name="compress_level_store">Bez kompresji</string>
+    <string name="compress_level_fast">Szybka</string>
+    <string name="compress_level_balanced">Średnia</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Ochrona hasłem (opcjonalnie)</string>
-    <string name="compress_save_to_format">Zapisz w: %1$s</string>
-    <string name="compress_output_folder_not_selected">Folder wyjściowy: Nie wybrano</string>
-    <string name="compress_save_to_subtitle_granted">Automatycznie zapisywane w folderze wypakowywania</string>
-    <string name="compress_save_to_subtitle_ungranted">Pytanie przy pakowaniu</string>
-    <string name="compress_packing_title">Pakowanie (%1$s)...</string>
-    <string name="compress_overall_progress_format">CAŁKOWITY POSTĘP (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Zapisz w</string>
+    <string name="compress_packing_title">Pakowanie (%1$s)</string>
     <string name="compress_working">Przetwarzanie...</string>
+    <string name="compress_added_label">Dodano</string>
+    <string name="compress_add_action">Dodaj</string>
+    <string name="compress_stopped_body">Usunięto nieukończone archiwum. Twoje pliki są bez zmian.</string>
+    <string name="compress_stopped_title">Pakowanie zatrzymane</string>
+    <string name="compress_failed_body">Nic nie zapisano.</string>
+    <string name="compress_failed_title">Nie udało się utworzyć archiwum</string>
+    <string name="compress_open_in_unpack">Otwórz w: %1$s</string>
+    <string name="size_percent_smaller">mniejszy o %1$d%%</string>
+    <string name="compress_password_set_action">Ustaw</string>
+    <string name="compress_password_none">Brak</string>
     <string name="compress_output_bytes_format">Wyjście: %1$s</string>
-    <string name="compress_completed_title">Archiwum zostało pomyślnie utworzone!</string>
+    <string name="compress_completed_title">Archiwum zostało pomyślnie utworzone</string>
     <string name="compress_completed_saved_to">Zapisano w %1$s</string>
     <string name="compress_completed_default_folder">Folder wyjściowy</string>
-    <string name="compress_bento_input">Wejście</string>
-    <string name="compress_bento_compressed">Skompresowano</string>
-    <string name="compress_bento_reduced">Zmniejszono</string>
-    <string name="compress_share_archive">Udostępnij archiwum</string>
-    <string name="compress_open_in_extractor">Otwórz w ekstraktorze KaiHatch</string>
     <string name="compress_files_section_title">Pliki do skompresowania</string>
     <string name="compress_add_files_chip">Pliki</string>
     <string name="compress_add_folder_chip">Folder</string>
     <string name="compress_clear_chip">Wyczyść</string>
     <string name="compress_empty_queue_title">Brak plików lub folderów w kolejce</string>
-    <string name="compress_empty_queue_subtitle">Dodaj pojedyncze pliki lub cały folder z pamięci urządzenia, aby je spakować.</string>
     <string name="compress_add_files_button">Dodaj pliki</string>
     <string name="compress_add_folder_button">Dodaj folder</string>
     <string name="compress_remove_item_cd">Usuń</string>
     <string name="compress_create_archive_button">Utwórz archiwum %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d element(ów) • Automatyczny zapis w %2$s</string>
     <string name="compress_recompress_section_title">Skompresuj ponownie wypakowane foldery</string>
-    <string name="compress_folder_meta_saf">%1$s • Folder pamięci</string>
-    <string name="compress_folder_meta_local">%1$s • Stuknij, aby dodać</string>
-    <string name="compress_add_badge">+ DODAJ</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d PLIKÓW</string>
     <string name="explorer_close_archive_cd">Zamknij archiwum</string>
     <string name="explorer_search_placeholder">Szukaj plików wewnątrz archiwum...</string>
     <string name="explorer_clear_search_cd">Wyczyść</string>
-    <string name="explorer_extracting_banner">Wypakowywanie (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Wypakowano %1$d element(ów) (%2$s)</string>
     <string name="explorer_view_files_button">Zobacz pliki</string>
-    <string name="explorer_batch_selected_count">Wybrano %1$d element(ów) do wypakowania zbiorczego</string>
     <string name="explorer_invert_selection">Odwróć</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d wynik(ów)</string>
-    <string name="explorer_select_all_cd">Zaznacz wszystkie pliki w folderze</string>
-    <string name="explorer_deselect_all">Odznacz wszystko</string>
-    <string name="explorer_select_all_count">Zaznacz wszystko (%1$d)</string>
+    <string name="explorer_root_crumb">Wszystkie pliki</string>
+    <string name="explorer_select_all">Zaznacz wszystko</string>
     <string name="explorer_folder_empty">Folder jest pusty</string>
-    <string name="explorer_entry_meta_saved">%1$s • zaoszczędzono %2$d%%</string>
-    <string name="explorer_directory_subtitle">Katalog • Stuknij, aby przeglądać</string>
+    <string name="viewer_checksum">Suma kontrolna (CRC32)</string>
+    <string name="viewer_method">Metoda</string>
+    <string name="viewer_in_archive">W archiwum</string>
+    <string name="explorer_extract_files">Wypakuj %1$s</string>
+    <string name="explorer_extracted_files">Wypakowano: %1$s</string>
+    <string name="explorer_extracting_position">Wypakowywanie %1$d z %2$d</string>
+    <string name="explorer_entry_smaller">w archiwum mniejszy o %1$d%%</string>
+    <string name="explorer_entry_protected">chroniony hasłem</string>
+    <string name="explorer_search_none_hint">Wyszukiwanie obejmuje wszystkie foldery archiwum.</string>
+    <string name="explorer_search_none">Brak plików pasujących do „%1$s”</string>
+    <string name="explorer_search_found">Znaleziono: %1$s</string>
+    <string name="explorer_selected_count">Wybrano %1$d z %2$d</string>
     <string name="explorer_open_directory_cd">Otwórz katalog</string>
     <string name="explorer_preview_file_cd">Podgląd pliku</string>
 
@@ -691,4 +682,16 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d plik</item>
+        <item quantity="few">%1$d pliki</item>
+        <item quantity="many">%1$d plików</item>
+        <item quantity="other">%1$d pliku</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elementy</item>
+        <item quantity="many">%1$d elementów</item>
+        <item quantity="other">%1$d elementu</item>
+    </plurals>
 </resources>

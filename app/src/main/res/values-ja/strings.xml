@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">展開</string>
     <string name="nav_pack">圧縮</string>
-    <string name="nav_browse">参照</string>
     <string name="nav_history">履歴</string>
     <string name="nav_settings">設定</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">開く</string>
-    <string name="action_extract_count">展開 (%1$d)</string>
     <string name="action_demo">デモ</string>
     <string name="action_clear">消去</string>
     <string name="action_pause">一時停止</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">よりスマートに展開。より少ない容量で。</string>
     <string name="extract_empty_body">「開く」をタップして ZIP、7Z、APK、TAR、TAR.GZ ファイルを選択します。展開先フォルダ内のアーカイブもここに表示されます。</string>
     <string name="extract_empty_title">アーカイブが開かれていません</string>
-    <string name="compress_header_badge">アーカイブ作成</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">圧縮またはパスワード保護されたアーカイブをフォルダに直接作成します</string>
-    <string name="explorer_header_badge_preview">アーカイブプレビュー</string>
+    <string name="compress_header_subtitle">ファイルから ZIP、7Z、TAR、TAR.GZ を作成します。</string>
     <string name="explorer_header_title">エクスプローラー</string>
     <string name="explorer_header_subtitle_default">フォルダの検査、ファイルのプレビュー、必要なものだけを展開</string>
     <string name="explorer_empty_title">アーカイブが読み込まれていません</string>
-    <string name="explorer_empty_subtitle">右下の「開く」ボタンをタップすると、ファイル全体を展開せずに ZIP、ZIP64、7Z、APK、TAR、TAR.GZ コンテナを検査およびプレビューできます。</string>
+    <string name="explorer_empty_subtitle">ZIP、7Z、APK、TAR、TAR.GZ を開いて中身を確認し、必要なものだけを取り出せます。</string>
     <string name="history_header_badge">節約された容量</string>
     <string name="history_header_title">節約台帳</string>
     <string name="history_header_subtitle">展開したアーカイブと節約された合計ストレージ容量を追跡します</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">永続的なフォルダアクセスがまだ選択されていません。KaiHatch がストレージに直接ファイルを展開できるよう、保存先フォルダ（Download や任意のフォルダなど）を選択してください。\n\nフォルダを選択するとすぐに展開が自動的に開始されます。</string>
     <string name="dialog_persistent_folder_extract_confirm">フォルダを選択して展開</string>
 
-    <string name="dialog_output_folder_title">先に出力フォルダを選択してください</string>
     <string name="dialog_output_folder_compress_body">作成したアーカイブを KaiHatch がデバイスストレージに直接自動保存できるよう、保存先フォルダ（展開に使用するのと同じ出力フォルダ）を選択してください。</string>
-    <string name="dialog_output_folder_compress_confirm">フォルダを選択して圧縮</string>
     <string name="dialog_output_folder_explorer_body">選択したファイルを KaiHatch がストレージに直接展開できるよう、保存先フォルダを選択してください。</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; 準備完了\n&gt; 展開を開始するアーカイブを選択してください。</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">コンテナ形式</string>
-    <string name="compress_format_desc_zip">.zip • オプションの ZipCrypto パスワード対応の汎用 Deflate 圧縮</string>
-    <string name="compress_format_desc_7z">.7z • 高圧縮率 LZMA2 ソリッドアーカイブ圧縮</string>
-    <string name="compress_format_desc_rar">.rar • オプションのパスワード対応の互換アーカイブコンテナ</string>
-    <string name="compress_format_desc_tar">.tar • 非圧縮 POSIX ストリームアーカイブ</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip 圧縮された POSIX tarball</string>
-    <string name="compress_format_desc_default">.zip • 標準 Deflate アーカイブ</string>
+    <string name="compress_container_format_label">形式</string>
+    <string name="compress_format_desc_zip">どこでも開けます</string>
+    <string name="compress_format_desc_7z">サイズは小さめ、圧縮は遅め</string>
+    <string name="compress_format_desc_tar">圧縮なし、ファイルをそのまま保存</string>
+    <string name="compress_format_desc_tar_gz">圧縮された TAR、Linux で一般的</string>
     <string name="compress_output_name_label">出力アーカイブ名</string>
-    <string name="compress_level_label">圧縮レベル</string>
-    <string name="compress_level_store">無圧縮 (0)</string>
-    <string name="compress_level_fast">高速 (1)</string>
-    <string name="compress_level_balanced">標準 (6)</string>
-    <string name="compress_level_ultra">最高 (9)</string>
+    <string name="compress_level_label">圧縮</string>
+    <string name="compress_level_store">無圧縮</string>
+    <string name="compress_level_fast">高速</string>
+    <string name="compress_level_balanced">標準</string>
+    <string name="compress_level_ultra">最高</string>
     <string name="compress_password_optional_label">パスワード保護（任意）</string>
-    <string name="compress_save_to_format">保存先: %1$s</string>
-    <string name="compress_output_folder_not_selected">出力フォルダ: 未選択</string>
-    <string name="compress_save_to_subtitle_granted">展開フォルダに直接自動保存されます</string>
-    <string name="compress_save_to_subtitle_ungranted">圧縮時に選択を求められます</string>
-    <string name="compress_packing_title">圧縮中 (%1$s)...</string>
-    <string name="compress_overall_progress_format">全体の進行状況 (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">保存先</string>
+    <string name="compress_packing_title">圧縮中 (%1$s)</string>
     <string name="compress_working">処理中...</string>
+    <string name="compress_added_label">追加済み</string>
+    <string name="compress_add_action">追加</string>
+    <string name="compress_stopped_body">未完成のアーカイブを削除しました。元のファイルは変更されていません。</string>
+    <string name="compress_stopped_title">圧縮を停止しました</string>
+    <string name="compress_failed_body">何も保存されていません。</string>
+    <string name="compress_failed_title">アーカイブを作成できませんでした</string>
+    <string name="compress_open_in_unpack">%1$s で開く</string>
+    <string name="size_percent_smaller">%1$d%% 縮小</string>
+    <string name="compress_password_set_action">設定</string>
+    <string name="compress_password_none">なし</string>
     <string name="compress_output_bytes_format">出力: %1$s</string>
-    <string name="compress_completed_title">アーカイブを作成しました！</string>
+    <string name="compress_completed_title">アーカイブを作成しました</string>
     <string name="compress_completed_saved_to">%1$s に保存されました</string>
     <string name="compress_completed_default_folder">出力フォルダ</string>
-    <string name="compress_bento_input">入力</string>
-    <string name="compress_bento_compressed">圧縮後</string>
-    <string name="compress_bento_reduced">削減率</string>
-    <string name="compress_share_archive">アーカイブを共有</string>
-    <string name="compress_open_in_extractor">KaiHatch 展開ツールで開く</string>
     <string name="compress_files_section_title">圧縮するファイル</string>
     <string name="compress_add_files_chip">ファイル</string>
     <string name="compress_add_folder_chip">フォルダ</string>
     <string name="compress_clear_chip">クリア</string>
     <string name="compress_empty_queue_title">ファイルやフォルダが追加されていません</string>
-    <string name="compress_empty_queue_subtitle">デバイスストレージから個別のファイルまたはフォルダ全体を追加して圧縮します。</string>
     <string name="compress_add_files_button">ファイルを追加</string>
     <string name="compress_add_folder_button">フォルダを追加</string>
     <string name="compress_remove_item_cd">削除</string>
     <string name="compress_create_archive_button">%1$s アーカイブを作成</string>
-    <string name="compress_create_archive_subtitle">%1$d 項目 • %2$s に自動保存</string>
     <string name="compress_recompress_section_title">展開済みフォルダを再圧縮</string>
-    <string name="compress_folder_meta_saf">%1$s • ストレージフォルダ</string>
-    <string name="compress_folder_meta_local">%1$s • タップして追加</string>
-    <string name="compress_add_badge">+ 追加</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d ファイル</string>
     <string name="explorer_close_archive_cd">アーカイブを閉じる</string>
     <string name="explorer_search_placeholder">アーカイブ内のファイルを検索...</string>
     <string name="explorer_clear_search_cd">クリア</string>
-    <string name="explorer_extracting_banner">展開中 (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d 項目を展開しました (%2$s)</string>
     <string name="explorer_view_files_button">ファイルを表示</string>
-    <string name="explorer_batch_selected_count">一括展開用に %1$d 項目を選択中</string>
     <string name="explorer_invert_selection">反転</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d 件の結果</string>
-    <string name="explorer_select_all_cd">フォルダ内のすべてのファイルを選択</string>
-    <string name="explorer_deselect_all">すべて選択解除</string>
-    <string name="explorer_select_all_count">すべて選択 (%1$d)</string>
+    <string name="explorer_root_crumb">すべてのファイル</string>
+    <string name="explorer_select_all">すべて選択</string>
     <string name="explorer_folder_empty">フォルダは空です</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% 節約</string>
-    <string name="explorer_directory_subtitle">ディレクトリ • タップして参照</string>
+    <string name="viewer_checksum">チェックサム (CRC32)</string>
+    <string name="viewer_method">方式</string>
+    <string name="viewer_in_archive">アーカイブ内</string>
+    <string name="explorer_extract_files">%1$s を展開</string>
+    <string name="explorer_extracted_files">%1$s を展開しました</string>
+    <string name="explorer_extracting_position">展開中 %1$d/%2$d</string>
+    <string name="explorer_entry_smaller">アーカイブ内で %1$d%% 縮小</string>
+    <string name="explorer_entry_protected">パスワード保護</string>
+    <string name="explorer_search_none_hint">アーカイブ内のすべてのフォルダを検索します。</string>
+    <string name="explorer_search_none">「%1$s」に一致するファイルはありません</string>
+    <string name="explorer_search_found">検索結果: %1$s</string>
+    <string name="explorer_selected_count">%2$d 件中 %1$d 件を選択</string>
     <string name="explorer_open_directory_cd">ディレクトリを開く</string>
     <string name="explorer_preview_file_cd">ファイルをプレビュー</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d ファイル</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d 項目</item>
+    </plurals>
 </resources>

@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">باز کردن</string>
     <string name="nav_pack">فشرده‌سازی</string>
-    <string name="nav_browse">مرور</string>
     <string name="nav_history">تاریخچه</string>
     <string name="nav_settings">تنظیمات</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">باز کردن</string>
-    <string name="action_extract_count">استخراج (%1$d)</string>
     <string name="action_demo">دمو</string>
     <string name="action_clear">پاک کردن</string>
     <string name="action_pause">مکث</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">هوشمندانه‌تر استخراج کنید. فضای کمتری مصرف کنید.</string>
     <string name="extract_empty_body">برای انتخاب فایل ZIP، 7Z، APK، TAR یا TAR.GZ روی «باز کردن» بزنید. آرشیوهای پوشه استخراج هم اینجا نشان داده می‌شوند.</string>
     <string name="extract_empty_title">آرشیوی باز نیست</string>
-    <string name="compress_header_badge">سازنده آرشیو</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">آرشیوهای فشرده یا محافظت‌شده با رمز عبور را مستقیماً در پوشه خود بسازید</string>
-    <string name="explorer_header_badge_preview">پیش‌نمایش آرشیو</string>
+    <string name="compress_header_subtitle">از فایل‌های خود ZIP، ‏7Z، ‏TAR یا TAR.GZ بسازید.</string>
     <string name="explorer_header_title">مرورگر</string>
     <string name="explorer_header_subtitle_default">پوشه‌ها را بررسی کنید، فایل‌ها را پیش‌نمایش دهید و فقط آنچه نیاز دارید استخراج کنید</string>
     <string name="explorer_empty_title">هیچ آرشیوی بارگذاری نشده است</string>
-    <string name="explorer_empty_subtitle">روی دکمه شناور باز کردن در پایین بزنید تا هر محفظه ZIP، ZIP64، 7Z، APK، TAR یا TAR.GZ را بدون استخراج کامل فایل بررسی و پیش‌نمایش کنید.</string>
+    <string name="explorer_empty_subtitle">یک ZIP، ‏7Z، ‏APK، ‏TAR یا TAR.GZ باز کنید تا داخل آن را ببینید و فقط آنچه نیاز دارید استخراج کنید.</string>
     <string name="history_header_badge">فضای ذخیره‌شده</string>
     <string name="history_header_title">دفتر صرفه‌جویی</string>
     <string name="history_header_subtitle">آرشیوهای بازشده و مجموع فضای ذخیره‌سازی صرفه‌جویی‌شده را دنبال کنید</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">دسترسی دائمی به پوشه هنوز انتخاب نشده است. لطفاً یک پوشه مقصد (مانند Download یا یک پوشه دلخواه) انتخاب کنید تا KaiHatch بتواند فایل‌ها را مستقیماً در حافظه شما باز کند.\n\nاستخراج بلافاصله پس از انتخاب پوشه به‌طور خودکار آغاز می‌شود.</string>
     <string name="dialog_persistent_folder_extract_confirm">انتخاب پوشه و استخراج</string>
 
-    <string name="dialog_output_folder_title">ابتدا پوشه خروجی را انتخاب کنید</string>
     <string name="dialog_output_folder_compress_body">لطفاً یک پوشه مقصد (همان پوشه خروجی مورد استفاده برای استخراج) انتخاب کنید تا KaiHatch بتواند آرشیو ساخته‌شده شما را به‌طور خودکار مستقیماً در حافظه دستگاه ذخیره کند.</string>
-    <string name="dialog_output_folder_compress_confirm">انتخاب پوشه و فشرده‌سازی</string>
     <string name="dialog_output_folder_explorer_body">لطفاً یک پوشه مقصد انتخاب کنید تا KaiHatch بتواند فایل‌های انتخاب‌شده شما را مستقیماً در حافظه باز کند.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; آماده\n&gt; برای شروع باز کردن، یک آرشیو انتخاب کنید.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">فرمت محفظه</string>
-    <string name="compress_format_desc_zip">.zip • فشرده‌سازی جهانی Deflate با رمز عبور اختیاری ZipCrypto</string>
-    <string name="compress_format_desc_7z">.7z • فشرده‌سازی آرشیو یکپارچه LZMA2 با نسبت بالا</string>
-    <string name="compress_format_desc_rar">.rar • محفظه آرشیو سازگار با رمز عبور اختیاری</string>
-    <string name="compress_format_desc_tar">.tar • آرشیو جریانی غیرفشرده POSIX</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • بسته TAR استاندارد POSIX فشرده‌شده با Gzip</string>
-    <string name="compress_format_desc_default">.zip • آرشیو استاندارد Deflate</string>
+    <string name="compress_container_format_label">قالب</string>
+    <string name="compress_format_desc_zip">همه‌جا باز می‌شود</string>
+    <string name="compress_format_desc_7z">فایل‌های کوچک‌تر، فشرده‌سازی کندتر</string>
+    <string name="compress_format_desc_tar">بدون فشرده‌سازی، فایل‌ها همان‌طور می‌مانند</string>
+    <string name="compress_format_desc_tar_gz">TAR فشرده، رایج در لینوکس</string>
     <string name="compress_output_name_label">نام آرشیو خروجی</string>
-    <string name="compress_level_label">سطح فشرده‌سازی</string>
-    <string name="compress_level_store">ذخیره بدون فشرده‌سازی (0)</string>
-    <string name="compress_level_fast">سریع (1)</string>
-    <string name="compress_level_balanced">متعادل (6)</string>
-    <string name="compress_level_ultra">فوق‌العاده (9)</string>
+    <string name="compress_level_label">فشرده‌سازی</string>
+    <string name="compress_level_store">ذخیره بدون فشرده‌سازی</string>
+    <string name="compress_level_fast">سریع</string>
+    <string name="compress_level_balanced">متعادل</string>
+    <string name="compress_level_ultra">فوق‌العاده</string>
     <string name="compress_password_optional_label">محافظت با رمز عبور (اختیاری)</string>
-    <string name="compress_save_to_format">ذخیره در: %1$s</string>
-    <string name="compress_output_folder_not_selected">پوشه خروجی: انتخاب‌نشده</string>
-    <string name="compress_save_to_subtitle_granted">ذخیره خودکار مستقیماً در پوشه استخراج</string>
-    <string name="compress_save_to_subtitle_ungranted">هنگام فشرده‌سازی پرسیده می‌شود</string>
-    <string name="compress_packing_title">در حال فشرده‌سازی (%1$s)...</string>
-    <string name="compress_overall_progress_format">پیشرفت کلی (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">ذخیره در</string>
+    <string name="compress_packing_title">در حال فشرده‌سازی (%1$s)</string>
     <string name="compress_working">در حال انجام...</string>
+    <string name="compress_added_label">افزوده شد</string>
+    <string name="compress_add_action">افزودن</string>
+    <string name="compress_stopped_body">آرشیو ناتمام حذف شد. فایل‌های شما تغییری نکرده‌اند.</string>
+    <string name="compress_stopped_title">فشرده‌سازی متوقف شد</string>
+    <string name="compress_failed_body">چیزی ذخیره نشد.</string>
+    <string name="compress_failed_title">آرشیو ساخته نشد</string>
+    <string name="compress_open_in_unpack">باز کردن در %1$s</string>
+    <string name="size_percent_smaller">%1$d%% کوچک‌تر</string>
+    <string name="compress_password_set_action">تنظیم</string>
+    <string name="compress_password_none">هیچ‌کدام</string>
     <string name="compress_output_bytes_format">خروجی: %1$s</string>
-    <string name="compress_completed_title">آرشیو با موفقیت ساخته شد!</string>
+    <string name="compress_completed_title">آرشیو با موفقیت ساخته شد</string>
     <string name="compress_completed_saved_to">ذخیره‌شده در %1$s</string>
     <string name="compress_completed_default_folder">پوشه خروجی</string>
-    <string name="compress_bento_input">ورودی</string>
-    <string name="compress_bento_compressed">فشرده‌شده</string>
-    <string name="compress_bento_reduced">کاهش‌یافته</string>
-    <string name="compress_share_archive">اشتراک‌گذاری آرشیو</string>
-    <string name="compress_open_in_extractor">باز کردن در استخراج‌کننده KaiHatch</string>
     <string name="compress_files_section_title">فایل‌ها برای فشرده‌سازی</string>
     <string name="compress_add_files_chip">فایل‌ها</string>
     <string name="compress_add_folder_chip">پوشه</string>
     <string name="compress_clear_chip">پاک کردن</string>
     <string name="compress_empty_queue_title">هیچ فایل یا پوشه‌ای در صف نیست</string>
-    <string name="compress_empty_queue_subtitle">فایل‌های تکی یا یک پوشه کامل را از حافظه دستگاه خود برای فشرده‌سازی اضافه کنید.</string>
     <string name="compress_add_files_button">افزودن فایل‌ها</string>
     <string name="compress_add_folder_button">افزودن پوشه</string>
     <string name="compress_remove_item_cd">حذف</string>
     <string name="compress_create_archive_button">ساخت آرشیو %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d مورد • ذخیره خودکار در %2$s</string>
     <string name="compress_recompress_section_title">فشرده‌سازی مجدد پوشه‌های استخراج‌شده</string>
-    <string name="compress_folder_meta_saf">%1$s • پوشه حافظه</string>
-    <string name="compress_folder_meta_local">%1$s • برای افزودن ضربه بزنید</string>
-    <string name="compress_add_badge">+ افزودن</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d فایل</string>
     <string name="explorer_close_archive_cd">بستن آرشیو</string>
     <string name="explorer_search_placeholder">جستجوی فایل‌ها درون آرشیو...</string>
     <string name="explorer_clear_search_cd">پاک کردن</string>
-    <string name="explorer_extracting_banner">در حال استخراج (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">%1$d مورد استخراج شد (%2$s)</string>
     <string name="explorer_view_files_button">مشاهده فایل‌ها</string>
-    <string name="explorer_batch_selected_count">%1$d مورد برای باز کردن دسته‌ای انتخاب شد</string>
     <string name="explorer_invert_selection">معکوس کردن</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d نتیجه</string>
-    <string name="explorer_select_all_cd">انتخاب همه فایل‌های موجود در پوشه</string>
-    <string name="explorer_deselect_all">لغو انتخاب همه</string>
-    <string name="explorer_select_all_count">انتخاب همه (%1$d)</string>
+    <string name="explorer_root_crumb">همه فایل‌ها</string>
+    <string name="explorer_select_all">انتخاب همه</string>
     <string name="explorer_folder_empty">پوشه خالی است</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% صرفه‌جویی</string>
-    <string name="explorer_directory_subtitle">پوشه • برای مرور ضربه بزنید</string>
+    <string name="viewer_checksum">چک‌سام (CRC32)</string>
+    <string name="viewer_method">روش</string>
+    <string name="viewer_in_archive">در آرشیو</string>
+    <string name="explorer_extract_files">استخراج %1$s</string>
+    <string name="explorer_extracted_files">%1$s استخراج شد</string>
+    <string name="explorer_extracting_position">در حال استخراج %1$d از %2$d</string>
+    <string name="explorer_entry_smaller">%1$d%% کوچک‌تر در آرشیو</string>
+    <string name="explorer_entry_protected">دارای رمز عبور</string>
+    <string name="explorer_search_none_hint">جستجو همه پوشه‌های آرشیو را شامل می‌شود.</string>
+    <string name="explorer_search_none">هیچ فایلی با «%1$s» مطابقت ندارد</string>
+    <string name="explorer_search_found">پیدا شد: %1$s</string>
+    <string name="explorer_selected_count">%1$d از %2$d انتخاب شد</string>
     <string name="explorer_open_directory_cd">باز کردن پوشه</string>
     <string name="explorer_preview_file_cd">پیش‌نمایش فایل</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d فایل</item>
+        <item quantity="other">%1$d فایل</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d مورد</item>
+        <item quantity="other">%1$d مورد</item>
+    </plurals>
 </resources>

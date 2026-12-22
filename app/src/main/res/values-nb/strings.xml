@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Pakk ut</string>
     <string name="nav_pack">Pakk</string>
-    <string name="nav_browse">Bla gjennom</string>
     <string name="nav_history">Historikk</string>
     <string name="nav_settings">Innstillinger</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Åpne</string>
-    <string name="action_extract_count">Pakk ut (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Tøm</string>
     <string name="action_pause">Pause</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Pakk ut smartere. Bruk mindre plass.</string>
     <string name="extract_empty_body">Trykk på Åpne for å velge en ZIP-, 7Z-, APK-, TAR- eller TAR.GZ-fil. Arkiver i utpakkingsmappen vises også her.</string>
     <string name="extract_empty_title">Ingen arkiv åpnet</string>
-    <string name="compress_header_badge">ARKIVBYGGER</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Opprett komprimerte eller passordbeskyttede arkiver direkte i mappen din</string>
-    <string name="explorer_header_badge_preview">ARKIVFORHÅNDSVISNING</string>
+    <string name="compress_header_subtitle">Lag en ZIP, 7Z, TAR eller TAR.GZ av filene dine.</string>
     <string name="explorer_header_title">Utforsker</string>
     <string name="explorer_header_subtitle_default">Inspiser mapper, forhåndsvis filer og pakk bare ut det du trenger</string>
     <string name="explorer_empty_title">Ingen arkiv lastet inn</string>
-    <string name="explorer_empty_subtitle">Trykk på den flytende Åpne-knappen nederst til høyre for å inspisere og forhåndsvise enhver ZIP-, ZIP64-, 7Z-, APK-, TAR- eller TAR.GZ-beholder uten å pakke ut hele filen.</string>
+    <string name="explorer_empty_subtitle">Åpne en ZIP, 7Z, APK, TAR eller TAR.GZ for å se innholdet og bare pakke ut det du trenger.</string>
     <string name="history_header_badge">SPART LAGRINGSPLASS</string>
     <string name="history_header_title">Sparekonto</string>
     <string name="history_header_subtitle">Spor utpakkede arkiver og totalt spart lagringsplass</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Fast mappetillatelse er ikke valgt ennå. Velg en målmappe (f.eks. Nedlastinger eller en egendefinert mappe) slik at KaiHatch kan pakke ut filer direkte til lagringen din.\n\nUtpakkingen starter automatisk rett etter at du har valgt mappen.</string>
     <string name="dialog_persistent_folder_extract_confirm">Velg mappe og pakk ut</string>
 
-    <string name="dialog_output_folder_title">Velg utdatamappe først</string>
     <string name="dialog_output_folder_compress_body">Velg en målmappe (den samme utdatamappen som brukes til utpakking) slik at KaiHatch automatisk kan lagre det opprettede arkivet direkte på enhetslagringen.</string>
-    <string name="dialog_output_folder_compress_confirm">Velg mappe og pakk</string>
     <string name="dialog_output_folder_explorer_body">Velg en målmappe slik at KaiHatch kan pakke ut de valgte filene direkte til lagringen din.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Klar\n&gt; Velg et arkiv for å starte utpakkingen.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">BEHOLDERFORMAT</string>
-    <string name="compress_format_desc_zip">.zip • Universell Deflate-komprimering med valgfritt ZipCrypto-passord</string>
-    <string name="compress_format_desc_7z">.7z • LZMA2 solid arkivkomprimering med høy komprimeringsgrad</string>
-    <string name="compress_format_desc_rar">.rar • Kompatibel arkivbeholder med valgfritt passord</string>
-    <string name="compress_format_desc_tar">.tar • Ukomprimert POSIX-strømarkiv</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gzip-komprimert POSIX-tarball</string>
-    <string name="compress_format_desc_default">.zip • Standard Deflate-arkiv</string>
+    <string name="compress_container_format_label">Format</string>
+    <string name="compress_format_desc_zip">Kan åpnes overalt</string>
+    <string name="compress_format_desc_7z">Mindre filer, tregere å pakke</string>
+    <string name="compress_format_desc_tar">Ingen komprimering, filene beholdes som de er</string>
+    <string name="compress_format_desc_tar_gz">Komprimert TAR, vanlig på Linux</string>
     <string name="compress_output_name_label">Navn på utdataarkiv</string>
-    <string name="compress_level_label">KOMPRIMERINGSNIVÅ</string>
-    <string name="compress_level_store">Lagre (0)</string>
-    <string name="compress_level_fast">Rask (1)</string>
-    <string name="compress_level_balanced">Balansert (6)</string>
-    <string name="compress_level_ultra">Ultra (9)</string>
+    <string name="compress_level_label">Komprimering</string>
+    <string name="compress_level_store">Lagre</string>
+    <string name="compress_level_fast">Rask</string>
+    <string name="compress_level_balanced">Balansert</string>
+    <string name="compress_level_ultra">Ultra</string>
     <string name="compress_password_optional_label">Passordbeskyttelse (valgfritt)</string>
-    <string name="compress_save_to_format">Lagre i: %1$s</string>
-    <string name="compress_output_folder_not_selected">Utdatamappe: Ikke valgt</string>
-    <string name="compress_save_to_subtitle_granted">Lagres automatisk direkte i utpakkingsmappen</string>
-    <string name="compress_save_to_subtitle_ungranted">Spørres ved pakking</string>
-    <string name="compress_packing_title">Pakker (%1$s)...</string>
-    <string name="compress_overall_progress_format">SAMLET FREMDRIFT (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Lagre i</string>
+    <string name="compress_packing_title">Pakker (%1$s)</string>
     <string name="compress_working">Jobber...</string>
+    <string name="compress_added_label">Lagt til</string>
+    <string name="compress_add_action">Legg til</string>
+    <string name="compress_stopped_body">Det uferdige arkivet ble fjernet. Filene dine er uendret.</string>
+    <string name="compress_stopped_title">Pakking stoppet</string>
+    <string name="compress_failed_body">Ingenting ble lagret.</string>
+    <string name="compress_failed_title">Kunne ikke opprette arkivet</string>
+    <string name="compress_open_in_unpack">Åpne i %1$s</string>
+    <string name="size_percent_smaller">%1$d %% mindre</string>
+    <string name="compress_password_set_action">Angi</string>
+    <string name="compress_password_none">Ingen</string>
     <string name="compress_output_bytes_format">Utdata: %1$s</string>
-    <string name="compress_completed_title">Arkiv opprettet!</string>
+    <string name="compress_completed_title">Arkiv opprettet</string>
     <string name="compress_completed_saved_to">Lagret i %1$s</string>
     <string name="compress_completed_default_folder">Utdatamappe</string>
-    <string name="compress_bento_input">Inndata</string>
-    <string name="compress_bento_compressed">Komprimert</string>
-    <string name="compress_bento_reduced">Redusert</string>
-    <string name="compress_share_archive">Del arkiv</string>
-    <string name="compress_open_in_extractor">Åpne i KaiHatch-utpakkeren</string>
     <string name="compress_files_section_title">Filer som skal komprimeres</string>
     <string name="compress_add_files_chip">Filer</string>
     <string name="compress_add_folder_chip">Mappe</string>
     <string name="compress_clear_chip">Tøm</string>
     <string name="compress_empty_queue_title">Ingen filer eller mapper i kø</string>
-    <string name="compress_empty_queue_subtitle">Legg til enkeltfiler eller en hel mappe fra enhetslagringen for å pakke.</string>
     <string name="compress_add_files_button">Legg til filer</string>
     <string name="compress_add_folder_button">Legg til mappe</string>
     <string name="compress_remove_item_cd">Fjern</string>
     <string name="compress_create_archive_button">Opprett %1$s-arkiv</string>
-    <string name="compress_create_archive_subtitle">%1$d element(er) • Lagres automatisk i %2$s</string>
     <string name="compress_recompress_section_title">Komprimer utpakkede mapper på nytt</string>
-    <string name="compress_folder_meta_saf">%1$s • Lagringsmappe</string>
-    <string name="compress_folder_meta_local">%1$s • Trykk for å legge til</string>
-    <string name="compress_add_badge">+ LEGG TIL</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d FILER</string>
     <string name="explorer_close_archive_cd">Lukk arkiv</string>
     <string name="explorer_search_placeholder">Søk etter filer inne i arkivet...</string>
     <string name="explorer_clear_search_cd">Tøm</string>
-    <string name="explorer_extracting_banner">Pakker ut (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Pakket ut %1$d element(er) (%2$s)</string>
     <string name="explorer_view_files_button">Vis filer</string>
-    <string name="explorer_batch_selected_count">%1$d element(er) valgt for gruppeutpakking</string>
     <string name="explorer_invert_selection">Inverter</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d resultat(er)</string>
-    <string name="explorer_select_all_cd">Velg alle filer i mappen</string>
-    <string name="explorer_deselect_all">Velg bort alle</string>
-    <string name="explorer_select_all_count">Velg alle (%1$d)</string>
+    <string name="explorer_root_crumb">Alle filer</string>
+    <string name="explorer_select_all">Velg alle</string>
     <string name="explorer_folder_empty">Mappen er tom</string>
-    <string name="explorer_entry_meta_saved">%1$s • %2$d%% spart</string>
-    <string name="explorer_directory_subtitle">Katalog • Trykk for å bla gjennom</string>
+    <string name="viewer_checksum">Kontrollsum (CRC32)</string>
+    <string name="viewer_method">Metode</string>
+    <string name="viewer_in_archive">I arkivet</string>
+    <string name="explorer_extract_files">Pakk ut %1$s</string>
+    <string name="explorer_extracted_files">Pakket ut: %1$s</string>
+    <string name="explorer_extracting_position">Pakker ut %1$d av %2$d</string>
+    <string name="explorer_entry_smaller">%1$d %% mindre i arkivet</string>
+    <string name="explorer_entry_protected">passordbeskyttet</string>
+    <string name="explorer_search_none_hint">Søket omfatter alle mapper i arkivet.</string>
+    <string name="explorer_search_none">Ingen filer samsvarer med «%1$s»</string>
+    <string name="explorer_search_found">Funnet: %1$s</string>
+    <string name="explorer_selected_count">%1$d av %2$d valgt</string>
     <string name="explorer_open_directory_cd">Åpne katalog</string>
     <string name="explorer_preview_file_cd">Forhåndsvis fil</string>
 
@@ -691,4 +682,12 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="other">%1$d elementer</item>
+    </plurals>
 </resources>

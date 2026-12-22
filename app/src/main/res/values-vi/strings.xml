@@ -104,7 +104,6 @@
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Giải nén</string>
     <string name="nav_pack">Nén</string>
-    <string name="nav_browse">Duyệt</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="nav_space_lab">Space Lab</string>
@@ -114,7 +113,6 @@
 
     <!-- Floating Action Tiles & Controls (MainActivity) -->
     <string name="action_open">Mở</string>
-    <string name="action_extract_count">Giải nén (%1$d)</string>
     <string name="action_demo">Demo</string>
     <string name="action_clear">Xóa</string>
     <string name="action_pause">Tạm dừng</string>
@@ -134,14 +132,12 @@
     <string name="extract_header_subtitle">Giải nén thông minh hơn. Tốn ít dung lượng hơn.</string>
     <string name="extract_empty_body">Nhấn Mở để chọn tệp ZIP, 7Z, APK, TAR hoặc TAR.GZ. Các tệp lưu trữ trong thư mục giải nén cũng hiện ở đây.</string>
     <string name="extract_empty_title">Chưa mở tệp lưu trữ nào</string>
-    <string name="compress_header_badge">TRÌNH TẠO LƯU TRỮ</string>
     <string name="compress_header_title">Pack Studio</string>
-    <string name="compress_header_subtitle">Tạo tệp lưu trữ nén hoặc đặt mật khẩu bảo vệ trực tiếp vào thư mục của bạn</string>
-    <string name="explorer_header_badge_preview">XEM TRƯỚC LƯU TRỮ</string>
+    <string name="compress_header_subtitle">Tạo ZIP, 7Z, TAR hoặc TAR.GZ từ tệp của bạn.</string>
     <string name="explorer_header_title">Trình khám phá</string>
     <string name="explorer_header_subtitle_default">Kiểm tra thư mục, xem trước tệp và chỉ giải nén những gì bạn cần</string>
     <string name="explorer_empty_title">Chưa tải tệp lưu trữ nào</string>
-    <string name="explorer_empty_subtitle">Chạm vào nút Mở nổi ở góc dưới bên phải để kiểm tra và xem trước bất kỳ tệp ZIP, ZIP64, 7Z, APK, TAR hoặc TAR.GZ nào mà không cần giải nén toàn bộ tệp.</string>
+    <string name="explorer_empty_subtitle">Mở ZIP, 7Z, APK, TAR hoặc TAR.GZ để xem bên trong và chỉ giải nén những gì bạn cần.</string>
     <string name="history_header_badge">DUNG LƯỢNG ĐÃ TIẾT KIỆM</string>
     <string name="history_header_title">Sổ cái tiết kiệm</string>
     <string name="history_header_subtitle">Theo dõi các tệp lưu trữ đã giải nén và tổng dung lượng đã tiết kiệm</string>
@@ -179,9 +175,7 @@
     <string name="dialog_persistent_folder_extract_body">Quyền truy cập thư mục cố định chưa được chọn. Vui lòng chọn một thư mục đích (ví dụ: Download hoặc thư mục tùy chỉnh) để KaiHatch có thể giải nén tệp trực tiếp vào bộ nhớ của bạn.\n\nQuá trình giải nén sẽ tự động bắt đầu ngay sau khi bạn chọn thư mục.</string>
     <string name="dialog_persistent_folder_extract_confirm">Chọn thư mục &amp; Giải nén</string>
 
-    <string name="dialog_output_folder_title">Chọn thư mục đầu ra trước</string>
     <string name="dialog_output_folder_compress_body">Vui lòng chọn thư mục đích (cùng thư mục đầu ra dùng để giải nén) để KaiHatch có thể tự động lưu tệp lưu trữ vừa tạo trực tiếp vào bộ nhớ thiết bị của bạn.</string>
-    <string name="dialog_output_folder_compress_confirm">Chọn thư mục &amp; Nén</string>
     <string name="dialog_output_folder_explorer_body">Vui lòng chọn thư mục đích để KaiHatch có thể giải nén các tệp bạn đã chọn trực tiếp vào bộ nhớ.</string>
 
 
@@ -513,70 +507,67 @@
     <string name="journal_terminal_empty">&gt; Sẵn sàng\n&gt; Chọn một tệp lưu trữ để bắt đầu giải nén.</string>
 
     <!-- Pack Studio (CompressScreen) -->
-    <string name="compress_container_format_label">ĐỊNH DẠNG LƯU TRỮ</string>
-    <string name="compress_format_desc_zip">.zip • Nén Deflate phổ thông với mật khẩu ZipCrypto tùy chọn</string>
-    <string name="compress_format_desc_7z">.7z • Nén khối rắn LZMA2 tỷ lệ nén cao</string>
-    <string name="compress_format_desc_rar">.rar • Định dạng lưu trữ tương thích với mật khẩu tùy chọn</string>
-    <string name="compress_format_desc_tar">.tar • Tệp lưu trữ luồng POSIX không nén</string>
-    <string name="compress_format_desc_tar_gz">.tar.gz • Gói tarball POSIX được nén bằng Gzip</string>
-    <string name="compress_format_desc_default">.zip • Tệp lưu trữ Deflate tiêu chuẩn</string>
+    <string name="compress_container_format_label">Định dạng</string>
+    <string name="compress_format_desc_zip">Mở được ở mọi nơi</string>
+    <string name="compress_format_desc_7z">Tệp nhỏ hơn, nén chậm hơn</string>
+    <string name="compress_format_desc_tar">Không nén, giữ nguyên tệp</string>
+    <string name="compress_format_desc_tar_gz">TAR đã nén, phổ biến trên Linux</string>
     <string name="compress_output_name_label">Tên tệp lưu trữ đầu ra</string>
-    <string name="compress_level_label">MỨC ĐỘ NÉN</string>
-    <string name="compress_level_store">Không nén (0)</string>
-    <string name="compress_level_fast">Nhanh (1)</string>
-    <string name="compress_level_balanced">Cân bằng (6)</string>
-    <string name="compress_level_ultra">Tối đa (9)</string>
+    <string name="compress_level_label">Mức nén</string>
+    <string name="compress_level_store">Không nén</string>
+    <string name="compress_level_fast">Nhanh</string>
+    <string name="compress_level_balanced">Cân bằng</string>
+    <string name="compress_level_ultra">Tối đa</string>
     <string name="compress_password_optional_label">Bảo vệ bằng mật khẩu (Tùy chọn)</string>
-    <string name="compress_save_to_format">Lưu vào: %1$s</string>
-    <string name="compress_output_folder_not_selected">Thư mục đầu ra: Chưa chọn</string>
-    <string name="compress_save_to_subtitle_granted">Tự động lưu trực tiếp vào thư mục giải nén</string>
-    <string name="compress_save_to_subtitle_ungranted">Hỏi khi bắt đầu nén</string>
-    <string name="compress_packing_title">Đang nén (%1$s)...</string>
-    <string name="compress_overall_progress_format">TIẾN TRÌNH TỔNG THỂ (%1$d/%2$d)</string>
+    <string name="compress_save_to_label">Lưu vào</string>
+    <string name="compress_packing_title">Đang nén (%1$s)</string>
     <string name="compress_working">Đang xử lý...</string>
+    <string name="compress_added_label">Đã thêm</string>
+    <string name="compress_add_action">Thêm</string>
+    <string name="compress_stopped_body">Đã xóa tệp lưu trữ chưa hoàn tất. Tệp của bạn không thay đổi.</string>
+    <string name="compress_stopped_title">Đã dừng nén</string>
+    <string name="compress_failed_body">Chưa lưu gì cả.</string>
+    <string name="compress_failed_title">Không thể tạo tệp lưu trữ</string>
+    <string name="compress_open_in_unpack">Mở trong %1$s</string>
+    <string name="size_percent_smaller">nhỏ hơn %1$d%%</string>
+    <string name="compress_password_set_action">Đặt</string>
+    <string name="compress_password_none">Không có</string>
     <string name="compress_output_bytes_format">Đầu ra: %1$s</string>
-    <string name="compress_completed_title">Đã tạo tệp lưu trữ thành công!</string>
+    <string name="compress_completed_title">Đã tạo tệp lưu trữ thành công</string>
     <string name="compress_completed_saved_to">Đã lưu vào %1$s</string>
     <string name="compress_completed_default_folder">Thư mục đầu ra</string>
-    <string name="compress_bento_input">Đầu vào</string>
-    <string name="compress_bento_compressed">Đã nén</string>
-    <string name="compress_bento_reduced">Đã giảm</string>
-    <string name="compress_share_archive">Chia sẻ tệp lưu trữ</string>
-    <string name="compress_open_in_extractor">Mở trong Trình giải nén KaiHatch</string>
     <string name="compress_files_section_title">Tệp cần nén</string>
     <string name="compress_add_files_chip">Tệp</string>
     <string name="compress_add_folder_chip">Thư mục</string>
     <string name="compress_clear_chip">Xóa</string>
     <string name="compress_empty_queue_title">Chưa có tệp hoặc thư mục nào trong hàng đợi</string>
-    <string name="compress_empty_queue_subtitle">Thêm từng tệp riêng lẻ hoặc toàn bộ thư mục từ bộ nhớ thiết bị của bạn để nén.</string>
     <string name="compress_add_files_button">Thêm tệp</string>
     <string name="compress_add_folder_button">Thêm thư mục</string>
     <string name="compress_remove_item_cd">Xóa</string>
     <string name="compress_create_archive_button">Tạo tệp lưu trữ %1$s</string>
-    <string name="compress_create_archive_subtitle">%1$d mục • Tự động lưu vào %2$s</string>
     <string name="compress_recompress_section_title">Nén lại các thư mục đã giải nén</string>
-    <string name="compress_folder_meta_saf">%1$s • Thư mục bộ nhớ</string>
-    <string name="compress_folder_meta_local">%1$s • Chạm để thêm</string>
-    <string name="compress_add_badge">+ THÊM</string>
 
     <!-- Browse (ArchiveExplorerScreen) -->
-    <string name="explorer_header_files_badge">%1$d TỆP</string>
     <string name="explorer_close_archive_cd">Đóng tệp lưu trữ</string>
     <string name="explorer_search_placeholder">Tìm tệp bên trong tệp lưu trữ...</string>
     <string name="explorer_clear_search_cd">Xóa</string>
-    <string name="explorer_extracting_banner">Đang giải nén (%1$d%%) • %2$d/%3$d</string>
-    <string name="explorer_extracted_banner">Đã giải nén %1$d mục (%2$s)</string>
     <string name="explorer_view_files_button">Xem tệp</string>
-    <string name="explorer_batch_selected_count">Đã chọn %1$d mục để giải nén hàng loạt</string>
     <string name="explorer_invert_selection">Đảo ngược</string>
-    <string name="explorer_root_crumb">root</string>
-    <string name="explorer_results_count">%1$d kết quả</string>
-    <string name="explorer_select_all_cd">Chọn tất cả tệp trong thư mục</string>
-    <string name="explorer_deselect_all">Bỏ chọn tất cả</string>
-    <string name="explorer_select_all_count">Chọn tất cả (%1$d)</string>
+    <string name="explorer_root_crumb">Tất cả tệp</string>
+    <string name="explorer_select_all">Chọn tất cả</string>
     <string name="explorer_folder_empty">Thư mục trống</string>
-    <string name="explorer_entry_meta_saved">%1$s • tiết kiệm %2$d%%</string>
-    <string name="explorer_directory_subtitle">Thư mục • Chạm để duyệt</string>
+    <string name="viewer_checksum">Mã kiểm tra (CRC32)</string>
+    <string name="viewer_method">Phương thức</string>
+    <string name="viewer_in_archive">Trong tệp lưu trữ</string>
+    <string name="explorer_extract_files">Giải nén %1$s</string>
+    <string name="explorer_extracted_files">Đã giải nén %1$s</string>
+    <string name="explorer_extracting_position">Đang giải nén %1$d trong %2$d</string>
+    <string name="explorer_entry_smaller">nhỏ hơn %1$d%% trong tệp lưu trữ</string>
+    <string name="explorer_entry_protected">được bảo vệ bằng mật khẩu</string>
+    <string name="explorer_search_none_hint">Tìm kiếm trong mọi thư mục của tệp lưu trữ.</string>
+    <string name="explorer_search_none">Không có tệp nào khớp với \"%1$s\"</string>
+    <string name="explorer_search_found">Tìm thấy: %1$s</string>
+    <string name="explorer_selected_count">Đã chọn %1$d trong %2$d</string>
     <string name="explorer_open_directory_cd">Mở thư mục</string>
     <string name="explorer_preview_file_cd">Xem trước tệp</string>
 
@@ -691,4 +682,10 @@
     <string name="update_notif_ready_title">KaiHatch v%1$s ready to install</string>
     <string name="update_notif_ready_body">Verified and ready. Tap to review and install.</string>
     <string name="update_notif_failed_title">Update download failed</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d tệp</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
 </resources>
