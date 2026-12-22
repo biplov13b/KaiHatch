@@ -80,7 +80,7 @@ private fun buildExpressiveDarkScheme(
         surface = surfaceDim,
         onSurface = Color(0xFFF1F5F9),
         surfaceVariant = containerHigh,
-        onSurfaceVariant = lerp(Color(0xFF94A3B8), primary, 0.18f),
+        onSurfaceVariant = lerp(Color(0xFFB3BCCB), primary, 0.18f),
         surfaceContainerLowest = bgLowest,
         surfaceContainerLow = containerLow,
         surfaceContainer = container,
@@ -108,7 +108,7 @@ private fun buildExpressiveLightScheme(
     // Balanced warm-slate neutral hierarchy: eliminates harsh glare while keeping cards,
     // grouped sections, inner wells, and interactive controls clearly differentiated.
     val bgLowest = lerp(Color(0xFFFAFBFD), primary, 0.015f)
-    val surfaceCanvas = lerp(Color(0xFFF1F3F7), primary, 0.02f)
+    val surfaceCanvas = lerp(Color(0xFFF1F3F7), primary, 0.05f)
     val containerLow = lerp(Color(0xFFE5E9F1), primary, 0.035f)
     val container = lerp(Color(0xFFDCE2EC), primary, 0.05f)
     val containerHigh = lerp(Color(0xFFCFD7E4), primary, 0.065f)
@@ -143,7 +143,7 @@ private fun buildExpressiveLightScheme(
         surfaceTint = primary,
         outline = outlineColor,
         outlineVariant = outlineVariantColor,
-        error = Color(0xFFBE123C),
+        error = Color(0xFF991B1B),
         onError = Color.White,
         errorContainer = Color(0xFFFECDD3),
         onErrorContainer = Color(0xFF4C0519)
@@ -297,7 +297,7 @@ fun KaiHatchTheme(
             }
             else -> when (accentPalette) {
                 AppAccentPalette.DYNAMIC -> buildExpressiveLightScheme(
-                    primary = Color(0xFF0F766E),
+                    primary = Color(0xFF115E59),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFB8E8E2),
                     onPrimaryContainer = Color(0xFF062E2B),
@@ -306,7 +306,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF0A3632)
                 )
                 AppAccentPalette.EMERALD -> buildExpressiveLightScheme(
-                    primary = Color(0xFF047857),
+                    primary = Color(0xFF065F46),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFB6EED7),
                     onPrimaryContainer = Color(0xFF032E20),
@@ -315,7 +315,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF063927)
                 )
                 AppAccentPalette.OCEAN -> buildExpressiveLightScheme(
-                    primary = Color(0xFF0369A1),
+                    primary = Color(0xFF075985),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFBAE0F7),
                     onPrimaryContainer = Color(0xFF072A44),
@@ -324,7 +324,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF0A3452)
                 )
                 AppAccentPalette.VIOLET -> buildExpressiveLightScheme(
-                    primary = Color(0xFF6D28D9),
+                    primary = Color(0xFF5B21B6),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFDAD0FA),
                     onPrimaryContainer = Color(0xFF2B0B5E),
@@ -333,7 +333,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF34116E)
                 )
                 AppAccentPalette.CORAL -> buildExpressiveLightScheme(
-                    primary = Color(0xFFBE123C),
+                    primary = Color(0xFF9F1239),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFFBCAD5),
                     onPrimaryContainer = Color(0xFF4C0519),
@@ -342,7 +342,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF59081E)
                 )
                 AppAccentPalette.AMBER -> buildExpressiveLightScheme(
-                    primary = Color(0xFFB45309),
+                    primary = Color(0xFF92400E),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFF9DFA7),
                     onPrimaryContainer = Color(0xFF451A03),

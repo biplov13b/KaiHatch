@@ -43,8 +43,6 @@ import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import com.biplov.kaihatch.model.StoragePlannerRecommendation
 import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 
-private val SavingsEmeraldColor = Color(0xFF2ECC71)
-
 @Composable
 fun StorageGauge(
     archiveBytes: Long,
@@ -228,7 +226,7 @@ fun StorageGauge(
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = JetBrainsMonoFontFamily,
                 fontWeight = FontWeight.ExtraBold,
-                color = if (isHatchMode) SavingsEmeraldColor else MaterialTheme.colorScheme.onSurfaceVariant
+                color = if (isHatchMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 

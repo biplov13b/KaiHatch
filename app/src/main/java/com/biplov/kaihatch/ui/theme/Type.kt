@@ -111,7 +111,8 @@ val Typography = Typography(
         letterSpacing = 0.3.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = JetBrainsMonoFontFamily,
+        fontFamily = PlusJakartaFontFamily,
+        fontFeatureSettings = "tnum",
         fontWeight = FontWeight.Bold,
         fontSize = 10.sp,
         lineHeight = 14.sp,

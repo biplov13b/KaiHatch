@@ -629,49 +629,58 @@ object StorageHelper {
         return reclaimedFiles
     }
 
-    fun formatBytes(bytes: Long): String {
-        if (bytes <= 0) return "0 B"
-        val units = arrayOf("B", "KB", "MB", "GB", "TB")
+    private val SIZE_UNITS = arrayOf("B", "KB", "MB", "GB", "TB")
+
+    /** Scales [bytes] to the largest unit that keeps the value at 1 or more. */
+    private fun scaleToUnit(bytes: Long): Pair<Double, Int> {
         var value = bytes.toDouble()
         var unitIndex = 0
-        while (value >= 1024 && unitIndex < units.size - 1) {
-            value /= 1024
+        while (value >= 1024.0 && unitIndex < SIZE_UNITS.size - 1) {
+            value /= 1024.0
             unitIndex++
         }
-        return String.format(Locale.US, "%.2f %s", value, units[unitIndex])
+        return value to unitIndex
+    }
+
+    /** One decimal below 100, whole numbers from 100 up. */
+    private fun roundForDisplay(value: Double): Double =
+        if (value < 99.95) kotlin.math.round(value * 10.0) / 10.0 else kotlin.math.round(value)
+
+    private fun formatRounded(rounded: Double, unitIndex: Int): String {
+        val showDecimal = unitIndex > 0 && (rounded < 10.0 || (rounded < 100.0 && rounded % 1.0 != 0.0))
+        val pattern = if (showDecimal) "%.1f %s" else "%,.0f %s"
+        return String.format(Locale.US, pattern, rounded, SIZE_UNITS[unitIndex])
+    }
+
+    /** Formats a size for reading: "8.1 MB", "18.4 MB", "61 MB", "1,008 MB", "1.0 GB". */
+    fun formatBytes(bytes: Long): String {
+        if (bytes <= 0) return "0 B"
+        val (value, unitIndex) = scaleToUnit(bytes)
+        val rounded = roundForDisplay(value)
+        // 1023.7 MB rounds up to 1024 MB, which reads better as 1.0 GB
+        if (rounded >= 1024.0 && unitIndex < SIZE_UNITS.size - 1) {
+            return formatRounded(rounded / 1024.0, unitIndex + 1)
+        }
+        return formatRounded(rounded, unitIndex)
     }
 
     /**
      * Formats the storage saved between [standardPeakBytes] and [hatchPeakBytes] so that when both peaks
      * share the same display unit (e.g., MB or GB), the displayed saved value equals the exact difference
-     * of the two 2-decimal rounded peak numbers (preventing 1-ulp display rounding discrepancies such as
-     * 698.70 MB - 384.06 MB showing 314.65 MB instead of 314.64 MB).
+     * of the two rounded peak numbers shown next to it.
      */
     fun formatConsistentSavedBytes(standardPeakBytes: Long, hatchPeakBytes: Long): String {
         val rawDiff = (standardPeakBytes - hatchPeakBytes).coerceAtLeast(0L)
         if (rawDiff <= 0L) return "0 B"
-        val units = arrayOf("B", "KB", "MB", "GB", "TB")
-
-        var stdVal = standardPeakBytes.toDouble()
-        var stdUnit = 0
-        while (stdVal >= 1024.0 && stdUnit < units.size - 1) {
-            stdVal /= 1024.0
-            stdUnit++
-        }
-
-        var hatchVal = hatchPeakBytes.toDouble()
-        var hatchUnit = 0
-        while (hatchVal >= 1024.0 && hatchUnit < units.size - 1) {
-            hatchVal /= 1024.0
-            hatchUnit++
-        }
+        val (stdVal, stdUnit) = scaleToUnit(standardPeakBytes)
+        val (hatchVal, hatchUnit) = scaleToUnit(hatchPeakBytes)
 
         if (stdUnit == hatchUnit && stdUnit >= 2) {
-            val stdRounded = kotlin.math.round(stdVal * 100.0) / 100.0
-            val hatchRounded = kotlin.math.round(hatchVal * 100.0) / 100.0
-            val diffRounded = (stdRounded - hatchRounded).coerceAtLeast(0.0)
+            val diffRounded = roundForDisplay(
+                (roundForDisplay(stdVal) - roundForDisplay(hatchVal)).coerceAtLeast(0.0)
+            )
             if (diffRounded >= 1.0) {
-                return String.format(Locale.US, "%.2f %s", diffRounded, units[stdUnit])
+                return formatRounded(diffRounded, stdUnit)
             }
         }
         return formatBytes(rawDiff)
