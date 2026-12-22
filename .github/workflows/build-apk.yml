@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - dev
   workflow_dispatch:
 
 permissions:
@@ -72,7 +73,15 @@ jobs:
           key: kaihatch-debug-keystore-v1
 
       - name: Build test APK
-        run: ./gradlew :app:assembleDev --stacktrace
+        shell: bash
+        run: ./gradlew :app:assembleDev 2>&1 | tee build.log
+
+      - name: Summarize build errors
+        if: failure()
+        run: |
+          touch build.log
+          grep -E "^e: |error:|What went wrong|Execution failed|Could not" -A2 build.log | head -40 > errors.txt || true
+          echo "::error title=Build failed::$(sed 's/%/%25/g' errors.txt | sed -z 's/\n/%0A/g')"
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
@@ -82,9 +91,43 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Runs after the upload, so the APK is available even when a test fails.
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        shell: bash
+        run: ./gradlew :app:testDebugUnitTest --continue 2>&1 | tee test.log
+
+      - name: Summarize test failures
+        if: failure()
+        run: |
+          touch test.log
+          grep -E "^e: | FAILED$|tests completed|What went wrong" -A2 test.log | head -80 > errors.txt || true
+          echo "::error title=Tests failed::$(sed 's/%/%25/g' errors.txt | sed -z 's/\n/%0A/g')"
 
       - name: Upload test report
         if: failure()
