@@ -88,6 +88,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -151,6 +152,7 @@ import com.biplov.kaihatch.ui.theme.updateSplashTheme
 import com.biplov.kaihatch.updater.AppUpdateManager
 import com.biplov.kaihatch.updater.UpdateNotificationHelper
 import com.biplov.kaihatch.updater.UpdateUiEvent
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -587,6 +589,16 @@ private fun KaiHatchRootContent(
         pageCount = { PagerDockTabs.size }
     )
 
+    // Every tab stays built, so switching never waits for one to be rebuilt. The far ones are added
+    // one at a time once the first screen is up.
+    var tabsKeptAround by remember { mutableIntStateOf(1) }
+    LaunchedEffect(Unit) {
+        while (tabsKeptAround < PagerDockTabs.size - 1) {
+            delay(400)
+            tabsKeptAround++
+        }
+    }
+
     // Keep ViewModel activePageTab synced with Pager settledPage on manual swipe without
     // reading settledPage directly in KaiHatchRootContent composition scope
     val currentShowSettings by androidx.compose.runtime.rememberUpdatedState(showSettings)
@@ -683,7 +695,7 @@ private fun KaiHatchRootContent(
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = isSwipeTabsEnabled && !showSettings && !showSpaceLab,
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = tabsKeptAround,
                 key = { page -> PagerDockTabs[page].tab.name },
                 modifier = Modifier
                     .fillMaxSize()
@@ -703,9 +715,19 @@ private fun KaiHatchRootContent(
                     }
             ) { page ->
                 when (PagerDockTabs[page].tab) {
-                    ScreenTab.EXTRACT -> HatchExtractScreen(viewModel = viewModel)
-                    ScreenTab.COMPRESS -> CompressScreen(viewModel = viewModel)
-                    ScreenTab.EXPLORER -> ArchiveExplorerScreen(viewModel = viewModel)
+                    // Only the tab on screen may answer Back or ask for a folder. Unpack asks for tabs that can't.
+                    ScreenTab.EXTRACT -> HatchExtractScreen(
+                        viewModel = viewModel,
+                        isActive = activePageTab != ScreenTab.COMPRESS && activePageTab != ScreenTab.EXPLORER
+                    )
+                    ScreenTab.COMPRESS -> CompressScreen(
+                        viewModel = viewModel,
+                        isActive = activePageTab == ScreenTab.COMPRESS
+                    )
+                    ScreenTab.EXPLORER -> ArchiveExplorerScreen(
+                        viewModel = viewModel,
+                        isActive = activePageTab == ScreenTab.EXPLORER && !showSettings && !showSpaceLab
+                    )
                     ScreenTab.SPACE_LAB -> SpaceLabScreen(viewModel = viewModel)
                     ScreenTab.HISTORY -> HistoryScreen(viewModel = viewModel)
                     ScreenTab.SETTINGS -> HatchExtractScreen(viewModel = viewModel)

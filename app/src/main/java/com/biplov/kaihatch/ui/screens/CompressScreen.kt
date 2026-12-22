@@ -97,7 +97,8 @@ import kotlin.math.roundToInt
 fun CompressScreen(
     viewModel: HatchViewModel,
     topInsetPadding: androidx.compose.ui.unit.Dp = 0.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true
 ) {
     val context = LocalContext.current
 
@@ -143,7 +144,7 @@ fun CompressScreen(
         }
     }
 
-    if (showPersistentFolderPrompt) {
+    if (showPersistentFolderPrompt && isActive) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
             title = { Text(stringResource(R.string.dialog_persistent_folder_extract_title)) },

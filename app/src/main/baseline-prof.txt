@@ -1,0 +1,9 @@
+# Lets Android compile the screens ahead of time instead of on first use.
+HSPLcom/biplov/kaihatch/MainActivity;->**(**)**
+HSPLcom/biplov/kaihatch/MainActivityKt**->**(**)**
+HSPLcom/biplov/kaihatch/ui/**->**(**)**
+HSPLcom/biplov/kaihatch/model/**->**(**)**
+Lcom/biplov/kaihatch/MainActivity;
+Lcom/biplov/kaihatch/MainActivityKt**;
+Lcom/biplov/kaihatch/ui/**;
+Lcom/biplov/kaihatch/model/**;

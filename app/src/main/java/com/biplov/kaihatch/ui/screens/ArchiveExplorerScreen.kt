@@ -90,7 +90,8 @@ import kotlinx.coroutines.launch
 fun ArchiveExplorerScreen(
     viewModel: HatchViewModel,
     topInsetPadding: androidx.compose.ui.unit.Dp = 0.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true
 ) {
     val context = LocalContext.current
 
@@ -117,7 +118,7 @@ fun ArchiveExplorerScreen(
         }
     }
 
-    if (showPersistentFolderPrompt) {
+    if (showPersistentFolderPrompt && isActive) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
             title = { Text(stringResource(R.string.dialog_persistent_folder_extract_title)) },
@@ -146,7 +147,7 @@ fun ArchiveExplorerScreen(
         searchQuery.isNotEmpty() ||
         currentFolderPath.isNotEmpty()
 
-    BackHandler(enabled = hasInternalBackState) {
+    BackHandler(enabled = isActive && hasInternalBackState) {
         when {
             activeEntry != null -> {
                 activeEntry = null
@@ -186,42 +187,8 @@ fun ArchiveExplorerScreen(
         )
     }
 
-    // Filter entries based on folder or search (memoized to prevent redundant O(N) scans)
-    val displayedEntries: List<ZipEntryInfo> = remember(allEntries, currentFolderPath, searchQuery) {
-        if (searchQuery.isNotEmpty()) {
-            allEntries.filter { it.name.contains(searchQuery, ignoreCase = true) || it.path.contains(searchQuery, ignoreCase = true) }
-        } else {
-            val normalizedFolder = currentFolderPath.trimStart('/')
-            val itemsMap = mutableMapOf<String, ZipEntryInfo>()
-
-            for (entry in allEntries) {
-                val entryPath = entry.path.trimStart('/')
-                if (normalizedFolder.isEmpty()) {
-                    val topLevelName = entryPath.substringBefore('/')
-                    val isDir = entryPath.contains('/') || entry.isDirectory
-                    if (!itemsMap.containsKey(topLevelName)) {
-                        itemsMap[topLevelName] = entry.copy(
-                            name = topLevelName,
-                            path = if (isDir) "$topLevelName/" else entry.path,
-                            isDirectory = isDir
-                        )
-                    }
-                } else if (entryPath.startsWith(normalizedFolder) && entryPath != normalizedFolder) {
-                    val relative = entryPath.removePrefix(normalizedFolder).trimStart('/')
-                    val directChild = relative.substringBefore('/')
-                    val isDir = relative.contains('/') || entry.isDirectory
-                    if (!itemsMap.containsKey(directChild)) {
-                        itemsMap[directChild] = entry.copy(
-                            name = directChild,
-                            path = if (isDir) "$normalizedFolder$directChild/" else entry.path,
-                            isDirectory = isDir
-                        )
-                    }
-                }
-            }
-            itemsMap.values.sortedWith(compareBy({ !it.isDirectory }, { it.name.lowercase() }))
-        }
-    }
+    val listing = rememberExplorerListing(allEntries, currentFolderPath, searchQuery)
+    val displayedEntries: List<ZipEntryInfo> = listing?.entries.orEmpty()
 
     val totalFileCount = remember(allEntries) {
         allEntries.count { !it.isDirectory }
@@ -374,6 +341,7 @@ fun ArchiveExplorerScreen(
                 contentPadding = PaddingValues(top = 4.dp, bottom = 244.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
+                if (listing == null) return@LazyColumn
                 if (displayedEntries.isEmpty()) {
                     item(key = "explorer_empty_message") {
                         if (isSearching) {
@@ -396,14 +364,7 @@ fun ArchiveExplorerScreen(
                             entry = entry,
                             isChecked = entry.path in selectedPaths,
                             showFolder = isSearching,
-                            filesInside = if (entry.isDirectory) {
-                                remember(allEntries, entry.path) {
-                                    val prefix = entry.path.trimStart('/').trimEnd('/') + "/"
-                                    allEntries.count { !it.isDirectory && it.path.trimStart('/').startsWith(prefix) }
-                                }
-                            } else {
-                                0
-                            },
+                            filesInside = listing?.filesInside?.get(entry.path) ?: 0,
                             shape = RoundedCornerShape(
                                 topStart = if (index == 0) 24.dp else 4.dp,
                                 topEnd = if (index == 0) 24.dp else 4.dp,

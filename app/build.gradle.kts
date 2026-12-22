@@ -51,10 +51,12 @@ android {
       signingConfig = signingConfigs.getByName("debugConfig")
     }
     // Test build that installs next to the released app ("KaiHatch Dev", see src/dev).
+    // Built like the release, because Android runs debuggable apps much slower.
     create("dev") {
-      initWith(getByName("debug"))
+      initWith(getByName("release"))
+      signingConfig = signingConfigs.getByName("debugConfig")
       applicationIdSuffix = ".dev"
-      matchingFallbacks += "debug"
+      matchingFallbacks += "release"
     }
   }
   compileOptions {

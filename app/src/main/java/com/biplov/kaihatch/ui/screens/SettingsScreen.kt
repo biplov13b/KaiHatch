@@ -29,10 +29,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -242,231 +241,240 @@ fun SettingsScreen(
         )
     }
 
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp)
-            .padding(top = topInsetPadding + 12.dp, bottom = 140.dp)
-            .testTag("settings_screen")
+            .testTag("settings_screen"),
+        contentPadding = PaddingValues(top = topInsetPadding + 12.dp, bottom = 140.dp)
     ) {
-        ExpressiveCleanHeader(title = stringResource(R.string.settings_title))
-
-        SettingsGroup(title = stringResource(R.string.settings_section_appearance)) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = stringResource(R.string.settings_theme_mode_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                SegmentedChoice(
-                    options = AppThemeMode.entries.map { it to stringResource(it.labelResId) },
-                    selected = themeMode,
-                    label = { it.second },
-                    value = { it.first },
-                    tag = { "theme_mode_${it.first.name.lowercase()}" },
-                    onSelect = {
-                        HapticUtil.performUIHaptic(view)
-                        viewModel.setThemeMode(it)
-                    }
-                )
-            }
-
-            SettingsDivider()
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = stringResource(R.string.settings_accent_color_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                AccentGrid(
-                    selected = accentPalette,
-                    swatchFor = { swatchColorFor(it, isDark, dynamicPrimarySwatch) },
-                    onSelect = {
-                        HapticUtil.performUIHaptic(view)
-                        viewModel.setAccentPalette(it)
-                    }
-                )
-            }
-
-            SettingsDivider()
-            val effectiveAppLanguage = if (appLanguage == AppLanguage.SYSTEM && !isSystemLanguageSupported) {
-                AppLanguage.ENGLISH
-            } else {
-                appLanguage
-            }
-            SettingsRow(
-                icon = Icons.Default.Language,
-                title = stringResource(R.string.settings_language_title),
-                subtitle = when (effectiveAppLanguage) {
-                    AppLanguage.SYSTEM -> stringResource(R.string.language_system_default)
-                    else -> effectiveAppLanguage.nativeName
-                },
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    showLanguagePicker = true
-                },
-                modifier = Modifier.testTag("settings_language_selector")
-            ) { RowChevron() }
-
-            SettingsDivider()
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_blur_title),
-                subtitle = stringResource(R.string.settings_blur_subtitle),
-                checked = isBlurEnabled,
-                onCheckedChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setBlurEnabled(it)
-                },
-                switchTag = "settings_blur_switch"
-            )
-
-            SettingsDivider()
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_swipe_tabs_title),
-                subtitle = stringResource(R.string.settings_swipe_tabs_subtitle),
-                checked = isSwipeTabsEnabled,
-                onCheckedChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setSwipeTabsEnabled(it)
-                },
-                switchTag = "settings_swipe_tabs_switch"
-            )
+        item {
+            ExpressiveCleanHeader(title = stringResource(R.string.settings_title))
         }
 
-        SettingsGroup(title = stringResource(R.string.settings_section_permissions)) {
-            SettingsRow(
-                icon = Icons.Default.Notifications,
-                title = stringResource(R.string.settings_notifications_title),
-                subtitle = stringResource(R.string.settings_notifications_disabled_subtitle),
-                onClick = requestNotifications,
-                modifier = Modifier.testTag("settings_notifications_row")
-            ) {
-                PermissionState(
-                    isOn = notificationsEnabled,
-                    allowLabel = stringResource(R.string.settings_notifications_allow),
-                    onAllow = requestNotifications,
-                    allowTag = "settings_grant_notifications_button"
+        item {
+            SettingsGroup(title = stringResource(R.string.settings_section_appearance)) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_theme_mode_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    SegmentedChoice(
+                        options = AppThemeMode.entries.map { it to stringResource(it.labelResId) },
+                        selected = themeMode,
+                        label = { it.second },
+                        value = { it.first },
+                        tag = { "theme_mode_${it.first.name.lowercase()}" },
+                        onSelect = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setThemeMode(it)
+                        }
+                    )
+                }
+
+                SettingsDivider()
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_accent_color_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    AccentGrid(
+                        selected = accentPalette,
+                        swatchFor = { swatchColorFor(it, isDark, dynamicPrimarySwatch) },
+                        onSelect = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setAccentPalette(it)
+                        }
+                    )
+                }
+
+                SettingsDivider()
+                val effectiveAppLanguage = if (appLanguage == AppLanguage.SYSTEM && !isSystemLanguageSupported) {
+                    AppLanguage.ENGLISH
+                } else {
+                    appLanguage
+                }
+                SettingsRow(
+                    icon = Icons.Default.Language,
+                    title = stringResource(R.string.settings_language_title),
+                    subtitle = when (effectiveAppLanguage) {
+                        AppLanguage.SYSTEM -> stringResource(R.string.language_system_default)
+                        else -> effectiveAppLanguage.nativeName
+                    },
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        showLanguagePicker = true
+                    },
+                    modifier = Modifier.testTag("settings_language_selector")
+                ) { RowChevron() }
+
+                SettingsDivider()
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_blur_title),
+                    subtitle = stringResource(R.string.settings_blur_subtitle),
+                    checked = isBlurEnabled,
+                    onCheckedChange = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setBlurEnabled(it)
+                    },
+                    switchTag = "settings_blur_switch"
+                )
+
+                SettingsDivider()
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_swipe_tabs_title),
+                    subtitle = stringResource(R.string.settings_swipe_tabs_subtitle),
+                    checked = isSwipeTabsEnabled,
+                    onCheckedChange = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setSwipeTabsEnabled(it)
+                    },
+                    switchTag = "settings_swipe_tabs_switch"
                 )
             }
+        }
 
-            if (isAllFilesAccessSupported) {
-                SettingsDivider()
+        item {
+            SettingsGroup(title = stringResource(R.string.settings_section_permissions)) {
                 SettingsRow(
-                    icon = Icons.Default.Security,
-                    title = stringResource(R.string.settings_all_files_access_title),
-                    subtitle = stringResource(R.string.settings_all_files_access_subtitle),
-                    onClick = openAllFilesAccessSettings,
-                    modifier = Modifier.testTag("settings_all_files_access_row")
+                    icon = Icons.Default.Notifications,
+                    title = stringResource(R.string.settings_notifications_title),
+                    subtitle = stringResource(R.string.settings_notifications_disabled_subtitle),
+                    onClick = requestNotifications,
+                    modifier = Modifier.testTag("settings_notifications_row")
                 ) {
                     PermissionState(
-                        isOn = allFilesAccessEnabled,
-                        allowLabel = stringResource(R.string.settings_all_files_access_allow),
-                        onAllow = openAllFilesAccessSettings,
-                        allowTag = "settings_grant_all_files_access_button"
+                        isOn = notificationsEnabled,
+                        allowLabel = stringResource(R.string.settings_notifications_allow),
+                        onAllow = requestNotifications,
+                        allowTag = "settings_grant_notifications_button"
                     )
                 }
-            }
 
-            SettingsDivider()
-            SettingsRow(
-                icon = Icons.Default.Folder,
-                title = stringResource(R.string.settings_folder_access_title),
-                subtitle = savedFolder?.readablePath
-                    ?: stringResource(R.string.settings_folder_access_inactive_subtitle),
-                modifier = Modifier.testTag("settings_granted_folder_card")
-            ) {
-                RowTextAction(
-                    text = stringResource(
-                        if (savedFolder != null) R.string.extract_destination_change else R.string.extract_destination_select_folder
-                    ),
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        folderAccessLauncher.launch(savedFolder?.uri)
-                    },
-                    modifier = Modifier.testTag("settings_grant_saf_folder_button")
-                )
-            }
-            if (savedFolder != null) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = RowTextInset, end = 8.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                if (isAllFilesAccessSupported) {
+                    SettingsDivider()
+                    SettingsRow(
+                        icon = Icons.Default.Security,
+                        title = stringResource(R.string.settings_all_files_access_title),
+                        subtitle = stringResource(R.string.settings_all_files_access_subtitle),
+                        onClick = openAllFilesAccessSettings,
+                        modifier = Modifier.testTag("settings_all_files_access_row")
+                    ) {
+                        PermissionState(
+                            isOn = allFilesAccessEnabled,
+                            allowLabel = stringResource(R.string.settings_all_files_access_allow),
+                            onAllow = openAllFilesAccessSettings,
+                            allowTag = "settings_grant_all_files_access_button"
+                        )
+                    }
+                }
+
+                SettingsDivider()
+                SettingsRow(
+                    icon = Icons.Default.Folder,
+                    title = stringResource(R.string.settings_folder_access_title),
+                    subtitle = savedFolder?.readablePath
+                        ?: stringResource(R.string.settings_folder_access_inactive_subtitle),
+                    modifier = Modifier.testTag("settings_granted_folder_card")
                 ) {
-                    Text(
-                        text = stringResource(R.string.settings_folder_active_caption),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
                     RowTextAction(
-                        text = stringResource(R.string.settings_folder_remove),
-                        isDestructive = true,
+                        text = stringResource(
+                            if (savedFolder != null) R.string.extract_destination_change else R.string.extract_destination_select_folder
+                        ),
                         onClick = {
                             HapticUtil.performUIHaptic(view)
-                            showRemoveFolderDialog = true
+                            folderAccessLauncher.launch(savedFolder?.uri)
                         },
-                        modifier = Modifier.testTag("settings_remove_saf_folder_button")
+                        modifier = Modifier.testTag("settings_grant_saf_folder_button")
+                    )
+                }
+                if (savedFolder != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = RowTextInset, end = 8.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_folder_active_caption),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        RowTextAction(
+                            text = stringResource(R.string.settings_folder_remove),
+                            isDestructive = true,
+                            onClick = {
+                                HapticUtil.performUIHaptic(view)
+                                showRemoveFolderDialog = true
+                            },
+                            modifier = Modifier.testTag("settings_remove_saf_folder_button")
+                        )
+                    }
+                }
+            }
+        }
+
+        item {
+            SettingsGroup(title = stringResource(R.string.settings_section_other)) {
+                SettingsRow(
+                    title = stringResource(R.string.spacelab_header_title),
+                    subtitle = stringResource(R.string.settings_spacelab_subtitle),
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.openSpaceLabFromSettings()
+                    },
+                    modifier = Modifier.testTag("settings_open_space_lab_button")
+                ) { RowChevron() }
+
+                SettingsDivider()
+                SettingsRow(
+                    title = stringResource(R.string.settings_temp_cache_title),
+                    subtitle = stringResource(R.string.settings_temp_cache_subtitle)
+                ) {
+                    RowTextAction(
+                        text = stringResource(R.string.settings_temp_cache_clean_button),
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.clearTempCache {
+                                Toast.makeText(context, context.getString(R.string.settings_toast_temp_cache_cleared), Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.testTag("clear_temp_cache_button")
+                    )
+                }
+
+                SettingsDivider()
+                SettingsRow(
+                    title = stringResource(R.string.settings_reset_history_title),
+                    subtitle = stringResource(R.string.settings_reset_history_subtitle)
+                ) {
+                    RowTextAction(
+                        text = stringResource(R.string.settings_reset_history_button),
+                        isDestructive = true,
+                        enabled = historyRecords.isNotEmpty(),
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            showResetDialog = true
+                        },
+                        modifier = Modifier.testTag("settings_clear_history_button")
                     )
                 }
             }
         }
 
-        SettingsGroup(title = stringResource(R.string.settings_section_other)) {
-            SettingsRow(
-                title = stringResource(R.string.spacelab_header_title),
-                subtitle = stringResource(R.string.settings_spacelab_subtitle),
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.openSpaceLabFromSettings()
-                },
-                modifier = Modifier.testTag("settings_open_space_lab_button")
-            ) { RowChevron() }
-
-            SettingsDivider()
-            SettingsRow(
-                title = stringResource(R.string.settings_temp_cache_title),
-                subtitle = stringResource(R.string.settings_temp_cache_subtitle)
-            ) {
-                RowTextAction(
-                    text = stringResource(R.string.settings_temp_cache_clean_button),
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        viewModel.clearTempCache {
-                            Toast.makeText(context, context.getString(R.string.settings_toast_temp_cache_cleared), Toast.LENGTH_SHORT).show()
-                        }
-                    },
-                    modifier = Modifier.testTag("clear_temp_cache_button")
-                )
-            }
-
-            SettingsDivider()
-            SettingsRow(
-                title = stringResource(R.string.settings_reset_history_title),
-                subtitle = stringResource(R.string.settings_reset_history_subtitle)
-            ) {
-                RowTextAction(
-                    text = stringResource(R.string.settings_reset_history_button),
-                    isDestructive = true,
-                    enabled = historyRecords.isNotEmpty(),
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        showResetDialog = true
-                    },
-                    modifier = Modifier.testTag("settings_clear_history_button")
-                )
-            }
+        item {
+            Spacer(modifier = Modifier.height(20.dp))
+            SettingsAboutCard(
+                isDark = isDark,
+                isCheckingForUpdates = isCheckingForUpdates,
+                onCheckForUpdates = { viewModel.checkForUpdatesManually() }
+            )
         }
-
-        Spacer(modifier = Modifier.height(20.dp))
-        SettingsAboutCard(
-            isDark = isDark,
-            isCheckingForUpdates = isCheckingForUpdates,
-            onCheckForUpdates = { viewModel.checkForUpdatesManually() }
-        )
     }
 
     if (showLanguagePicker) {
@@ -640,14 +648,17 @@ private fun AccentGrid(
     val palettes = PaletteRows.flatten()
     val titleStyle = MaterialTheme.typography.titleSmall
     val subtitleStyle = MaterialTheme.typography.bodySmall
-    val words = palettes.flatMap { palette ->
-        stringResource(palette.labelResId).split(' ').map { it to titleStyle } +
-            stringResource(palette.subtitleResId).split(' ').map { it to subtitleStyle }
-    }
+    // One word per line, so a single measurement per style finds the widest word
+    val titleWords = palettes.map { stringResource(it.labelResId) }.joinToString("\n").replace(' ', '\n')
+    val subtitleWords = palettes.map { stringResource(it.subtitleResId) }.joinToString("\n").replace(' ', '\n')
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val widestWord = remember(words, density) {
-        with(density) { words.maxOf { (word, style) -> measurer.measure(word, style).size.width }.toDp() }
+    val widestWord = remember(titleWords, subtitleWords, density) {
+        val widest = maxOf(
+            measurer.measure(titleWords, titleStyle).size.width,
+            measurer.measure(subtitleWords, subtitleStyle).size.width
+        )
+        with(density) { widest.toDp() }
     }
 
     BoxWithConstraints {

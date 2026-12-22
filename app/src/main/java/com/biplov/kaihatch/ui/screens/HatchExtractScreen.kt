@@ -411,7 +411,8 @@ internal fun buildVisibleExtractedTreeNodes(
 fun HatchExtractScreen(
     viewModel: HatchViewModel,
     topInsetPadding: androidx.compose.ui.unit.Dp = 0.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -625,7 +626,7 @@ fun HatchExtractScreen(
         }
     }
 
-    if (showPersistentFolderPrompt) {
+    if (showPersistentFolderPrompt && isActive) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
             title = {
