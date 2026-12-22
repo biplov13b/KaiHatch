@@ -186,6 +186,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
     val archivePassword: StateFlow<String> = _archivePassword.asStateFlow()
 
     private val consoleLogStore = IoConsoleLogStore(application)
+    private val consoleLogPublishLock = Any()
     private val _consoleLogs = MutableStateFlow<List<String>>(emptyList())
     val consoleLogs: StateFlow<List<String>> = _consoleLogs.asStateFlow()
     private val consoleRunIdCounter = AtomicLong(0L)
@@ -319,8 +320,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             requestStopExtractionConfirmation()
         }
         viewModelScope.launch(Dispatchers.IO) {
-            val persistedLogs = consoleLogStore.loadPersistedSync()
-            _consoleLogs.value = persistedLogs
+            consoleLogStore.loadPersistedSync()
+            val persistedLogs = publishConsoleLogs()
             if (persistedLogs.isNotEmpty()) {
                 _extractionProgress.update { cur ->
                     if (cur.journalLogs == persistedLogs) cur else cur.copy(journalLogs = persistedLogs)
@@ -344,16 +345,20 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         refreshLocalFiles()
     }
 
+    /**
+     * Publishes the store's current lines. Reading and publishing under one lock keeps a slower
+     * thread from replacing newer lines with an older snapshot.
+     */
+    private fun publishConsoleLogs(): List<String> = synchronized(consoleLogPublishLock) {
+        consoleLogStore.snapshot().also { _consoleLogs.value = it }
+    }
+
     private fun appendConsoleLines(
         lines: List<String>,
         flushImmediately: Boolean = false
     ): List<String> {
         val updated = consoleLogStore.appendLines(lines, flushImmediately = flushImmediately)
-        if (updated != null) {
-            _consoleLogs.value = updated
-            return updated
-        }
-        return _consoleLogs.value
+        return if (updated != null) publishConsoleLogs() else _consoleLogs.value
     }
 
     private fun appendEngineConsoleSnapshot(
@@ -367,8 +372,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             flushImmediately = flushImmediately
         )
         return if (updated != null) {
-            _consoleLogs.value = updated
-            true to updated
+            true to publishConsoleLogs()
         } else {
             false to _consoleLogs.value
         }
@@ -379,9 +383,13 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
      * Invoked ONLY by an explicit user Clear action.
      */
     fun clearConsoleLogs() {
-        val cleared = consoleLogStore.clear()
-        _consoleLogs.value = cleared
+        consoleLogStore.clear()
+        val cleared = publishConsoleLogs()
         _extractionProgress.update { it.copy(journalLogs = cleared) }
+    }
+
+    internal fun appendConsoleLinesForTest(lines: List<String>) {
+        appendConsoleLines(lines)
     }
 
     internal fun flushConsoleLogsForTest() {

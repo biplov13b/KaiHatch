@@ -1,6 +1,7 @@
 package com.biplov.kaihatch.data
 
 import android.content.Context
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -47,10 +48,13 @@ class IoConsoleLogStore(
         const val DEFAULT_MAX_BYTES = 128 * 1024
         const val DEFAULT_DEBOUNCE_FLUSH_MS = 120L
         private const val MAX_SINGLE_LINE_CHARS = 1024
+
+        /** One lock per file, shared by every store, so a recreated store never reads a half-written file. */
+        private val diskLocks = ConcurrentHashMap<String, Any>()
     }
 
     private val lock = Any()
-    private val diskLock = Any()
+    private val diskLock: Any = diskLocks.getOrPut(logFile.absolutePath) { Any() }
     private val lines = ArrayDeque<String>()
     private var totalUtf8Bytes: Int = 0
     private var loadedFromDisk: Boolean = false
@@ -68,17 +72,18 @@ class IoConsoleLogStore(
      * Loads persisted logs from disk (must be invoked off the main thread) and merges them
      * ahead of any early in-memory lines appended before disk loading completed.
      */
-    fun loadPersistedSync(): List<String> {
+    fun loadPersistedSync(): List<String> = synchronized(diskLock) {
         val persisted = readLinesFromDisk()
-        val snapshotToWrite: List<String>?
+        val hasEarlyLines: Boolean
         val result: List<String>
         synchronized(lock) {
             if (loadedFromDisk || explicitlyCleared) {
                 return lines.toList()
             }
             loadedFromDisk = true
+            val earlyLines = lines.toList()
+            hasEarlyLines = earlyLines.isNotEmpty()
             if (persisted.isNotEmpty()) {
-                val earlyLines = lines.toList()
                 lines.clear()
                 totalUtf8Bytes = 0
                 for (line in persisted) {
@@ -87,14 +92,11 @@ class IoConsoleLogStore(
                 for (line in earlyLines) {
                     appendSanitizedLocked(line, skipConsecutiveDuplicate = true)
                 }
-                snapshotToWrite = if (earlyLines.isNotEmpty()) lines.toList() else null
-            } else {
-                snapshotToWrite = null
             }
             result = lines.toList()
         }
-        if (snapshotToWrite != null) {
-            writeLinesToDiskSync(snapshotToWrite)
+        if (hasEarlyLines) {
+            writeLinesToDiskSync(result)
         }
         return result
     }
@@ -125,7 +127,7 @@ class IoConsoleLogStore(
             if (changed) lines.toList() else null
         }
         if (updatedSnapshot != null) {
-            schedulePersist(updatedSnapshot, flushImmediately)
+            schedulePersist(flushImmediately)
         }
         return updatedSnapshot
     }
@@ -145,7 +147,7 @@ class IoConsoleLogStore(
             if (flushImmediately) {
                 val current = synchronized(lock) { lines.toList() }
                 if (current.isNotEmpty()) {
-                    schedulePersist(current, flushImmediately = true)
+                    schedulePersist(flushImmediately = true)
                 }
             }
             return null
@@ -187,11 +189,11 @@ class IoConsoleLogStore(
         }
 
         if (updatedSnapshot != null) {
-            schedulePersist(updatedSnapshot, flushImmediately)
+            schedulePersist(flushImmediately)
         } else if (flushImmediately) {
             val current = synchronized(lock) { lines.toList() }
             if (current.isNotEmpty()) {
-                schedulePersist(current, flushImmediately = true)
+                schedulePersist(flushImmediately = true)
             }
         }
         return updatedSnapshot
@@ -213,7 +215,7 @@ class IoConsoleLogStore(
             explicitlyCleared = true
         }
         persistScope.launch {
-            deletePersistedFileSync()
+            persistCurrentLinesSync()
         }
         return emptyList()
     }
@@ -224,38 +226,35 @@ class IoConsoleLogStore(
     fun flushNowSync() {
         pendingFlushJob?.cancel()
         pendingFlushJob = null
-        val snap = synchronized(lock) {
+        persistCurrentLinesSync()
+    }
+
+    /**
+     * Writes the newest lines, read only once the disk is free, so a save that had to wait can
+     * never replace newer lines with older ones. Earlier sessions are merged in first if they
+     * have not been loaded yet.
+     */
+    private fun persistCurrentLinesSync() = synchronized(diskLock) {
+        if (!synchronized(lock) { loadedFromDisk || explicitlyCleared }) {
+            loadPersistedSync()
+        }
+        val latest = synchronized(lock) {
             if (explicitlyCleared && lines.isEmpty()) null else lines.toList()
         }
-        if (snap == null) {
+        if (latest == null) {
             deletePersistedFileSync()
         } else {
-            writeLinesToDiskSync(snap)
+            writeLinesToDiskSync(latest)
         }
     }
 
-    private fun schedulePersist(snapshot: List<String>, flushImmediately: Boolean) {
-        if (flushImmediately || debounceFlushMs <= 0L) {
-            pendingFlushJob?.cancel()
-            pendingFlushJob = persistScope.launch {
-                val latest = synchronized(lock) {
-                    if (explicitlyCleared && lines.isEmpty()) null else lines.toList()
-                }
-                if (latest != null) {
-                    writeLinesToDiskSync(latest)
-                }
-            }
-            return
-        }
+    private fun schedulePersist(flushImmediately: Boolean) {
         pendingFlushJob?.cancel()
         pendingFlushJob = persistScope.launch {
-            delay(debounceFlushMs)
-            val latest = synchronized(lock) {
-                if (explicitlyCleared && lines.isEmpty()) null else lines.toList()
+            if (!flushImmediately && debounceFlushMs > 0L) {
+                delay(debounceFlushMs)
             }
-            if (latest != null) {
-                writeLinesToDiskSync(latest)
-            }
+            persistCurrentLinesSync()
         }
     }
 
