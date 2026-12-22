@@ -1340,17 +1340,17 @@ private fun AnimatedExtractionFloatingControls(
             rawProgressProvider = rawProgressProvider,
             snapProgressAnimation = isPausedOrPausing,
             outlineAlphaProvider = { outlineAlphaState.value },
-            containerColor = if (isFinalizing) {
+            containerColor = if (isFinalizing || !isExpanded) {
                 MaterialTheme.colorScheme.surfaceContainerHighest
             } else {
                 MaterialTheme.colorScheme.errorContainer
             },
-            contentColor = if (isFinalizing) {
-                MaterialTheme.colorScheme.onSurfaceVariant
+            contentColor = if (isFinalizing || !isExpanded) {
+                MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.onErrorContainer
             },
-            progressOutlineColor = if (isFinalizing) {
+            progressOutlineColor = if (isFinalizing || !isExpanded) {
                 MaterialTheme.colorScheme.primary
             } else {
                 MaterialTheme.colorScheme.error

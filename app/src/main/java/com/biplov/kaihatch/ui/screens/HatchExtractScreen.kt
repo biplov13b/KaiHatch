@@ -53,7 +53,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Archive
@@ -62,6 +61,9 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
@@ -72,7 +74,6 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FolderSpecial
@@ -83,16 +84,9 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.VideoFile
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -185,6 +179,7 @@ import com.biplov.kaihatch.ui.components.JournalTerminal
 import com.biplov.kaihatch.ui.components.StorageGauge
 import com.biplov.kaihatch.ui.components.groupPositionFor
 import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
+import com.biplov.kaihatch.ui.theme.Spacing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -464,7 +459,6 @@ fun HatchExtractScreen(
     val loadingSubfolderIds by viewModel.loadingSubfolderIds.collectAsStateWithLifecycle()
     val lastCompletedTarget by viewModel.lastCompletedTarget.collectAsStateWithLifecycle()
     val fileSizesCache by viewModel.fileSizesCache.collectAsStateWithLifecycle()
-    val notificationsEnabled by viewModel.notificationsEnabled.collectAsStateWithLifecycle()
     val grantedFolder by viewModel.grantedFolder.collectAsStateWithLifecycle()
     val showPersistentFolderPrompt by viewModel.showPersistentFolderPrompt.collectAsStateWithLifecycle()
     val verificationState by viewModel.verificationState.collectAsStateWithLifecycle()
@@ -477,8 +471,6 @@ fun HatchExtractScreen(
     val secondary = MaterialTheme.colorScheme.secondary
     val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
     val onSecondaryContainer = MaterialTheme.colorScheme.onSecondaryContainer
-    val tertiaryContainer = MaterialTheme.colorScheme.tertiaryContainer
-    val onTertiaryContainer = MaterialTheme.colorScheme.onTertiaryContainer
 
     val density = LocalDensity.current
     val scrollTopPaddingPx = remember(density) { with(density) { 12.dp.roundToPx() } }
@@ -487,8 +479,8 @@ fun HatchExtractScreen(
     var showPasswordField by remember(archiveSummary?.fileName, archiveSummary?.hasEncryptedEntries) {
         mutableStateOf(archiveSummary?.hasEncryptedEntries == true)
     }
-    var showVerifyPanel by remember(archiveSummary?.fileName) { mutableStateOf(true) }
     var showConsoleWhenIdle by remember(archiveSummary?.fileName) { mutableStateOf(false) }
+    var archivePendingDelete by remember { mutableStateOf<java.io.File?>(null) }
     var showStorageComparison by remember(archiveSummary?.fileName) { mutableStateOf(false) }
     var showInPlaceConfirmDialog by remember { mutableStateOf(false) }
     var skipInPlaceConfirmSession by remember { mutableStateOf(false) }
@@ -1019,6 +1011,37 @@ fun HatchExtractScreen(
         }
     }
 
+    archivePendingDelete?.let { archive ->
+        AlertDialog(
+            onDismissRequest = { archivePendingDelete = null },
+            title = { Text(stringResource(R.string.dialog_delete_file_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_file_body, archive.name)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        archivePendingDelete = null
+                        viewModel.deleteArchive(archive)
+                    },
+                    modifier = Modifier.testTag("confirm_delete_archive_button")
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_delete),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { archivePendingDelete = null }) {
+                    Text(
+                        text = stringResource(R.string.action_cancel),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            },
+            modifier = Modifier.testTag("delete_archive_confirm_dialog")
+        )
+    }
+
     LazyColumn(
         state = lazyListState,
         modifier = modifier
@@ -1053,18 +1076,18 @@ fun HatchExtractScreen(
                     )
                 }
                 val isUnavailableCard = recoveryCard.kind == com.biplov.kaihatch.ui.RecoveryCardKind.UNAVAILABLE
-                val cardBg = if (isUnavailableCard) MaterialTheme.colorScheme.errorContainer else tertiaryContainer
-                val cardFg = if (isUnavailableCard) MaterialTheme.colorScheme.onErrorContainer else onTertiaryContainer
-                val cardIcon = if (isUnavailableCard) Icons.Default.ErrorOutline else Icons.Default.Restore
-                val cardIconBg = if (isUnavailableCard) MaterialTheme.colorScheme.error else primaryContainer
-                val cardIconTint = if (isUnavailableCard) MaterialTheme.colorScheme.onError else primary
+                val cardBg = MaterialTheme.colorScheme.surfaceContainer
+                val cardFg = MaterialTheme.colorScheme.onSurface
+                val cardMuted = MaterialTheme.colorScheme.onSurfaceVariant
+                val cardIcon = if (isUnavailableCard) Icons.Default.ErrorOutline else Icons.Default.Warning
+                val cardIconTint = if (isUnavailableCard) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary
                 val cardTitle = when (recoveryCard.kind) {
                     com.biplov.kaihatch.ui.RecoveryCardKind.BOTH_AVAILABLE ->
                         stringResource(R.string.extract_resume_ready_title)
                     com.biplov.kaihatch.ui.RecoveryCardKind.RESUME_ONLY ->
-                        stringResource(R.string.extract_resume_only_title)
+                        stringResource(R.string.extract_resume_ready_title)
                     com.biplov.kaihatch.ui.RecoveryCardKind.RESTORE_ONLY ->
-                        stringResource(R.string.extract_restore_only_title)
+                        stringResource(R.string.extract_resume_ready_title)
                     com.biplov.kaihatch.ui.RecoveryCardKind.RESTORE_PENDING ->
                         stringResource(R.string.extract_restore_pending_title)
                     com.biplov.kaihatch.ui.RecoveryCardKind.UNAVAILABLE ->
@@ -1088,11 +1111,11 @@ fun HatchExtractScreen(
                                 modifier = Modifier.weight(1f),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                ExpressiveCloverIcon(
-                                    icon = cardIcon,
-                                    containerColor = cardIconBg,
-                                    iconColor = cardIconTint,
-                                    size = 42.dp
+                                Icon(
+                                    imageVector = cardIcon,
+                                    contentDescription = null,
+                                    tint = cardIconTint,
+                                    modifier = Modifier.size(24.dp)
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
@@ -1110,8 +1133,8 @@ fun HatchExtractScreen(
                                             recoveryCard.remainingEntriesCount,
                                             resumeState.totalEntries
                                         ),
-                                        fontSize = 11.sp,
-                                        color = cardFg.copy(alpha = 0.85f)
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = cardMuted
                                     )
                                 }
                             }
@@ -1119,16 +1142,14 @@ fun HatchExtractScreen(
                             IconButton(
                                 onClick = { viewModel.dismissResumeState(resumeState) },
                                 modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                    .size(48.dp)
                                     .testTag("dismiss_resume_state_button_$idx")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
                                     contentDescription = stringResource(R.string.extract_resume_dismiss_cd),
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
@@ -1178,8 +1199,8 @@ fun HatchExtractScreen(
                                 subtitle = restoreSubtitle,
                                 icon = Icons.Default.Archive,
                                 onClick = { viewModel.restoreInterruptedZip(resumeState) },
-                                containerColor = if (!recoveryCard.showResumeButton) primary else secondaryContainer,
-                                contentColor = if (!recoveryCard.showResumeButton) onPrimary else onSecondaryContainer,
+                                containerColor = if (!recoveryCard.showResumeButton) primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = if (!recoveryCard.showResumeButton) onPrimary else MaterialTheme.colorScheme.onSurface,
                                 height = 48.dp,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1189,8 +1210,8 @@ fun HatchExtractScreen(
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = stringResource(R.string.extract_restore_pending_hint),
-                                    fontSize = 11.sp,
-                                    color = cardFg.copy(alpha = 0.85f),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = cardMuted,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .testTag("recovery_pending_restore_hint_$idx")
@@ -1202,8 +1223,8 @@ fun HatchExtractScreen(
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = recoveryCard.secondaryReason,
-                                fontSize = 11.sp,
-                                color = cardFg.copy(alpha = 0.85f),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = cardMuted,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("recovery_secondary_reason_$idx")
@@ -1213,7 +1234,7 @@ fun HatchExtractScreen(
                         if (isUnavailableCard && !recoveryCard.unavailableReason.isNullOrBlank()) {
                             Text(
                                 text = recoveryCard.unavailableReason,
-                                fontSize = 11.sp,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = cardFg,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1225,8 +1246,8 @@ fun HatchExtractScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = stringResource(R.string.extract_recovery_saf_limitation_note),
-                                fontSize = 11.sp,
-                                color = cardFg.copy(alpha = 0.88f),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = cardMuted,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("recovery_saf_limitation_note_$idx")
@@ -1239,20 +1260,51 @@ fun HatchExtractScreen(
 
         // STATE 1: No file selected -> Show Live Log Console directly on Extract Tab
         if (archiveSummary == null && !isExtractionRunning && extractionStatus != ExtractionStatus.COMPLETED && extractionStatus != ExtractionStatus.ERROR) {
-            StandbyJournalConsoleSection(
-                consoleLogsState = consoleLogsState,
-                onClearLogs = { viewModel.clearConsoleLogs() }
-            )
+            if (pendingResumeStates.isEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = Spacing.lg)
+                        .testTag("no_archive_open_message"),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+                ) {
+                    Text(
+                        text = stringResource(R.string.extract_empty_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(R.string.extract_empty_body),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            if (showConsoleWhenIdle) {
+                StandbyJournalConsoleSection(
+                    consoleLogsState = consoleLogsState,
+                    onDismiss = { showConsoleWhenIdle = false },
+                    onClearLogs = { viewModel.clearConsoleLogs() }
+                )
+            } else {
+                IdleLogsTogglePill(
+                    consoleLogsState = consoleLogsState,
+                    onShowConsole = { showConsoleWhenIdle = true }
+                )
+            }
         }
 
         // STATE 2: File selected -> Clean Two-Layer Extraction Flow
         if (archiveSummary != null) {
             val summary = archiveSummary!!
-            val consistentSavedText = remember(summary.standardPeakSpaceRequired, summary.hatchPeakSpaceRequired) {
-                StorageHelper.formatConsistentSavedBytes(
-                    summary.standardPeakSpaceRequired,
-                    summary.hatchPeakSpaceRequired
-                )
+            val standardPeakBytes = summary.storagePlan?.standardTotalPeakBytes ?: summary.standardPeakSpaceRequired
+            val hatchPeakBytes = maxOf(
+                summary.storagePlan?.hatchTotalPeakBytes ?: summary.hatchPeakSpaceRequired,
+                summary.fileSizeBytes,
+                summary.uncompressedSizeBytes
+            )
+            val consistentSavedText = remember(standardPeakBytes, hatchPeakBytes) {
+                StorageHelper.formatConsistentSavedBytes(standardPeakBytes, hatchPeakBytes)
             }
 
             if (!isExtractionRunning) {
@@ -1270,20 +1322,12 @@ fun HatchExtractScreen(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(primaryContainer),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Archive,
-                                contentDescription = null,
-                                tint = primary,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.Archive,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(28.dp)
+                        )
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
@@ -1326,7 +1370,7 @@ fun HatchExtractScreen(
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             modifier = Modifier
                                 .weight(1.2f)
-                                .height(38.dp)
+                                .height(44.dp)
                                 .testTag("change_selected_archive_button")
                         ) {
                             Icon(
@@ -1355,7 +1399,7 @@ fun HatchExtractScreen(
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             modifier = Modifier
                                 .weight(0.8f)
-                                .height(38.dp)
+                                .height(44.dp)
                                 .testTag("dismiss_selected_archive_pill")
                         ) {
                             Icon(
@@ -1402,280 +1446,48 @@ fun HatchExtractScreen(
                     }
 
                     // 4. Verify Before Hatch (Quick Check & Full Verify pills with inline status indicators)
-                    if (showVerifyPanel && !isExtractionRunning) {
+                    if (!isExtractionRunning) {
                         Spacer(modifier = Modifier.height(6.dp))
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                         Spacer(modifier = Modifier.height(10.dp))
-
-                        val quickStatus = verificationState.pillStatusFor(VerificationLevel.QUICK_CHECK)
-                        val fullStatus = verificationState.pillStatusFor(VerificationLevel.FULL_VERIFY)
 
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("verify_before_hatch_panel"),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                            Text(
+                                text = stringResource(R.string.verify_before_hatch_title),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Column(
+                                modifier = Modifier.clip(RoundedCornerShape(16.dp)),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.VerifiedUser,
-                                        contentDescription = null,
-                                        tint = primary,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.verify_before_hatch_title),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
-
-                                if (verificationState.isRunning) {
-                                    TextButton(
-                                        onClick = { viewModel.cancelArchiveVerification() },
-                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                                        modifier = Modifier
-                                            .height(28.dp)
-                                            .testTag("verify_cancel_button")
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.verify_cancel_button),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.error
-                                        )
-                                    }
-                                }
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                val quickContainerColor by animateColorAsState(
-                                    targetValue = when (quickStatus) {
-                                        VerificationStatus.RUNNING,
-                                        VerificationStatus.PASSED_STRUCTURAL -> secondaryContainer.copy(alpha = 0.65f)
-                                        VerificationStatus.FAILED -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
-                                        else -> MaterialTheme.colorScheme.surfaceContainerLow
-                                    },
-                                    animationSpec = tween(durationMillis = 180),
-                                    label = "quickVerifyPillBg"
+                                VerifyOptionRow(
+                                    title = stringResource(R.string.verify_quick_check_label),
+                                    subtitle = stringResource(R.string.verify_quick_check_subtitle),
+                                    status = verificationState.pillStatusFor(VerificationLevel.QUICK_CHECK),
+                                    enabled = !verificationState.isRunning,
+                                    statusTag = "verify_quick_check_status_indicator",
+                                    onClick = { viewModel.startArchiveVerification(VerificationLevel.QUICK_CHECK) },
+                                    onCancel = { viewModel.cancelArchiveVerification() },
+                                    onSeeLogs = { showConsoleWhenIdle = true },
+                                    modifier = Modifier.testTag("verify_quick_check_button")
                                 )
-                                val quickBorderColor by animateColorAsState(
-                                    targetValue = when (quickStatus) {
-                                        VerificationStatus.RUNNING,
-                                        VerificationStatus.PASSED_STRUCTURAL -> secondary
-                                        VerificationStatus.FAILED -> MaterialTheme.colorScheme.error.copy(alpha = 0.65f)
-                                        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                                    },
-                                    animationSpec = tween(durationMillis = 180),
-                                    label = "quickVerifyPillBorder"
+                                VerifyOptionRow(
+                                    title = stringResource(R.string.verify_full_verify_label),
+                                    subtitle = stringResource(R.string.verify_full_verify_subtitle),
+                                    status = verificationState.pillStatusFor(VerificationLevel.FULL_VERIFY),
+                                    enabled = !verificationState.isRunning,
+                                    statusTag = "verify_full_verify_status_indicator",
+                                    onClick = { viewModel.startArchiveVerification(VerificationLevel.FULL_VERIFY) },
+                                    onCancel = { viewModel.cancelArchiveVerification() },
+                                    onSeeLogs = { showConsoleWhenIdle = true },
+                                    modifier = Modifier.testTag("verify_full_integrity_button")
                                 )
-
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = quickContainerColor,
-                                    border = BorderStroke(
-                                        width = 1.dp,
-                                        color = quickBorderColor
-                                    ),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .clickable(enabled = !verificationState.isRunning) {
-                                            viewModel.startArchiveVerification(VerificationLevel.QUICK_CHECK)
-                                        }
-                                        .testTag("verify_quick_check_button")
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.weight(1f)
-                                        ) {
-                                            Text(
-                                                text = stringResource(R.string.verify_quick_check_label),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.verify_quick_check_subtitle),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-
-                                        if (quickStatus != VerificationStatus.IDLE &&
-                                            quickStatus != VerificationStatus.CANCELLED
-                                        ) {
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(16.dp)
-                                                    .testTag("verify_quick_check_status_indicator"),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                when (quickStatus) {
-                                                    VerificationStatus.RUNNING -> {
-                                                        CircularProgressIndicator(
-                                                            modifier = Modifier.size(15.dp),
-                                                            strokeWidth = 2.dp,
-                                                            color = secondary
-                                                        )
-                                                    }
-                                                    VerificationStatus.PASSED_STRUCTURAL -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.CheckCircle,
-                                                            contentDescription = stringResource(R.string.verify_badge_structural),
-                                                            tint = secondary,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    VerificationStatus.FAILED -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.Close,
-                                                            contentDescription = stringResource(R.string.verify_badge_failed),
-                                                            tint = MaterialTheme.colorScheme.error,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    VerificationStatus.UNSUPPORTED -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.ErrorOutline,
-                                                            contentDescription = stringResource(R.string.verify_badge_unsupported),
-                                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    else -> Unit
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                val fullContainerColor by animateColorAsState(
-                                    targetValue = when (fullStatus) {
-                                        VerificationStatus.RUNNING,
-                                        VerificationStatus.PASSED_FULL_INTEGRITY -> primaryContainer.copy(alpha = 0.65f)
-                                        VerificationStatus.FAILED -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
-                                        else -> MaterialTheme.colorScheme.surfaceContainerLow
-                                    },
-                                    animationSpec = tween(durationMillis = 180),
-                                    label = "fullVerifyPillBg"
-                                )
-                                val fullBorderColor by animateColorAsState(
-                                    targetValue = when (fullStatus) {
-                                        VerificationStatus.RUNNING,
-                                        VerificationStatus.PASSED_FULL_INTEGRITY -> primary
-                                        VerificationStatus.FAILED -> MaterialTheme.colorScheme.error.copy(alpha = 0.65f)
-                                        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                                    },
-                                    animationSpec = tween(durationMillis = 180),
-                                    label = "fullVerifyPillBorder"
-                                )
-
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = fullContainerColor,
-                                    border = BorderStroke(
-                                        width = 1.dp,
-                                        color = fullBorderColor
-                                    ),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .clickable(enabled = !verificationState.isRunning) {
-                                            viewModel.startArchiveVerification(VerificationLevel.FULL_VERIFY)
-                                        }
-                                        .testTag("verify_full_integrity_button")
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.weight(1f)
-                                        ) {
-                                            Text(
-                                                text = stringResource(R.string.verify_full_verify_label),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.verify_full_verify_subtitle),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-
-                                        if (fullStatus != VerificationStatus.IDLE &&
-                                            fullStatus != VerificationStatus.CANCELLED
-                                        ) {
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(16.dp)
-                                                    .testTag("verify_full_verify_status_indicator"),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                when (fullStatus) {
-                                                    VerificationStatus.RUNNING -> {
-                                                        CircularProgressIndicator(
-                                                            modifier = Modifier.size(15.dp),
-                                                            strokeWidth = 2.dp,
-                                                            color = primary
-                                                        )
-                                                    }
-                                                    VerificationStatus.PASSED_FULL_INTEGRITY -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.CheckCircle,
-                                                            contentDescription = stringResource(R.string.verify_badge_full_integrity),
-                                                            tint = primary,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    VerificationStatus.FAILED -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.Close,
-                                                            contentDescription = stringResource(R.string.verify_badge_failed),
-                                                            tint = MaterialTheme.colorScheme.error,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    VerificationStatus.UNSUPPORTED -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.ErrorOutline,
-                                                            contentDescription = stringResource(R.string.verify_badge_unsupported),
-                                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    else -> Unit
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
                             }
                         }
                     }
@@ -1684,7 +1496,7 @@ fun HatchExtractScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    // 5. Secondary Utility Chips: Password, Test Archive, Logs (N)
+                    // 5. Secondary Utility Chips: Password, Logs
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1694,84 +1506,17 @@ fun HatchExtractScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = if (archivePassword.isNotEmpty() || showPasswordField) {
-                                    primaryContainer
+                            QuietChip(
+                                icon = Icons.Default.Lock,
+                                text = if (archivePassword.isNotEmpty()) {
+                                    stringResource(R.string.extract_password_set)
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceContainerLow
+                                    stringResource(R.string.extract_password_label)
                                 },
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .clickable { showPasswordField = !showPasswordField }
-                                    .testTag("toggle_password_button")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Lock,
-                                        contentDescription = null,
-                                        tint = primary,
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(5.dp))
-                                    Text(
-                                        text = if (archivePassword.isNotEmpty()) {
-                                            stringResource(R.string.extract_password_set)
-                                        } else {
-                                            stringResource(R.string.extract_password_label)
-                                        },
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = if (archivePassword.isNotEmpty() || showPasswordField) {
-                                            onPrimaryContainer
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-                            }
+                                onClick = { showPasswordField = !showPasswordField },
+                                modifier = Modifier.testTag("toggle_password_button")
+                            )
 
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = if (showVerifyPanel || verificationState.status != VerificationStatus.IDLE) {
-                                    primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainerLow
-                                },
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .clickable {
-                                        showVerifyPanel = true
-                                        viewModel.verifySelectedArchiveIntegrity()
-                                    }
-                                    .testTag("verify_archive_integrity_button")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.VerifiedUser,
-                                        contentDescription = stringResource(R.string.extract_test_archive),
-                                        tint = primary,
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = stringResource(R.string.extract_test_archive),
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = if (showVerifyPanel || verificationState.status != VerificationStatus.IDLE) {
-                                            onPrimaryContainer
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-                            }
                         }
 
                         if (!showConsoleWhenIdle && !isExtractionRunning && extractionStatus != ExtractionStatus.COMPLETED) {
@@ -1798,32 +1543,18 @@ fun HatchExtractScreen(
                             onValueChange = { viewModel.setArchivePassword(it) },
                             label = { Text(stringResource(R.string.extract_decryption_password_label)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = primary)
+                                Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             },
                             trailingIcon = {
-                                Button(
+                                TextButton(
                                     onClick = applyAndClosePassword,
-                                    shape = RoundedCornerShape(12.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = primary,
-                                        contentColor = onPrimary
-                                    ),
-                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                                     modifier = Modifier
-                                        .padding(end = 6.dp)
-                                        .height(34.dp)
+                                        .padding(end = Spacing.xs)
                                         .testTag("apply_password_button")
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = stringResource(R.string.extract_password_ok),
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 12.sp
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             },
@@ -2013,7 +1744,7 @@ fun HatchExtractScreen(
                         )
                         Text(
                             text = stringResource(R.string.extract_inplace_destructive_notice),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -2044,7 +1775,7 @@ fun HatchExtractScreen(
                         .fillMaxWidth()
                         .testTag("low_storage_warning_banner"),
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.errorContainer
+                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f)
                 ) {
                     Row(
                         modifier = Modifier
@@ -2060,7 +1791,7 @@ fun HatchExtractScreen(
                             Icon(
                                 imageVector = Icons.Default.Warning,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
+                                tint = MaterialTheme.colorScheme.tertiary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(10.dp))
@@ -2069,7 +1800,7 @@ fun HatchExtractScreen(
                                     text = stringResource(R.string.extract_low_storage_warning_title),
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
                                     text = stringResource(
@@ -2078,25 +1809,15 @@ fun HatchExtractScreen(
                                         StorageHelper.formatBytes(freeBytes)
                                     ),
                                     fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f)
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Button(
-                            onClick = { viewModel.setHatchMode(true) },
-                            shape = RoundedCornerShape(50),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.error,
-                                contentColor = MaterialTheme.colorScheme.onError
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                            modifier = Modifier.height(32.dp)
-                        ) {
+                        TextButton(onClick = { viewModel.setHatchMode(true) }) {
                             Text(
                                 text = stringResource(R.string.extract_low_storage_use_inplace),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
@@ -2154,7 +1875,7 @@ fun HatchExtractScreen(
                         .fillMaxWidth()
                         .testTag("unknown_saf_capacity_banner"),
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
+                    color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Row(
                         modifier = Modifier
@@ -2163,9 +1884,9 @@ fun HatchExtractScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Warning,
+                            imageVector = Icons.Default.ErrorOutline,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
@@ -2174,12 +1895,12 @@ fun HatchExtractScreen(
                                 text = stringResource(R.string.extract_unknown_saf_capacity_title),
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
                                 text = stringResource(R.string.extract_unknown_saf_capacity_body),
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.9f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -2245,10 +1966,10 @@ fun HatchExtractScreen(
                                     text = if (grantedFolder != null) {
                                         stringResource(R.string.extract_destination_change)
                                     } else {
-                                        stringResource(R.string.extract_destination_select_folder)
+                                        stringResource(R.string.onboarding_destination_choose)
                                     },
                                     fontWeight = FontWeight.Bold,
-                                    color = primary
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -2269,18 +1990,19 @@ fun HatchExtractScreen(
                                     stringResource(R.string.extract_estimated_peak_storage)
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = Spacing.sm)
                             )
                             Text(
                                 text = if (isHatchMode) {
                                     consistentSavedText
                                 } else {
-                                    StorageHelper.formatBytes(summary.standardPeakSpaceRequired)
+                                    StorageHelper.formatBytes(standardPeakBytes)
                                 },
-                                style = MaterialTheme.typography.titleMedium,
-                                fontFamily = JetBrainsMonoFontFamily,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (isHatchMode) primary else MaterialTheme.colorScheme.onSurface
+                                style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
@@ -2292,11 +2014,6 @@ fun HatchExtractScreen(
                         stringResource(R.string.extract_start_inplace_button)
                     } else {
                         stringResource(R.string.extract_start_standard_button)
-                    },
-                    subtitle = if (isHatchMode) {
-                        stringResource(R.string.extract_start_inplace_subtitle, consistentSavedText)
-                    } else {
-                        stringResource(R.string.extract_start_standard_subtitle)
                     },
                     icon = if (isHatchMode) Icons.Default.Bolt else Icons.Default.PlayArrow,
                     onClick = {
@@ -2328,7 +2045,7 @@ fun HatchExtractScreen(
                     Icon(
                         imageVector = Icons.Default.BarChart,
                         contentDescription = null,
-                        tint = primary,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -2395,12 +2112,7 @@ fun HatchExtractScreen(
                 progressState = progressState,
                 consoleLogsState = consoleLogsState,
                 isHatchMode = isHatchMode,
-                notificationsEnabled = notificationsEnabled,
                 primary = primary,
-                primaryContainer = primaryContainer,
-                onPrimaryContainer = onPrimaryContainer,
-                secondaryContainer = secondaryContainer,
-                onSecondaryContainer = onSecondaryContainer,
                 onClearLogs = { viewModel.clearConsoleLogs() }
             )
         }
@@ -2910,69 +2622,22 @@ fun HatchExtractScreen(
             }
         }
 
-        // Available Archives Section (Placed after Extracted Output Folders)
-        item(
-            key = "available_archives_section_header",
-            contentType = "section_header"
-        ) {
-            Column(
-                modifier = Modifier.padding(top = 14.dp, bottom = 12.dp)
-            ) {
-                ExpressiveSectionHeader(
-                    title = stringResource(R.string.extract_section_available_archives),
-                    countText = "${availableArchives.size}",
-                    accentColor = primary
-                )
-            }
-        }
-
-        if (availableArchives.isEmpty()) {
+        // Available archives; hidden when empty because the message at the top covers that case
+        if (availableArchives.isNotEmpty()) {
             item(
-                key = "available_archives_empty",
-                contentType = "empty_archives"
+                key = "available_archives_section_header",
+                contentType = "section_header"
             ) {
-                ExpressiveGroupedCard(
-                    position = ExpressiveGroupPosition.SINGLE,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                Column(
+                    modifier = Modifier.padding(top = 14.dp, bottom = 12.dp)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(primaryContainer),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Archive,
-                                contentDescription = null,
-                                tint = primary,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.extract_archives_empty_title),
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontSize = 13.sp
-                            )
-                            Text(
-                                text = stringResource(R.string.extract_archives_empty_subtitle),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+                    ExpressiveSectionHeader(
+                        title = stringResource(R.string.extract_section_available_archives),
+                        countText = "${availableArchives.size}",
+                        accentColor = primary
+                    )
                 }
             }
-        } else {
             itemsIndexed(
                 items = availableArchives,
                 key = { _, file -> "archive_${file.absolutePath}" },
@@ -3008,23 +2673,12 @@ fun HatchExtractScreen(
                             modifier = Modifier.weight(1f),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(ExpressiveShapes.Small)
-                                    .background(
-                                        if (isSelected) primary.copy(alpha = 0.22f)
-                                        else MaterialTheme.colorScheme.surfaceContainerHigh
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Archive,
-                                    contentDescription = null,
-                                    tint = if (isSelected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
+                            Icon(
+                                imageVector = Icons.Default.Archive,
+                                contentDescription = null,
+                                tint = if (isSelected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(24.dp)
+                            )
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
@@ -3043,62 +2697,55 @@ fun HatchExtractScreen(
                                     ZipParser.detectFormat(file.name)
                                 }
                                 Text(
-                                    text = "$formattedArchiveBytes • ${stringResource(detectedFormat.labelResId)}",
-                                    fontSize = 10.sp,
-                                    fontFamily = JetBrainsMonoFontFamily,
+                                    text = "$formattedArchiveBytes · ${stringResource(detectedFormat.labelResId)}",
+                                    style = MaterialTheme.typography.bodySmall,
                                     color = if (isSelected) onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
 
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box {
+                            var menuOpen by remember { mutableStateOf(false) }
                             IconButton(
-                                onClick = {
-                                    viewModel.selectArchive(file)
-                                    showArchivePreviewer = true
-                                },
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .testTag("preview_repo_archive_$index")
+                                onClick = { menuOpen = true },
+                                modifier = Modifier.testTag("archive_menu_$index")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Visibility,
-                                    contentDescription = stringResource(R.string.extract_archive_preview_cd),
-                                    tint = primary,
-                                    modifier = Modifier.size(16.dp)
+                                    imageVector = Icons.Default.MoreVert,
+                                    contentDescription = stringResource(R.string.action_actions),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-
-                            IconButton(
-                                onClick = { StorageHelper.shareFile(context, file) },
-                                modifier = Modifier.size(34.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Share,
-                                    contentDescription = stringResource(R.string.extract_archive_share_cd),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(15.dp)
+                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.extract_archive_preview_cd)) },
+                                    onClick = {
+                                        menuOpen = false
+                                        viewModel.selectArchive(file)
+                                        showArchivePreviewer = true
+                                    },
+                                    modifier = Modifier.testTag("preview_repo_archive_$index")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.extract_archive_share_cd)) },
+                                    onClick = {
+                                        menuOpen = false
+                                        StorageHelper.shareFile(context, file)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = stringResource(R.string.extract_archive_delete_cd),
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    },
+                                    onClick = {
+                                        menuOpen = false
+                                        archivePendingDelete = file
+                                    }
                                 )
                             }
-
-                            IconButton(
-                                onClick = { viewModel.deleteArchive(file) },
-                                modifier = Modifier.size(34.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = stringResource(R.string.extract_archive_delete_cd),
-                                    tint = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                            }
-
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = stringResource(R.string.extract_archive_select_cd),
-                                tint = if (isSelected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(16.dp)
-                            )
                         }
                     }
                 }
@@ -3110,11 +2757,15 @@ fun HatchExtractScreen(
 @Composable
 private fun StandbyJournalConsoleSection(
     consoleLogsState: State<List<String>>,
+    onDismiss: () -> Unit,
     onClearLogs: () -> Unit
 ) {
     JournalTerminal(
         logs = consoleLogsState.value,
         isActive = false,
+        onExpandedChange = { expanded ->
+            if (!expanded) onDismiss()
+        },
         onClearLogs = onClearLogs,
         modifier = Modifier.testTag("standby_journal_terminal")
     )
@@ -3128,31 +2779,125 @@ private fun IdleLogsTogglePill(
     val logCount by remember {
         derivedStateOf { consoleLogsState.value.size }
     }
-    Surface(
+    QuietChip(
+        icon = Icons.Default.Terminal,
+        text = stringResource(R.string.extract_logs_count, logCount),
+        onClick = onShowConsole,
+        modifier = Modifier.testTag("toggle_console_button")
+    )
+}
+
+@Composable
+private fun QuietChip(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OutlinedButton(
+        onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .clickable(onClick = onShowConsole)
-            .testTag("toggle_console_button")
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = Spacing.xs),
+        modifier = modifier
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.Default.Terminal,
-                contentDescription = stringResource(R.string.extract_open_logs_cd),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(13.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(text = text, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/** One verify action with its result as a visible word, not only an icon. */
+@Composable
+private fun VerifyOptionRow(
+    title: String,
+    subtitle: String,
+    status: VerificationStatus,
+    enabled: Boolean,
+    statusTag: String,
+    onClick: () -> Unit,
+    onCancel: () -> Unit,
+    onSeeLogs: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val isRunning = status == VerificationStatus.RUNNING
+    val isPassed = status == VerificationStatus.PASSED_STRUCTURAL || status == VerificationStatus.PASSED_FULL_INTEGRITY
+    val isFailed = status == VerificationStatus.FAILED
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(start = Spacing.md, end = Spacing.sm, top = Spacing.sm, bottom = Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.extract_logs_count, logCount),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = when (status) {
+                    VerificationStatus.RUNNING -> stringResource(R.string.verify_checking)
+                    VerificationStatus.UNSUPPORTED -> stringResource(R.string.verify_badge_unsupported)
+                    else -> subtitle
+                },
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+        if (isRunning || isPassed || isFailed) {
+            Row(
+                modifier = Modifier.testTag(statusTag),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
+            ) {
+                if (isRunning) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                } else {
+                    Icon(
+                        imageVector = if (isPassed) Icons.Default.Check else Icons.Default.ErrorOutline,
+                        contentDescription = null,
+                        tint = if (isPassed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(
+                            if (isPassed) R.string.verify_badge_structural else R.string.verify_badge_failed
+                        ),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (isPassed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        }
+        if (isRunning) {
+            TextButton(onClick = onCancel, modifier = Modifier.testTag("verify_cancel_button")) {
+                Text(
+                    text = stringResource(R.string.verify_cancel_button),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        } else if (isFailed) {
+            TextButton(onClick = onSeeLogs) {
+                Text(
+                    text = stringResource(R.string.verify_see_logs),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
         }
     }
 }
@@ -3201,7 +2946,7 @@ private fun ExtractionErrorCard(
             .fillMaxWidth()
             .testTag("extraction_error_card"),
         shape = RoundedCornerShape(26.dp),
-        color = MaterialTheme.colorScheme.errorContainer
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column(
             modifier = Modifier
@@ -3217,11 +2962,11 @@ private fun ExtractionErrorCard(
                     modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    ExpressiveCloverIcon(
-                        icon = Icons.Default.ErrorOutline,
-                        containerColor = MaterialTheme.colorScheme.error,
-                        iconColor = MaterialTheme.colorScheme.onError,
-                        size = 38.dp
+                    Icon(
+                        imageVector = Icons.Default.ErrorOutline,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
@@ -3229,11 +2974,11 @@ private fun ExtractionErrorCard(
                             text = stringResource(R.string.extract_error_title),
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 14.sp,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = progress.errorMessage,
-                            color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 12.sp,
                             maxLines = 4,
                             overflow = TextOverflow.Ellipsis
@@ -3243,15 +2988,13 @@ private fun ExtractionErrorCard(
                 IconButton(
                     onClick = onDismissError,
                     modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .size(48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.extract_error_dismiss_cd),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(16.dp)
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -3261,6 +3004,7 @@ private fun ExtractionErrorCard(
             JournalTerminal(
                 logs = logs,
                 isActive = false,
+                defaultExpanded = false,
                 onClearLogs = onClearLogs
             )
 
@@ -3270,21 +3014,19 @@ private fun ExtractionErrorCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
+                OutlinedButton(
                     onClick = onShowDiagnostics,
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    ),
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .weight(1f)
-                        .height(38.dp)
+                        .height(44.dp)
                         .testTag("view_diagnostic_logs_button")
                 ) {
                     Icon(
                         imageVector = Icons.Default.ReceiptLong,
-                        contentDescription = stringResource(R.string.extract_error_view_logs_cd),
+                        contentDescription = null,
                         modifier = Modifier.size(15.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -3295,7 +3037,7 @@ private fun ExtractionErrorCard(
                     )
                 }
 
-                FilledTonalButton(
+                OutlinedButton(
                     onClick = {
                         val report = buildDiagnosticReport(progress, archiveSummary, logs)
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -3311,22 +3053,31 @@ private fun ExtractionErrorCard(
                             Toast.LENGTH_SHORT
                         ).show()
                     },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
-                        .height(38.dp)
+                        .height(44.dp)
                         .testTag("copy_diagnostic_logs_button")
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
-                        contentDescription = stringResource(R.string.extract_error_copy_cd),
+                        contentDescription = null,
                         modifier = Modifier.size(15.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.extract_error_copy_button), fontSize = 12.sp)
+                    Text(stringResource(R.string.extract_error_copy_cd), fontSize = 12.sp)
                 }
             }
         }
     }
+}
+
+/** Cuts a long file name in the middle so its extension stays visible. */
+private fun shortenMiddle(name: String, maxLength: Int = 36): String {
+    if (name.length <= maxLength) return name
+    val tail = maxLength / 3
+    return name.take(maxLength - tail - 1) + "\u2026" + name.takeLast(tail)
 }
 
 @Composable
@@ -3334,12 +3085,7 @@ private fun LiveExtractionHudCard(
     progressState: State<ExtractionProgress>,
     consoleLogsState: State<List<String>>,
     isHatchMode: Boolean,
-    notificationsEnabled: Boolean,
     primary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color,
-    secondaryContainer: Color,
-    onSecondaryContainer: Color,
     onClearLogs: () -> Unit
 ) {
     val progress = progressState.value
@@ -3413,57 +3159,25 @@ private fun LiveExtractionHudCard(
                                 ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_finalizing_subtitle)
                                 else -> if (isHatchMode) {
                                     stringResource(R.string.extract_hud_inplace_subtitle)
-                                } else if (notificationsEnabled) {
-                                    stringResource(R.string.extract_hud_worker_notif_subtitle)
                                 } else {
-                                    stringResource(R.string.extract_hud_worker_subtitle)
+                                    stringResource(R.string.extract_hud_worker_notif_subtitle)
                                 }
                             },
-                            fontSize = 11.sp,
-                            color = primary
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
                 Text(
                     text = "${(animatedOverall * 100f).toInt()}%",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = primary
+                    style = MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum"),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                val filePrefix = when (progress.status) {
-                    ExtractionStatus.PAUSED -> stringResource(R.string.extract_hud_prefix_paused)
-                    ExtractionStatus.PAUSING -> stringResource(R.string.extract_hud_prefix_pausing)
-                    ExtractionStatus.FINALIZING -> stringResource(R.string.extract_hud_prefix_finalizing)
-                    else -> stringResource(R.string.extract_hud_prefix_active)
-                }
-                val prepLabel = stringResource(R.string.extract_hud_preparing)
-                Text(
-                    text = "$filePrefix: ${progress.currentFileName.ifEmpty { prepLabel }}",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = "${progress.completedEntries}/${progress.totalEntries} • ${StorageHelper.formatBytes(progress.bytesExtracted)}",
-                    fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
             ExpressiveWaveProgressIndicator(
                 progress = progress.overallProgressFraction,
                 activeColor = primary,
@@ -3492,77 +3206,39 @@ private fun LiveExtractionHudCard(
                 progress.bytesReclaimed
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = secondaryContainer
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Speed,
-                            contentDescription = null,
-                            tint = onSecondaryContainer,
-                            modifier = Modifier.size(13.dp)
+            Text(
+                text = shortenMiddle(progress.currentFileName)
+                    .ifEmpty { stringResource(R.string.extract_hud_preparing) },
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = buildList {
+                    add(stringResource(R.string.extract_hud_files_count, progress.completedEntries, progress.totalEntries))
+                    add("${StorageHelper.formatBytes(progress.bytesPerSecond)}/s")
+                    if (isHatchMode) {
+                        add(
+                            stringResource(
+                                R.string.extract_hud_freed_format,
+                                StorageHelper.formatBytes(effectiveReclaimedBytes)
+                            )
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s",
-                            fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            color = onSecondaryContainer
-                        )
+                    } else {
+                        add(StorageHelper.formatBytes(progress.bytesExtracted))
                     }
-                }
-
-                if (isHatchMode) {
-                    Text(
-                        text = stringResource(
-                            R.string.extract_hud_freed_format,
-                            StorageHelper.formatBytes(effectiveReclaimedBytes)
-                        ),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontFamily = JetBrainsMonoFontFamily,
-                        color = primary
-                    )
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = if (progress.isCrcValid) primaryContainer else MaterialTheme.colorScheme.errorContainer
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.VerifiedUser,
-                            contentDescription = null,
-                            tint = if (progress.isCrcValid) primary else MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(13.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = if (progress.isCrcValid) {
-                                stringResource(R.string.extract_hud_crc_ok)
-                            } else {
-                                stringResource(R.string.extract_hud_crc_err)
-                            },
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            color = if (progress.isCrcValid) onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer
-                        )
-                    }
-                }
+                }.joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (!progress.isCrcValid) {
+                Text(
+                    text = stringResource(R.string.extract_hud_crc_err),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -3570,6 +3246,7 @@ private fun LiveExtractionHudCard(
             JournalTerminal(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
                 isActive = true,
+                defaultExpanded = false,
                 onClearLogs = onClearLogs
             )
         }
@@ -3636,26 +3313,20 @@ private fun ExtractionCompletedCard(
                                     StorageHelper.formatBytes(progress.bytesExtracted)
                                 )
                             },
-                            fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            color = primary
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
                 if (progress.outputDirectory != null) {
-                    FilledTonalButton(
+                    TextButton(
                         onClick = { onViewFilesClick(progress.outputDirectory) },
-                        shape = RoundedCornerShape(50),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        modifier = Modifier
-                            .height(34.dp)
-                            .testTag("view_extracted_files_button")
+                        modifier = Modifier.testTag("view_extracted_files_button")
                     ) {
                         Text(
                             text = stringResource(R.string.extract_completed_files_button),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -3666,7 +3337,7 @@ private fun ExtractionCompletedCard(
             JournalTerminal(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
                 isActive = false,
-                defaultExpanded = true,
+                defaultExpanded = false,
                 onClearLogs = onClearLogs
             )
         }
