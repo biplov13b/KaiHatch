@@ -1171,7 +1171,9 @@ object CommonsCompressBufferStrategy {
         if (uSize == ArchiveEntry.SIZE_UNKNOWN || uSize < 0L || uSize == UINT32_MAX) {
             // If uncompressedSize is unknown in streaming header, fallback to compressedSize
             uSize = cSize
-        } else if (uSize == 0L && cSize > 0L && !entry.isDirectory) {
+        } else if (uSize == 0L && cSize > 0L && !entry.isDirectory &&
+            !ZipParser.isEmptyFile(entry.crc, entry.method, entry.generalPurposeBit.usesEncryption())
+        ) {
             uSize = cSize
         }
 

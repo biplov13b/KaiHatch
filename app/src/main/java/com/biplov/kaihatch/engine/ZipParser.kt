@@ -553,9 +553,10 @@ object ZipParser {
 
             // Guard against unresolved 0xFFFFFFFF sentinels or unknown uncompressed sizes
             val safeCompSize = if (compressedSize == UINT32_MAX || compressedSize < 0L) 0L else compressedSize
+            val isEmptyFile = isEmptyFile(crc32, compressionMethod, isEncrypted)
             val safeUncompSize = when {
                 uncompressedSize == UINT32_MAX || uncompressedSize < 0L -> safeCompSize
-                uncompressedSize == 0L && safeCompSize > 0L && !isDirectory -> safeCompSize
+                uncompressedSize == 0L && safeCompSize > 0L && !isDirectory && !isEmptyFile -> safeCompSize
                 else -> uncompressedSize
             }
             val safeOffset = if (localHeaderOffset == UINT32_MAX || localHeaderOffset < 0L) {
@@ -584,6 +585,14 @@ object ZipParser {
 
         return entries
     }
+
+    /**
+     * For an entry listed with 0 bytes that still takes up space in the ZIP: true when the file really is empty,
+     * false when its size is missing. An empty file has CRC32 0 and takes a few bytes once deflated or encrypted.
+     * Unencrypted stored data is never packed, so there the two sizes must match.
+     */
+    internal fun isEmptyFile(crc32: Long, compressionMethod: Int, isEncrypted: Boolean): Boolean =
+        crc32 == 0L && (compressionMethod != 0 || isEncrypted)
 
     /**
      * Parses a POSIX UStar .tar archive via FileChannel, recording exact 512-byte block offsets
