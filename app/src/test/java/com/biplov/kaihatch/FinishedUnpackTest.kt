@@ -110,6 +110,25 @@ class FinishedUnpackTest {
     }
 
     @Test
+    fun theArchiveIsAlsoClosedWhenOnlyDamagedFilesAreMissing() {
+        val bytes = zipBytes("good.txt", "bad.txt")
+        // Change the stored checksum of the second file, in its entry in the list at the end of the ZIP.
+        val lastHeader = (bytes.size - 4 downTo 0).first {
+            bytes[it] == 'P'.code.toByte() && bytes[it + 1] == 'K'.code.toByte() && bytes[it + 2].toInt() == 1 && bytes[it + 3].toInt() == 2
+        }
+        bytes[lastHeader + 16] = (bytes[lastHeader + 16].toInt() xor 0xFF).toByte()
+        val zip = File(workDir, "damaged.zip").apply { writeBytes(bytes) }
+        open(zip)
+        viewModel.startExtraction(requirePersistentFolder = false)
+        waitUntil("damaged unpack") { viewModel.extractionProgress.value.status == ExtractionStatus.ERROR }
+
+        assertEquals(UnpackProblem.DAMAGED_FILES_SKIPPED, viewModel.extractionProgress.value.problem)
+        assertNull(viewModel.archiveSummary.value)
+        assertNull(viewModel.selectedArchiveFile.value)
+        assertTrue(zip.exists())
+    }
+
+    @Test
     fun removingTheFolderTakesAwayItsButton() {
         open(File(workDir, "remove.zip").apply { writeBytes(zipBytes("a.txt")) })
         viewModel.startExtraction(requirePersistentFolder = false)

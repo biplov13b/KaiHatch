@@ -1956,7 +1956,10 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             ?.takeIf { progress.status == ExtractionStatus.COMPLETED && !progress.isHatchMode && it == _selectedArchiveFile.value }
             ?.name
         // The archive is done, so only the result stays on screen. After unpacking a selection there may be more to unpack.
-        if (progress.status == ExtractionStatus.COMPLETED && !isUnpackingSelection) {
+        // A damaged file doesn't change that: everything that could be unpacked is out.
+        val isArchiveDone = progress.status == ExtractionStatus.COMPLETED ||
+            (progress.status == ExtractionStatus.ERROR && !progress.isHatchMode && progress.problem == UnpackProblem.DAMAGED_FILES_SKIPPED)
+        if (isArchiveDone && !isUnpackingSelection) {
             _selectedArchiveFile.value = null
             _selectedSafUri.value = null
             _archiveSummary.value = null

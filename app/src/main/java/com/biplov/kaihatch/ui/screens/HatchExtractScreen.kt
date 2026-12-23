@@ -903,6 +903,7 @@ fun HatchExtractScreen(
                 archiveSummary = archiveSummary,
                 hasResumeCard = hasResumeCard,
                 onDismissError = { viewModel.dismissExtractionStatusCard() },
+                onClearLogs = { viewModel.clearConsoleLogs() },
                 onShowDiagnostics = { showDiagnosticLogDialog = true }
             )
         }
@@ -2681,6 +2682,7 @@ private fun ExtractionErrorCard(
     archiveSummary: ArchiveSummary?,
     hasResumeCard: Boolean,
     onDismissError: () -> Unit,
+    onClearLogs: () -> Unit,
     onShowDiagnostics: () -> Unit
 ) {
     val context = LocalContext.current
@@ -2810,6 +2812,11 @@ private fun ExtractionErrorCard(
                         textAlign = TextAlign.Center
                     )
                 }
+            }
+
+            // The archive has been closed here, and its card is where the logs would otherwise be.
+            if (archiveSummary == null && progress.problem == UnpackProblem.DAMAGED_FILES_SKIPPED) {
+                LogsDisclosure(logs = logs, onClearLogs = onClearLogs)
             }
         }
     }
