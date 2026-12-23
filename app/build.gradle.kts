@@ -70,6 +70,8 @@ android {
   testOptions {
     unitTests {
       isIncludeAndroidResources = true
+      // All tests share one process, and packing a 7Z near the end no longer fits in the default 512 MB.
+      all { it.maxHeapSize = "2g" }
       // Show why a test failed in the build log, not only which one.
       all { it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     }
