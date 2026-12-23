@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Tento archiv má heslo. Zadejte ho a zkuste to znovu.</string>
     <string name="unpack_encryption_unsupported">Tento ZIP je zamčený šifrováním AES, které KaiHatch neumí otevřít. Archiv se nezměnil.</string>
     <string name="unpack_damaged_title">Některé soubory se nepodařilo rozbalit</string>
-    <string name="unpack_damaged_stopped">Soubor %1$s je v archivu poškozený, proto se u něj rozbalování zastavilo.</string>
+    <string name="unpack_damaged_stopped">Soubor %1$s byl v archivu poškozený už předem, proto se u něj rozbalování zastavilo.</string>
     <string name="unpack_damaged_restore_hint">Chcete-li získat ostatní soubory, obnovte ZIP a potom ho rozbalte v režimu %1$s.</string>
-    <string name="unpack_damaged_skipped">Poškozené v archivu a přeskočené: %1$s. Všechno ostatní bylo rozbaleno.</string>
-    <string name="unpack_damaged_kept">Poškozeno v archivu: %1$s. KaiHatch ponechal, co se dalo přečíst, takže to nemusí jít otevřít.</string>
+    <string name="unpack_damaged_skipped">Poškozeno v archivu už předem, proto přeskočeno: %1$s. Všechno ostatní bylo rozbaleno.</string>
+    <string name="unpack_damaged_kept">Poškozeno v archivu už před rozbalením: %1$s. KaiHatch uložil, co se dalo přečíst, ale nemusí to jít otevřít.</string>
     <string name="password_show">Zobrazit heslo</string>
     <string name="password_hide">Skrýt heslo</string>
     <string name="error_selected_file_fallback">Vybraný soubor</string>

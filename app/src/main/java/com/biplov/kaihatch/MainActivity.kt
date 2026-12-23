@@ -82,6 +82,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.pluralStringResource
 import com.biplov.kaihatch.data.HatchNotificationHelper
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
@@ -127,6 +128,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.biplov.kaihatch.model.AppLanguage
 import com.biplov.kaihatch.model.CompressionStatus
 import com.biplov.kaihatch.model.ExtractionStatus
+import com.biplov.kaihatch.ui.screens.OpenSourceLicensesScreen
 import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
 import com.biplov.kaihatch.ui.components.ExpressiveMotion
@@ -578,6 +580,10 @@ private fun KaiHatchRootContent(
     val isBlurEnabled by viewModel.isBlurEnabled.collectAsStateWithLifecycle()
 
     val showSettings = currentTab == ScreenTab.SETTINGS
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(showSettings) {
+        if (!showSettings) showLicenses = false
+    }
     val view = LocalView.current
     val coroutineScope = rememberCoroutineScope()
 
@@ -768,7 +774,7 @@ private fun KaiHatchRootContent(
                         }
                         .statusBarsPadding()
                 ) {
-                    SettingsScreen(viewModel = viewModel)
+                    SettingsScreen(viewModel = viewModel, onOpenLicenses = { showLicenses = true })
                 }
             }
 
@@ -879,6 +885,10 @@ private fun KaiHatchRootContent(
                     .navigationBarsPadding()
                     .padding(bottom = 14.dp)
             )
+
+            if (showLicenses && showSettings) {
+                OpenSourceLicensesScreen(onDismiss = { showLicenses = false })
+            }
         }
     }
 }

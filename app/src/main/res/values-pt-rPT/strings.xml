@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Este arquivo tem uma palavra-passe. Introduza-a e tente novamente.</string>
     <string name="unpack_encryption_unsupported">Este ZIP está bloqueado com encriptação AES, que o KaiHatch não consegue abrir. O arquivo não foi alterado.</string>
     <string name="unpack_damaged_title">Não foi possível extrair alguns ficheiros</string>
-    <string name="unpack_damaged_stopped">%1$s está danificado dentro do arquivo, por isso a extração parou aí.</string>
+    <string name="unpack_damaged_stopped">%1$s já estava danificado no arquivo comprimido, por isso a extração parou aí.</string>
     <string name="unpack_damaged_restore_hint">Para obter os outros ficheiros, restaure o ZIP e extraia-o com o método %1$s.</string>
-    <string name="unpack_damaged_skipped">Danificados no arquivo e ignorados: %1$s. Tudo o resto foi extraído.</string>
-    <string name="unpack_damaged_kept">Danificado no arquivo comprimido: %1$s. O KaiHatch guardou o que conseguiu ler, por isso pode não abrir.</string>
+    <string name="unpack_damaged_skipped">Já estava danificado no arquivo comprimido e foi ignorado: %1$s. Tudo o resto foi extraído.</string>
+    <string name="unpack_damaged_kept">Já estava danificado no arquivo comprimido antes da extração: %1$s. O KaiHatch guardou o que conseguiu ler, mas pode não abrir.</string>
     <string name="password_show">Mostrar palavra-passe</string>
     <string name="password_hide">Ocultar palavra-passe</string>
     <string name="error_selected_file_fallback">Ficheiro selecionado</string>

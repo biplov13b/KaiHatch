@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Dit archief heeft een wachtwoord. Voer het in en probeer het opnieuw.</string>
     <string name="unpack_encryption_unsupported">Deze ZIP is vergrendeld met AES-versleuteling, die KaiHatch niet kan openen. Het archief is niet gewijzigd.</string>
     <string name="unpack_damaged_title">Sommige bestanden konden niet worden uitgepakt</string>
-    <string name="unpack_damaged_stopped">%1$s is beschadigd in het archief, dus het uitpakken is daar gestopt.</string>
+    <string name="unpack_damaged_stopped">%1$s was al beschadigd in het archief, dus het uitpakken is daar gestopt.</string>
     <string name="unpack_damaged_restore_hint">Herstel de ZIP en pak die uit met %1$s om de andere bestanden te krijgen.</string>
-    <string name="unpack_damaged_skipped">Beschadigd in het archief en overgeslagen: %1$s. Al het andere is uitgepakt.</string>
-    <string name="unpack_damaged_kept">Beschadigd in het archief: %1$s. KaiHatch heeft bewaard wat leesbaar was, dus het gaat mogelijk niet open.</string>
+    <string name="unpack_damaged_skipped">Al beschadigd in het archief en daarom overgeslagen: %1$s. Al het andere is uitgepakt.</string>
+    <string name="unpack_damaged_kept">Al vóór het uitpakken beschadigd in het archief: %1$s. KaiHatch heeft opgeslagen wat leesbaar was, maar het gaat mogelijk niet open.</string>
     <string name="password_show">Wachtwoord tonen</string>
     <string name="password_hide">Wachtwoord verbergen</string>
     <string name="error_selected_file_fallback">Geselecteerd bestand</string>

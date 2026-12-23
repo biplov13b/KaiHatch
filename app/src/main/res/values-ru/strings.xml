@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Этот архив защищён паролем. Введите его и попробуйте снова.</string>
     <string name="unpack_encryption_unsupported">Этот ZIP защищён шифрованием AES, которое KaiHatch не может открыть. Архив не изменён.</string>
     <string name="unpack_damaged_title">Некоторые файлы не удалось распаковать</string>
-    <string name="unpack_damaged_stopped">Файл %1$s повреждён внутри архива, поэтому распаковка остановилась на нём.</string>
+    <string name="unpack_damaged_stopped">Файл %1$s уже был повреждён в архиве, поэтому распаковка остановилась на нём.</string>
     <string name="unpack_damaged_restore_hint">Чтобы получить остальные файлы, восстановите ZIP и распакуйте его способом «%1$s».</string>
-    <string name="unpack_damaged_skipped">Повреждены в архиве и пропущены: %1$s. Всё остальное распаковано.</string>
-    <string name="unpack_damaged_kept">Повреждено в архиве: %1$s. KaiHatch сохранил всё, что удалось прочитать, поэтому может не открыться.</string>
+    <string name="unpack_damaged_skipped">Уже было повреждено в архиве, поэтому пропущено: %1$s. Всё остальное распаковано.</string>
+    <string name="unpack_damaged_kept">Повреждено в архиве ещё до распаковки: %1$s. KaiHatch сохранил всё, что удалось прочитать, но может не открыться.</string>
     <string name="password_show">Показать пароль</string>
     <string name="password_hide">Скрыть пароль</string>
     <string name="error_selected_file_fallback">Выбранный файл</string>

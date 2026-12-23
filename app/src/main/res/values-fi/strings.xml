@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Tällä arkistolla on salasana. Anna se ja yritä uudelleen.</string>
     <string name="unpack_encryption_unsupported">Tämä ZIP on lukittu AES-salauksella, jota KaiHatch ei voi avata. Arkistoa ei ole muutettu.</string>
     <string name="unpack_damaged_title">Joitakin tiedostoja ei voitu purkaa</string>
-    <string name="unpack_damaged_stopped">%1$s on vioittunut arkistossa, joten purkaminen pysähtyi siihen.</string>
+    <string name="unpack_damaged_stopped">%1$s oli jo valmiiksi vioittunut arkistossa, joten purkaminen pysähtyi siihen.</string>
     <string name="unpack_damaged_restore_hint">Saat muut tiedostot palauttamalla ZIP-tiedoston ja purkamalla sen tavalla %1$s.</string>
-    <string name="unpack_damaged_skipped">Vioittuneet ja ohitetut: %1$s. Kaikki muu purettiin.</string>
-    <string name="unpack_damaged_kept">Vioittunut arkistossa: %1$s. KaiHatch säilytti sen, minkä pystyi lukemaan, joten se ei ehkä avaudu.</string>
+    <string name="unpack_damaged_skipped">Vioittunut arkistossa jo valmiiksi, joten ohitettiin: %1$s. Kaikki muu purettiin.</string>
+    <string name="unpack_damaged_kept">Vioittunut arkistossa jo ennen purkamista: %1$s. KaiHatch tallensi sen, minkä pystyi lukemaan, mutta se ei ehkä avaudu.</string>
     <string name="password_show">Näytä salasana</string>
     <string name="password_hide">Piilota salasana</string>
     <string name="error_selected_file_fallback">Valittu tiedosto</string>

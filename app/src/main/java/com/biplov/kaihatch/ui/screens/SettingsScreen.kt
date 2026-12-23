@@ -88,6 +88,7 @@ private val PaletteRows = AppAccentPalette.entries.chunked(2)
 fun SettingsScreen(
     viewModel: HatchViewModel,
     topInsetPadding: Dp = 8.dp,
+    onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -472,7 +473,8 @@ fun SettingsScreen(
             SettingsAboutCard(
                 isDark = isDark,
                 isCheckingForUpdates = isCheckingForUpdates,
-                onCheckForUpdates = { viewModel.checkForUpdatesManually() }
+                onCheckForUpdates = { viewModel.checkForUpdatesManually() },
+                onOpenLicenses = onOpenLicenses
             )
         }
     }

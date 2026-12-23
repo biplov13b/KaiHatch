@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">此压缩包有密码。请输入密码后重试。</string>
     <string name="unpack_encryption_unsupported">此 ZIP 使用 AES 加密锁定，KaiHatch 无法打开。压缩包未作任何更改。</string>
     <string name="unpack_damaged_title">部分文件无法解压</string>
-    <string name="unpack_damaged_stopped">压缩包中的 %1$s 已损坏，因此解压在该处停止。</string>
+    <string name="unpack_damaged_stopped">%1$s 在压缩包中原本就已损坏，因此解压在该处停止。</string>
     <string name="unpack_damaged_restore_hint">要获取其他文件，请先恢复 ZIP，再用“%1$s”方式解压。</string>
-    <string name="unpack_damaged_skipped">因损坏而跳过：%1$s。其他文件均已解压。</string>
-    <string name="unpack_damaged_kept">压缩包中已损坏：%1$s。KaiHatch 保留了能读取的部分，因此可能无法打开。</string>
+    <string name="unpack_damaged_skipped">在压缩包中原本就已损坏，已跳过：%1$s。其他文件均已解压。</string>
+    <string name="unpack_damaged_kept">解压前就已在压缩包中损坏：%1$s。KaiHatch 保存了能读取的部分，但可能无法打开。</string>
     <string name="password_show">显示密码</string>
     <string name="password_hide">隐藏密码</string>
     <string name="error_selected_file_fallback">所选文件</string>

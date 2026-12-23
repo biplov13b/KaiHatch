@@ -49,8 +49,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,8 +74,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.biplov.kaihatch.BuildConfig
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.ui.components.HapticUtil
@@ -202,12 +198,11 @@ fun SettingsAboutCard(
     isDark: Boolean,
     isCheckingForUpdates: Boolean = false,
     onCheckForUpdates: () -> Unit = {},
+    onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-
-    var showLicensesModal by rememberSaveable { mutableStateOf(false) }
 
     val primary = MaterialTheme.colorScheme.primary
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
@@ -520,7 +515,7 @@ fun SettingsAboutCard(
                 .border(1.dp, licensesRowBorder, LicensesRowShape)
                 .clickable {
                     HapticUtil.performUIHaptic(view)
-                    showLicensesModal = true
+                    onOpenLicenses()
                 }
                 .semantics {
                     role = Role.Button
@@ -568,12 +563,6 @@ fun SettingsAboutCard(
                 modifier = Modifier.size(20.dp)
             )
         }
-    }
-
-    if (showLicensesModal) {
-        OpenSourceLicensesDialog(
-            onDismiss = { showLicensesModal = false }
-        )
     }
 }
 
@@ -794,8 +783,9 @@ private fun KofiCoffeeCupIcon(
     }
 }
 
+/** Covers the whole app. A separate window would start below the camera cutout and lose its end on some phones. */
 @Composable
-internal fun OpenSourceLicensesDialog(
+internal fun OpenSourceLicensesScreen(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -803,124 +793,115 @@ internal fun OpenSourceLicensesDialog(
 
     BackHandler(onBack = onDismiss)
 
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
+    val topBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val bottomBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("open_source_licenses_screen"),
+        color = MaterialTheme.colorScheme.background
     ) {
-        // Read inside the dialog: its window can already start below the status bar
-        val topBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        val bottomBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag("open_source_licenses_screen"),
-            color = MaterialTheme.colorScheme.background
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopCenter
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 640.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        top = topBarInset + 12.dp,
+                        bottom = bottomBarInset + 28.dp,
+                        start = 16.dp,
+                        end = 16.dp
+                    ),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .widthIn(max = 640.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(
-                            top = topBarInset + 12.dp,
-                            bottom = bottomBarInset + 28.dp,
-                            start = 16.dp,
-                            end = 16.dp
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                    IconButton(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            onDismiss()
+                        },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("close_licenses_screen_button")
                     ) {
-                        IconButton(
-                            onClick = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                onDismiss()
-                            },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("close_licenses_screen_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.nav_back_to_settings),
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.about_licenses_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.nav_back_to_settings),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.about_licenses_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
 
-                    LicenseSectionLabel(stringResource(R.string.about_app_name))
-                    LicenseCard {
-                        LicenseTitle(stringResource(R.string.licenses_app_copyright))
-                        LicenseBody(stringResource(R.string.licenses_app_body))
-                        TextButton(
-                            onClick = {
-                                HapticUtil.performUIHaptic(view)
-                                openExternalUrl(context, APACHE_2_LICENSE_URL)
-                            },
-                            contentPadding = PaddingValues(0.dp),
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("licenses_view_apache2_button")
-                        ) {
-                            Text(stringResource(R.string.licenses_apache_button))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
-                    LicenseSectionLabel(stringResource(R.string.licenses_inspiration_badge))
-                    LicenseCard {
-                        LicenseTitle(stringResource(R.string.licenses_inspiration_title))
-                        LicenseBody(stringResource(R.string.licenses_inspiration_body))
-                    }
-
-                    LicenseSectionLabel(stringResource(R.string.licenses_third_party_header))
-                    Column(
+                LicenseSectionLabel(stringResource(R.string.about_app_name))
+                LicenseCard {
+                    LicenseTitle(stringResource(R.string.licenses_app_copyright))
+                    LicenseBody(stringResource(R.string.licenses_app_body))
+                    TextButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            openExternalUrl(context, APACHE_2_LICENSE_URL)
+                        },
+                        contentPadding = PaddingValues(0.dp),
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(LicenseItemCardShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .heightIn(min = 48.dp)
+                            .testTag("licenses_view_apache2_button")
                     ) {
-                        VERIFIED_THIRD_PARTY_NOTICES.forEachIndexed { index, notice ->
-                            if (index > 0) {
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-                            }
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                LicenseTitle(notice.name)
-                                LicenseBody("${notice.license} · ${notice.copyrightHolder}")
-                            }
+                        Text(stringResource(R.string.licenses_apache_button))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+
+                LicenseSectionLabel(stringResource(R.string.licenses_inspiration_badge))
+                LicenseCard {
+                    LicenseTitle(stringResource(R.string.licenses_inspiration_title))
+                    LicenseBody(stringResource(R.string.licenses_inspiration_body))
+                }
+
+                LicenseSectionLabel(stringResource(R.string.licenses_third_party_header))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(LicenseItemCardShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    VERIFIED_THIRD_PARTY_NOTICES.forEachIndexed { index, notice ->
+                        if (index > 0) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                        }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            LicenseTitle(notice.name)
+                            LicenseBody("${notice.license} · ${notice.copyrightHolder}")
                         }
                     }
+                }
 
-                    LicenseSectionLabel(stringResource(R.string.licenses_0bsd_title))
-                    LicenseCard {
-                        LicenseBody(stringResource(R.string.licenses_0bsd_body))
-                    }
+                LicenseSectionLabel(stringResource(R.string.licenses_0bsd_title))
+                LicenseCard {
+                    LicenseBody(stringResource(R.string.licenses_0bsd_body))
                 }
             }
         }

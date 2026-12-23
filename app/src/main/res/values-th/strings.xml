@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">ไฟล์บีบอัดนี้มีรหัสผ่าน ป้อนรหัสผ่านแล้วลองอีกครั้ง</string>
     <string name="unpack_encryption_unsupported">ZIP นี้ล็อกด้วยการเข้ารหัส AES ซึ่ง KaiHatch เปิดไม่ได้ ไฟล์บีบอัดไม่ถูกเปลี่ยนแปลง</string>
     <string name="unpack_damaged_title">แตกไฟล์บางไฟล์ไม่ได้</string>
-    <string name="unpack_damaged_stopped">%1$s เสียหายอยู่ในไฟล์บีบอัด การแตกไฟล์จึงหยุดที่ไฟล์นั้น</string>
+    <string name="unpack_damaged_stopped">%1$s เสียหายในไฟล์บีบอัดอยู่แล้ว การแตกไฟล์จึงหยุดที่ไฟล์นั้น</string>
     <string name="unpack_damaged_restore_hint">หากต้องการไฟล์อื่น ให้กู้คืน ZIP แล้วแตกไฟล์ด้วยวิธี %1$s</string>
-    <string name="unpack_damaged_skipped">เสียหายและถูกข้าม: %1$s ไฟล์อื่นทั้งหมดแตกเรียบร้อยแล้ว</string>
-    <string name="unpack_damaged_kept">เสียหายในไฟล์บีบอัด: %1$s KaiHatch เก็บส่วนที่อ่านได้ไว้ จึงอาจเปิดไม่ได้</string>
+    <string name="unpack_damaged_skipped">เสียหายในไฟล์บีบอัดอยู่แล้ว จึงข้ามไป: %1$s ไฟล์อื่นทั้งหมดแตกเรียบร้อยแล้ว</string>
+    <string name="unpack_damaged_kept">เสียหายในไฟล์บีบอัดอยู่แล้วก่อนแตกไฟล์: %1$s KaiHatch บันทึกส่วนที่อ่านได้ไว้ แต่อาจเปิดไม่ได้</string>
     <string name="password_show">แสดงรหัสผ่าน</string>
     <string name="password_hide">ซ่อนรหัสผ่าน</string>
     <string name="error_selected_file_fallback">ไฟล์ที่เลือก</string>

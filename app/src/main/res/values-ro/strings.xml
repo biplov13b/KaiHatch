@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Această arhivă are o parolă. Introdu-o și încearcă din nou.</string>
     <string name="unpack_encryption_unsupported">Acest ZIP este blocat cu criptare AES, pe care KaiHatch nu o poate deschide. Arhiva nu a fost modificată.</string>
     <string name="unpack_damaged_title">Unele fișiere nu au putut fi despachetate</string>
-    <string name="unpack_damaged_stopped">%1$s este deteriorat în arhivă, așa că despachetarea s-a oprit acolo.</string>
+    <string name="unpack_damaged_stopped">%1$s era deja deteriorat în arhivă, așa că despachetarea s-a oprit acolo.</string>
     <string name="unpack_damaged_restore_hint">Pentru a obține celelalte fișiere, restaurează ZIP-ul, apoi despachetează-l cu metoda %1$s.</string>
-    <string name="unpack_damaged_skipped">Deteriorate în arhivă și omise: %1$s. Restul a fost despachetat.</string>
-    <string name="unpack_damaged_kept">Deteriorat în arhivă: %1$s. KaiHatch a păstrat ce a putut citi, așa că s-ar putea să nu se deschidă.</string>
+    <string name="unpack_damaged_skipped">Deteriorat deja în arhivă, așa că a fost omis: %1$s. Restul a fost despachetat.</string>
+    <string name="unpack_damaged_kept">Deteriorat în arhivă încă dinainte de despachetare: %1$s. KaiHatch a salvat ce a putut citi, dar s-ar putea să nu se deschidă.</string>
     <string name="password_show">Afișează parola</string>
     <string name="password_hide">Ascunde parola</string>
     <string name="error_selected_file_fallback">Fișierul selectat</string>

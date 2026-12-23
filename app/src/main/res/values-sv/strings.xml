@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">Det här arkivet har ett lösenord. Ange det och försök igen.</string>
     <string name="unpack_encryption_unsupported">Den här ZIP-filen är låst med AES-kryptering, som KaiHatch inte kan öppna. Arkivet har inte ändrats.</string>
     <string name="unpack_damaged_title">Vissa filer kunde inte packas upp</string>
-    <string name="unpack_damaged_stopped">%1$s är skadad i arkivet, så uppackningen stannade där.</string>
+    <string name="unpack_damaged_stopped">%1$s var redan skadad i arkivet, så uppackningen stannade där.</string>
     <string name="unpack_damaged_restore_hint">Återställ ZIP-filen och packa upp den med %1$s för att få de andra filerna.</string>
-    <string name="unpack_damaged_skipped">Skadade i arkivet och överhoppade: %1$s. Allt annat packades upp.</string>
-    <string name="unpack_damaged_kept">Skadat i arkivet: %1$s. KaiHatch behöll det som gick att läsa, så det kanske inte går att öppna.</string>
+    <string name="unpack_damaged_skipped">Redan skadat i arkivet och därför överhoppat: %1$s. Allt annat packades upp.</string>
+    <string name="unpack_damaged_kept">Redan skadat i arkivet före uppackningen: %1$s. KaiHatch sparade det som gick att läsa, men det kanske inte går att öppna.</string>
     <string name="password_show">Visa lösenord</string>
     <string name="password_hide">Dölj lösenord</string>
     <string name="error_selected_file_fallback">Vald fil</string>

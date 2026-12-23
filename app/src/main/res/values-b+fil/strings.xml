@@ -608,10 +608,10 @@
     <string name="unpack_password_needed">May password ang archive na ito. Ilagay ito at subukan ulit.</string>
     <string name="unpack_encryption_unsupported">Naka-lock ang ZIP na ito gamit ang AES encryption, na hindi kayang buksan ng KaiHatch. Hindi nabago ang archive.</string>
     <string name="unpack_damaged_title">May mga file na hindi na-unpack</string>
-    <string name="unpack_damaged_stopped">Sira ang %1$s sa loob ng archive, kaya doon huminto ang pag-unpack.</string>
+    <string name="unpack_damaged_stopped">Sira na ang %1$s sa archive, kaya doon huminto ang pag-unpack.</string>
     <string name="unpack_damaged_restore_hint">Para makuha ang ibang file, i-restore ang ZIP, pagkatapos ay i-unpack ito gamit ang %1$s.</string>
-    <string name="unpack_damaged_skipped">Sira sa archive at nilaktawan: %1$s. Na-unpack ang lahat ng iba pa.</string>
-    <string name="unpack_damaged_kept">Sira sa archive: %1$s. Itinago ng KaiHatch ang nabasa nito, kaya maaaring hindi ito mabuksan.</string>
+    <string name="unpack_damaged_skipped">Sira na sa archive kaya nilaktawan: %1$s. Na-unpack ang lahat ng iba pa.</string>
+    <string name="unpack_damaged_kept">Sira na sa archive bago pa i-unpack: %1$s. Na-save ng KaiHatch ang nabasa nito, pero maaaring hindi ito mabuksan.</string>
     <string name="password_show">Ipakita ang password</string>
     <string name="password_hide">Itago ang password</string>
     <string name="error_selected_file_fallback">Napiling file</string>
