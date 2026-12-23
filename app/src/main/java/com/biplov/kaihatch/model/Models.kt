@@ -689,7 +689,9 @@ data class ExtractionProgress(
     val totalFolders: Int = 0,
     val completedFolders: Int = 0,
     /** Some names had to be changed. The log lists them. */
-    val hasRenamedFiles: Boolean = false
+    val hasRenamedFiles: Boolean = false,
+    /** The one file that the parts of a split archive were joined into, when it is still there. */
+    val joinedArchiveName: String? = null
 ) {
     /** The counts to show: files only. */
     val totalFiles: Int

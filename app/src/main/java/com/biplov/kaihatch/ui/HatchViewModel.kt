@@ -40,6 +40,7 @@ import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.OperationRecord
 import com.biplov.kaihatch.model.ResumeJournalState
+import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.VerificationLevel
 import com.biplov.kaihatch.model.VerificationStatus
 import com.biplov.kaihatch.model.ZipEntryInfo
@@ -404,7 +405,17 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
     fun clearConsoleLogs() {
         consoleLogStore.clear()
         val cleared = publishConsoleLogs()
-        _extractionProgress.update { it.copy(journalLogs = cleared) }
+        _extractionProgress.update {
+            when {
+                it.status.isActiveSession -> it.copy(journalLogs = cleared)
+                // The notes about damaged and renamed files go with the log that explains them.
+                it.status == ExtractionStatus.ERROR && it.problem == UnpackProblem.DAMAGED_FILES_SKIPPED ->
+                    ExtractionProgress(journalLogs = cleared)
+                it.status == ExtractionStatus.COMPLETED ->
+                    it.copy(journalLogs = cleared, problem = null, damagedFiles = emptyList(), hasRenamedFiles = false)
+                else -> it.copy(journalLogs = cleared)
+            }
+        }
     }
 
     internal fun appendConsoleLinesForTest(lines: List<String>) {
@@ -949,6 +960,12 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
 
     private var selectJob: Job? = null
 
+    /** The file that the parts of a split archive were last joined into. */
+    private var joinedSplitArchive: File? = null
+
+    /** True while only the files selected in Explorer are being unpacked. */
+    private var isUnpackingSelection = false
+
     /**
      * Deselects / dismisses the currently selected archive on the Extract screen so the user
      * can return to the clean unselected state or pick a different file without extracting.
@@ -1134,6 +1151,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         val reason = when (result) {
             is SplitArchives.Result.Ready -> {
                 if (result.joined) {
+                    joinedSplitArchive = result.file
                     appendConsoleLines(listOf("[Split] Joined the parts into ${result.file.name}"), flushImmediately = false)
                     Toast.makeText(app, strings.getString(R.string.split_joined, result.file.name), Toast.LENGTH_LONG).show()
                 }
@@ -1571,6 +1589,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         val hatchMode = _isHatchMode.value && selectedEntriesOnly == null && summary.format != ArchiveFormat.TAR_GZ
         val pass = _archivePassword.value.ifEmpty { null }
 
+        isUnpackingSelection = selectedEntriesOnly != null
+
         // Immediately reflect active state so UI never lags while resolving SAF directories
         _lastCompletedTarget.value = null
         _isFloatingControlsExpanded.value = false
@@ -1711,6 +1731,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         val startTime = System.currentTimeMillis()
         val pass = _archivePassword.value.ifEmpty { resumeState.password }
 
+        isUnpackingSelection = false
         _lastCompletedTarget.value = null
         _isFloatingControlsExpanded.value = false
         _showStopConfirmDialog.value = false
@@ -1764,6 +1785,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         val app = getApplication<Application>()
         val locCtx = localizedAppContext
         val startTime = System.currentTimeMillis()
+        isUnpackingSelection = false
         _lastCompletedTarget.value = null
         _isFloatingControlsExpanded.value = false
         _showStopConfirmDialog.value = false
@@ -1930,7 +1952,18 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             refreshPendingResumeStates()
         }
 
-        val normalizedProgress = progress.copy(journalLogs = mergedLogs).let {
+        val joinedArchiveName = joinedSplitArchive
+            ?.takeIf { progress.status == ExtractionStatus.COMPLETED && !progress.isHatchMode && it == _selectedArchiveFile.value }
+            ?.name
+        // The archive is done, so only the result stays on screen. After unpacking a selection there may be more to unpack.
+        if (progress.status == ExtractionStatus.COMPLETED && !isUnpackingSelection) {
+            _selectedArchiveFile.value = null
+            _selectedSafUri.value = null
+            _archiveSummary.value = null
+            if (progress.isHatchMode) closeExplorerArchive()
+        }
+
+        val normalizedProgress = progress.copy(journalLogs = mergedLogs, joinedArchiveName = joinedArchiveName).let {
             if (it.status == ExtractionStatus.ERROR || it.status == ExtractionStatus.CANCELLED) {
                 it.withTotalsFrom(previous)
             } else {
@@ -1962,13 +1995,6 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             ExtractionStatus.COMPLETED -> {
                 _isFloatingControlsExpanded.value = false
                 _showStopConfirmDialog.value = false
-                if (progress.isHatchMode) {
-                    _selectedArchiveFile.value = null
-                    _selectedSafUri.value = null
-                    _archiveSummary.value = null
-                    closeExplorerArchive()
-                }
-
                 val duration = System.currentTimeMillis() - startTime
                 val outDir = progress.outputDirectory
                 val finalDestination = if (!outDir.isNullOrEmpty()) {
@@ -2828,7 +2854,12 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 } else if (_exploringSafUri.value != null) {
                     selectSafUriZeroCopy(_exploringSafUri.value!!)
                 }
-                kotlinx.coroutines.delay(150)
+                // Opening one archive can hand over to another job, so wait for the last one.
+                do {
+                    val opening = selectJob
+                    opening?.join()
+                } while (opening !== selectJob)
+                if (_archiveSummary.value == null || _extractionProgress.value.status == ExtractionStatus.ERROR) return@launch
             }
             startExtraction(selectedEntriesOnly = selected)
             _selectedExplorerPaths.value = emptySet()

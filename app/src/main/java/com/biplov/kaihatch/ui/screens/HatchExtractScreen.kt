@@ -173,6 +173,9 @@ private const val INLINE_ANIMATED_NODE_LIMIT = 30
 private const val LARGE_FOLDER_HEAD_BATCH = 24
 private const val MAX_CLOSING_VIEWPORT_NODES = 16
 
+/** Scroll target that means the top of the list, where the result card is. */
+private const val SCROLL_TO_RESULT = "result_card"
+
 /**
  * Resolves the exact [ExtractedFolderEntry] associated with a completed extraction operation.
  *
@@ -593,13 +596,19 @@ fun HatchExtractScreen(
                 viewModel.collapseAllSubfolders()
                 expandedFolderPath = matched.id
                 handledAutoExpandCompletionKey = completionKey
-                pendingScrollFolderId = matched.id
+                // Without an open archive the result card is at the top, with the new folder right below it.
+                pendingScrollFolderId = if (archiveSummary == null) SCROLL_TO_RESULT else matched.id
             }
         }
     }
 
     LaunchedEffect(pendingScrollFolderId, extractedFolders) {
         val targetId = pendingScrollFolderId ?: return@LaunchedEffect
+        if (targetId == SCROLL_TO_RESULT) {
+            lazyListState.animateScrollToItem(0)
+            pendingScrollFolderId = null
+            return@LaunchedEffect
+        }
         val folderIdx = extractedFolders.indexOfFirst { it.id == targetId }
         if (folderIdx < 0) return@LaunchedEffect
 
@@ -1763,9 +1772,13 @@ fun HatchExtractScreen(
 
         // Completed State Card + Console
         if (extractionStatus == ExtractionStatus.COMPLETED) {
+            val isFolderStillThere = remember(extractedFolders, lastCompletedTarget, completedOutputDirectory) {
+                resolveTargetExtractedFolder(extractedFolders, lastCompletedTarget, completedOutputDirectory) != null
+            }
             ExtractionCompletedCard(
                 progressState = progressState,
                 consoleLogsState = consoleLogsState,
+                showFilesButton = isFolderStillThere,
                 primary = primary,
                 onClearLogs = { viewModel.clearConsoleLogs() },
                 onViewFilesClick = { outputDir ->
@@ -3024,6 +3037,7 @@ private fun LiveExtractionHudCard(
 private fun ExtractionCompletedCard(
     progressState: State<ExtractionProgress>,
     consoleLogsState: State<List<String>>,
+    showFilesButton: Boolean,
     primary: Color,
     onClearLogs: () -> Unit,
     onViewFilesClick: (String?) -> Unit
@@ -3084,7 +3098,7 @@ private fun ExtractionCompletedCard(
                     }
                 }
 
-                if (progress.outputDirectory != null) {
+                if (showFilesButton) {
                     TextButton(
                         onClick = { onViewFilesClick(progress.outputDirectory) },
                         modifier = Modifier.testTag("view_extracted_files_button")
@@ -3098,6 +3112,16 @@ private fun ExtractionCompletedCard(
             }
 
             DamagedFilesNote(progress, modifier = Modifier.padding(top = 12.dp))
+            progress.joinedArchiveName?.let { name ->
+                Text(
+                    text = stringResource(R.string.split_joined, StorageHelper.isolateLtr(name)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .padding(top = 12.dp)
+                        .testTag("joined_archive_note")
+                )
+            }
             if (progress.hasRenamedFiles) {
                 Text(
                     text = stringResource(R.string.unpack_renamed_note),

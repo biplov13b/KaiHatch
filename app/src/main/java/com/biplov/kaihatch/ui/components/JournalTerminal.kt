@@ -211,6 +211,7 @@ fun JournalTerminal(
                                 contentType = { _, _ -> "log_line" }
                             ) { _, line ->
                                 val lineColor = when {
+                                    line.contains("RENAMED: ") -> tertiaryColor
                                     line.contains("Truncated", ignoreCase = true) ||
                                         line.contains("Reclaimed", ignoreCase = true) ||
                                         line.contains("ftruncate", ignoreCase = true) -> primaryColor
