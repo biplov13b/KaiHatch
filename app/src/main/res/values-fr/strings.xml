@@ -604,6 +604,13 @@
     <string name="open_failed_title">Impossible d\'ouvrir %1$s</string>
     <string name="open_failed_not_archive">Ce n’est pas une archive que KaiHatch peut lire. Il ouvre les formats ZIP, 7Z, APK, TAR et TAR.GZ.</string>
     <string name="open_failed_damaged">L\'archive semble endommagée ou incomplète. Essayez de la télécharger ou de la copier à nouveau.</string>
+    <string name="split_joining">Assemblage des parties de %1$s. Les grandes archives prennent un peu de temps.</string>
+    <string name="split_joined">Parties assemblées dans %1$s. Les parties séparées ont été supprimées.</string>
+    <string name="split_part_missing">Il manque %1$s. Placez toutes les parties dans un même dossier et réessayez. Vos fichiers n\'ont pas été modifiés.</string>
+    <string name="split_incomplete">Une partie manque ou est incomplète, les parties n\'ont donc pas été assemblées. Vos fichiers n\'ont pas été modifiés.</string>
+    <string name="split_no_space">L\'assemblage nécessite %1$s d\'espace libre, mais seuls %2$s sont disponibles. Vos fichiers n\'ont pas été modifiés.</string>
+    <string name="split_join_failed">Impossible d\'assembler les parties. Vos fichiers n\'ont pas été modifiés.</string>
+    <string name="split_only_one_visible">KaiHatch ne voit que cette partie. Autorisez « %1$s » dans les paramètres, puis rouvrez l\'archive depuis le stockage du téléphone.</string>
     <string name="unpack_wrong_password">Mot de passe incorrect. L\'archive n\'a pas été modifiée. Vérifiez le mot de passe et réessayez.</string>
     <string name="unpack_password_needed">Cette archive a un mot de passe. Saisissez-le et réessayez.</string>
     <string name="unpack_encryption_unsupported">Ce ZIP est verrouillé par un chiffrement AES que KaiHatch ne peut pas ouvrir. L\'archive n\'a pas été modifiée.</string>

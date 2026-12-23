@@ -604,6 +604,13 @@
     <string name="open_failed_title">Nu se poate deschide %1$s</string>
     <string name="open_failed_not_archive">Nu este o arhivă pe care KaiHatch o poate citi. Deschide ZIP, 7Z, APK, TAR și TAR.GZ.</string>
     <string name="open_failed_damaged">Arhiva pare deteriorată sau incompletă. Încearcă să o descarci sau să o copiezi din nou.</string>
+    <string name="split_joining">Se unesc părțile arhivei %1$s. La arhivele mari durează puțin.</string>
+    <string name="split_joined">Părțile au fost unite în %1$s. Părțile separate au fost eliminate.</string>
+    <string name="split_part_missing">Lipsește %1$s. Pune toate părțile într-un singur dosar și încearcă din nou. Fișierele tale nu au fost modificate.</string>
+    <string name="split_incomplete">O parte lipsește sau este incompletă, așa că părțile nu au fost unite. Fișierele tale nu au fost modificate.</string>
+    <string name="split_no_space">Unirea părților necesită %1$s spațiu liber, dar sunt liberi doar %2$s. Fișierele tale nu au fost modificate.</string>
+    <string name="split_join_failed">Părțile nu au putut fi unite. Fișierele tale nu au fost modificate.</string>
+    <string name="split_only_one_visible">KaiHatch vede doar această parte. Permite „%1$s” în Setări, apoi deschide din nou arhiva din stocarea telefonului.</string>
     <string name="unpack_wrong_password">Parolă greșită. Arhiva nu a fost modificată. Verifică parola și încearcă din nou.</string>
     <string name="unpack_password_needed">Această arhivă are o parolă. Introdu-o și încearcă din nou.</string>
     <string name="unpack_encryption_unsupported">Acest ZIP este blocat cu criptare AES, pe care KaiHatch nu o poate deschide. Arhiva nu a fost modificată.</string>

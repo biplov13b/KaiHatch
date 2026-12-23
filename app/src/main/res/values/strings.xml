@@ -604,6 +604,13 @@
     <string name="open_failed_title">Can\'t open %1$s</string>
     <string name="open_failed_not_archive">It isn\'t an archive KaiHatch can read. It opens ZIP, 7Z, APK, TAR and TAR.GZ.</string>
     <string name="open_failed_damaged">The archive looks damaged or incomplete. Try downloading or copying it again.</string>
+    <string name="split_joining">Joining the parts of %1$s. Large archives take a while.</string>
+    <string name="split_joined">Joined into %1$s. The separate parts were removed.</string>
+    <string name="split_part_missing">%1$s is missing. Put all the parts in one folder and try again. Your files weren\'t changed.</string>
+    <string name="split_incomplete">A part is missing or incomplete, so the parts weren\'t joined. Your files weren\'t changed.</string>
+    <string name="split_no_space">Joining the parts needs %1$s of free space, and only %2$s is free. Your files weren\'t changed.</string>
+    <string name="split_join_failed">The parts couldn\'t be joined. Your files weren\'t changed.</string>
+    <string name="split_only_one_visible">KaiHatch can only see this one part. Allow \"%1$s\" in Settings, then open the archive again from your phone\'s storage.</string>
     <string name="unpack_wrong_password">Wrong password. The archive hasn\'t been changed. Check the password and try again.</string>
     <string name="unpack_password_needed">This archive has a password. Enter it and try again.</string>
     <string name="unpack_encryption_unsupported">This ZIP is locked with AES encryption, which KaiHatch can\'t open. The archive hasn\'t been changed.</string>

@@ -394,7 +394,7 @@ object ArchiveVerifierEngine {
                         level = level,
                         status = VerificationStatus.UNSUPPORTED,
                         summaryMessage = "Unmerged split ZIP volume",
-                        detailMessage = "Select the .zip.001 primary volume in local storage to reassemble before verifying.",
+                        detailMessage = "Open the .001 file from the phone's storage first, so the parts can be joined.",
                         sourceFingerprint = initialFingerprint,
                         elapsedTimeMs = (System.currentTimeMillis() - startTime).coerceAtLeast(0L)
                     )

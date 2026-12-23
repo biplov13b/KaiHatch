@@ -604,6 +604,13 @@
     <string name="open_failed_title">No se puede abrir %1$s</string>
     <string name="open_failed_not_archive">No es un archivo que KaiHatch pueda leer. Abre ZIP, 7Z, APK, TAR y TAR.GZ.</string>
     <string name="open_failed_damaged">El archivo parece dañado o incompleto. Prueba a descargarlo o copiarlo de nuevo.</string>
+    <string name="split_joining">Uniendo las partes de %1$s. Los archivos grandes tardan un poco.</string>
+    <string name="split_joined">Partes unidas en %1$s. Se eliminaron las partes separadas.</string>
+    <string name="split_part_missing">Falta %1$s. Pon todas las partes en una carpeta e inténtalo de nuevo. Tus archivos no han cambiado.</string>
+    <string name="split_incomplete">Falta una parte o está incompleta, así que no se unieron. Tus archivos no han cambiado.</string>
+    <string name="split_no_space">Para unir las partes se necesitan %1$s libres y solo hay %2$s. Tus archivos no han cambiado.</string>
+    <string name="split_join_failed">No se pudieron unir las partes. Tus archivos no han cambiado.</string>
+    <string name="split_only_one_visible">KaiHatch solo puede ver esta parte. Permite \"%1$s\" en Ajustes y vuelve a abrir el archivo desde el almacenamiento del teléfono.</string>
     <string name="unpack_wrong_password">Contraseña incorrecta. El archivo comprimido no ha cambiado. Revisa la contraseña e inténtalo de nuevo.</string>
     <string name="unpack_password_needed">Este archivo comprimido tiene contraseña. Introdúcela e inténtalo de nuevo.</string>
     <string name="unpack_encryption_unsupported">Este ZIP está bloqueado con cifrado AES, que KaiHatch no puede abrir. El ZIP no ha cambiado.</string>

@@ -604,6 +604,13 @@
     <string name="open_failed_title">Nie można otworzyć %1$s</string>
     <string name="open_failed_not_archive">To nie jest archiwum, które KaiHatch potrafi odczytać. Otwiera ZIP, 7Z, APK, TAR i TAR.GZ.</string>
     <string name="open_failed_damaged">Archiwum wygląda na uszkodzone lub niekompletne. Spróbuj pobrać lub skopiować je ponownie.</string>
+    <string name="split_joining">Łączenie części archiwum %1$s. Przy dużych archiwach to chwilę potrwa.</string>
+    <string name="split_joined">Połączono w %1$s. Osobne części zostały usunięte.</string>
+    <string name="split_part_missing">Brakuje %1$s. Umieść wszystkie części w jednym folderze i spróbuj ponownie. Twoje pliki nie zostały zmienione.</string>
+    <string name="split_incomplete">Brakuje części lub jest niekompletna, więc nie połączono części. Twoje pliki nie zostały zmienione.</string>
+    <string name="split_no_space">Połączenie części wymaga %1$s wolnego miejsca, a wolne jest tylko %2$s. Twoje pliki nie zostały zmienione.</string>
+    <string name="split_join_failed">Nie udało się połączyć części. Twoje pliki nie zostały zmienione.</string>
+    <string name="split_only_one_visible">KaiHatch widzi tylko tę jedną część. Zezwól na „%1$s” w ustawieniach, a potem otwórz archiwum ponownie z pamięci telefonu.</string>
     <string name="unpack_wrong_password">Nieprawidłowe hasło. Archiwum nie zostało zmienione. Sprawdź hasło i spróbuj ponownie.</string>
     <string name="unpack_password_needed">To archiwum ma hasło. Wpisz je i spróbuj ponownie.</string>
     <string name="unpack_encryption_unsupported">Ten plik ZIP jest zablokowany szyfrowaniem AES, którego KaiHatch nie może otworzyć. Archiwum nie zostało zmienione.</string>

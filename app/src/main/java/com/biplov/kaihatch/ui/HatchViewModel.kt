@@ -23,6 +23,7 @@ import com.biplov.kaihatch.engine.ArchiveVerifierEngine
 import com.biplov.kaihatch.engine.HatchCompressEngine
 import com.biplov.kaihatch.engine.KaiHatchEngine
 import com.biplov.kaihatch.engine.SpaceLabEngine
+import com.biplov.kaihatch.engine.SplitArchives
 import com.biplov.kaihatch.engine.ZipParser
 import com.biplov.kaihatch.model.AppAccentPalette
 import com.biplov.kaihatch.model.AppLanguage
@@ -52,6 +53,8 @@ import com.biplov.kaihatch.updater.UpdateNotificationHelper
 import com.biplov.kaihatch.updater.UpdateUiEvent
 import com.biplov.kaihatch.updater.UpdateWorkScheduler
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -68,6 +71,7 @@ import java.io.FileOutputStream
 import java.util.UUID
 
 import android.provider.DocumentsContract
+import android.widget.Toast
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import java.util.concurrent.atomic.AtomicBoolean
@@ -994,13 +998,7 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         _selectedArchiveFile.value = file
         selectJob = viewModelScope.launch {
             try {
-                val actualFile = withContext(Dispatchers.IO) {
-                    if (file.name.matches(Regex(".*\\.\\d{3}$"))) {
-                        StorageHelper.reassembleSplitVolumesInPlace(file)
-                    } else {
-                        file
-                    }
-                }
+                val actualFile = joinSplitArchive(file) ?: return@launch
                 _selectedArchiveFile.value = actualFile
                 val summary = withContext(Dispatchers.IO) {
                     val cap = resolveCurrentDestinationCapacity(actualFile.name)
@@ -1022,7 +1020,9 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                                     java.io.RandomAccessFile(actualFile, "r").use { raf ->
                                         ArchiveVerifierEngine.validateZipEocdAndZip64Structure(raf.channel, raf.length())
                                     }
-                                } catch (t: Throwable) {
+                                } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
                                     t.localizedMessage ?: t.javaClass.simpleName
                                 }
                             }
@@ -1114,6 +1114,64 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Returns the file to open, or null after showing why the parts of a split archive can't be joined. */
+    private suspend fun joinSplitArchive(file: File): File? {
+        val app = getApplication<Application>()
+        val result = withContext(Dispatchers.IO) {
+            val job = currentCoroutineContext()
+            SplitArchives.join(
+                picked = file,
+                onJoinStarted = {
+                    viewModelScope.launch {
+                        Toast.makeText(app, localizedAppContext.getString(R.string.split_joining, file.name), Toast.LENGTH_LONG).show()
+                    }
+                },
+                checkActive = { job.ensureActive() }
+            )
+        }
+        val strings = localizedAppContext
+        val reason = when (result) {
+            is SplitArchives.Result.Ready -> {
+                if (result.joined) {
+                    appendConsoleLines(listOf("[Split] Joined the parts into ${result.file.name}"), flushImmediately = false)
+                    Toast.makeText(app, strings.getString(R.string.split_joined, result.file.name), Toast.LENGTH_LONG).show()
+                }
+                if (result.file != file) refreshLocalFiles()
+                return result.file
+            }
+            is SplitArchives.Result.PartMissing -> strings.getString(R.string.split_part_missing, StorageHelper.isolateLtr(result.partName))
+            SplitArchives.Result.Incomplete -> strings.getString(R.string.split_incomplete)
+            is SplitArchives.Result.NotEnoughSpace -> strings.getString(
+                R.string.split_no_space,
+                StorageHelper.formatBytes(result.neededBytes),
+                StorageHelper.formatBytes(result.freeBytes)
+            )
+            is SplitArchives.Result.Failed -> strings.getString(R.string.split_join_failed)
+        }
+        val cause = (result as? SplitArchives.Result.Failed)?.cause?.message
+        showSplitArchiveProblem(file.name, reason, cause, isSaf = false)
+        return null
+    }
+
+    private fun showSplitArchiveProblem(name: String, reason: String, cause: String?, isSaf: Boolean) {
+        _selectedArchiveFile.value = null
+        _selectedSafUri.value = null
+        _archiveSummary.value = null
+        val logs = appendConsoleLines(
+            listOfNotNull("[Archive Open Error] Cannot open the split archive '$name'", "[Cause] ${cause ?: reason}"),
+            flushImmediately = true
+        )
+        _extractionProgress.value = ExtractionProgress(
+            archiveName = name,
+            isZeroCopySaf = isSaf,
+            status = ExtractionStatus.ERROR,
+            isCrcValid = false,
+            errorMessage = reason,
+            journalLogs = logs,
+            openFailure = ArchiveOpenFailure.OTHER
+        )
+    }
+
     /**
      * Zero-Copy Direct SAF URI selection:
      * Inspects the archive directly from its ParcelFileDescriptor (supporting 6GB+ .7z, 2.5GB+ .apk,
@@ -1146,6 +1204,20 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 if (verifiedDirectFile != null) {
                     selectArchive(verifiedDirectFile)
+                    return@launch
+                }
+
+                // The picker gives access to this one part only, and on its own it would look damaged.
+                val lonePartName = withContext(Dispatchers.IO) { findLoneSplitPart(uri) }
+                if (lonePartName != null) {
+                    val strings = localizedAppContext
+                    val access = strings.getString(R.string.settings_all_files_access_title)
+                    showSplitArchiveProblem(
+                        name = lonePartName,
+                        reason = strings.getString(R.string.split_only_one_visible, access),
+                        cause = null,
+                        isSaf = true
+                    )
                     return@launch
                 }
 
@@ -1229,6 +1301,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                         openFailure = openFailure
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (t: Throwable) {
                 com.biplov.kaihatch.engine.CommonsCompressBufferStrategy.onLowMemoryCleanup()
                 val name = withContext(Dispatchers.IO) {
@@ -1258,6 +1332,18 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    /** The name of the picked file when it is one part of a split archive, or null when it can be opened as it is. */
+    private fun findLoneSplitPart(uri: Uri): String? {
+        val app = getApplication<Application>()
+        val name = StorageHelper.queryFileName(app, uri)?.takeIf(SplitArchives::looksLikePart) ?: return null
+        val isWhole = runCatching {
+            app.contentResolver.openFileDescriptor(uri, "r")?.use { descriptor ->
+                java.io.FileInputStream(descriptor.fileDescriptor).use { SplitArchives.isWholeArchive(it.channel, name) }
+            }
+        }.getOrNull() ?: false
+        return name.takeUnless { isWhole }
     }
 
     private fun openFailureFor(cause: Throwable, fileName: String): ArchiveOpenFailure =

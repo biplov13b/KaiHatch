@@ -604,6 +604,13 @@
     <string name="open_failed_title">Не вдається відкрити %1$s</string>
     <string name="open_failed_not_archive">Це не архів, який KaiHatch може прочитати. Підтримуються ZIP, 7Z, APK, TAR і TAR.GZ.</string>
     <string name="open_failed_damaged">Архів пошкоджений або неповний. Спробуйте завантажити або скопіювати його ще раз.</string>
+    <string name="split_joining">Об\'єднуємо частини %1$s. Великі архіви потребують часу.</string>
+    <string name="split_joined">Об\'єднано в %1$s. Окремі частини видалено.</string>
+    <string name="split_part_missing">Бракує %1$s. Помістіть усі частини в одну папку й повторіть спробу. Ваші файли не змінено.</string>
+    <string name="split_incomplete">Якоїсь частини бракує або вона неповна, тому частини не об\'єднано. Ваші файли не змінено.</string>
+    <string name="split_no_space">Для об\'єднання потрібно %1$s вільного місця, а вільно лише %2$s. Ваші файли не змінено.</string>
+    <string name="split_join_failed">Не вдалося об\'єднати частини. Ваші файли не змінено.</string>
+    <string name="split_only_one_visible">KaiHatch бачить лише цю частину. Дозвольте «%1$s» у налаштуваннях і знову відкрийте архів із пам\'яті телефону.</string>
     <string name="unpack_wrong_password">Неправильний пароль. Архів не змінено. Перевірте пароль і спробуйте ще раз.</string>
     <string name="unpack_password_needed">Цей архів має пароль. Введіть його та спробуйте ще раз.</string>
     <string name="unpack_encryption_unsupported">Цей ZIP захищено шифруванням AES, яке KaiHatch не може відкрити. Архів не змінено.</string>

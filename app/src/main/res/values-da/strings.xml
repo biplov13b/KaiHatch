@@ -604,6 +604,13 @@
     <string name="open_failed_title">Kan ikke åbne %1$s</string>
     <string name="open_failed_not_archive">Det er ikke et arkiv, KaiHatch kan læse. Den åbner ZIP, 7Z, APK, TAR og TAR.GZ.</string>
     <string name="open_failed_damaged">Arkivet ser beskadiget eller ufuldstændigt ud. Prøv at downloade eller kopiere det igen.</string>
+    <string name="split_joining">Samler delene af %1$s. Store arkiver tager lidt tid.</string>
+    <string name="split_joined">Samlet til %1$s. De enkelte dele blev fjernet.</string>
+    <string name="split_part_missing">%1$s mangler. Læg alle delene i én mappe, og prøv igen. Dine filer blev ikke ændret.</string>
+    <string name="split_incomplete">En del mangler eller er ufuldstændig, så delene blev ikke samlet. Dine filer blev ikke ændret.</string>
+    <string name="split_no_space">Det kræver %1$s ledig plads at samle delene, og kun %2$s er ledig. Dine filer blev ikke ændret.</string>
+    <string name="split_join_failed">Delene kunne ikke samles. Dine filer blev ikke ændret.</string>
+    <string name="split_only_one_visible">KaiHatch kan kun se denne ene del. Tillad \"%1$s\" i indstillingerne, og åbn arkivet igen fra telefonens lager.</string>
     <string name="unpack_wrong_password">Forkert adgangskode. Arkivet er ikke ændret. Tjek adgangskoden, og prøv igen.</string>
     <string name="unpack_password_needed">Dette arkiv har en adgangskode. Indtast den, og prøv igen.</string>
     <string name="unpack_encryption_unsupported">Denne ZIP er låst med AES-kryptering, som KaiHatch ikke kan åbne. Arkivet er ikke ændret.</string>

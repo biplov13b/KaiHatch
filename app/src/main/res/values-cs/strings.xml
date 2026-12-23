@@ -604,6 +604,13 @@
     <string name="open_failed_title">Nelze otevřít %1$s</string>
     <string name="open_failed_not_archive">Není to archiv, který KaiHatch umí číst. Otevírá ZIP, 7Z, APK, TAR a TAR.GZ.</string>
     <string name="open_failed_damaged">Archiv vypadá poškozený nebo neúplný. Zkuste ho stáhnout nebo zkopírovat znovu.</string>
+    <string name="split_joining">Spojování částí archivu %1$s. U velkých archivů to chvíli trvá.</string>
+    <string name="split_joined">Spojeno do %1$s. Samostatné části byly odstraněny.</string>
+    <string name="split_part_missing">Chybí %1$s. Dejte všechny části do jedné složky a zkuste to znovu. Vaše soubory se nezměnily.</string>
+    <string name="split_incomplete">Některá část chybí nebo je neúplná, proto části nebyly spojeny. Vaše soubory se nezměnily.</string>
+    <string name="split_no_space">Spojení částí vyžaduje %1$s volného místa, ale volných je jen %2$s. Vaše soubory se nezměnily.</string>
+    <string name="split_join_failed">Části se nepodařilo spojit. Vaše soubory se nezměnily.</string>
+    <string name="split_only_one_visible">KaiHatch vidí jen tuto jednu část. V nastavení povolte „%1$s“ a pak archiv znovu otevřete z úložiště telefonu.</string>
     <string name="unpack_wrong_password">Nesprávné heslo. Archiv se nezměnil. Zkontrolujte heslo a zkuste to znovu.</string>
     <string name="unpack_password_needed">Tento archiv má heslo. Zadejte ho a zkuste to znovu.</string>
     <string name="unpack_encryption_unsupported">Tento ZIP je zamčený šifrováním AES, které KaiHatch neumí otevřít. Archiv se nezměnil.</string>

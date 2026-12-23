@@ -604,6 +604,13 @@
     <string name="open_failed_title">Δεν ανοίγει το %1$s</string>
     <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, APK, TAR και TAR.GZ.</string>
     <string name="open_failed_damaged">Το αρχείο φαίνεται κατεστραμμένο ή ελλιπές. Δοκιμάστε να το κατεβάσετε ή να το αντιγράψετε ξανά.</string>
+    <string name="split_joining">Ένωση των τμημάτων του %1$s. Τα μεγάλα αρχεία χρειάζονται λίγη ώρα.</string>
+    <string name="split_joined">Ενώθηκαν στο %1$s. Τα ξεχωριστά τμήματα αφαιρέθηκαν.</string>
+    <string name="split_part_missing">Λείπει το %1$s. Βάλτε όλα τα τμήματα σε έναν φάκελο και δοκιμάστε ξανά. Τα αρχεία σας δεν άλλαξαν.</string>
+    <string name="split_incomplete">Κάποιο τμήμα λείπει ή είναι ελλιπές, γι\' αυτό τα τμήματα δεν ενώθηκαν. Τα αρχεία σας δεν άλλαξαν.</string>
+    <string name="split_no_space">Η ένωση των τμημάτων χρειάζεται %1$s ελεύθερου χώρου, αλλά είναι ελεύθερα μόνο %2$s. Τα αρχεία σας δεν άλλαξαν.</string>
+    <string name="split_join_failed">Δεν ήταν δυνατή η ένωση των τμημάτων. Τα αρχεία σας δεν άλλαξαν.</string>
+    <string name="split_only_one_visible">Το KaiHatch βλέπει μόνο αυτό το τμήμα. Επιτρέψτε το «%1$s» στις Ρυθμίσεις και ανοίξτε ξανά το αρχείο από τον χώρο αποθήκευσης του τηλεφώνου.</string>
     <string name="unpack_wrong_password">Λάθος κωδικός. Το συμπιεσμένο αρχείο δεν άλλαξε. Ελέγξτε τον κωδικό και δοκιμάστε ξανά.</string>
     <string name="unpack_password_needed">Αυτό το συμπιεσμένο αρχείο έχει κωδικό. Εισαγάγετέ τον και δοκιμάστε ξανά.</string>
     <string name="unpack_encryption_unsupported">Αυτό το ZIP είναι κλειδωμένο με κρυπτογράφηση AES, την οποία το KaiHatch δεν μπορεί να ανοίξει. Το ZIP δεν άλλαξε.</string>

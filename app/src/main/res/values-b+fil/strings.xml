@@ -604,6 +604,13 @@
     <string name="open_failed_title">Hindi mabuksan ang %1$s</string>
     <string name="open_failed_not_archive">Hindi ito archive na nababasa ng KaiHatch. Binubuksan nito ang ZIP, 7Z, APK, TAR at TAR.GZ.</string>
     <string name="open_failed_damaged">Mukhang sira o kulang ang archive. Subukang i-download o kopyahin ito muli.</string>
+    <string name="split_joining">Pinagsasama ang mga bahagi ng %1$s. Matagal ito para sa malalaking archive.</string>
+    <string name="split_joined">Pinagsama sa %1$s. Inalis ang magkakahiwalay na bahagi.</string>
+    <string name="split_part_missing">Nawawala ang %1$s. Ilagay ang lahat ng bahagi sa isang folder at subukan ulit. Hindi nabago ang mga file mo.</string>
+    <string name="split_incomplete">May bahaging nawawala o kulang, kaya hindi pinagsama ang mga bahagi. Hindi nabago ang mga file mo.</string>
+    <string name="split_no_space">Kailangan ng %1$s na libreng espasyo para pagsamahin ang mga bahagi, pero %2$s lang ang libre. Hindi nabago ang mga file mo.</string>
+    <string name="split_join_failed">Hindi mapagsama ang mga bahagi. Hindi nabago ang mga file mo.</string>
+    <string name="split_only_one_visible">Ang isang bahaging ito lang ang nakikita ng KaiHatch. Payagan ang \"%1$s\" sa Settings, pagkatapos ay buksan ulit ang archive mula sa storage ng telepono mo.</string>
     <string name="unpack_wrong_password">Mali ang password. Hindi nabago ang archive. Tingnan ang password at subukan ulit.</string>
     <string name="unpack_password_needed">May password ang archive na ito. Ilagay ito at subukan ulit.</string>
     <string name="unpack_encryption_unsupported">Naka-lock ang ZIP na ito gamit ang AES encryption, na hindi kayang buksan ng KaiHatch. Hindi nabago ang archive.</string>

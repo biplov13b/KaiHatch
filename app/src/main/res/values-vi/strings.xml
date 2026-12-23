@@ -604,6 +604,13 @@
     <string name="open_failed_title">Không thể mở %1$s</string>
     <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, APK, TAR và TAR.GZ.</string>
     <string name="open_failed_damaged">Tệp lưu trữ có vẻ bị hỏng hoặc không đầy đủ. Hãy thử tải xuống hoặc sao chép lại.</string>
+    <string name="split_joining">Đang ghép các phần của %1$s. Tệp nén lớn sẽ mất một lúc.</string>
+    <string name="split_joined">Đã ghép thành %1$s. Các phần riêng lẻ đã được xóa.</string>
+    <string name="split_part_missing">Thiếu %1$s. Hãy đặt tất cả các phần vào một thư mục rồi thử lại. Tệp của bạn không bị thay đổi.</string>
+    <string name="split_incomplete">Có phần bị thiếu hoặc không đầy đủ nên các phần chưa được ghép. Tệp của bạn không bị thay đổi.</string>
+    <string name="split_no_space">Cần %1$s dung lượng trống để ghép các phần, nhưng chỉ còn %2$s. Tệp của bạn không bị thay đổi.</string>
+    <string name="split_join_failed">Không thể ghép các phần. Tệp của bạn không bị thay đổi.</string>
+    <string name="split_only_one_visible">KaiHatch chỉ thấy được phần này. Hãy cho phép \"%1$s\" trong Cài đặt, rồi mở lại tệp nén từ bộ nhớ điện thoại.</string>
     <string name="unpack_wrong_password">Sai mật khẩu. Tệp nén không bị thay đổi. Hãy kiểm tra mật khẩu rồi thử lại.</string>
     <string name="unpack_password_needed">Tệp nén này có mật khẩu. Hãy nhập mật khẩu rồi thử lại.</string>
     <string name="unpack_encryption_unsupported">ZIP này được khóa bằng mã hóa AES mà KaiHatch không mở được. Tệp nén không bị thay đổi.</string>

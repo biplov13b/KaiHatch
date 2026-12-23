@@ -604,6 +604,13 @@
     <string name="open_failed_title">Não foi possível abrir %1$s</string>
     <string name="open_failed_not_archive">O KaiHatch não consegue ler este arquivo. Ele abre ZIP, 7Z, APK, TAR e TAR.GZ.</string>
     <string name="open_failed_damaged">O pacote parece danificado ou incompleto. Tente baixar ou copiar de novo.</string>
+    <string name="split_joining">Juntando as partes de %1$s. Arquivos grandes demoram um pouco.</string>
+    <string name="split_joined">Partes unidas em %1$s. As partes separadas foram removidas.</string>
+    <string name="split_part_missing">Falta %1$s. Coloque todas as partes em uma pasta e tente de novo. Seus arquivos não foram alterados.</string>
+    <string name="split_incomplete">Uma parte está faltando ou incompleta, então elas não foram unidas. Seus arquivos não foram alterados.</string>
+    <string name="split_no_space">Para juntar as partes são necessários %1$s livres, mas só há %2$s. Seus arquivos não foram alterados.</string>
+    <string name="split_join_failed">Não foi possível juntar as partes. Seus arquivos não foram alterados.</string>
+    <string name="split_only_one_visible">O KaiHatch só consegue ver esta parte. Permita \"%1$s\" nas Configurações e abra o arquivo de novo pelo armazenamento do celular.</string>
     <string name="unpack_wrong_password">Senha incorreta. O arquivo compactado não foi alterado. Confira a senha e tente de novo.</string>
     <string name="unpack_password_needed">Este arquivo compactado tem senha. Digite-a e tente de novo.</string>
     <string name="unpack_encryption_unsupported">Este ZIP está bloqueado com criptografia AES, que o KaiHatch não consegue abrir. O ZIP não foi alterado.</string>

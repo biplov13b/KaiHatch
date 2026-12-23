@@ -604,6 +604,13 @@
     <string name="open_failed_title">%1$s を開けません</string>
     <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、APK、TAR、TAR.GZ を開けます。</string>
     <string name="open_failed_damaged">アーカイブが破損しているか不完全なようです。もう一度ダウンロードまたはコピーしてください。</string>
+    <string name="split_joining">%1$s の分割ファイルを結合しています。大きなアーカイブは時間がかかります。</string>
+    <string name="split_joined">%1$s に結合しました。元の分割ファイルは削除しました。</string>
+    <string name="split_part_missing">%1$s が見つかりません。すべての分割ファイルを同じフォルダに入れて、もう一度お試しください。ファイルは変更されていません。</string>
+    <string name="split_incomplete">分割ファイルが不足しているか不完全なため、結合しませんでした。ファイルは変更されていません。</string>
+    <string name="split_no_space">結合には %1$s の空き容量が必要ですが、空きは %2$s です。ファイルは変更されていません。</string>
+    <string name="split_join_failed">分割ファイルを結合できませんでした。ファイルは変更されていません。</string>
+    <string name="split_only_one_visible">KaiHatch からはこの分割ファイルしか見えません。設定で「%1$s」を許可してから、端末のストレージからもう一度開いてください。</string>
     <string name="unpack_wrong_password">パスワードが違います。アーカイブは変更されていません。パスワードを確認して、もう一度お試しください。</string>
     <string name="unpack_password_needed">このアーカイブにはパスワードがあります。入力して、もう一度お試しください。</string>
     <string name="unpack_encryption_unsupported">この ZIP は AES 暗号化でロックされており、KaiHatch では開けません。アーカイブは変更されていません。</string>

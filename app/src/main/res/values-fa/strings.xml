@@ -604,6 +604,13 @@
     <string name="open_failed_title">%1$s باز نمی‌شود</string>
     <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، APK، TAR و TAR.GZ باز می‌شوند.</string>
     <string name="open_failed_damaged">آرشیو خراب یا ناقص به نظر می‌رسد. دوباره آن را دانلود یا کپی کنید.</string>
+    <string name="split_joining">در حال پیوستن بخش‌های %1$s. آرشیوهای بزرگ کمی زمان می‌برند.</string>
+    <string name="split_joined">بخش‌ها در %1$s به هم پیوستند. بخش‌های جداگانه حذف شدند.</string>
+    <string name="split_part_missing">%1$s وجود ندارد. همه بخش‌ها را در یک پوشه بگذارید و دوباره امتحان کنید. فایل‌های شما تغییر نکردند.</string>
+    <string name="split_incomplete">یک بخش وجود ندارد یا ناقص است، بنابراین بخش‌ها به هم نپیوستند. فایل‌های شما تغییر نکردند.</string>
+    <string name="split_no_space">پیوستن بخش‌ها به %1$s فضای خالی نیاز دارد و فقط %2$s خالی است. فایل‌های شما تغییر نکردند.</string>
+    <string name="split_join_failed">پیوستن بخش‌ها ممکن نشد. فایل‌های شما تغییر نکردند.</string>
+    <string name="split_only_one_visible">KaiHatch فقط همین یک بخش را می‌بیند. «%1$s» را در تنظیمات مجاز کنید و سپس آرشیو را دوباره از حافظه تلفن باز کنید.</string>
     <string name="unpack_wrong_password">رمز عبور اشتباه است. آرشیو تغییری نکرده است. رمز عبور را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="unpack_password_needed">این آرشیو رمز عبور دارد. آن را وارد کنید و دوباره امتحان کنید.</string>
     <string name="unpack_encryption_unsupported">این فایل ZIP با رمزنگاری AES قفل شده است و KaiHatch نمی‌تواند آن را باز کند. آرشیو تغییری نکرده است.</string>

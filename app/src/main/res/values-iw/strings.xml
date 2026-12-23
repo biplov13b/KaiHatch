@@ -604,6 +604,13 @@
     <string name="open_failed_title">לא ניתן לפתוח את %1$s</string>
     <string name="open_failed_not_archive">זה לא ארכיון ש-KaiHatch יכול לקרוא. הוא פותח ZIP,‏ 7Z,‏ APK,‏ TAR ו-TAR.GZ.</string>
     <string name="open_failed_damaged">נראה שהארכיון פגום או חלקי. נסו להוריד או להעתיק אותו שוב.</string>
+    <string name="split_joining">מאחד את החלקים של %1$s. בארכיונים גדולים זה לוקח זמן.</string>
+    <string name="split_joined">החלקים אוחדו לקובץ %1$s. החלקים הנפרדים הוסרו.</string>
+    <string name="split_part_missing">%1$s חסר. שימו את כל החלקים בתיקייה אחת ונסו שוב. הקבצים שלכם לא השתנו.</string>
+    <string name="split_incomplete">חלק אחד חסר או לא שלם, ולכן החלקים לא אוחדו. הקבצים שלכם לא השתנו.</string>
+    <string name="split_no_space">איחוד החלקים דורש %1$s של שטח פנוי, ורק %2$s פנויים. הקבצים שלכם לא השתנו.</string>
+    <string name="split_join_failed">לא ניתן היה לאחד את החלקים. הקבצים שלכם לא השתנו.</string>
+    <string name="split_only_one_visible">KaiHatch רואה רק את החלק הזה. אפשרו את \"%1$s\" בהגדרות ופתחו שוב את הארכיון מאחסון הטלפון.</string>
     <string name="unpack_wrong_password">סיסמה שגויה. הארכיון לא השתנה. יש לבדוק את הסיסמה ולנסות שוב.</string>
     <string name="unpack_password_needed">לארכיון הזה יש סיסמה. יש להזין אותה ולנסות שוב.</string>
     <string name="unpack_encryption_unsupported">קובץ ה-ZIP הזה נעול בהצפנת AES, ש-KaiHatch לא יכול לפתוח. הארכיון לא השתנה.</string>

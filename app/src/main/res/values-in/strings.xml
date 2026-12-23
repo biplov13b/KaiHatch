@@ -604,6 +604,13 @@
     <string name="open_failed_title">Tidak dapat membuka %1$s</string>
     <string name="open_failed_not_archive">Ini bukan arsip yang dapat dibaca KaiHatch. KaiHatch membuka ZIP, 7Z, APK, TAR, dan TAR.GZ.</string>
     <string name="open_failed_damaged">Arsip tampak rusak atau tidak lengkap. Coba unduh atau salin lagi.</string>
+    <string name="split_joining">Menggabungkan bagian-bagian %1$s. Arsip besar butuh waktu.</string>
+    <string name="split_joined">Digabungkan menjadi %1$s. Bagian yang terpisah telah dihapus.</string>
+    <string name="split_part_missing">%1$s tidak ada. Letakkan semua bagian di satu folder lalu coba lagi. File Anda tidak berubah.</string>
+    <string name="split_incomplete">Ada bagian yang hilang atau tidak lengkap, jadi tidak digabungkan. File Anda tidak berubah.</string>
+    <string name="split_no_space">Menggabungkan bagian butuh ruang kosong %1$s, tetapi hanya tersedia %2$s. File Anda tidak berubah.</string>
+    <string name="split_join_failed">Bagian-bagian tidak dapat digabungkan. File Anda tidak berubah.</string>
+    <string name="split_only_one_visible">KaiHatch hanya dapat melihat satu bagian ini. Izinkan \"%1$s\" di Setelan, lalu buka lagi arsip dari penyimpanan ponsel.</string>
     <string name="unpack_wrong_password">Kata sandi salah. Arsip tidak berubah. Periksa kata sandi dan coba lagi.</string>
     <string name="unpack_password_needed">Arsip ini memiliki kata sandi. Masukkan lalu coba lagi.</string>
     <string name="unpack_encryption_unsupported">ZIP ini dikunci dengan enkripsi AES, yang tidak dapat dibuka KaiHatch. Arsip tidak berubah.</string>

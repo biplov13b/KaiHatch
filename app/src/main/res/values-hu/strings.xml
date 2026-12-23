@@ -604,6 +604,13 @@
     <string name="open_failed_title">Nem nyitható meg: %1$s</string>
     <string name="open_failed_not_archive">Ez nem olyan archívum, amelyet a KaiHatch olvasni tud. ZIP, 7Z, APK, TAR és TAR.GZ fájlokat nyit meg.</string>
     <string name="open_failed_damaged">Az archívum sérültnek vagy hiányosnak tűnik. Töltse le vagy másolja át újra.</string>
+    <string name="split_joining">A(z) %1$s részeinek összefűzése. Nagy archívumoknál ez eltart egy ideig.</string>
+    <string name="split_joined">Összefűzve ide: %1$s. A különálló részek törölve lettek.</string>
+    <string name="split_part_missing">Hiányzik: %1$s. Tegye az összes részt egy mappába, és próbálja újra. A fájljai nem változtak.</string>
+    <string name="split_incomplete">Az egyik rész hiányzik vagy hiányos, ezért a részek nem lettek összefűzve. A fájljai nem változtak.</string>
+    <string name="split_no_space">A részek összefűzéséhez %1$s szabad hely kell, de csak %2$s szabad. A fájljai nem változtak.</string>
+    <string name="split_join_failed">A részeket nem sikerült összefűzni. A fájljai nem változtak.</string>
+    <string name="split_only_one_visible">A KaiHatch csak ezt az egy részt látja. Engedélyezze a Beállításokban ezt: „%1$s”, majd nyissa meg újra az archívumot a telefon tárhelyéről.</string>
     <string name="unpack_wrong_password">Hibás jelszó. Az archívum nem változott. Ellenőrizze a jelszót, és próbálja újra.</string>
     <string name="unpack_password_needed">Ez az archívum jelszóval védett. Adja meg, és próbálja újra.</string>
     <string name="unpack_encryption_unsupported">Ezt a ZIP-et AES-titkosítás zárja, amelyet a KaiHatch nem tud megnyitni. Az archívum nem változott.</string>

@@ -604,6 +604,13 @@
     <string name="open_failed_title">Tidak dapat membuka %1$s</string>
     <string name="open_failed_not_archive">Ini bukan arkib yang boleh dibaca oleh KaiHatch. Ia membuka ZIP, 7Z, APK, TAR dan TAR.GZ.</string>
     <string name="open_failed_damaged">Arkib kelihatan rosak atau tidak lengkap. Cuba muat turun atau salin semula.</string>
+    <string name="split_joining">Mencantumkan bahagian %1$s. Arkib besar mengambil sedikit masa.</string>
+    <string name="split_joined">Dicantumkan menjadi %1$s. Bahagian yang berasingan telah dialih keluar.</string>
+    <string name="split_part_missing">%1$s tiada. Letakkan semua bahagian dalam satu folder dan cuba lagi. Fail anda tidak berubah.</string>
+    <string name="split_incomplete">Ada bahagian yang hilang atau tidak lengkap, jadi bahagian tidak dicantumkan. Fail anda tidak berubah.</string>
+    <string name="split_no_space">Mencantumkan bahagian memerlukan %1$s ruang kosong, tetapi hanya %2$s yang kosong. Fail anda tidak berubah.</string>
+    <string name="split_join_failed">Bahagian tidak dapat dicantumkan. Fail anda tidak berubah.</string>
+    <string name="split_only_one_visible">KaiHatch hanya dapat melihat satu bahagian ini. Benarkan \"%1$s\" dalam Tetapan, kemudian buka semula arkib daripada storan telefon.</string>
     <string name="unpack_wrong_password">Kata laluan salah. Arkib tidak berubah. Semak kata laluan dan cuba lagi.</string>
     <string name="unpack_password_needed">Arkib ini mempunyai kata laluan. Masukkannya dan cuba lagi.</string>
     <string name="unpack_encryption_unsupported">ZIP ini dikunci dengan penyulitan AES, yang tidak dapat dibuka oleh KaiHatch. Arkib tidak berubah.</string>

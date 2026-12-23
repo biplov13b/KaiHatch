@@ -604,6 +604,13 @@
     <string name="open_failed_title">لا يمكن فتح %1$s</string>
     <string name="open_failed_not_archive">ليس أرشيفًا يستطيع KaiHatch قراءته. يفتح التطبيق ZIP و7Z وAPK وTAR وTAR.GZ.</string>
     <string name="open_failed_damaged">يبدو الأرشيف تالفًا أو غير مكتمل. حاول تنزيله أو نسخه مرة أخرى.</string>
+    <string name="split_joining">جارٍ دمج أجزاء %1$s. تستغرق الأرشيفات الكبيرة بعض الوقت.</string>
+    <string name="split_joined">تم الدمج في %1$s. أُزيلت الأجزاء المنفصلة.</string>
+    <string name="split_part_missing">الجزء %1$s مفقود. ضع كل الأجزاء في مجلد واحد وحاول مرة أخرى. لم تتغير ملفاتك.</string>
+    <string name="split_incomplete">أحد الأجزاء مفقود أو غير مكتمل، لذلك لم يتم دمج الأجزاء. لم تتغير ملفاتك.</string>
+    <string name="split_no_space">يحتاج دمج الأجزاء إلى مساحة خالية قدرها %1$s، والمتاح %2$s فقط. لم تتغير ملفاتك.</string>
+    <string name="split_join_failed">تعذر دمج الأجزاء. لم تتغير ملفاتك.</string>
+    <string name="split_only_one_visible">لا يرى KaiHatch سوى هذا الجزء. اسمح بـ\"%1$s\" في الإعدادات، ثم افتح الأرشيف مرة أخرى من مساحة تخزين الهاتف.</string>
     <string name="unpack_wrong_password">كلمة المرور خاطئة. لم يتغير الأرشيف. تحقق من كلمة المرور وحاول مرة أخرى.</string>
     <string name="unpack_password_needed">هذا الأرشيف محمي بكلمة مرور. أدخلها وحاول مرة أخرى.</string>
     <string name="unpack_encryption_unsupported">ملف ZIP هذا مقفل بتشفير AES، ولا يستطيع KaiHatch فتحه. لم يتغير الأرشيف.</string>

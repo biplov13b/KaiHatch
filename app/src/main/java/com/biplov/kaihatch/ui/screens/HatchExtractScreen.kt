@@ -2694,7 +2694,7 @@ private fun ExtractionErrorCard(
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = if (progress.isOutOfSpace || progress.problem != null) Int.MAX_VALUE else 4,
+                        maxLines = if (progress.isOutOfSpace || progress.problem != null) Int.MAX_VALUE else 8,
                         overflow = TextOverflow.Ellipsis
                     )
                 }

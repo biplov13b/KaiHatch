@@ -604,6 +604,13 @@
     <string name="open_failed_title">เปิด %1$s ไม่ได้</string>
     <string name="open_failed_not_archive">ไฟล์นี้ไม่ใช่ไฟล์บีบอัดที่ KaiHatch อ่านได้ แอปเปิด ZIP, 7Z, APK, TAR และ TAR.GZ</string>
     <string name="open_failed_damaged">ไฟล์บีบอัดอาจเสียหายหรือไม่สมบูรณ์ ลองดาวน์โหลดหรือคัดลอกใหม่อีกครั้ง</string>
+    <string name="split_joining">กำลังรวมส่วนต่าง ๆ ของ %1$s ไฟล์บีบอัดขนาดใหญ่จะใช้เวลาสักครู่</string>
+    <string name="split_joined">รวมเป็น %1$s แล้ว และลบไฟล์ส่วนที่แยกกันแล้ว</string>
+    <string name="split_part_missing">ไม่พบ %1$s ใส่ทุกส่วนไว้ในโฟลเดอร์เดียวกันแล้วลองอีกครั้ง ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>
+    <string name="split_incomplete">มีบางส่วนหายไปหรือไม่สมบูรณ์ จึงไม่ได้รวมไฟล์ ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>
+    <string name="split_no_space">การรวมไฟล์ต้องใช้พื้นที่ว่าง %1$s แต่มีว่างเพียง %2$s ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>
+    <string name="split_join_failed">รวมไฟล์ไม่ได้ ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>
+    <string name="split_only_one_visible">KaiHatch มองเห็นเพียงส่วนนี้ส่วนเดียว อนุญาต \"%1$s\" ในการตั้งค่า แล้วเปิดไฟล์บีบอัดอีกครั้งจากที่เก็บข้อมูลของโทรศัพท์</string>
     <string name="unpack_wrong_password">รหัสผ่านไม่ถูกต้อง ไฟล์บีบอัดไม่ถูกเปลี่ยนแปลง ตรวจสอบรหัสผ่านแล้วลองอีกครั้ง</string>
     <string name="unpack_password_needed">ไฟล์บีบอัดนี้มีรหัสผ่าน ป้อนรหัสผ่านแล้วลองอีกครั้ง</string>
     <string name="unpack_encryption_unsupported">ZIP นี้ล็อกด้วยการเข้ารหัส AES ซึ่ง KaiHatch เปิดไม่ได้ ไฟล์บีบอัดไม่ถูกเปลี่ยนแปลง</string>

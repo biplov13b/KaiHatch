@@ -604,6 +604,13 @@
     <string name="open_failed_title">%1$s 열 수 없음</string>
     <string name="open_failed_not_archive">KaiHatch가 읽을 수 있는 아카이브가 아닙니다. ZIP, 7Z, APK, TAR, TAR.GZ를 열 수 있습니다.</string>
     <string name="open_failed_damaged">아카이브가 손상되었거나 불완전한 것 같습니다. 다시 다운로드하거나 복사해 보세요.</string>
+    <string name="split_joining">%1$s의 분할 파일을 합치는 중입니다. 큰 압축 파일은 시간이 걸립니다.</string>
+    <string name="split_joined">%1$s(으)로 합쳤습니다. 분할 파일은 삭제했습니다.</string>
+    <string name="split_part_missing">%1$s 파일이 없습니다. 모든 분할 파일을 한 폴더에 넣고 다시 시도하세요. 파일은 변경되지 않았습니다.</string>
+    <string name="split_incomplete">분할 파일이 없거나 완전하지 않아 합치지 않았습니다. 파일은 변경되지 않았습니다.</string>
+    <string name="split_no_space">합치려면 여유 공간 %1$s이(가) 필요하지만 %2$s만 남아 있습니다. 파일은 변경되지 않았습니다.</string>
+    <string name="split_join_failed">분할 파일을 합칠 수 없습니다. 파일은 변경되지 않았습니다.</string>
+    <string name="split_only_one_visible">KaiHatch는 이 분할 파일 하나만 볼 수 있습니다. 설정에서 \"%1$s\"을(를) 허용한 다음 휴대전화 저장공간에서 압축 파일을 다시 여세요.</string>
     <string name="unpack_wrong_password">비밀번호가 틀렸습니다. 압축 파일은 변경되지 않았습니다. 비밀번호를 확인하고 다시 시도하세요.</string>
     <string name="unpack_password_needed">이 압축 파일에는 비밀번호가 있습니다. 입력하고 다시 시도하세요.</string>
     <string name="unpack_encryption_unsupported">이 ZIP은 KaiHatch에서 열 수 없는 AES 암호화로 잠겨 있습니다. 압축 파일은 변경되지 않았습니다.</string>

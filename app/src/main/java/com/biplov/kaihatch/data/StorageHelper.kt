@@ -945,38 +945,6 @@ object StorageHelper {
         }
     }
 
-    fun reassembleSplitVolumesInPlace(firstVolumeFile: File): File {
-        val name = firstVolumeFile.name
-        if (!name.matches(Regex(".*\\.\\d{3}$"))) return firstVolumeFile
-
-        val baseName = name.substringBeforeLast('.')
-        val parent = firstVolumeFile.parentFile ?: return firstVolumeFile
-        val mergedFile = File(parent, if (baseName.endsWith(".zip", true)) baseName else "$baseName.zip")
-
-        if (mergedFile.exists()) mergedFile.delete()
-        firstVolumeFile.renameTo(mergedFile)
-
-        val buffer = ByteArray(64 * 1024)
-        var partIndex = 2
-        FileOutputStream(mergedFile, true).use { mergedOut ->
-            while (true) {
-                val ext = String.format(Locale.US, "%03d", partIndex)
-                val partFile = File(parent, "$baseName.$ext")
-                if (!partFile.exists()) break
-
-                FileInputStream(partFile).use { partIn ->
-                    var r: Int
-                    while (partIn.read(buffer).also { r = it } != -1) {
-                        mergedOut.write(buffer, 0, r)
-                    }
-                }
-                partFile.delete()
-                partIndex++
-            }
-        }
-        return mergedFile
-    }
-
     fun exportFileToUri(
         context: Context,
         sourceFile: File,

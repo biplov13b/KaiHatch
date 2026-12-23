@@ -604,6 +604,13 @@
     <string name="open_failed_title">無法開啟 %1$s</string>
     <string name="open_failed_not_archive">這不是 KaiHatch 能讀取的封存檔。支援 ZIP、7Z、APK、TAR 和 TAR.GZ。</string>
     <string name="open_failed_damaged">封存檔似乎已損毀或不完整。請重新下載或複製。</string>
+    <string name="split_joining">正在合併 %1$s 的各個分割檔。大型壓縮檔需要一些時間。</string>
+    <string name="split_joined">已合併為 %1$s。個別的分割檔已刪除。</string>
+    <string name="split_part_missing">缺少 %1$s。請將所有分割檔放在同一個資料夾，然後再試一次。您的檔案未變更。</string>
+    <string name="split_incomplete">有分割檔遺失或不完整，因此未合併。您的檔案未變更。</string>
+    <string name="split_no_space">合併分割檔需要 %1$s 可用空間，但只剩 %2$s。您的檔案未變更。</string>
+    <string name="split_join_failed">無法合併分割檔。您的檔案未變更。</string>
+    <string name="split_only_one_visible">KaiHatch 只能看到這一個分割檔。請在設定中允許「%1$s」，然後從手機儲存空間重新開啟壓縮檔。</string>
     <string name="unpack_wrong_password">密碼錯誤。壓縮檔未作任何變更。請檢查密碼後再試一次。</string>
     <string name="unpack_password_needed">此壓縮檔有密碼。請輸入密碼後再試一次。</string>
     <string name="unpack_encryption_unsupported">此 ZIP 使用 AES 加密鎖定，KaiHatch 無法開啟。壓縮檔未作任何變更。</string>

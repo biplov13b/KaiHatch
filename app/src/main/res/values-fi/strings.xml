@@ -604,6 +604,13 @@
     <string name="open_failed_title">Kohdetta %1$s ei voi avata</string>
     <string name="open_failed_not_archive">KaiHatch ei osaa lukea tätä tiedostoa. Se avaa ZIP-, 7Z-, APK-, TAR- ja TAR.GZ-arkistot.</string>
     <string name="open_failed_damaged">Arkisto näyttää vioittuneelta tai puutteelliselta. Lataa tai kopioi se uudelleen.</string>
+    <string name="split_joining">Yhdistetään arkiston %1$s osia. Suurilla arkistoilla tämä kestää hetken.</string>
+    <string name="split_joined">Yhdistetty tiedostoksi %1$s. Erilliset osat poistettiin.</string>
+    <string name="split_part_missing">%1$s puuttuu. Laita kaikki osat samaan kansioon ja yritä uudelleen. Tiedostojasi ei muutettu.</string>
+    <string name="split_incomplete">Jokin osa puuttuu tai on vajaa, joten osia ei yhdistetty. Tiedostojasi ei muutettu.</string>
+    <string name="split_no_space">Osien yhdistäminen vaatii %1$s vapaata tilaa, mutta vapaana on vain %2$s. Tiedostojasi ei muutettu.</string>
+    <string name="split_join_failed">Osia ei voitu yhdistää. Tiedostojasi ei muutettu.</string>
+    <string name="split_only_one_visible">KaiHatch näkee vain tämän yhden osan. Salli \"%1$s\" asetuksissa ja avaa arkisto sitten uudelleen puhelimen tallennustilasta.</string>
     <string name="unpack_wrong_password">Väärä salasana. Arkistoa ei ole muutettu. Tarkista salasana ja yritä uudelleen.</string>
     <string name="unpack_password_needed">Tällä arkistolla on salasana. Anna se ja yritä uudelleen.</string>
     <string name="unpack_encryption_unsupported">Tämä ZIP on lukittu AES-salauksella, jota KaiHatch ei voi avata. Arkistoa ei ole muutettu.</string>

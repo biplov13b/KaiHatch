@@ -604,6 +604,13 @@
     <string name="open_failed_title">Kan %1$s niet openen</string>
     <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, APK, TAR en TAR.GZ.</string>
     <string name="open_failed_damaged">Het archief lijkt beschadigd of onvolledig. Probeer het opnieuw te downloaden of te kopiëren.</string>
+    <string name="split_joining">De delen van %1$s worden samengevoegd. Bij grote archieven duurt dat even.</string>
+    <string name="split_joined">Samengevoegd tot %1$s. De losse delen zijn verwijderd.</string>
+    <string name="split_part_missing">%1$s ontbreekt. Zet alle delen in één map en probeer het opnieuw. Je bestanden zijn niet gewijzigd.</string>
+    <string name="split_incomplete">Een deel ontbreekt of is onvolledig, dus de delen zijn niet samengevoegd. Je bestanden zijn niet gewijzigd.</string>
+    <string name="split_no_space">Samenvoegen vereist %1$s vrije ruimte, maar er is maar %2$s vrij. Je bestanden zijn niet gewijzigd.</string>
+    <string name="split_join_failed">De delen konden niet worden samengevoegd. Je bestanden zijn niet gewijzigd.</string>
+    <string name="split_only_one_visible">KaiHatch ziet alleen dit ene deel. Sta \'%1$s\' toe in Instellingen en open het archief dan opnieuw vanuit de telefoonopslag.</string>
     <string name="unpack_wrong_password">Onjuist wachtwoord. Het archief is niet gewijzigd. Controleer het wachtwoord en probeer het opnieuw.</string>
     <string name="unpack_password_needed">Dit archief heeft een wachtwoord. Voer het in en probeer het opnieuw.</string>
     <string name="unpack_encryption_unsupported">Deze ZIP is vergrendeld met AES-versleuteling, die KaiHatch niet kan openen. Het archief is niet gewijzigd.</string>

@@ -604,6 +604,13 @@
     <string name="open_failed_title">%1$s açılamıyor</string>
     <string name="open_failed_not_archive">Bu, KaiHatch’in okuyabildiği bir arşiv değil. ZIP, 7Z, APK, TAR ve TAR.GZ dosyalarını açar.</string>
     <string name="open_failed_damaged">Arşiv bozuk veya eksik görünüyor. Yeniden indirmeyi veya kopyalamayı deneyin.</string>
+    <string name="split_joining">%1$s parçaları birleştiriliyor. Büyük arşivler biraz zaman alır.</string>
+    <string name="split_joined">%1$s olarak birleştirildi. Ayrı parçalar kaldırıldı.</string>
+    <string name="split_part_missing">%1$s eksik. Tüm parçaları tek bir klasöre koyup yeniden deneyin. Dosyalarınız değiştirilmedi.</string>
+    <string name="split_incomplete">Bir parça eksik veya tamamlanmamış, bu yüzden parçalar birleştirilmedi. Dosyalarınız değiştirilmedi.</string>
+    <string name="split_no_space">Parçaları birleştirmek için %1$s boş alan gerekiyor, ancak yalnızca %2$s boş. Dosyalarınız değiştirilmedi.</string>
+    <string name="split_join_failed">Parçalar birleştirilemedi. Dosyalarınız değiştirilmedi.</string>
+    <string name="split_only_one_visible">KaiHatch yalnızca bu parçayı görebiliyor. Ayarlar\'da \"%1$s\" iznini verin, ardından arşivi telefonun depolama alanından yeniden açın.</string>
     <string name="unpack_wrong_password">Yanlış parola. Arşiv değiştirilmedi. Parolayı kontrol edip yeniden deneyin.</string>
     <string name="unpack_password_needed">Bu arşivin parolası var. Parolayı girip yeniden deneyin.</string>
     <string name="unpack_encryption_unsupported">Bu ZIP, KaiHatch\'in açamadığı AES şifrelemesiyle kilitli. Arşiv değiştirilmedi.</string>
