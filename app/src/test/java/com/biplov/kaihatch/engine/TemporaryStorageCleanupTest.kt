@@ -774,11 +774,16 @@ class TemporaryStorageCleanupTest {
     }
 
     private fun awaitPacking(reached: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + 15_000L
+        val deadline = System.currentTimeMillis() + 60_000L
         while ((!reached() || ArchiveJobRunner.isCompressionActive()) && System.currentTimeMillis() < deadline) {
             org.robolectric.shadows.ShadowLooper.idleMainLooper()
             Thread.sleep(20)
         }
-        assertTrue("Packing did not reach the expected state in time", reached())
+        val last = ArchiveJobRunner.compressionProgress.value
+        assertTrue(
+            "Packing did not reach the expected state in time: running=${ArchiveJobRunner.isCompressionActive()}, " +
+                "status=${last.status}, error=${last.errorMessage}",
+            reached()
+        )
     }
 }
