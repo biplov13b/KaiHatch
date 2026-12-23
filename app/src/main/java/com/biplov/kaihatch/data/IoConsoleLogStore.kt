@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
@@ -254,7 +255,10 @@ class IoConsoleLogStore(
             if (!flushImmediately && debounceFlushMs > 0L) {
                 delay(debounceFlushMs)
             }
-            persistCurrentLinesSync()
+            synchronized(diskLock) {
+                // Whoever cancelled this save writes newer lines. A late one could bring back a cleared log.
+                if (isActive) persistCurrentLinesSync()
+            }
         }
     }
 

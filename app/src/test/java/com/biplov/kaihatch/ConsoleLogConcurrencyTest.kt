@@ -5,6 +5,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.IoConsoleLogStore
 import com.biplov.kaihatch.ui.HatchViewModel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -68,5 +70,27 @@ class ConsoleLogConcurrencyTest {
             listOf("earlier session", "new session"),
             IoConsoleLogStore(logFile = file).loadPersistedSync()
         )
+    }
+
+    /** A save that was waiting for the disk must not write its old lines after the log was cleared. */
+    @Test
+    fun aLateSaveDoesNotBringBackAClearedLog() {
+        val folder = java.nio.file.Files.createTempDirectory("late_save").toFile()
+        val file = java.io.File(folder, "session.log")
+        val older = IoConsoleLogStore(logFile = file, debounceFlushMs = 0L)
+        val disk = IoConsoleLogStore::class.java.getDeclaredField("diskLock").apply { isAccessible = true }.get(older)!!
+        synchronized(disk) {
+            older.appendLines(listOf("old line"), flushImmediately = true)
+            Thread.sleep(300) // The background save has started and now waits for the disk
+            older.flushNowSync()
+            assertTrue(file.exists())
+            val newer = IoConsoleLogStore(logFile = file)
+            newer.loadPersistedSync()
+            newer.clear()
+            newer.flushNowSync()
+        }
+        Thread.sleep(500)
+        assertFalse("The cleared log came back", file.exists())
+        folder.deleteRecursively()
     }
 }
