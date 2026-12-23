@@ -67,7 +67,13 @@ android {
     compose = true
     buildConfig = true
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      // Show why a test failed in the build log, not only which one.
+      all { it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
