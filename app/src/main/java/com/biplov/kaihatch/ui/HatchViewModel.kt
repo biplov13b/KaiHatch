@@ -347,7 +347,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
             }
             HatchNotificationHelper.ensureChannels(application)
             if (_grantedFolder.value == null) {
-                _grantedFolder.value = StorageHelper.getGrantedFolderInfo(application)
+                // A folder chosen while this was looking must not be replaced by the older answer.
+                _grantedFolder.compareAndSet(null, StorageHelper.getGrantedFolderInfo(application))
             }
             _deviceFreeSpace.value = StorageHelper.getDeviceFreeBytes(application)
             _deviceTotalSpace.value = StorageHelper.getDeviceTotalBytes(application)
