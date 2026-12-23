@@ -131,12 +131,4 @@ class ArchiveNotificationTextTest {
         prefs.edit().putString("accent_palette", "CORAL").commit()
         assertNotEquals(ocean, HatchNotificationHelper.accentColor(app))
     }
-
-    /** Android 17 shows the home screen icon on notifications unless the app asks for its own. */
-    @Test
-    fun notificationsAskForTheAppIconInTheAccentColor() {
-        val built = androidx.core.app.NotificationCompat.Builder(app, "any").setAppIcon().build()
-        assertTrue(built.extras.getBoolean("android.app.preferSmallIcon"))
-        assertEquals(com.biplov.kaihatch.R.drawable.ic_stat_notify, built.smallIcon.resId)
-    }
 }

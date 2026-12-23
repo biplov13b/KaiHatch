@@ -13,7 +13,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
-import android.os.Bundle
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
@@ -139,14 +138,6 @@ class HatchForegroundService : Service() {
         const val EXTRA_SUBTITLE = "extra_subtitle"
     }
 }
-
-/**
- * Shows the app's own icon in the accent color. From Android 17, notifications show the home screen icon instead,
- * unless the app asks for this one. The key is Notification.EXTRA_PREFER_SMALL_ICON, added in API 37.
- */
-internal fun NotificationCompat.Builder.setAppIcon(): NotificationCompat.Builder =
-    setSmallIcon(R.drawable.ic_stat_notify)
-        .addExtras(Bundle().apply { putBoolean("android.app.preferSmallIcon", true) })
 
 object HatchNotificationHelper {
 
@@ -283,7 +274,7 @@ object HatchNotificationHelper {
         val permille = (text.fraction.coerceIn(0f, 1f) * 1000f).toInt()
 
         fun base() = NotificationCompat.Builder(context, CHANNEL_LIVE_PROGRESS_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setColor(accentColor(context))
@@ -368,7 +359,7 @@ object HatchNotificationHelper {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_COMPLETION_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(text.title)
             .setContentText(text.line)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
@@ -403,7 +394,7 @@ object HatchNotificationHelper {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_COMPLETION_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(text.title)
             .setContentText(text.line)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.line))

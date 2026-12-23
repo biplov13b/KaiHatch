@@ -16,7 +16,6 @@ import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.ArchiveNotificationTexts
 import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.data.HatchNotificationHelper
-import com.biplov.kaihatch.data.setAppIcon
 import java.io.File
 
 object UpdateNotificationHelper {
@@ -91,7 +90,7 @@ object UpdateNotificationHelper {
         val body = context.getString(R.string.update_notif_available_body, BuildConfig.VERSION_NAME)
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(body)
@@ -159,7 +158,7 @@ object UpdateNotificationHelper {
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(text)
@@ -216,7 +215,7 @@ object UpdateNotificationHelper {
         val body = context.getString(R.string.update_notif_ready_body)
 
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(HatchNotificationHelper.accentColor(context))
             .setContentTitle(title)
             .setContentText(body)
@@ -267,7 +266,7 @@ object UpdateNotificationHelper {
 
         val detail = context.getString(detailRes)
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES_ID)
-            .setAppIcon()
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(0xFFEF4444.toInt())
             .setContentTitle(context.getString(R.string.update_notif_failed_title))
             .setContentText(detail)
