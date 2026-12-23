@@ -1305,6 +1305,19 @@ object StorageHelper {
     }
 
     /**
+     * Whether Android's own ZIP reader finds this file under its shown name. It doesn't after the
+     * name was changed, for example because two files share it; those are read by position instead.
+     */
+    private fun isListedUnderItsName(archiveFile: File, entry: ZipEntryInfo): Boolean {
+        if (entry.isEncrypted || entry.compressionMethod in listOf(70, 100) || entry.isZip64) return false
+        return try {
+            ZipFile(archiveFile).use { zip -> zip.getEntry(entry.path)?.crc == entry.crc32 }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
      * Universal Zero-Copy Entry Previewer:
      * Reads an entry from either a local File OR a Zero-Copy SAF Uri (ZIP, APK, ZIP64, 7Z, ZipCrypto, or TAR).
      */
@@ -1321,7 +1334,7 @@ object StorageHelper {
         if (entry.isDirectory) return unreadablePreview(cleanName, 0L, mime)
 
         // Fast path for standard non-encrypted local ZIP
-        if (archiveFile != null && !entry.isEncrypted && entry.compressionMethod !in listOf(70, 100) && !entry.isZip64) {
+        if (archiveFile != null && isListedUnderItsName(archiveFile, entry)) {
             return readZipEntryPreview(archiveFile, entry.path, maxBytes)
         }
 
@@ -1370,7 +1383,7 @@ object StorageHelper {
         password: String? = null
     ): File? {
         if (entry.isDirectory) return null
-        if (archiveFile != null && !entry.isEncrypted && entry.compressionMethod !in listOf(70, 100) && !entry.isZip64) {
+        if (archiveFile != null && isListedUnderItsName(archiveFile, entry)) {
             return extractSingleZipEntry(archiveFile, entry.path, destDir)
         }
 
@@ -1380,7 +1393,9 @@ object StorageHelper {
             val cleanName = entry.name.substringAfterLast('/').ifEmpty { "extracted_entry" }
             val outFile = File(destDir, cleanName)
             candidateOut = outFile
-            val cap = entry.uncompressedSize.coerceAtMost(64L * 1024L * 1024L).toInt()
+            // This way loads the whole file into memory, so better none than half a file
+            if (entry.uncompressedSize > 64L * 1024L * 1024L) return null
+            val cap = entry.uncompressedSize.toInt()
 
             val bytes = if (archiveFile != null) {
                 RandomAccessFile(archiveFile, "r").use { raf ->
@@ -1444,10 +1459,12 @@ object StorageHelper {
                 password = password,
                 closeChannelOnClose = false
             ).use { archive ->
+                val names = com.biplov.kaihatch.engine.SafeNames()
                 while (true) {
                     val next = archive.nextEntry ?: break
-                    val norm = next.name?.replace('\\', '/')?.trimStart('/') ?: ""
-                    if (norm == entry.path || norm.substringAfterLast('/') == entry.name) {
+                    val listedPath = next.name?.replace('\\', '/')?.trimStart('/') ?: ""
+                    if (listedPath.isEmpty()) continue
+                    if (names.next(listedPath, next.isDirectory || listedPath.endsWith("/")) == entry.path) {
                         val cap = maxBytesToRead.coerceIn(1, MAX_PHOTO_PREVIEW_BYTES.toInt())
                         val buf = ByteArray(cap)
                         var totalRead = 0

@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Central Directory in-place afbouwen (%1$d items)</string>
     <string name="extract_restore_pending_title">Archiefherstel in behandeling</string>
     <string name="extract_recovery_unavailable_title">Herstel niet beschikbaar</string>
+    <string name="extract_recovery_all_unpacked">Alle bestanden zijn al uitgepakt en veilig. Je kunt deze melding sluiten.</string>
+    <string name="extract_recovery_unavailable_body">Dit archief kan niet veilig worden voortgezet. De uitgepakte bestanden zijn er nog.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">één bestand is afgebroken. Herstellen maakt het af en bouwt daarna de ZIP opnieuw op met de %1$d overgebleven bestanden.</string>
     <string name="extract_restore_pending_hint">Archiefherstel is onderbroken — rond dit af om een geldig ZIP-bestand te herbouwen voordat je opnieuw uitpakt.</string>
     <string name="extract_recovery_saf_limitation_note">Zet Toegang tot alle bestanden aan in Instellingen, zodat KaiHatch dit de volgende keer kan herstellen.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Herstel de ZIP en pak die uit met %1$s om de andere bestanden te krijgen.</string>
     <string name="unpack_damaged_skipped">Al beschadigd in het archief en daarom overgeslagen: %1$s. Al het andere is uitgepakt.</string>
     <string name="unpack_damaged_kept">Al vóór het uitpakken beschadigd in het archief: %1$s. KaiHatch heeft opgeslagen wat leesbaar was, maar het gaat mogelijk niet open.</string>
+    <string name="unpack_failed_other">Het uitpakken is gestopt door een onverwachte fout. De details staan in de volledige diagnose.</string>
+    <string name="unpack_renamed_note">Sommige bestanden zijn hernoemd zodat je telefoon ze kan opslaan. De oorspronkelijke namen staan in het logboek.</string>
+    <string name="extract_hud_long_job_note">Android kan taken stoppen die langer dan ongeveer 6 uur op de achtergrond draaien. Houd KaiHatch open bij lange taken.</string>
     <string name="password_show">Wachtwoord tonen</string>
     <string name="password_hide">Wachtwoord verbergen</string>
     <string name="error_selected_file_fallback">Geselecteerd bestand</string>

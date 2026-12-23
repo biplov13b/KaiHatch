@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Viimeistele Central Directoryn uudelleenrakennus paikallaan (%1$d kohdetta)</string>
     <string name="extract_restore_pending_title">Arkiston palautus kesken</string>
     <string name="extract_recovery_unavailable_title">Palautus ei käytettävissä</string>
+    <string name="extract_recovery_all_unpacked">Kaikki tiedostot on jo purettu ja ne ovat tallessa. Voit sulkea tämän ilmoituksen.</string>
+    <string name="extract_recovery_unavailable_body">Tätä arkistoa ei voi jatkaa turvallisesti. Puretut tiedostot ovat yhä tallessa.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">yksi tiedosto katkesi. Palautus viimeistelee sen ja kokoaa sitten ZIP-tiedoston jäljellä olevista %1$d tiedostosta.</string>
     <string name="extract_restore_pending_hint">Arkiston palautus keskeytyi — suorita se loppuun kelvollisen ZIP-arkiston muodostamiseksi ennen uutta purkua.</string>
     <string name="extract_recovery_saf_limitation_note">Ota kaikkien tiedostojen käyttöoikeus käyttöön Asetuksissa, jotta KaiHatch voi palautua ensi kerralla.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Saat muut tiedostot palauttamalla ZIP-tiedoston ja purkamalla sen tavalla %1$s.</string>
     <string name="unpack_damaged_skipped">Vioittunut arkistossa jo valmiiksi, joten ohitettiin: %1$s. Kaikki muu purettiin.</string>
     <string name="unpack_damaged_kept">Vioittunut arkistossa jo ennen purkamista: %1$s. KaiHatch tallensi sen, minkä pystyi lukemaan, mutta se ei ehkä avaudu.</string>
+    <string name="unpack_failed_other">Purkaminen keskeytyi odottamattoman virheen vuoksi. Tiedot löytyvät täydellisestä diagnostiikasta.</string>
+    <string name="unpack_renamed_note">Jotkin tiedostot nimettiin uudelleen, jotta puhelimesi voi tallentaa ne. Alkuperäiset nimet näkyvät lokissa.</string>
+    <string name="extract_hud_long_job_note">Android voi pysäyttää tehtävät, jotka ovat käynnissä taustalla yli noin 6 tuntia. Pidä KaiHatch auki pitkien tehtävien ajan.</string>
     <string name="password_show">Näytä salasana</string>
     <string name="password_hide">Piilota salasana</string>
     <string name="error_selected_file_fallback">Valittu tiedosto</string>

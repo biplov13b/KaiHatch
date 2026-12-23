@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Ολοκλήρωση επαναδόμησης Central Directory επιτόπου (%1$d καταχωρίσεις)</string>
     <string name="extract_restore_pending_title">Επαναφορά αρχείου σε εκκρεμότητα</string>
     <string name="extract_recovery_unavailable_title">Μη διαθέσιμη ανάκτηση</string>
+    <string name="extract_recovery_all_unpacked">Όλα τα αρχεία έχουν ήδη αποσυμπιεστεί και είναι ασφαλή. Μπορείτε να κλείσετε αυτήν την ειδοποίηση.</string>
+    <string name="extract_recovery_unavailable_body">Δεν είναι δυνατή η ασφαλής συνέχιση αυτού του αρχείου. Τα αρχεία που αποσυμπιέστηκαν υπάρχουν ακόμη.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">ένα αρχείο διακόπηκε. Η επαναφορά το ολοκληρώνει και μετά αναδομεί το ZIP με τα %1$d αρχεία που απομένουν.</string>
     <string name="extract_restore_pending_hint">Η επαναφορά του αρχείου διακόπηκε — ολοκληρώστε τη για να δημιουργηθεί έγκυρο ZIP πριν τη νέα αποσυμπίεση.</string>
     <string name="extract_recovery_saf_limitation_note">Ενεργοποιήστε την πρόσβαση σε όλα τα αρχεία στις Ρυθμίσεις, ώστε το KaiHatch να μπορεί να ανακτήσει την επόμενη φορά.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Για να πάρετε τα υπόλοιπα αρχεία, επαναφέρετε το ZIP και αποσυμπιέστε το με τη μέθοδο «%1$s».</string>
     <string name="unpack_damaged_skipped">Ήδη κατεστραμμένα στο συμπιεσμένο αρχείο, γι\' αυτό παραλείφθηκαν: %1$s. Όλα τα άλλα αποσυμπιέστηκαν.</string>
     <string name="unpack_damaged_kept">Ήδη κατεστραμμένα στο συμπιεσμένο αρχείο πριν από την αποσυμπίεση: %1$s. Το KaiHatch αποθήκευσε ό,τι μπόρεσε να διαβάσει, αλλά ίσως να μην ανοίγει.</string>
+    <string name="unpack_failed_other">Η αποσυμπίεση σταμάτησε λόγω μη αναμενόμενου σφάλματος. Οι λεπτομέρειες βρίσκονται στα πλήρη διαγνωστικά.</string>
+    <string name="unpack_renamed_note">Ορισμένα αρχεία μετονομάστηκαν για να μπορεί να τα αποθηκεύσει το τηλέφωνό σας. Τα αρχικά ονόματα βρίσκονται στο αρχείο καταγραφής.</string>
+    <string name="extract_hud_long_job_note">Το Android μπορεί να σταματήσει εργασίες που εκτελούνται στο παρασκήνιο για περισσότερες από περίπου 6 ώρες. Για μεγάλες εργασίες, κρατήστε το KaiHatch ανοιχτό.</string>
     <string name="password_show">Εμφάνιση κωδικού</string>
     <string name="password_hide">Απόκρυψη κωδικού</string>
     <string name="error_selected_file_fallback">Επιλεγμένο αρχείο</string>

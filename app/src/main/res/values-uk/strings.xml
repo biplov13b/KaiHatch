@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Завершити перебудову Central Directory на місці (записів: %1$d)</string>
     <string name="extract_restore_pending_title">Очікується відновлення архіву</string>
     <string name="extract_recovery_unavailable_title">Відновлення недоступне</string>
+    <string name="extract_recovery_all_unpacked">Усі файли вже розпаковано й збережено. Це сповіщення можна закрити.</string>
+    <string name="extract_recovery_unavailable_body">Безпечно продовжити розпакування цього архіву неможливо. Уже розпаковані файли на місці.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">один файл обірвався. Відновлення завершить його, а потім перебудує ZIP із файлів, що залишилися (%1$d).</string>
     <string name="extract_restore_pending_hint">Відновлення архіву було перервано — завершіть його, щоб перебудувати коректний ZIP перед повторним розпакуванням.</string>
     <string name="extract_recovery_saf_limitation_note">Увімкніть доступ до всіх файлів у Налаштуваннях, щоб наступного разу KaiHatch зміг відновити дані.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Щоб отримати інші файли, відновіть ZIP, а потім розпакуйте його способом «%1$s».</string>
     <string name="unpack_damaged_skipped">Уже було пошкоджено в архіві, тому пропущено: %1$s. Усе інше розпаковано.</string>
     <string name="unpack_damaged_kept">Пошкоджено в архіві ще до розпакування: %1$s. KaiHatch зберіг усе, що вдалося прочитати, але може не відкритися.</string>
+    <string name="unpack_failed_other">Розпакування зупинилося через неочікувану помилку. Подробиці є в повній діагностиці.</string>
+    <string name="unpack_renamed_note">Деякі файли перейменовано, щоб телефон міг їх зберегти. Початкові назви є в журналі.</string>
+    <string name="extract_hud_long_job_note">Android може зупиняти завдання, які працюють у фоні понад приблизно 6 годин. Під час довгих завдань не закривайте KaiHatch.</string>
     <string name="password_show">Показати пароль</string>
     <string name="password_hide">Приховати пароль</string>
     <string name="error_selected_file_fallback">Вибраний файл</string>

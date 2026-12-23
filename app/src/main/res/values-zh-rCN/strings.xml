@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">原位完成中央目录重建（%1$d 项）</string>
     <string name="extract_restore_pending_title">压缩包恢复待完成</string>
     <string name="extract_recovery_unavailable_title">无法恢复</string>
+    <string name="extract_recovery_all_unpacked">所有文件都已解压并安全保存。您可以关闭此提示。</string>
+    <string name="extract_recovery_unavailable_body">无法安全地继续处理此压缩包。已解压的文件仍然保留。</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">有一个文件中断了。恢复会先完成它，再用剩余的 %1$d 个文件重建 ZIP。</string>
     <string name="extract_restore_pending_hint">压缩包恢复过程已中断 — 请先完成恢复以重建有效 ZIP，然后再重新解压。</string>
     <string name="extract_recovery_saf_limitation_note">请在设置中开启所有文件访问权限，以便 KaiHatch 下次能够恢复。</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">要获取其他文件，请先恢复 ZIP，再用“%1$s”方式解压。</string>
     <string name="unpack_damaged_skipped">在压缩包中原本就已损坏，已跳过：%1$s。其他文件均已解压。</string>
     <string name="unpack_damaged_kept">解压前就已在压缩包中损坏：%1$s。KaiHatch 保存了能读取的部分，但可能无法打开。</string>
+    <string name="unpack_failed_other">解压因意外错误而停止。详细信息请查看完整诊断。</string>
+    <string name="unpack_renamed_note">部分文件已重命名，以便手机保存。日志中列有原始名称。</string>
+    <string name="extract_hud_long_job_note">Android 可能会停止在后台运行超过约 6 小时的任务。处理耗时较长的任务时，请保持 KaiHatch 打开。</string>
     <string name="password_show">显示密码</string>
     <string name="password_hide">隐藏密码</string>
     <string name="error_selected_file_fallback">所选文件</string>

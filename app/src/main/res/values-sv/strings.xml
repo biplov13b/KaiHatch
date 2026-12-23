@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Slutför ombyggnad av Central Directory på plats (%1$d poster)</string>
     <string name="extract_restore_pending_title">Arkivåterställning pågår</string>
     <string name="extract_recovery_unavailable_title">Återställning inte tillgänglig</string>
+    <string name="extract_recovery_all_unpacked">Alla filer är redan uppackade och i säkerhet. Du kan stänga det här meddelandet.</string>
+    <string name="extract_recovery_unavailable_body">Det går inte att fortsätta med arkivet på ett säkert sätt. De uppackade filerna finns kvar.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">en fil avbröts. Återställningen slutför den och bygger sedan om ZIP-filen med de %1$d filer som är kvar.</string>
     <string name="extract_restore_pending_hint">Arkivåterställningen avbröts — slutför den för att bygga om en giltig ZIP innan du packar upp igen.</string>
     <string name="extract_recovery_saf_limitation_note">Slå på Åtkomst till alla filer i Inställningar så att KaiHatch kan återställa nästa gång.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Återställ ZIP-filen och packa upp den med %1$s för att få de andra filerna.</string>
     <string name="unpack_damaged_skipped">Redan skadat i arkivet och därför överhoppat: %1$s. Allt annat packades upp.</string>
     <string name="unpack_damaged_kept">Redan skadat i arkivet före uppackningen: %1$s. KaiHatch sparade det som gick att läsa, men det kanske inte går att öppna.</string>
+    <string name="unpack_failed_other">Uppackningen stoppades av ett oväntat fel. Detaljerna finns i den fullständiga diagnostiken.</string>
+    <string name="unpack_renamed_note">Några filer bytte namn så att telefonen kan spara dem. De ursprungliga namnen finns i loggen.</string>
+    <string name="extract_hud_long_job_note">Android kan stoppa uppgifter som körs i bakgrunden i mer än ungefär 6 timmar. Håll KaiHatch öppen vid långa uppgifter.</string>
     <string name="password_show">Visa lösenord</string>
     <string name="password_hide">Dölj lösenord</string>
     <string name="error_selected_file_fallback">Vald fil</string>

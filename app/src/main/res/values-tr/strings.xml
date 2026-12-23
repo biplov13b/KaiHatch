@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Central Directory\'yi yerinde yeniden oluşturmayı tamamla (%1$d öğe)</string>
     <string name="extract_restore_pending_title">Arşiv Geri Yükleme Bekliyor</string>
     <string name="extract_recovery_unavailable_title">Kurtarma Kullanılamıyor</string>
+    <string name="extract_recovery_all_unpacked">Tüm dosyalar çıkarıldı ve güvende. Bu bildirimi kapatabilirsiniz.</string>
+    <string name="extract_recovery_unavailable_body">Bu arşive güvenli şekilde devam edilemiyor. Çıkarılan dosyalar hâlâ duruyor.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">bir dosya yarıda kesildi. Geri yükleme onu tamamlar, ardından ZIP dosyasını kalan %1$d dosyayla yeniden oluşturur.</string>
     <string name="extract_restore_pending_hint">Arşiv geri yükleme kesintiye uğradı — yeniden açmadan önce geçerli bir ZIP oluşturmak için bunu tamamlayın.</string>
     <string name="extract_recovery_saf_limitation_note">KaiHatch\'in bir dahaki sefere kurtarabilmesi için Ayarlar\'dan tüm dosyalara erişimi açın.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Diğer dosyaları almak için ZIP\'i geri yükleyin, ardından %1$s yöntemiyle çıkarın.</string>
     <string name="unpack_damaged_skipped">Arşivde zaten hasarlı olduğu için atlandı: %1$s. Diğer her şey çıkarıldı.</string>
     <string name="unpack_damaged_kept">Çıkarmadan önce arşivde zaten hasarlıydı: %1$s. KaiHatch okuyabildiği kısmı kaydetti ama açılmayabilir.</string>
+    <string name="unpack_failed_other">Beklenmeyen bir hata nedeniyle çıkarma durdu. Ayrıntılar tam tanılamada yer alıyor.</string>
+    <string name="unpack_renamed_note">Telefonunuzun kaydedebilmesi için bazı dosyalar yeniden adlandırıldı. Özgün adlar günlükte yer alıyor.</string>
+    <string name="extract_hud_long_job_note">Android, arka planda yaklaşık 6 saatten uzun çalışan işleri durdurabilir. Uzun işlerde KaiHatch uygulamasını açık tutun.</string>
     <string name="password_show">Parolayı göster</string>
     <string name="password_hide">Parolayı gizle</string>
     <string name="error_selected_file_fallback">Seçilen dosya</string>

@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">تکمیل بازسازی Central Directory به‌صورت درجا (%1$d مورد)</string>
     <string name="extract_restore_pending_title">بازیابی آرشیو در انتظار است</string>
     <string name="extract_recovery_unavailable_title">بازیابی در دسترس نیست</string>
+    <string name="extract_recovery_all_unpacked">همهٔ فایل‌ها باز شده‌اند و سالم هستند. می‌توانید این اعلان را ببندید.</string>
+    <string name="extract_recovery_unavailable_body">ادامهٔ این بایگانی به‌صورت ایمن ممکن نیست. فایل‌های بازشده همچنان موجودند.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">یک فایل ناتمام مانده است. بازیابی آن را کامل می‌کند و سپس ZIP را با %1$d فایل باقی‌مانده بازسازی می‌کند.</string>
     <string name="extract_restore_pending_hint">بازیابی آرشیو متوقف شد — برای ساخت ZIP معتبر پیش از استخراج مجدد آن را کامل کنید.</string>
     <string name="extract_recovery_saf_limitation_note">دسترسی به همه فایل‌ها را در تنظیمات روشن کنید تا KaiHatch دفعه بعد بتواند بازیابی کند.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">برای گرفتن بقیه فایل‌ها، فایل ZIP را بازیابی کنید و سپس آن را با روش «%1$s» استخراج کنید.</string>
     <string name="unpack_damaged_skipped">از قبل در آرشیو خراب بود و رد شد: %1$s. بقیه موارد استخراج شدند.</string>
     <string name="unpack_damaged_kept">پیش از استخراج در آرشیو خراب بود: %1$s. KaiHatch هرچه را توانست بخواند ذخیره کرد، اما شاید باز نشود.</string>
+    <string name="unpack_failed_other">باز کردن فایل به‌دلیل خطایی غیرمنتظره متوقف شد. جزئیات در عیب‌یابی کامل آمده است.</string>
+    <string name="unpack_renamed_note">نام برخی فایل‌ها تغییر کرد تا تلفن شما بتواند آن‌ها را ذخیره کند. نام‌های اصلی در گزارش آمده است.</string>
+    <string name="extract_hud_long_job_note">Android ممکن است کارهایی را که بیش از حدود ۶ ساعت در پس‌زمینه اجرا می‌شوند متوقف کند. برای کارهای طولانی، KaiHatch را باز نگه دارید.</string>
     <string name="password_show">نمایش رمز عبور</string>
     <string name="password_hide">پنهان کردن رمز عبور</string>
     <string name="error_selected_file_fallback">فایل انتخاب‌شده</string>

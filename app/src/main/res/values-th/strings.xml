@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">สร้าง Central Directory ขึ้นใหม่ในไฟล์เดิมให้เสร็จสิ้น (%1$d รายการ)</string>
     <string name="extract_restore_pending_title">รอดำเนินการกู้คืนไฟล์บีบอัด</string>
     <string name="extract_recovery_unavailable_title">ไม่สามารถกู้คืนได้</string>
+    <string name="extract_recovery_all_unpacked">แตกไฟล์ครบทุกไฟล์แล้วและไฟล์ปลอดภัยดี คุณปิดการแจ้งเตือนนี้ได้</string>
+    <string name="extract_recovery_unavailable_body">ไม่สามารถดำเนินการกับไฟล์เก็บถาวรนี้ต่อได้อย่างปลอดภัย ไฟล์ที่แตกแล้วยังอยู่</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">มีหนึ่งไฟล์ถูกตัดกลางคัน การกู้คืนจะทำไฟล์นั้นให้เสร็จ แล้วสร้าง ZIP ใหม่จากไฟล์ที่เหลือ %1$d ไฟล์</string>
     <string name="extract_restore_pending_hint">การกู้คืนไฟล์บีบอัดถูกขัดจังหวะ — ดำเนินการให้เสร็จเพื่อสร้าง ZIP ที่สมบูรณ์ก่อนแตกไฟล์อีกครั้ง</string>
     <string name="extract_recovery_saf_limitation_note">เปิดการเข้าถึงไฟล์ทั้งหมดในการตั้งค่า เพื่อให้ KaiHatch กู้คืนได้ในครั้งถัดไป</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">หากต้องการไฟล์อื่น ให้กู้คืน ZIP แล้วแตกไฟล์ด้วยวิธี %1$s</string>
     <string name="unpack_damaged_skipped">เสียหายในไฟล์บีบอัดอยู่แล้ว จึงข้ามไป: %1$s ไฟล์อื่นทั้งหมดแตกเรียบร้อยแล้ว</string>
     <string name="unpack_damaged_kept">เสียหายในไฟล์บีบอัดอยู่แล้วก่อนแตกไฟล์: %1$s KaiHatch บันทึกส่วนที่อ่านได้ไว้ แต่อาจเปิดไม่ได้</string>
+    <string name="unpack_failed_other">การแตกไฟล์หยุดลงเพราะข้อผิดพลาดที่ไม่คาดคิด ดูรายละเอียดได้ในการวินิจฉัยฉบับเต็ม</string>
+    <string name="unpack_renamed_note">เปลี่ยนชื่อบางไฟล์เพื่อให้โทรศัพท์จัดเก็บได้ ดูชื่อเดิมได้ในบันทึก</string>
+    <string name="extract_hud_long_job_note">Android อาจหยุดงานที่ทำงานเบื้องหลังนานเกินประมาณ 6 ชั่วโมง สำหรับงานที่ใช้เวลานาน ให้เปิด KaiHatch ค้างไว้</string>
     <string name="password_show">แสดงรหัสผ่าน</string>
     <string name="password_hide">ซ่อนรหัสผ่าน</string>
     <string name="error_selected_file_fallback">ไฟล์ที่เลือก</string>

@@ -35,7 +35,9 @@ data class RecoveryCardState(
     val pendingDeflateTailSwapEntryPath: String?,
     val unavailableReason: String? = null,
     val secondaryReason: String? = null,
-    val isSafDirectPosixLimitation: Boolean = false
+    val isSafDirectPosixLimitation: Boolean = false,
+    /** The app closed after the last file came out, so only the notice is left to dismiss. */
+    val isEverythingUnpacked: Boolean = false
 )
 
 /**
@@ -113,6 +115,8 @@ fun resolveRecoveryCardState(
         pendingDeflateTailSwapEntryPath = restorable?.pendingDeflateTailSwapEntryPath,
         unavailableReason = unavailableReason,
         secondaryReason = secondaryReason,
-        isSafDirectPosixLimitation = isSafLimitation
+        isSafDirectPosixLimitation = isSafLimitation,
+        isEverythingUnpacked = kind == RecoveryCardKind.UNAVAILABLE &&
+            resumeFailReason?.contains("already verified on disk") == true
     )
 }

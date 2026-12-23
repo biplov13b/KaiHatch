@@ -3,6 +3,7 @@ package com.biplov.kaihatch.engine
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.ResumeJournalManager
+import com.biplov.kaihatch.data.keptDamagedFilesText
 import com.biplov.kaihatch.data.problemText
 import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.CompressionSettings
@@ -10,6 +11,7 @@ import com.biplov.kaihatch.model.CompressionStatus
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.UnpackProblem
+import com.biplov.kaihatch.ui.resolveRecoveryCardState
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -355,6 +357,15 @@ class PasswordAndDamageTest {
                     // Closed after the last cut: there is nothing to resume, and every file is already saved
                     assertTrue(label, resumed.errorMessage.orEmpty().contains("already verified on disk"))
                     assertTrue(label, File(outputDir, kept).exists())
+                    // The notice that stays on screen still says so, and which file is damaged
+                    val card = resolveRecoveryCardState(
+                        saved,
+                        ResumeJournalManager.assessResumeEligibility(saved, context),
+                        ResumeJournalManager.assessRestoreEligibility(saved, context)
+                    )
+                    assertTrue(label, card.isEverythingUnpacked)
+                    val damaged = ResumeJournalManager.loadDamagedCopies(saved.stateFilePath).keys
+                    assertTrue("$label $damaged", keptDamagedFilesText(context, damaged).orEmpty().contains(kept))
                     assertOthersUnpacked(label)
                     startOver()
                     continue

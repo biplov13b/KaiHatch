@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">제자리에서 Central Directory 다시 빌드 완료 (%1$d개 항목)</string>
     <string name="extract_restore_pending_title">아카이브 복원 대기 중</string>
     <string name="extract_recovery_unavailable_title">복구 불가</string>
+    <string name="extract_recovery_all_unpacked">모든 파일의 압축이 이미 풀렸고 안전합니다. 이 알림을 닫아도 됩니다.</string>
+    <string name="extract_recovery_unavailable_body">이 압축 파일은 안전하게 계속할 수 없습니다. 이미 푼 파일은 그대로 있습니다.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">파일 하나가 중간에 잘렸습니다. 복원하면 이 파일을 완료한 뒤 남은 파일 %1$d개로 ZIP을 다시 만듭니다.</string>
     <string name="extract_restore_pending_hint">아카이브 복원이 중단되었습니다 — 다시 압축을 풀기 전에 복원을 완료하여 유효한 ZIP을 재구성하세요.</string>
     <string name="extract_recovery_saf_limitation_note">다음에 KaiHatch가 복구할 수 있도록 설정에서 모든 파일 접근 권한을 켜세요.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">다른 파일을 가져오려면 ZIP을 복원한 다음 \'%1$s\' 방식으로 압축을 푸세요.</string>
     <string name="unpack_damaged_skipped">압축 파일 안에서 이미 손상되어 건너뜀: %1$s. 나머지는 모두 압축을 풀었습니다.</string>
     <string name="unpack_damaged_kept">압축을 풀기 전부터 압축 파일 안에서 손상됨: %1$s. KaiHatch가 읽을 수 있는 부분을 저장했지만 열리지 않을 수 있습니다.</string>
+    <string name="unpack_failed_other">예기치 않은 오류로 압축 해제가 중지되었습니다. 자세한 내용은 전체 진단에서 확인하세요.</string>
+    <string name="unpack_renamed_note">휴대전화에 저장할 수 있도록 일부 파일의 이름을 바꿨습니다. 원래 이름은 로그에 있습니다.</string>
+    <string name="extract_hud_long_job_note">Android는 백그라운드에서 약 6시간 넘게 실행되는 작업을 중지할 수 있습니다. 오래 걸리는 작업은 KaiHatch를 열어 두세요.</string>
     <string name="password_show">비밀번호 표시</string>
     <string name="password_hide">비밀번호 숨기기</string>
     <string name="error_selected_file_fallback">선택된 파일</string>

@@ -1,5 +1,6 @@
 package com.biplov.kaihatch.data
 
+import com.biplov.kaihatch.engine.SafeNames
 import android.content.Context
 import com.biplov.kaihatch.engine.CheckpointableInflateEngine
 import com.biplov.kaihatch.model.DamagedCopy
@@ -1683,7 +1684,7 @@ object ResumeJournalManager {
                 val destFile = File(targetDir, meta.path)
                 val expectedCrc = if (meta.crc32 != 0L) meta.crc32 else state.verifiedEntryCrcs[compPath]
                 if (!verifyOutputFileIntegrity(destFile, meta.uncompressedSize, expectedCrc)) {
-                    val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                    val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                     if (approxEnd > effectiveRemainingArchiveLimit) {
                         return ResumeEligibility.Unrecoverable(
                             "Completed entry '${meta.name}' failed output CRC32 verification and its source archive region was already truncated."
@@ -1705,7 +1706,7 @@ object ResumeJournalManager {
                     expectedCrc32 = expectedCrc
                 )
                 if (!isSafIntact) {
-                    val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                    val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                     if (approxEnd > effectiveRemainingArchiveLimit) {
                         return ResumeEligibility.Unrecoverable(
                             "Completed entry '${meta.name}' failed SAF output CRC32 verification and its source archive region was already truncated."
@@ -1743,7 +1744,7 @@ object ResumeJournalManager {
                 continue
             }
 
-            val minPayloadStart = entry.localHeaderOffset + 30L + entry.path.length
+            val minPayloadStart = entry.localHeaderOffset + 30L + SafeNames.minBytesInZip(entry.path)
             val minPayloadEnd = minPayloadStart + entry.compressedSize
             val isLargeStored = (entry.compressionMethod == 0 || entry.compressionMethod == 100) &&
                     entry.uncompressedSize >= 4L * 1024L * 1024L
@@ -1943,7 +1944,7 @@ object ResumeJournalManager {
                 "Deflate tail-swap checkpoint metadata does not match indexed entry layout for '${ckpt.entryName}'."
             )
         }
-        val minPayloadStart = entryMeta.localHeaderOffset + 30L + entryMeta.path.length
+        val minPayloadStart = entryMeta.localHeaderOffset + 30L + SafeNames.minBytesInZip(entryMeta.path)
         if (ckpt.payloadOffset < minPayloadStart) {
             return DeflateTailSwapTxEligibility.Ineligible(
                 "Deflate tail-swap checkpoint payloadOffset (${ckpt.payloadOffset}) precedes entry header end ($minPayloadStart) for '${ckpt.entryName}'."
@@ -2581,7 +2582,7 @@ object ResumeJournalManager {
                     continue
                 }
                 if (entry.isDirectory) {
-                    val dirHeaderEnd = entry.localHeaderOffset + 30L + entry.path.toByteArray(Charsets.UTF_8).size
+                    val dirHeaderEnd = entry.localHeaderOffset + 30L + SafeNames.minBytesInZip(entry.path)
                     if (dirHeaderEnd > effectiveRemainingArchiveLimit) {
                         return RestoreEligibility.Unrecoverable(
                             "Remaining directory entry '${entry.name}' header end ($dirHeaderEnd) exceeds physical archive size ($effectiveRemainingArchiveLimit)."
@@ -2606,7 +2607,7 @@ object ResumeJournalManager {
                         )
                     else -> false
                 }
-                val minPayloadEnd = entry.localHeaderOffset + 30L + entry.path.toByteArray(Charsets.UTF_8).size + entry.compressedSize
+                val minPayloadEnd = entry.localHeaderOffset + 30L + SafeNames.minBytesInZip(entry.path) + entry.compressedSize
                 if (outputVerified) {
                     if (minPayloadEnd <= effectiveRemainingArchiveLimit) {
                         if (minPayloadEnd > maxReq) maxReq = minPayloadEnd
@@ -2617,7 +2618,7 @@ object ResumeJournalManager {
                 val isLargeStored = entry.compressionMethod == 0 && entry.uncompressedSize >= 4L * 1024L * 1024L
                 if (isLargeStored && destFile != null && destFile.exists() && destFile.length() == entry.uncompressedSize) {
                     // Recoverable large STORED entry if tail slices are on disk and head slices remain in archive
-                    if (effectiveRemainingArchiveLimit < entry.localHeaderOffset + 30L + entry.path.toByteArray(Charsets.UTF_8).size) {
+                    if (effectiveRemainingArchiveLimit < entry.localHeaderOffset + 30L + SafeNames.minBytesInZip(entry.path)) {
                         return RestoreEligibility.Unrecoverable(
                             "Remaining entry '${entry.name}' local header at ${entry.localHeaderOffset} exceeds physical archive size ($effectiveRemainingArchiveLimit)."
                         )

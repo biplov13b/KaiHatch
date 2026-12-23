@@ -317,7 +317,11 @@ class HatchArchiveWorker(
             val locContext = LanguageHelper.wrapContext(applicationContext)
             HatchNotificationHelper.showErrorNotification(
                 locContext,
-                ArchiveNotificationTexts.unpackFailed(locContext, latestJournal.archiveName, t.localizedMessage)
+                ArchiveNotificationTexts.unpackFailed(
+                    locContext,
+                    latestJournal.archiveName,
+                    t.localizedMessage?.takeIf { locContext.readsEnglish() }
+                )
             )
             // Never loop with Result.retry() on an interrupted Hatch Mode archive
             Result.failure()

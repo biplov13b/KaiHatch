@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">השלמת בנייה מחדש של Central Directory במקום (%1$d רשומות)</string>
     <string name="extract_restore_pending_title">שחזור ארכיון ממתין</string>
     <string name="extract_recovery_unavailable_title">שחזור אינו זמין</string>
+    <string name="extract_recovery_all_unpacked">כל הקבצים כבר חולצו ונשמרו. אפשר לסגור את ההודעה הזו.</string>
+    <string name="extract_recovery_unavailable_body">אי אפשר להמשיך את הארכיון הזה בבטחה. הקבצים שחולצו עדיין קיימים.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">קובץ אחד נקטע. השחזור משלים אותו ואז בונה מחדש את ה-ZIP עם %1$d הקבצים שנותרו.</string>
     <string name="extract_restore_pending_hint">שחזור הארכיון הופסק — השלם אותו כדי לבנות מחדש קובץ ZIP תקין לפני חילוץ נוסף.</string>
     <string name="extract_recovery_saf_limitation_note">הפעל גישה לכל הקבצים בהגדרות כדי ש-KaiHatch יוכל לשחזר בפעם הבאה.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">כדי לקבל את שאר הקבצים, יש לשחזר את ה-ZIP ואז לחלץ אותו בשיטה „%1$s”.</string>
     <string name="unpack_damaged_skipped">היה פגום בארכיון מלכתחילה ולכן דולג: %1$s. כל השאר חולץ.</string>
     <string name="unpack_damaged_kept">היה פגום בארכיון עוד לפני החילוץ: %1$s. KaiHatch שמר את מה שהצליח לקרוא, אבל ייתכן שלא ייפתח.</string>
+    <string name="unpack_failed_other">החילוץ נעצר בגלל שגיאה לא צפויה. הפרטים נמצאים באבחון המלא.</string>
+    <string name="unpack_renamed_note">שמות של כמה קבצים שונו כדי שהטלפון יוכל לשמור אותם. השמות המקוריים מופיעים ביומן.</string>
+    <string name="extract_hud_long_job_note">Android עשוי לעצור משימות שפועלות ברקע יותר מכ-6 שעות. במשימות ארוכות, יש להשאיר את KaiHatch פתוח.</string>
     <string name="password_show">הצגת הסיסמה</string>
     <string name="password_hide">הסתרת הסיסמה</string>
     <string name="error_selected_file_fallback">הקובץ שנבחר</string>

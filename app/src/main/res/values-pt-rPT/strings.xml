@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Terminar reconstrução do Diretório Central In-Place (%1$d entradas)</string>
     <string name="extract_restore_pending_title">Restauro de arquivo pendente</string>
     <string name="extract_recovery_unavailable_title">Recuperação indisponível</string>
+    <string name="extract_recovery_all_unpacked">Todos os ficheiros já foram extraídos e estão seguros. Pode fechar este aviso.</string>
+    <string name="extract_recovery_unavailable_body">Não é possível continuar este arquivo em segurança. Os ficheiros extraídos ainda lá estão.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">um ficheiro foi interrompido. O restauro conclui-o e depois reconstrói o ZIP com os %1$d ficheiros restantes.</string>
     <string name="extract_restore_pending_hint">O restauro do arquivo foi interrompido — conclua-o para reconstruir um ZIP válido antes de extrair novamente.</string>
     <string name="extract_recovery_saf_limitation_note">Ative o acesso a todos os ficheiros nas Definições para que o KaiHatch possa recuperar da próxima vez.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Para obter os outros ficheiros, restaure o ZIP e extraia-o com o método %1$s.</string>
     <string name="unpack_damaged_skipped">Já estava danificado no arquivo comprimido e foi ignorado: %1$s. Tudo o resto foi extraído.</string>
     <string name="unpack_damaged_kept">Já estava danificado no arquivo comprimido antes da extração: %1$s. O KaiHatch guardou o que conseguiu ler, mas pode não abrir.</string>
+    <string name="unpack_failed_other">A extração parou devido a um erro inesperado. Os detalhes estão no diagnóstico completo.</string>
+    <string name="unpack_renamed_note">Alguns ficheiros mudaram de nome para que o telemóvel os possa guardar. O registo mostra os nomes originais.</string>
+    <string name="extract_hud_long_job_note">O Android pode parar tarefas que estejam em segundo plano durante mais de cerca de 6 horas. Em tarefas longas, mantenha o KaiHatch aberto.</string>
     <string name="password_show">Mostrar palavra-passe</string>
     <string name="password_hide">Ocultar palavra-passe</string>
     <string name="error_selected_file_fallback">Ficheiro selecionado</string>

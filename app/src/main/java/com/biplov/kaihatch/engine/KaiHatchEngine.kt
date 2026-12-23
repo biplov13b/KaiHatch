@@ -1061,7 +1061,7 @@ object KaiHatchEngine {
                         if (isSafIntact) {
                             verifiedCompleted.add(compPath)
                         } else if (meta != null) {
-                            val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                            val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                             if (approxEnd <= physicalArchiveLen) {
                                 reQueuedEntries.add(meta)
                             } else {
@@ -1096,7 +1096,7 @@ object KaiHatchEngine {
                     if (isIntact) {
                         verifiedCompleted.add(compPath)
                     } else {
-                        val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                        val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                         if (approxEnd <= physicalArchiveLen) {
                             reQueuedEntries.add(meta)
                         } else {
@@ -1714,6 +1714,9 @@ object KaiHatchEngine {
                     logJournal("  Entry: ${e.name} (${formatSize(e.size)})")
                 }
                 var streamIoBuffer: ByteArray? = null
+                val names = SafeNames()
+                val renames = RenameNotes()
+                var entryIndex = 0
 
                 while (coroutineContext.isActive) {
                     pauseController?.checkpoint()
@@ -1743,7 +1746,17 @@ object KaiHatchEngine {
                         streamIoBuffer = it
                     }
 
-                    val rawPath = entry.name?.replace('\\', '/')?.trimStart('/') ?: "entry_$completedCount"
+                    val listedPath = entry.name?.replace('\\', '/')?.trimStart('/') ?: "entry_$entryIndex"
+                    entryIndex++
+                    if (listedPath.isEmpty()) continue
+                    val isFolder = entry.isDirectory || listedPath.endsWith("/")
+                    val rawPath = names.next(listedPath, isFolder)
+                    if (rawPath == null) {
+                        // A folder that is listed twice
+                        completedFolderCount++
+                        completedCount++
+                        continue
+                    }
                     val shouldExtract = selectedEntryPaths == null || selectedEntryPaths.any {
                         rawPath == it || rawPath.startsWith(it.trimEnd('/') + "/")
                     }
@@ -1760,7 +1773,7 @@ object KaiHatchEngine {
                         continue
                     }
 
-                    if (entry.isDirectory || rawPath.endsWith("/")) {
+                    if (isFolder) {
                         if (isDirectPosix7zTarget) {
                             val dirFile = File(targetDir, rawPath)
                             if (!dirFile.exists()) dirFile.mkdirs()
@@ -1778,6 +1791,7 @@ object KaiHatchEngine {
                         continue
                     }
 
+                    renames.add(listedPath, rawPath).forEach(::logJournal)
                     val entryTotal = entry.size.coerceAtLeast(0L)
                     var entryWritten = 0L
                     var lastProgressLogChunk = 0L
@@ -2010,6 +2024,7 @@ object KaiHatchEngine {
                     isZeroCopySaf = isZeroCopySaf,
                     isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                     status = ExtractionStatus.COMPLETED,
+                    hasRenamedFiles = !renames.isEmpty,
                     totalEntries = completedCount.coerceAtLeast(1),
                     totalFolders = completedFolderCount,
                     completedEntries = completedCount.coerceAtLeast(1),
@@ -2597,6 +2612,10 @@ object KaiHatchEngine {
         }
 
         val damagedFiles = ConcurrentLinkedQueue<String>()
+        val renames = RenameNotes()
+        for (entry in entries) {
+            entry.originalPath?.let { original -> renames.add(original, entry.path).forEach(::logJournal) }
+        }
 
         fun buildSnapshotProgress(
             status: ExtractionStatus,
@@ -5541,6 +5560,7 @@ object KaiHatchEngine {
             isCrcValid = damagedFiles.isEmpty(),
             problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
             damagedFiles = damagedFiles.toList(),
+            hasRenamedFiles = !renames.isEmpty,
             totalEntries = totalEntriesCount,
             totalFolders = totalFolderCount,
             completedEntries = finalCompletedCount,
@@ -5735,6 +5755,7 @@ object KaiHatchEngine {
         var currentEntryTotal = 0L
         var activeTargetOut: TargetOutput? = null
         val streamExtractedOutputs = mutableListOf<TargetOutput>()
+        val renames = RenameNotes()
 
         fun buildTarGzSnapshot(status: ExtractionStatus): ExtractionProgress {
             val now = System.currentTimeMillis()
@@ -5778,6 +5799,7 @@ object KaiHatchEngine {
             GZIPInputStream(BufferedInputStream(openStream())).use { gzIn ->
                 val block = ByteArray(512)
                 val buffer = ByteArray(32 * 1024)
+                val names = SafeNames()
 
                 while (coroutineContext.isActive) {
                     pauseController?.checkpoint()
@@ -5803,18 +5825,23 @@ object KaiHatchEngine {
 
                     var end = 0
                     while (end < 100 && block[end] != 0.toByte()) end++
-                    val name = String(block, 0, end, Charsets.UTF_8).trim()
-                    if (name.isEmpty()) break
+                    val shortName = String(block, 0, end, Charsets.UTF_8).trim()
+                    if (shortName.isEmpty()) break
+                    val folderName = String(block, 345, 155, Charsets.UTF_8).substringBefore('\u0000').trim()
+                    val listedName = if (folderName.isEmpty()) shortName else "$folderName/$shortName"
 
                     var sEnd = 124
                     while (sEnd < 136 && block[sEnd] != 0.toByte()) sEnd++
                     val sizeOctal = String(block, 124, sEnd - 124, Charsets.UTF_8).trim()
                     val entrySize = sizeOctal.toLongOrNull(8) ?: 0L
-                    val isDir = block[156].toInt().toChar() == '5' || name.endsWith("/")
+                    val typeFlag = block[156].toInt().toChar()
+                    val isDir = typeFlag == '5' || listedName.endsWith("/")
+                    val isNote = typeFlag in "LKxg" // Describes the next entry and is not a file
+                    val name = (if (isNote) listedName else names.next(listedName, isDir)) ?: continue
 
-                    val shouldExtract = selectedEntryPaths == null || selectedEntryPaths.any {
+                    val shouldExtract = !isNote && (selectedEntryPaths == null || selectedEntryPaths.any {
                         name == it || name.startsWith(it.trimEnd('/') + "/")
-                    }
+                    })
 
                     if (isDir) {
                         if (shouldExtract) {
@@ -5831,6 +5858,10 @@ object KaiHatchEngine {
                             }
                         }
                     } else {
+                        if (shouldExtract) {
+                            val lines = renames.add(listedName, name)
+                            synchronized(logs) { logs.addAll(lines) }
+                        }
                         currentEntryName = name.substringAfterLast('/')
                         currentEntryProcessed = 0L
                         currentEntryTotal = entrySize
@@ -5925,6 +5956,7 @@ object KaiHatchEngine {
                     archiveName = archiveName,
                     isHatchMode = false,
                     status = ExtractionStatus.COMPLETED,
+                    hasRenamedFiles = !renames.isEmpty,
                     totalEntries = filesCount,
                     completedEntries = filesCount,
                     currentFileName = "Complete",

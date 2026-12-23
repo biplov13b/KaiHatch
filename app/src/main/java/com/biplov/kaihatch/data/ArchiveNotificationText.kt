@@ -87,7 +87,7 @@ internal object ArchiveNotificationTexts {
     )
 
     fun unpackFailed(context: Context, archiveName: String, progress: ExtractionProgress) =
-        unpackFailed(context, archiveName, progress.problemText(context, canRestore = false) ?: progress.errorMessage)
+        unpackFailed(context, archiveName, progress.shownReason(context, canRestore = false))
 
     fun unpackFailed(context: Context, archiveName: String, reason: String?) = ArchiveNotificationText(
         title = context.getString(R.string.notif_unpack_failed_title, archiveName),
@@ -119,7 +119,7 @@ internal object ArchiveNotificationTexts {
 
     fun packFailed(context: Context, archiveName: String, reason: String?) = ArchiveNotificationText(
         title = context.getString(R.string.notif_pack_failed_title, archiveName),
-        line = reason?.takeIf { it.isNotBlank() } ?: context.getString(R.string.update_failed_other)
+        line = reason?.takeIf { it.isNotBlank() && context.readsEnglish() } ?: context.getString(R.string.update_failed_other)
     )
 
     /** A rounded estimate, or null when the speed isn't known yet. */

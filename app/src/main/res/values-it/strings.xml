@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Termina la ricostruzione della Central Directory In-Place (%1$d elementi)</string>
     <string name="extract_restore_pending_title">Ripristino archivio in sospeso</string>
     <string name="extract_recovery_unavailable_title">Ripristino non disponibile</string>
+    <string name="extract_recovery_all_unpacked">Tutti i file sono già estratti e al sicuro. Puoi chiudere questo avviso.</string>
+    <string name="extract_recovery_unavailable_body">Non è possibile continuare questo archivio in modo sicuro. I file estratti sono ancora presenti.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">un file è stato interrotto. Il ripristino lo completa, poi ricostruisce lo ZIP con i %1$d file rimasti.</string>
     <string name="extract_restore_pending_hint">Il ripristino dell\'archivio è stato interrotto — completalo per ricostruire uno ZIP valido prima di estrarre di nuovo.</string>
     <string name="extract_recovery_saf_limitation_note">Attiva l\'accesso a tutti i file nelle Impostazioni, così KaiHatch potrà recuperare la prossima volta.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Per ottenere gli altri file, ripristina lo ZIP, poi estrailo con il metodo %1$s.</string>
     <string name="unpack_damaged_skipped">Già danneggiato nell\'archivio, quindi saltato: %1$s. Tutto il resto è stato estratto.</string>
     <string name="unpack_damaged_kept">Già danneggiato nell\'archivio prima dell\'estrazione: %1$s. KaiHatch ha salvato ciò che è riuscito a leggere, ma potrebbe non aprirsi.</string>
+    <string name="unpack_failed_other">L’estrazione si è interrotta per un errore imprevisto. I dettagli sono nella diagnostica completa.</string>
+    <string name="unpack_renamed_note">Alcuni file sono stati rinominati per poterli salvare sul telefono. Il registro riporta i nomi originali.</string>
+    <string name="extract_hud_long_job_note">Android può interrompere le attività in background che durano più di circa 6 ore. Per le attività lunghe, tieni aperto KaiHatch.</string>
     <string name="password_show">Mostra password</string>
     <string name="password_hide">Nascondi password</string>
     <string name="error_selected_file_fallback">File selezionato</string>

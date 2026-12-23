@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">إكمال إعادة بناء Central Directory في مكانه (%1$d إدخال)</string>
     <string name="extract_restore_pending_title">استعادة الأرشيف قيد الانتظار</string>
     <string name="extract_recovery_unavailable_title">الاسترداد غير متاح</string>
+    <string name="extract_recovery_all_unpacked">فُكّ ضغط جميع الملفات وهي في أمان. يمكنك إغلاق هذا الإشعار.</string>
+    <string name="extract_recovery_unavailable_body">لا يمكن متابعة هذا الأرشيف بأمان. الملفات التي فُكّ ضغطها لا تزال موجودة.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">انقطع أحد الملفات. تُكمله الاستعادة ثم تعيد بناء ملف ZIP بالملفات المتبقية (%1$d).</string>
     <string name="extract_restore_pending_hint">توقفت استعادة الأرشيف — أكملها لإعادة بناء ملف ZIP صالح قبل فك الضغط مجددًا.</string>
     <string name="extract_recovery_saf_limitation_note">فعّل الوصول إلى جميع الملفات من الإعدادات ليتمكن KaiHatch من الاسترداد في المرة القادمة.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">للحصول على الملفات الأخرى، استعد ملف ZIP ثم فك ضغطه بوضع «%1$s».</string>
     <string name="unpack_damaged_skipped">تالف في الأرشيف من قبل، لذلك تم تخطيه: %1$s. تم فك ضغط كل ما عداه.</string>
     <string name="unpack_damaged_kept">تالف في الأرشيف من قبل فك الضغط: %1$s. حفظ KaiHatch ما أمكنه قراءته، لكن قد لا يُفتح.</string>
+    <string name="unpack_failed_other">توقف فك الضغط بسبب خطأ غير متوقع. التفاصيل موجودة في التشخيص الكامل.</string>
+    <string name="unpack_renamed_note">أُعيدت تسمية بعض الملفات ليتمكن هاتفك من حفظها. يعرض السجل الأسماء الأصلية.</string>
+    <string name="extract_hud_long_job_note">قد يوقف Android المهام التي تعمل في الخلفية لأكثر من 6 ساعات تقريبًا. في المهام الطويلة، أبقِ KaiHatch مفتوحًا.</string>
     <string name="password_show">إظهار كلمة المرور</string>
     <string name="password_hide">إخفاء كلمة المرور</string>
     <string name="error_selected_file_fallback">الملف المحدد</string>

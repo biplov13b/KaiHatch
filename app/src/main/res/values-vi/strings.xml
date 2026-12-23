@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Hoàn tất dựng lại Central Directory tại chỗ (%1$d mục)</string>
     <string name="extract_restore_pending_title">Đang chờ khôi phục tệp nén</string>
     <string name="extract_recovery_unavailable_title">Không thể khôi phục</string>
+    <string name="extract_recovery_all_unpacked">Mọi tệp đã được giải nén và an toàn. Bạn có thể đóng thông báo này.</string>
+    <string name="extract_recovery_unavailable_body">Không thể tiếp tục tệp nén này một cách an toàn. Các tệp đã giải nén vẫn còn đó.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">một tệp bị ngắt giữa chừng. Khôi phục sẽ hoàn tất tệp đó rồi dựng lại ZIP với %1$d tệp còn lại.</string>
     <string name="extract_restore_pending_hint">Quá trình khôi phục tệp nén đã bị gián đoạn — hãy hoàn tất để dựng lại tệp ZIP hợp lệ trước khi giải nén lại.</string>
     <string name="extract_recovery_saf_limitation_note">Bật Quyền truy cập tất cả tệp trong Cài đặt để KaiHatch có thể khôi phục vào lần sau.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Để lấy các tệp khác, hãy khôi phục ZIP rồi giải nén bằng cách %1$s.</string>
     <string name="unpack_damaged_skipped">Đã bị hỏng sẵn trong tệp nén nên bỏ qua: %1$s. Mọi tệp khác đã được giải nén.</string>
     <string name="unpack_damaged_kept">Đã bị hỏng sẵn trong tệp nén trước khi giải nén: %1$s. KaiHatch đã lưu phần đọc được, nhưng có thể không mở được.</string>
+    <string name="unpack_failed_other">Quá trình giải nén đã dừng do lỗi không mong muốn. Chi tiết có trong phần chẩn đoán đầy đủ.</string>
+    <string name="unpack_renamed_note">Một số tệp đã được đổi tên để điện thoại có thể lưu. Nhật ký có ghi tên gốc.</string>
+    <string name="extract_hud_long_job_note">Android có thể dừng các tác vụ chạy nền quá khoảng 6 giờ. Với tác vụ dài, hãy để KaiHatch mở.</string>
     <string name="password_show">Hiện mật khẩu</string>
     <string name="password_hide">Ẩn mật khẩu</string>
     <string name="error_selected_file_fallback">Tệp đã chọn</string>

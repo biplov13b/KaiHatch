@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Selesaikan pembangunan ulang Central Directory di tempat (%1$d entri)</string>
     <string name="extract_restore_pending_title">Pemulihan Arsip Tertunda</string>
     <string name="extract_recovery_unavailable_title">Pemulihan Tidak Tersedia</string>
+    <string name="extract_recovery_all_unpacked">Semua file sudah dibongkar dan aman. Anda dapat menutup pemberitahuan ini.</string>
+    <string name="extract_recovery_unavailable_body">Arsip ini tidak dapat dilanjutkan dengan aman. File yang sudah dibongkar masih ada.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">satu file terpotong. Pemulihan akan menyelesaikannya, lalu menyusun ulang ZIP dengan %1$d file yang tersisa.</string>
     <string name="extract_restore_pending_hint">Pemulihan arsip terputus — selesaikan untuk membangun ulang ZIP yang valid sebelum mengekstrak lagi.</string>
     <string name="extract_recovery_saf_limitation_note">Aktifkan Akses Semua File di Setelan agar KaiHatch dapat memulihkannya lain kali.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Untuk mendapatkan file lainnya, pulihkan ZIP, lalu ekstrak dengan metode %1$s.</string>
     <string name="unpack_damaged_skipped">Sudah rusak di dalam arsip, jadi dilewati: %1$s. Semua yang lain telah diekstrak.</string>
     <string name="unpack_damaged_kept">Sudah rusak di dalam arsip sebelum diekstrak: %1$s. KaiHatch menyimpan bagian yang bisa dibaca, tetapi mungkin tidak bisa dibuka.</string>
+    <string name="unpack_failed_other">Pembongkaran berhenti karena kesalahan tak terduga. Detailnya ada di diagnostik lengkap.</string>
+    <string name="unpack_renamed_note">Beberapa file diganti namanya agar dapat disimpan di ponsel Anda. Log mencantumkan nama aslinya.</string>
+    <string name="extract_hud_long_job_note">Android dapat menghentikan tugas yang berjalan di latar belakang lebih dari sekitar 6 jam. Untuk tugas lama, biarkan KaiHatch tetap terbuka.</string>
     <string name="password_show">Tampilkan kata sandi</string>
     <string name="password_hide">Sembunyikan kata sandi</string>
     <string name="error_selected_file_fallback">File yang dipilih</string>

@@ -460,7 +460,9 @@ data class ZipEntryInfo(
     val localHeaderOffset: Long,
     val lastModified: Long = System.currentTimeMillis(),
     val isEncrypted: Boolean = false,
-    val isZip64: Boolean = false
+    val isZip64: Boolean = false,
+    /** The path as the archive lists it, when [path] had to be changed. Not kept in the recovery journal. */
+    val originalPath: String? = null
 ) {
     val crcHex: String get() = String.format("0x%08X", crc32)
     val ratio: Float
@@ -685,7 +687,9 @@ data class ExtractionProgress(
     val damagedFiles: List<String> = emptyList(),
     /** How many of [totalEntries] and [completedEntries] are folders. Both counts include them. */
     val totalFolders: Int = 0,
-    val completedFolders: Int = 0
+    val completedFolders: Int = 0,
+    /** Some names had to be changed. The log lists them. */
+    val hasRenamedFiles: Boolean = false
 ) {
     /** The counts to show: files only. */
     val totalFiles: Int

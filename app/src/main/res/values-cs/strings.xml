@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Dokončit přestavbu Central Directory na místě (položek: %1$d)</string>
     <string name="extract_restore_pending_title">Probíhá obnovení archivu</string>
     <string name="extract_recovery_unavailable_title">Obnovení nedostupné</string>
+    <string name="extract_recovery_all_unpacked">Všechny soubory jsou už rozbalené a v pořádku. Toto oznámení můžete zavřít.</string>
+    <string name="extract_recovery_unavailable_body">V tomto archivu nelze bezpečně pokračovat. Rozbalené soubory zůstaly na místě.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">jeden soubor byl přerušen. Obnovení ho dokončí a pak znovu sestaví ZIP ze zbývajících souborů (%1$d).</string>
     <string name="extract_restore_pending_hint">Obnovení archivu bylo přerušeno — dokončete jej pro sestavení platného ZIP před dalším rozbalením.</string>
     <string name="extract_recovery_saf_limitation_note">Zapněte v Nastavení přístup ke všem souborům, aby se KaiHatch příště dokázal zotavit.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Chcete-li získat ostatní soubory, obnovte ZIP a potom ho rozbalte v režimu %1$s.</string>
     <string name="unpack_damaged_skipped">Poškozeno v archivu už předem, proto přeskočeno: %1$s. Všechno ostatní bylo rozbaleno.</string>
     <string name="unpack_damaged_kept">Poškozeno v archivu už před rozbalením: %1$s. KaiHatch uložil, co se dalo přečíst, ale nemusí to jít otevřít.</string>
+    <string name="unpack_failed_other">Rozbalování se zastavilo kvůli neočekávané chybě. Podrobnosti najdete v úplné diagnostice.</string>
+    <string name="unpack_renamed_note">Některé soubory byly přejmenovány, aby je telefon mohl uložit. Původní názvy najdete v protokolu.</string>
+    <string name="extract_hud_long_job_note">Android může zastavit úlohy, které běží na pozadí déle než asi 6 hodin. U dlouhých úloh nechte KaiHatch otevřený.</string>
     <string name="password_show">Zobrazit heslo</string>
     <string name="password_hide">Skrýt heslo</string>
     <string name="error_selected_file_fallback">Vybraný soubor</string>

@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Central Directory helyben történő újraépítésének befejezése (%1$d elem)</string>
     <string name="extract_restore_pending_title">Archívum helyreállítása folyamatban</string>
     <string name="extract_recovery_unavailable_title">Helyreállítás nem érhető el</string>
+    <string name="extract_recovery_all_unpacked">Minden fájl ki van csomagolva, és biztonságban van. Ezt az értesítést bezárhatod.</string>
+    <string name="extract_recovery_unavailable_body">Ez az archívum nem folytatható biztonságosan. A kicsomagolt fájlok továbbra is megvannak.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">egy fájl félbeszakadt. A visszaállítás befejezi, majd újraépíti a ZIP-et a megmaradt %1$d fájllal.</string>
     <string name="extract_restore_pending_hint">Az archívum helyreállítása megszakadt — fejezze be érvényes ZIP létrehozásához a következő kibontás előtt.</string>
     <string name="extract_recovery_saf_limitation_note">Kapcsolja be a Beállításokban az összes fájlhoz való hozzáférést, hogy a KaiHatch legközelebb helyre tudja állítani.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">A többi fájlhoz állítsa vissza a ZIP-et, majd csomagolja ki ezzel a módszerrel: %1$s.</string>
     <string name="unpack_damaged_skipped">Már az archívumban sérült volt, ezért kimaradt: %1$s. Minden más ki lett csomagolva.</string>
     <string name="unpack_damaged_kept">Már a kicsomagolás előtt sérült volt az archívumban: %1$s. A KaiHatch elmentette, amit el tudott olvasni, de lehet, hogy nem nyílik meg.</string>
+    <string name="unpack_failed_other">A kicsomagolás váratlan hiba miatt leállt. A részletek a teljes diagnosztikában találhatók.</string>
+    <string name="unpack_renamed_note">Néhány fájl új nevet kapott, hogy a telefon menteni tudja. Az eredeti nevek a naplóban láthatók.</string>
+    <string name="extract_hud_long_job_note">Az Android leállíthatja a háttérben körülbelül 6 óránál tovább futó feladatokat. Hosszú feladatoknál tartsd nyitva a KaiHatch alkalmazást.</string>
     <string name="password_show">Jelszó megjelenítése</string>
     <string name="password_hide">Jelszó elrejtése</string>
     <string name="error_selected_file_fallback">Kiválasztott fájl</string>

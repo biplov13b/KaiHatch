@@ -240,7 +240,7 @@ object ZipInPlaceRestoreEngine {
         val tailCandidates = allAscending.filter { !completedPaths.contains(it.path) }.sortedByDescending { it.localHeaderOffset }
         for (candidate in tailCandidates) {
             if (candidate.isDirectory) continue
-            val lfhEndMin = candidate.localHeaderOffset + 30L + candidate.path.toByteArray(Charsets.UTF_8).size
+            val lfhEndMin = candidate.localHeaderOffset + 30L + SafeNames.minBytesInZip(candidate.path)
             val minPayloadEnd = lfhEndMin + candidate.compressedSize
             val destFile = if (isDirectPosixTarget && targetDir != null) File(targetDir, candidate.path) else null
             val expectedCrc = if (candidate.crc32 != 0L) candidate.crc32 else verifiedCrcs[candidate.path]
@@ -632,7 +632,7 @@ object ZipInPlaceRestoreEngine {
                 )
             }
 
-            val parsedRestored = ZipParser.parseZipChannel(channel)
+            val parsedRestored = ZipParser.readZipEntries(channel)
             if (parsedRestored.size != validatedEntries.size) {
                 return RestoreOutcome.Failed(
                     "Restored ZIP entry count mismatch (expected ${validatedEntries.size}, parsed ${parsedRestored.size}).",

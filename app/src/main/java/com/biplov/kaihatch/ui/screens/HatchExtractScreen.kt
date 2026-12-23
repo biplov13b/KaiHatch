@@ -6,6 +6,7 @@ import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Build
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -125,7 +126,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import com.biplov.kaihatch.data.keptDamagedFilesText
 import com.biplov.kaihatch.data.problemText
+import com.biplov.kaihatch.data.readsEnglish
+import com.biplov.kaihatch.data.shownReason
 import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.ui.components.PasswordVisibilityButton
 import androidx.compose.ui.text.style.TextAlign
@@ -910,9 +914,19 @@ fun HatchExtractScreen(
                 val cardBg = MaterialTheme.colorScheme.surfaceContainer
                 val cardFg = MaterialTheme.colorScheme.onSurface
                 val cardMuted = MaterialTheme.colorScheme.onSurfaceVariant
-                val cardIcon = if (isUnavailableCard) Icons.Default.ErrorOutline else Icons.Default.Warning
-                val cardIconTint = if (isUnavailableCard) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary
-                val cardTitle = when (recoveryCard.kind) {
+                val cardIcon = when {
+                    recoveryCard.isEverythingUnpacked -> Icons.Default.CheckCircle
+                    isUnavailableCard -> Icons.Default.ErrorOutline
+                    else -> Icons.Default.Warning
+                }
+                val cardIconTint = when {
+                    recoveryCard.isEverythingUnpacked -> MaterialTheme.colorScheme.primary
+                    isUnavailableCard -> MaterialTheme.colorScheme.error
+                    else -> MaterialTheme.colorScheme.tertiary
+                }
+                val cardTitle = if (recoveryCard.isEverythingUnpacked) {
+                    stringResource(R.string.extract_completed_title)
+                } else when (recoveryCard.kind) {
                     com.biplov.kaihatch.ui.RecoveryCardKind.BOTH_AVAILABLE ->
                         stringResource(R.string.extract_resume_ready_title)
                     com.biplov.kaihatch.ui.RecoveryCardKind.RESUME_ONLY ->
@@ -951,6 +965,7 @@ fun HatchExtractScreen(
                             resumeState.totalFiles
                         )
                         val cardSubtitle = when {
+                            recoveryCard.isEverythingUnpacked -> resumeState.archiveName
                             recoveryCard.showResumeButton && resumeState.bytesReclaimedSoFar > 0L ->
                                 remainingText + " · " + stringResource(
                                     R.string.extract_resume_button_subtitle,
@@ -984,6 +999,22 @@ fun HatchExtractScreen(
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = cardMuted
                                 )
+                                // The app may have closed before it could name the damaged files
+                                val damagedNote = remember(resumeState, isUnavailableCard, context) {
+                                    if (!isUnavailableCard) return@remember null
+                                    val kept = com.biplov.kaihatch.data.ResumeJournalManager
+                                        .loadDamagedCopies(resumeState.stateFilePath).keys
+                                    keptDamagedFilesText(context, kept)
+                                }
+                                if (damagedNote != null) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Text(
+                                        text = damagedNote,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = cardFg,
+                                        modifier = Modifier.testTag("recovery_damaged_note_$idx")
+                                    )
+                                }
                             }
 
                             IconButton(
@@ -1038,7 +1069,7 @@ fun HatchExtractScreen(
                             }
                         }
 
-                        if (!recoveryCard.secondaryReason.isNullOrBlank()) {
+                        if (!recoveryCard.secondaryReason.isNullOrBlank() && context.readsEnglish()) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = recoveryCard.secondaryReason,
@@ -1053,7 +1084,11 @@ fun HatchExtractScreen(
                         if (isUnavailableCard && !recoveryCard.unavailableReason.isNullOrBlank()) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = recoveryCard.unavailableReason,
+                                text = when {
+                                    recoveryCard.isEverythingUnpacked -> stringResource(R.string.extract_recovery_all_unpacked)
+                                    context.readsEnglish() -> recoveryCard.unavailableReason
+                                    else -> stringResource(R.string.extract_recovery_unavailable_body)
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = cardFg,
                                 modifier = Modifier
@@ -1840,7 +1875,7 @@ fun HatchExtractScreen(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = folder.name,
+                                        text = breakAtSeparators(folder.name),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface,
@@ -2689,7 +2724,7 @@ private fun ExtractionErrorCard(
                             )
                         } else {
                             progress.openFailure?.messageRes?.let { stringResource(it) }
-                                ?: progress.problemText(context, canRestore = hasResumeCard)
+                                ?: progress.shownReason(context, canRestore = hasResumeCard)
                                 ?: progress.errorMessage
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -2767,12 +2802,19 @@ private fun ExtractionErrorCard(
     }
 }
 
+/** Lets a long name continue on the next line after "_", "-" or "." instead of in the middle of a word. */
+internal fun breakAtSeparators(name: String): String = name.replace(Regex("[_.-](?=.)"), "$0\u200B")
+
 /** Cuts a long file name in the middle so its extension stays visible. */
 internal fun shortenMiddle(name: String, maxLength: Int = 36): String {
     if (name.length <= maxLength) return name
     val tail = maxLength / 3
     return name.take(maxLength - tail - 1) + "\u2026" + name.takeLast(tail)
 }
+
+/** Android 15 and newer stop background work after about 6 hours. Pausing doesn't stop that clock. */
+internal fun mayOutlastBackgroundLimit(progress: ExtractionProgress, sdk: Int = Build.VERSION.SDK_INT): Boolean =
+    sdk >= 35 && (progress.status == ExtractionStatus.PAUSED || progress.originalArchiveBytes >= 50_000_000_000L)
 
 @Composable
 private fun LiveExtractionHudCard(
@@ -2959,6 +3001,16 @@ private fun LiveExtractionHudCard(
                 )
             }
 
+            if (mayOutlastBackgroundLimit(progress)) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.extract_hud_long_job_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("long_job_note")
+                )
+            }
+
             Spacer(modifier = Modifier.height(4.dp))
             LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
@@ -3046,6 +3098,16 @@ private fun ExtractionCompletedCard(
             }
 
             DamagedFilesNote(progress, modifier = Modifier.padding(top = 12.dp))
+            if (progress.hasRenamedFiles) {
+                Text(
+                    text = stringResource(R.string.unpack_renamed_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .padding(top = 12.dp)
+                        .testTag("renamed_files_note")
+                )
+            }
 
             LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },

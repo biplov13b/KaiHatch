@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Finir la reconstruction du répertoire central sur place (%1$d entrées)</string>
     <string name="extract_restore_pending_title">Restauration d\'archive en attente</string>
     <string name="extract_recovery_unavailable_title">Récupération indisponible</string>
+    <string name="extract_recovery_all_unpacked">Tous les fichiers sont déjà extraits et en sécurité. Vous pouvez fermer cet avis.</string>
+    <string name="extract_recovery_unavailable_body">Cette archive ne peut pas être reprise en toute sécurité. Les fichiers extraits sont toujours là.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">un fichier a été coupé. La restauration le termine, puis reconstruit le ZIP avec les %1$d fichiers restants.</string>
     <string name="extract_restore_pending_hint">La restauration de l\'archive a été interrompue — terminez-la pour reconstruire un ZIP valide avant toute nouvelle extraction.</string>
     <string name="extract_recovery_saf_limitation_note">Activez l\'accès à tous les fichiers dans les Paramètres pour que KaiHatch puisse récupérer la prochaine fois.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Pour obtenir les autres fichiers, restaurez le ZIP, puis extrayez-le avec la méthode %1$s.</string>
     <string name="unpack_damaged_skipped">Déjà endommagé dans l\'archive, donc ignoré : %1$s. Tout le reste a été extrait.</string>
     <string name="unpack_damaged_kept">Déjà endommagé dans l\'archive avant l\'extraction : %1$s. KaiHatch a enregistré ce qu\'il a pu lire, mais l\'ouverture peut échouer.</string>
+    <string name="unpack_failed_other">L’extraction s’est arrêtée à cause d’une erreur inattendue. Les détails sont dans le diagnostic complet.</string>
+    <string name="unpack_renamed_note">Certains fichiers ont été renommés pour que votre téléphone puisse les enregistrer. Le journal indique les noms d’origine.</string>
+    <string name="extract_hud_long_job_note">Android peut arrêter les tâches exécutées en arrière-plan pendant plus de 6 heures environ. Pour les longues tâches, gardez KaiHatch ouvert.</string>
     <string name="password_show">Afficher le mot de passe</string>
     <string name="password_hide">Masquer le mot de passe</string>
     <string name="error_selected_file_fallback">Fichier sélectionné</string>

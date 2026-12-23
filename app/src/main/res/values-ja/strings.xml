@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">元のファイル内でセントラルディレクトリの再構築を完了（%1$d エントリ）</string>
     <string name="extract_restore_pending_title">アーカイブ復元が保留中</string>
     <string name="extract_recovery_unavailable_title">復元できません</string>
+    <string name="extract_recovery_all_unpacked">すべてのファイルは展開済みで、無事です。この通知は閉じてかまいません。</string>
+    <string name="extract_recovery_unavailable_body">このアーカイブは安全に再開できません。展開済みのファイルは残っています。</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">1 つのファイルが途中で切れています。復元するとそのファイルを完了し、残りの %1$d 個のファイルで ZIP を再構築します。</string>
     <string name="extract_restore_pending_hint">アーカイブの復元が中断されました — 再度展開する前に復元を完了して有効なZIPを再構築してください。</string>
     <string name="extract_recovery_saf_limitation_note">設定で「すべてのファイルへのアクセス」をオンにすると、次回から KaiHatch が復旧できます。</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">ほかのファイルを取り出すには、ZIP を復元してから「%1$s」で展開してください。</string>
     <string name="unpack_damaged_skipped">もともとアーカイブ内で破損していたためスキップ: %1$s。ほかはすべて展開しました。</string>
     <string name="unpack_damaged_kept">展開前からアーカイブ内で破損: %1$s。KaiHatch は読み取れた部分を保存しましたが、開けない可能性があります。</string>
+    <string name="unpack_failed_other">予期しないエラーのため、展開が停止しました。詳細は完全な診断情報で確認できます。</string>
+    <string name="unpack_renamed_note">スマートフォンに保存できるよう、一部のファイル名を変更しました。元の名前はログに記載されています。</string>
+    <string name="extract_hud_long_job_note">Android は、バックグラウンドで約 6 時間以上続く処理を停止することがあります。長い処理では KaiHatch を開いたままにしてください。</string>
     <string name="password_show">パスワードを表示</string>
     <string name="password_hide">パスワードを非表示</string>
     <string name="error_selected_file_fallback">選択されたファイル</string>

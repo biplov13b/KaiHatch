@@ -1115,7 +1115,7 @@ object CommonsCompressBufferStrategy {
                     entries.sortBy { it.localHeaderOffset }
                 }
                 if (entries.isNotEmpty()) {
-                    entries
+                    ZipParser.withSafeNames(entries)
                 } else {
                     ZipParser.parseZipChannel(channel)
                 }

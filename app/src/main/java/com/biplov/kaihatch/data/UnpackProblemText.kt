@@ -26,7 +26,29 @@ internal fun ExtractionProgress.problemText(context: Context, canRestore: Boolea
     UnpackProblem.DAMAGED_FILES_SKIPPED -> context.getString(R.string.unpack_damaged_skipped, damagedNames())
 }
 
-private fun ExtractionProgress.damagedNames(): String {
-    val shown = damagedFiles.take(MAX_NAMES).joinToString(", ") { StorageHelper.isolateLtr(it) }
-    return if (damagedFiles.size > MAX_NAMES) "$shown, …" else shown
+/**
+ * Why unpacking stopped, for the screen and the notification. The engine only explains rare errors in
+ * English, so other languages get a plain sentence and find the details in the diagnostics.
+ */
+internal fun ExtractionProgress.shownReason(context: Context, canRestore: Boolean): String? =
+    problemText(context, canRestore) ?: when {
+        errorMessage.isNullOrBlank() || openFailure != null -> errorMessage
+        context.readsEnglish() -> errorMessage
+        else -> context.getString(R.string.unpack_failed_other)
+    }
+
+/** Technical reasons only exist in English, so they are only shown to people who use the app in English. */
+internal fun Context.readsEnglish(): Boolean = resources.configuration.locales[0].language == "en"
+
+/** Names the damaged files that unpacking in place kept, for a job that ended before it could say so. */
+internal fun keptDamagedFilesText(context: Context, paths: Collection<String>): String? {
+    if (paths.isEmpty()) return null
+    return context.getString(R.string.unpack_damaged_kept, shownNames(paths.map { it.substringAfterLast('/') }))
+}
+
+private fun ExtractionProgress.damagedNames(): String = shownNames(damagedFiles)
+
+private fun shownNames(names: List<String>): String {
+    val shown = names.take(MAX_NAMES).joinToString(", ") { StorageHelper.isolateLtr(it) }
+    return if (names.size > MAX_NAMES) "$shown, …" else shown
 }

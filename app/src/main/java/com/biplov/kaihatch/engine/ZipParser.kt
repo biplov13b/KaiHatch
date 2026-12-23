@@ -15,6 +15,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 import java.nio.channels.SeekableByteChannel
+import java.util.zip.CRC32
 import java.util.zip.ZipFile
 
 object ZipParser {
@@ -24,6 +25,8 @@ object ZipParser {
     private const val ZIP64_EOCD_RECORD_SIGNATURE = 0x06064b50
     private const val CENTRAL_DIR_HEADER_SIGNATURE = 0x02014b50
     private const val ZIP64_EXTRA_FIELD_ID = 0x0001
+    private const val UNICODE_PATH_EXTRA_FIELD_ID = 0x7075
+    private const val TAR_NOTES = "LKxg" // Headers that describe the next entry and are not files
 
     private const val UINT32_MAX = 0xFFFFFFFFL
 
@@ -346,7 +349,7 @@ object ZipParser {
             // Do not fabricate fake .bin/.iso entries when 7z header or coder is corrupt/unsupported
         }
 
-        return entries
+        return withSafeNames(entries)
     }
 
     /**
@@ -357,7 +360,23 @@ object ZipParser {
      * scratch buffers so scanning 50,000+ APK entries performs zero per-entry `ByteArray` allocations
      * and coalesces Central Directory reads into 128 KB windows.
      */
-    fun parseZipChannel(channel: FileChannel): List<ZipEntryInfo> {
+    fun parseZipChannel(channel: FileChannel): List<ZipEntryInfo> = withSafeNames(readZipEntries(channel))
+
+    /** Gives each entry a path that can be stored and is used only once. Drops repeated folders. */
+    internal fun withSafeNames(entries: List<ZipEntryInfo>): List<ZipEntryInfo> {
+        val names = SafeNames()
+        return entries.mapNotNull { entry ->
+            val path = names.next(entry.path, entry.isDirectory) ?: return@mapNotNull null
+            if (path == entry.path) {
+                entry
+            } else {
+                entry.copy(path = path, name = path.trimEnd('/').substringAfterLast('/'), originalPath = entry.path)
+            }
+        }
+    }
+
+    /** Entries as the ZIP lists them. Names may repeat. */
+    internal fun readZipEntries(channel: FileChannel): List<ZipEntryInfo> {
         val fileLen = try {
             channel.size()
         } catch (_: Throwable) {
@@ -436,6 +455,7 @@ object ZipParser {
 
         val initialCap = totalEntries.coerceIn(16L, 8192L).toInt()
         val entries = ArrayList<ZipEntryInfo>(initialCap)
+        val oldNames = LinkedHashMap<Int, ByteArray>() // Names in an unknown older encoding, by entry
 
         val headerBytes = ByteArray(46)
         val headerBuf = ByteBuffer.wrap(headerBytes).order(ByteOrder.LITTLE_ENDIAN)
@@ -479,7 +499,9 @@ object ZipParser {
                 val nameBuf = ByteBuffer.wrap(scratch, 0, fileNameLength)
                 readFullySeekable(bufferedChannel, nameBuf)
             }
-            val fileName = if (fileNameLength > 0) String(scratch, 0, fileNameLength, Charsets.UTF_8) else ""
+            var fileName = if (fileNameLength > 0) String(scratch, 0, fileNameLength, Charsets.UTF_8) else ""
+            val isOldName = (gpFlag and 0x0800) == 0 && '\uFFFD' in fileName
+            val nameBytes = if (isOldName) scratch.copyOf(fileNameLength) else null
 
             var entryZip64 = isArchiveZip64
 
@@ -488,6 +510,7 @@ object ZipParser {
                 val extraBuf = ByteBuffer.wrap(scratch, 0, extraFieldLength).order(ByteOrder.LITTLE_ENDIAN)
                 readFullySeekable(bufferedChannel, extraBuf)
                 extraBuf.flip()
+                nameBytes?.let { bytes -> readUnicodePath(extraBuf.duplicate(), bytes)?.let { fileName = it } }
 
                 if (uncompressedSize == UINT32_MAX || compressedSize == UINT32_MAX || localHeaderOffset == UINT32_MAX) {
                     while (extraBuf.remaining() >= 4) {
@@ -565,6 +588,7 @@ object ZipParser {
                 localHeaderOffset.coerceIn(0L, fileLen)
             }
 
+            if (nameBytes != null && '\uFFFD' in fileName) oldNames[entries.size] = nameBytes
             entries.add(
                 ZipEntryInfo(
                     path = fileName,
@@ -583,7 +607,33 @@ object ZipParser {
             count++
         }
 
+        if (oldNames.isNotEmpty()) {
+            val charset = SafeNames.guessCharset(oldNames.values.toList())
+            for ((index, bytes) in oldNames) {
+                val path = String(bytes, charset)
+                entries[index] = entries[index].copy(path = path, name = path.trimEnd('/').substringAfterLast('/'))
+            }
+        }
         return entries
+    }
+
+    /** The name from the "Unicode Path" field that some tools add next to an older name. */
+    private fun readUnicodePath(extra: ByteBuffer, oldName: ByteArray): String? {
+        extra.order(ByteOrder.LITTLE_ENDIAN)
+        while (extra.remaining() >= 4) {
+            val id = extra.short.toInt() and 0xFFFF
+            val size = extra.short.toInt() and 0xFFFF
+            if (size > extra.remaining()) return null
+            if (id == UNICODE_PATH_EXTRA_FIELD_ID && size > 5) {
+                extra.get() // Version
+                val nameCrc = extra.int.toLong() and 0xFFFFFFFFL
+                val bytes = ByteArray(size - 5).also { extra.get(it) }
+                val matches = CRC32().apply { update(oldName) }.value == nameCrc
+                return if (matches) SafeNames.decodeOrNull(bytes, Charsets.UTF_8) else null
+            }
+            extra.position(extra.position() + size)
+        }
+        return null
     }
 
     /**
@@ -643,7 +693,7 @@ object ZipParser {
             val isDir = typeFlag == '5' || fullPath.endsWith("/")
             val cleanName = fullPath.trimEnd('/').substringAfterLast('/')
 
-            entries.add(
+            if (typeFlag !in TAR_NOTES) entries.add(
                 ZipEntryInfo(
                     path = fullPath,
                     name = cleanName.ifEmpty { fullPath },
@@ -660,7 +710,7 @@ object ZipParser {
             val dataBlocks = (entrySize + 511L) / 512L
             pos += 512L + (dataBlocks * 512L)
         }
-        return entries
+        return withSafeNames(entries)
     }
 
     fun parseTarGzFile(file: File): List<ZipEntryInfo> {
@@ -678,7 +728,7 @@ object ZipParser {
 
     private fun parseTarStream(input: InputStream): List<ZipEntryInfo> {
         val ccEntries = CommonsCompressBufferStrategy.parseTarStreamWithCommonsCompress(input)
-        if (ccEntries.isNotEmpty()) return ccEntries
+        if (ccEntries.isNotEmpty()) return withSafeNames(ccEntries)
 
         val entries = mutableListOf<ZipEntryInfo>()
         val block = ByteArray(512)
@@ -704,7 +754,7 @@ object ZipParser {
             val isDir = typeFlag == '5' || fullPath.endsWith("/")
             val cleanName = fullPath.trimEnd('/').substringAfterLast('/')
 
-            entries.add(
+            if (typeFlag !in TAR_NOTES) entries.add(
                 ZipEntryInfo(
                     path = fullPath,
                     name = cleanName.ifEmpty { fullPath },
@@ -730,7 +780,7 @@ object ZipParser {
             }
             offset += 512L + paddedSize
         }
-        return entries
+        return withSafeNames(entries)
     }
 
     private fun readTarString(block: ByteArray, offset: Int, length: Int): String {
@@ -796,7 +846,7 @@ object ZipParser {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        return entries
+        return withSafeNames(entries)
     }
 
     private fun decodeDosTime(date: Int, time: Int): Long {

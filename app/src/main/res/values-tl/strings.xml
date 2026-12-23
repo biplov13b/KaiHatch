@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Tapusin ang pagbuo muli ng Central Directory sa lugar (%1$d entry)</string>
     <string name="extract_restore_pending_title">Nakabinbin ang Pagpapanumbalik ng Archive</string>
     <string name="extract_recovery_unavailable_title">Hindi Available ang Pagbawi</string>
+    <string name="extract_recovery_all_unpacked">Na-unpack na at ligtas ang lahat ng file. Maaari mo nang isara ang abisong ito.</string>
+    <string name="extract_recovery_unavailable_body">Hindi ligtas na maipagpapatuloy ang archive na ito. Naroon pa rin ang mga file na na-unpack.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">may isang file na naputol. Tatapusin ito ng pag-restore, saka bubuuin muli ang ZIP gamit ang %1$d natitirang file.</string>
     <string name="extract_restore_pending_hint">Naantala ang pagpapanumbalik ng archive — tapusin ito upang makabuo muli ng wastong ZIP bago mag-unpack ulit.</string>
     <string name="extract_recovery_saf_limitation_note">I-on ang Access sa Lahat ng File sa Mga Setting para maka-recover ang KaiHatch sa susunod.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Para makuha ang ibang file, i-restore ang ZIP, pagkatapos ay i-unpack ito gamit ang %1$s.</string>
     <string name="unpack_damaged_skipped">Sira na sa archive kaya nilaktawan: %1$s. Na-unpack ang lahat ng iba pa.</string>
     <string name="unpack_damaged_kept">Sira na sa archive bago pa i-unpack: %1$s. Na-save ng KaiHatch ang nabasa nito, pero maaaring hindi ito mabuksan.</string>
+    <string name="unpack_failed_other">Huminto ang pag-unpack dahil sa hindi inaasahang error. Nasa buong diagnostics ang mga detalye.</string>
+    <string name="unpack_renamed_note">Pinalitan ang pangalan ng ilang file para ma-save ng iyong telepono. Nasa log ang mga orihinal na pangalan.</string>
+    <string name="extract_hud_long_job_note">Maaaring ihinto ng Android ang mga gawaing tumatakbo sa background nang mahigit 6 na oras. Para sa mahahabang gawain, panatilihing bukas ang KaiHatch.</string>
     <string name="password_show">Ipakita ang password</string>
     <string name="password_hide">Itago ang password</string>
     <string name="error_selected_file_fallback">Napiling file</string>

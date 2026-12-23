@@ -313,6 +313,8 @@
     <string name="extract_resume_ready_title">Unpack interrupted</string>
     <string name="extract_restore_pending_title">Restore didn\'t finish</string>
     <string name="extract_recovery_unavailable_title">Can\'t recover this unpack</string>
+    <string name="extract_recovery_all_unpacked">Every file is already unpacked and safe. You can close this notice.</string>
+    <string name="extract_recovery_unavailable_body">This archive can’t be continued safely. The files that were unpacked are still there.</string>
     <string name="extract_resume_ready_subtitle">%1$s · %2$d of %3$d files left to unpack</string>
     <string name="extract_resume_dismiss_cd">Dismiss resume state</string>
     <string name="extract_resume_button_title">Resume unpacking</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">To get the other files, restore the ZIP, then unpack it with %1$s.</string>
     <string name="unpack_damaged_skipped">Already damaged in the archive, so skipped: %1$s. Everything else was unpacked.</string>
     <string name="unpack_damaged_kept">Already damaged in the archive before unpacking: %1$s. KaiHatch saved what it could read, but it may not open.</string>
+    <string name="unpack_failed_other">Unpacking stopped because of an unexpected error. The details are in the full diagnostics.</string>
+    <string name="unpack_renamed_note">Some files were renamed so your phone can store them. The log lists the original names.</string>
+    <string name="extract_hud_long_job_note">Android may stop jobs that run in the background for more than about 6 hours. For long jobs, keep KaiHatch open.</string>
     <string name="password_show">Show password</string>
     <string name="password_hide">Hide password</string>
     <string name="error_selected_file_fallback">Selected file</string>

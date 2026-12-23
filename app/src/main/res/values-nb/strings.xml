@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Fullfør gjenoppbygging av Central Directory på stedet (%1$d oppføringer)</string>
     <string name="extract_restore_pending_title">Arkivgjenoppretting venter</string>
     <string name="extract_recovery_unavailable_title">Gjenoppretting utilgjengelig</string>
+    <string name="extract_recovery_all_unpacked">Alle filene er allerede pakket ut og trygge. Du kan lukke denne meldingen.</string>
+    <string name="extract_recovery_unavailable_body">Dette arkivet kan ikke fortsettes trygt. Filene som ble pakket ut, er der fortsatt.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">én fil ble avbrutt. Gjenopprettingen fullfører den og bygger så opp ZIP-filen med de %1$d filene som er igjen.</string>
     <string name="extract_restore_pending_hint">Arkivgjenoppretting ble avbrutt — fullfør den for å bygge en gyldig ZIP før ny utpakking.</string>
     <string name="extract_recovery_saf_limitation_note">Slå på Tilgang til alle filer i Innstillinger, så kan KaiHatch gjenopprette neste gang.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Gjenopprett ZIP-filen og pakk den ut med %1$s for å få de andre filene.</string>
     <string name="unpack_damaged_skipped">Allerede skadet i arkivet og derfor hoppet over: %1$s. Alt annet ble pakket ut.</string>
     <string name="unpack_damaged_kept">Allerede skadet i arkivet før utpakking: %1$s. KaiHatch lagret det som kunne leses, men det kan hende det ikke åpnes.</string>
+    <string name="unpack_failed_other">Utpakkingen stoppet på grunn av en uventet feil. Detaljene finnes i den fullstendige diagnostikken.</string>
+    <string name="unpack_renamed_note">Noen filer fikk nytt navn slik at telefonen kan lagre dem. Loggen viser de opprinnelige navnene.</string>
+    <string name="extract_hud_long_job_note">Android kan stoppe oppgaver som kjører i bakgrunnen i mer enn omtrent 6 timer. Hold KaiHatch åpen ved lange oppgaver.</string>
     <string name="password_show">Vis passord</string>
     <string name="password_hide">Skjul passord</string>
     <string name="error_selected_file_fallback">Valgt fil</string>

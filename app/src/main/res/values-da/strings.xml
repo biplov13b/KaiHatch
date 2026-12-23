@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Fuldfør genopbygning af Central Directory på stedet (%1$d poster)</string>
     <string name="extract_restore_pending_title">Arkivgendannelse afventer</string>
     <string name="extract_recovery_unavailable_title">Gendannelse utilgængelig</string>
+    <string name="extract_recovery_all_unpacked">Alle filer er allerede pakket ud og i god behold. Du kan lukke denne besked.</string>
+    <string name="extract_recovery_unavailable_body">Dette arkiv kan ikke fortsættes sikkert. De udpakkede filer er der stadig.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">én fil blev afbrudt. Gendannelsen gør den færdig og genopbygger så ZIP-filen med de %1$d resterende filer.</string>
     <string name="extract_restore_pending_hint">Arkivgendannelse blev afbrudt — fuldfør den for at genopbygge en gyldig ZIP før ny udpakning.</string>
     <string name="extract_recovery_saf_limitation_note">Slå Adgang til alle filer til i Indstillinger, så KaiHatch kan gendanne næste gang.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Gendan ZIP-filen, og pak den ud med %1$s for at få de andre filer.</string>
     <string name="unpack_damaged_skipped">Allerede beskadiget i arkivet og derfor sprunget over: %1$s. Alt andet blev pakket ud.</string>
     <string name="unpack_damaged_kept">Allerede beskadiget i arkivet før udpakning: %1$s. KaiHatch gemte det, der kunne læses, men det kan måske ikke åbnes.</string>
+    <string name="unpack_failed_other">Udpakningen stoppede på grund af en uventet fejl. Detaljerne findes i den fulde diagnostik.</string>
+    <string name="unpack_renamed_note">Nogle filer blev omdøbt, så din telefon kan gemme dem. Loggen viser de oprindelige navne.</string>
+    <string name="extract_hud_long_job_note">Android kan stoppe opgaver, der kører i baggrunden i mere end cirka 6 timer. Hold KaiHatch åben ved lange opgaver.</string>
     <string name="password_show">Vis adgangskode</string>
     <string name="password_hide">Skjul adgangskode</string>
     <string name="error_selected_file_fallback">Valgt fil</string>

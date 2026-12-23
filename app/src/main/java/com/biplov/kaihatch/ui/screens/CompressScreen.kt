@@ -84,6 +84,7 @@ import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.ExtractedFolderEntry
 import com.biplov.kaihatch.data.GrantedFolderInfo
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.data.readsEnglish
 import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.CompressionProgress
 import com.biplov.kaihatch.model.CompressionSettings
@@ -222,7 +223,7 @@ fun CompressScreen(
                         body = listOfNotNull(
                             progressState.value.errorMessage
                                 ?.removePrefix("Compression failed: ")
-                                ?.takeIf { it.isNotBlank() && it != "null" },
+                                ?.takeIf { it.isNotBlank() && it != "null" && context.readsEnglish() },
                             stringResource(R.string.compress_failed_body)
                         ).joinToString("\n"),
                         onDismiss = { viewModel.dismissCompressionResult() },

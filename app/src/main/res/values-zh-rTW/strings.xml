@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">原地完成中央目錄重建（%1$d 項）</string>
     <string name="extract_restore_pending_title">壓縮檔還原待完成</string>
     <string name="extract_recovery_unavailable_title">無法復原</string>
+    <string name="extract_recovery_all_unpacked">所有檔案都已解壓縮並安全儲存。您可以關閉此提示。</string>
+    <string name="extract_recovery_unavailable_body">無法安全地繼續處理此壓縮檔。已解壓縮的檔案仍然保留。</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">有一個檔案中斷了。還原會先完成它，再用剩餘的 %1$d 個檔案重建 ZIP。</string>
     <string name="extract_restore_pending_hint">壓縮檔還原過程中斷 — 請先完成還原以重建有效的 ZIP，再重新解壓縮。</string>
     <string name="extract_recovery_saf_limitation_note">請在設定中開啟所有檔案存取權限，讓 KaiHatch 下次能夠復原。</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">若要取得其他檔案，請先還原 ZIP，再用「%1$s」方式解壓縮。</string>
     <string name="unpack_damaged_skipped">在壓縮檔中原本就已損毀，已略過：%1$s。其他檔案皆已解壓縮。</string>
     <string name="unpack_damaged_kept">解壓縮前就已在壓縮檔中損毀：%1$s。KaiHatch 儲存了可讀取的部分，但可能無法開啟。</string>
+    <string name="unpack_failed_other">解壓縮因未預期的錯誤而停止。詳細資訊請查看完整診斷。</string>
+    <string name="unpack_renamed_note">部分檔案已重新命名，以便手機儲存。記錄中列有原始名稱。</string>
+    <string name="extract_hud_long_job_note">Android 可能會停止在背景執行超過約 6 小時的工作。處理耗時較長的工作時，請保持 KaiHatch 開啟。</string>
     <string name="password_show">顯示密碼</string>
     <string name="password_hide">隱藏密碼</string>
     <string name="error_selected_file_fallback">所選檔案</string>

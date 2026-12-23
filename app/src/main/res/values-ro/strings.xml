@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Finalizează reconstruirea Central Directory pe loc (%1$d intrări)</string>
     <string name="extract_restore_pending_title">Restaurare arhivă în așteptare</string>
     <string name="extract_recovery_unavailable_title">Recuperare indisponibilă</string>
+    <string name="extract_recovery_all_unpacked">Toate fișierele sunt deja dezarhivate și în siguranță. Poți închide această notificare.</string>
+    <string name="extract_recovery_unavailable_body">Această arhivă nu poate fi continuată în siguranță. Fișierele dezarhivate sunt încă acolo.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">un fișier a fost întrerupt. Restaurarea îl termină, apoi reconstruiește ZIP-ul cu fișierele rămase (%1$d).</string>
     <string name="extract_restore_pending_hint">Restaurarea arhivei a fost întreruptă — finalizeaz-o pentru a reconstrui un ZIP valid înainte de o nouă extragere.</string>
     <string name="extract_recovery_saf_limitation_note">Activează accesul la toate fișierele în Setări, pentru ca KaiHatch să poată recupera data viitoare.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Pentru a obține celelalte fișiere, restaurează ZIP-ul, apoi despachetează-l cu metoda %1$s.</string>
     <string name="unpack_damaged_skipped">Deteriorat deja în arhivă, așa că a fost omis: %1$s. Restul a fost despachetat.</string>
     <string name="unpack_damaged_kept">Deteriorat în arhivă încă dinainte de despachetare: %1$s. KaiHatch a salvat ce a putut citi, dar s-ar putea să nu se deschidă.</string>
+    <string name="unpack_failed_other">Dezarhivarea s-a oprit din cauza unei erori neașteptate. Detaliile se află în diagnosticul complet.</string>
+    <string name="unpack_renamed_note">Unele fișiere au fost redenumite pentru ca telefonul să le poată salva. Jurnalul conține numele originale.</string>
+    <string name="extract_hud_long_job_note">Android poate opri activitățile care rulează în fundal mai mult de aproximativ 6 ore. Pentru activități lungi, ține KaiHatch deschis.</string>
     <string name="password_show">Afișează parola</string>
     <string name="password_hide">Ascunde parola</string>
     <string name="error_selected_file_fallback">Fișierul selectat</string>

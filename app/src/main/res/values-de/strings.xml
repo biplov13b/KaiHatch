@@ -321,6 +321,8 @@
     <string name="extract_restore_retry_subtitle">Neuaufbau des Central Directory In-Place beenden (%1$d Einträge)</string>
     <string name="extract_restore_pending_title">Archiv-Wiederherstellung ausstehend</string>
     <string name="extract_recovery_unavailable_title">Wiederherstellung nicht verfügbar</string>
+    <string name="extract_recovery_all_unpacked">Alle Dateien sind bereits entpackt und sicher. Du kannst diesen Hinweis schließen.</string>
+    <string name="extract_recovery_unavailable_body">Dieses Archiv kann nicht sicher fortgesetzt werden. Die entpackten Dateien sind noch da.</string>
     <string name="extract_restore_finish_entry_then_zip_subtitle">eine Datei wurde abgeschnitten. Beim Wiederherstellen wird sie fertiggestellt und die ZIP-Datei mit den übrigen %1$d Dateien neu aufgebaut.</string>
     <string name="extract_restore_pending_hint">Die Archiv-Wiederherstellung wurde unterbrochen — schließen Sie sie ab, um eine gültige ZIP-Datei zu erstellen.</string>
     <string name="extract_recovery_saf_limitation_note">Aktivieren Sie in den Einstellungen den Zugriff auf alle Dateien, damit KaiHatch dies beim nächsten Mal wiederherstellen kann.</string>
@@ -619,6 +621,9 @@
     <string name="unpack_damaged_restore_hint">Um die anderen Dateien zu erhalten, stellen Sie das ZIP wieder her und entpacken Sie es mit %1$s.</string>
     <string name="unpack_damaged_skipped">Schon im Archiv beschädigt und daher übersprungen: %1$s. Alles andere wurde entpackt.</string>
     <string name="unpack_damaged_kept">Schon vor dem Entpacken im Archiv beschädigt: %1$s. KaiHatch hat gespeichert, was lesbar war. Es lässt sich aber möglicherweise nicht öffnen.</string>
+    <string name="unpack_failed_other">Das Entpacken wurde wegen eines unerwarteten Fehlers beendet. Die Einzelheiten stehen in der vollständigen Diagnose.</string>
+    <string name="unpack_renamed_note">Einige Dateien wurden umbenannt, damit dein Handy sie speichern kann. Die ursprünglichen Namen stehen im Protokoll.</string>
+    <string name="extract_hud_long_job_note">Android kann Vorgänge beenden, die länger als etwa 6 Stunden im Hintergrund laufen. Lass KaiHatch bei langen Vorgängen geöffnet.</string>
     <string name="password_show">Passwort anzeigen</string>
     <string name="password_hide">Passwort ausblenden</string>
     <string name="error_selected_file_fallback">Ausgewählte Datei</string>
