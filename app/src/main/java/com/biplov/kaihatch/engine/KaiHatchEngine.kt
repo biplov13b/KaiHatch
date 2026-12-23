@@ -9,9 +9,11 @@ import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.data.TargetOutput
 import com.biplov.kaihatch.model.ArchiveFormat
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.ResumeJournalState
+import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.ZipEntryInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -40,11 +42,14 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import java.util.zip.CRC32
 import java.util.zip.GZIPInputStream
+import java.util.zip.DataFormatException
 import java.util.zip.Inflater
 import kotlin.coroutines.coroutineContext
 
@@ -52,6 +57,8 @@ object KaiHatchEngine {
 
     private const val LOCAL_HEADER_SIGNATURE = 0x04034b50
     private const val MAX_JOURNAL_ENTRIES = 5_000
+    private const val MAX_PASSWORD_HEADER_CHECKS = 256
+    private const val MAX_PASSWORD_CONTENT_CHECK_BYTES = 16L * 1024L * 1024L
     private val destDirResolveLock = Any()
 
     @Volatile
@@ -185,7 +192,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: 0,
+                                totalFolders = completedSnapshot?.totalFolders ?: 0,
                                 completedEntries = completedSnapshot?.completedEntries ?: 0,
+                                completedFolders = completedSnapshot?.completedFolders ?: 0,
                                 originalArchiveBytes = originalArchiveSize,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
                                 bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -316,7 +325,9 @@ object KaiHatchEngine {
                             status = ExtractionStatus.ERROR,
                             isCrcValid = false,
                             totalEntries = completedSnapshot?.totalEntries ?: entriesToProcess.size,
+                            totalFolders = completedSnapshot?.totalFolders ?: entriesToProcess.count { it.isDirectory },
                             completedEntries = completedSnapshot?.completedEntries ?: 0,
+                            completedFolders = completedSnapshot?.completedFolders ?: 0,
                             originalArchiveBytes = originalArchiveSize,
                             currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
                             bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -601,7 +612,9 @@ object KaiHatchEngine {
                             status = ExtractionStatus.ERROR,
                             isCrcValid = false,
                             totalEntries = completedSnapshot?.totalEntries ?: 0,
+                            totalFolders = completedSnapshot?.totalFolders ?: 0,
                             completedEntries = completedSnapshot?.completedEntries ?: 0,
+                            completedFolders = completedSnapshot?.completedFolders ?: 0,
                             originalArchiveBytes = completedSnapshot?.originalArchiveBytes ?: 0L,
                             currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: 0L,
                             bytesExtracted = completedSnapshot?.bytesExtracted ?: 0L,
@@ -689,7 +702,9 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         totalEntries = resumeState.totalEntries,
+                        totalFolders = resumeState.totalFolders,
                         completedEntries = resumeState.completedPaths.size,
+                        completedFolders = resumeState.completedFolders,
                         currentFileName = "Restoration failed",
                         originalArchiveBytes = resumeState.originalArchiveBytes,
                         currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -742,7 +757,9 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = resumeState.totalEntries,
+                    totalFolders = resumeState.totalFolders,
                     completedEntries = resumeState.completedPaths.size,
+                    completedFolders = resumeState.completedFolders,
                     currentFileName = "Restoration failed",
                     originalArchiveBytes = resumeState.originalArchiveBytes,
                     currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -766,7 +783,9 @@ object KaiHatchEngine {
                 isZip64 = resumeState.remainingEntries.any { it.isZip64 },
                 status = ExtractionStatus.FINALIZING,
                 totalEntries = resumeState.totalEntries,
+                totalFolders = resumeState.totalFolders,
                 completedEntries = resumeState.completedPaths.size,
+                completedFolders = resumeState.completedFolders,
                 currentFileName = "Finishing interrupted entry before restoring archive…",
                 originalArchiveBytes = resumeState.originalArchiveBytes,
                 currentArchiveBytesOnDisk = resumeState.currentArchiveBytes,
@@ -839,7 +858,9 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = resumeState.totalEntries,
+                    totalFolders = resumeState.totalFolders,
                     completedEntries = resumeState.completedPaths.size,
+                    completedFolders = resumeState.completedFolders,
                     currentFileName = "Restoration failed",
                     errorMessage = "Interrupted DEFLATED entry '$interruptedDeflateEntryPath' did not reach a verified completed journal state before ZIP restoration.",
                     outputDirectory = resumeState.targetDirPath,
@@ -1040,7 +1061,7 @@ object KaiHatchEngine {
                         if (isSafIntact) {
                             verifiedCompleted.add(compPath)
                         } else if (meta != null) {
-                            val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                            val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                             if (approxEnd <= physicalArchiveLen) {
                                 reQueuedEntries.add(meta)
                             } else {
@@ -1075,7 +1096,7 @@ object KaiHatchEngine {
                     if (isIntact) {
                         verifiedCompleted.add(compPath)
                     } else {
-                        val approxEnd = meta.localHeaderOffset + 30L + meta.path.length + meta.compressedSize
+                        val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
                         if (approxEnd <= physicalArchiveLen) {
                             reQueuedEntries.add(meta)
                         } else {
@@ -1101,6 +1122,33 @@ object KaiHatchEngine {
                     if (destFile.exists() && destFile.isFile && (expectedCrc == null || ResumeJournalManager.computeFileCrc32(destFile) == expectedCrc)) {
                         verifiedCompleted.add(compPath)
                     }
+                }
+            }
+
+            // The app may have closed after a damaged file was kept but before it was counted as done
+            for (path in ResumeJournalManager.loadDamagedCopies(resumeState.stateFilePath).keys) {
+                val meta = indexByPath[path]
+                if (meta == null || path in verifiedCompleted) continue
+                val isIntact = if (isDirectPosixTarget) {
+                    ResumeJournalManager.verifyOutputFileIntegrity(
+                        file = resolveSafeDestFile(targetDir, path),
+                        expectedSize = meta.uncompressedSize,
+                        expectedCrc32 = meta.crc32
+                    )
+                } else {
+                    resumeTreeUri != null && effectiveSafFolderDocUri != null &&
+                        StorageHelper.verifySafOutputFileIntegrity(
+                            context = context,
+                            treeUri = resumeTreeUri,
+                            rootFolderDocUri = effectiveSafFolderDocUri,
+                            relativePath = path,
+                            expectedSize = meta.uncompressedSize,
+                            expectedCrc32 = meta.crc32
+                        )
+                }
+                if (isIntact) {
+                    verifiedCompleted.add(path)
+                    reQueuedEntries.removeAll { it.path == path }
                 }
             }
 
@@ -1216,6 +1264,7 @@ object KaiHatchEngine {
                                 pauseController = pauseController,
                                 allowMutatedDeflateTransactionRecovery = allowMutatedDeflateTransactionRecovery,
                                 stopAfterDeflateEntryPathForRestore = stopAfterDeflateEntryPathForRestore,
+                                isResuming = true,
                                 onFinalTruncateDelete = {},
                                 onReadyToComplete = { completed -> pendingCompletion = completed }
                             ).collect { progress ->
@@ -1257,7 +1306,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: resumeState.totalEntries,
+                                totalFolders = completedSnapshot?.totalFolders ?: resumeState.totalFolders,
                                 completedEntries = completedSnapshot?.completedEntries ?: resumeState.completedPaths.size,
+                                completedFolders = completedSnapshot?.completedFolders ?: resumeState.completedFolders,
                                 errorMessage = errMsg,
                                 originalArchiveBytes = resumeState.originalArchiveBytes,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: resumeState.currentArchiveBytes,
@@ -1319,6 +1370,7 @@ object KaiHatchEngine {
                             pauseController = pauseController,
                             allowMutatedDeflateTransactionRecovery = allowMutatedDeflateTransactionRecovery,
                             stopAfterDeflateEntryPathForRestore = stopAfterDeflateEntryPathForRestore,
+                            isResuming = true,
                             onFinalTruncateDelete = {},
                             onReadyToComplete = { completed -> pendingCompletion = completed }
                         ).collect { progress ->
@@ -1353,7 +1405,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = completedSnapshot?.totalEntries ?: resumeState.totalEntries,
+                                totalFolders = completedSnapshot?.totalFolders ?: resumeState.totalFolders,
                                 completedEntries = completedSnapshot?.completedEntries ?: resumeState.completedPaths.size,
+                                completedFolders = completedSnapshot?.completedFolders ?: resumeState.completedFolders,
                                 errorMessage = errMsg,
                                 originalArchiveBytes = resumeState.originalArchiveBytes,
                                 currentArchiveBytesOnDisk = completedSnapshot?.currentArchiveBytesOnDisk ?: if (archiveFile.exists()) archiveFile.length() else 0L,
@@ -1440,6 +1494,7 @@ object KaiHatchEngine {
                     isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                     status = ExtractionStatus.ERROR,
                     errorMessage = "This .7z archive uses AES-256 header encryption. Please enter the archive password and try again.",
+                    problem = UnpackProblem.PASSWORD_NEEDED,
                     journalLogs = journalSnapshot
                 )
             )
@@ -1591,6 +1646,8 @@ object KaiHatchEngine {
         var activeEntryTargetOut: TargetOutput? = null
         var completedCount = 0
         var totalEntriesCount = 1
+        var completedFolderCount = 0
+        var totalFolderCount = 0
         var activeFileName = ""
         var activeEntryWritten = 0L
         var activeEntryTotal = 0L
@@ -1606,7 +1663,9 @@ object KaiHatchEngine {
                 isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                 status = statusOverride,
                 totalEntries = totalEntriesCount,
+                totalFolders = totalFolderCount,
                 completedEntries = completedCount,
+                completedFolders = completedFolderCount,
                 currentFileName = activeFileName,
                 currentFileBytesProcessed = activeEntryWritten,
                 currentFileTotalBytes = activeEntryTotal,
@@ -1648,12 +1707,16 @@ object KaiHatchEngine {
             archive.use { sevenZArchive ->
                 val allMeta = sevenZArchive.entries.toList()
                 totalEntriesCount = allMeta.size.coerceAtLeast(1)
+                totalFolderCount = allMeta.count { it.isDirectory }
                 totalUncompressedBytes = allMeta.sumOf { if (it.size > 0L) it.size else 0L }.coerceAtLeast(originalArchiveSize)
                 logJournal("7Z ARCHIVE OPENED: $totalEntriesCount entries, uncompressed total: ${formatSize(totalUncompressedBytes)}")
                 allMeta.take(3).forEach { e ->
                     logJournal("  Entry: ${e.name} (${formatSize(e.size)})")
                 }
                 var streamIoBuffer: ByteArray? = null
+                val names = SafeNames()
+                val renames = RenameNotes()
+                var entryIndex = 0
 
                 while (coroutineContext.isActive) {
                     pauseController?.checkpoint()
@@ -1670,6 +1733,7 @@ object KaiHatchEngine {
                                 isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                                 status = ExtractionStatus.ERROR,
                                 errorMessage = "This .7z archive is password-protected. Please enter the password and try again.",
+                                problem = UnpackProblem.PASSWORD_NEEDED,
                                 journalLogs = journalSnapshot
                             )
                         )
@@ -1682,7 +1746,17 @@ object KaiHatchEngine {
                         streamIoBuffer = it
                     }
 
-                    val rawPath = entry.name?.replace('\\', '/')?.trimStart('/') ?: "entry_$completedCount"
+                    val listedPath = entry.name?.replace('\\', '/')?.trimStart('/') ?: "entry_$entryIndex"
+                    entryIndex++
+                    if (listedPath.isEmpty()) continue
+                    val isFolder = entry.isDirectory || listedPath.endsWith("/")
+                    val rawPath = names.next(listedPath, isFolder)
+                    if (rawPath == null) {
+                        // A folder that is listed twice
+                        completedFolderCount++
+                        completedCount++
+                        continue
+                    }
                     val shouldExtract = selectedEntryPaths == null || selectedEntryPaths.any {
                         rawPath == it || rawPath.startsWith(it.trimEnd('/') + "/")
                     }
@@ -1699,7 +1773,7 @@ object KaiHatchEngine {
                         continue
                     }
 
-                    if (entry.isDirectory || rawPath.endsWith("/")) {
+                    if (isFolder) {
                         if (isDirectPosix7zTarget) {
                             val dirFile = File(targetDir, rawPath)
                             if (!dirFile.exists()) dirFile.mkdirs()
@@ -1712,10 +1786,12 @@ object KaiHatchEngine {
                                 relativeDirPath = rawPath
                             )
                         }
+                        completedFolderCount++
                         completedCount++
                         continue
                     }
 
+                    renames.add(listedPath, rawPath).forEach(::logJournal)
                     val entryTotal = entry.size.coerceAtLeast(0L)
                     var entryWritten = 0L
                     var lastProgressLogChunk = 0L
@@ -1836,7 +1912,9 @@ object KaiHatchEngine {
                                 isCrcValid = false,
                                 errorMessage = fullErr,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedCount,
+                                completedFolders = completedFolderCount,
                                 currentFileName = rawPath.substringAfterLast('/'),
                                 currentEntryCrc = actual7zCrc,
                                 originalArchiveBytes = originalArchiveSize,
@@ -1874,7 +1952,9 @@ object KaiHatchEngine {
                             isZeroCopySaf = isZeroCopySaf,
                             status = ExtractionStatus.CANCELLED,
                             totalEntries = totalEntriesCount,
+                            totalFolders = totalFolderCount,
                             completedEntries = completedCount,
+                            completedFolders = completedFolderCount,
                             totalUncompressedBytes = totalUncompressedBytes,
                             originalArchiveBytes = originalArchiveSize,
                             currentArchiveBytesOnDisk = currentDiskBytes,
@@ -1909,7 +1989,9 @@ object KaiHatchEngine {
                                 isCrcValid = false,
                                 errorMessage = syncErr,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedCount,
+                                completedFolders = completedFolderCount,
                                 originalArchiveBytes = originalArchiveSize,
                                 currentArchiveBytesOnDisk = currentDiskBytes,
                                 bytesExtracted = bytesExtracted,
@@ -1942,8 +2024,11 @@ object KaiHatchEngine {
                     isZeroCopySaf = isZeroCopySaf,
                     isZip64 = originalArchiveSize >= 0xFFFFFFFFL,
                     status = ExtractionStatus.COMPLETED,
+                    hasRenamedFiles = !renames.isEmpty,
                     totalEntries = completedCount.coerceAtLeast(1),
+                    totalFolders = completedFolderCount,
                     completedEntries = completedCount.coerceAtLeast(1),
+                    completedFolders = completedFolderCount,
                     currentFileName = "Complete",
                     totalUncompressedBytes = bytesExtracted.coerceAtLeast(totalUncompressedBytes),
                     originalArchiveBytes = originalArchiveSize,
@@ -1987,6 +2072,7 @@ object KaiHatchEngine {
                     isZeroCopySaf = isZeroCopySaf,
                     status = ExtractionStatus.ERROR,
                     errorMessage = "This .7z archive is encrypted. Please enter the archive password.",
+                    problem = UnpackProblem.PASSWORD_NEEDED,
                     journalLogs = journalSnapshot
                 )
             )
@@ -2050,6 +2136,7 @@ object KaiHatchEngine {
                     isCrcValid = false,
                     errorMessage = fullErrorMessage,
                     completedEntries = completedCount,
+                    completedFolders = completedFolderCount,
                     currentArchiveBytesOnDisk = currentDiskBytes,
                     bytesReclaimed = bytesReclaimed,
                     journalLogs = journalSnapshot,
@@ -2164,7 +2251,7 @@ object KaiHatchEngine {
             val isCrcMatch: Boolean
         ) : SingleEntryOutcome()
 
-        data class Error(val message: String) : SingleEntryOutcome()
+        data class Error(val message: String, val damagedFile: String? = null) : SingleEntryOutcome()
     }
 
     private fun readChannelAtPosition(channel: FileChannel, dst: ByteBuffer, position: Long): Int {
@@ -2261,6 +2348,98 @@ object KaiHatchEngine {
         }
     }
 
+    /**
+     * Checks the password against the encrypted files without writing anything, so a wrong one is found
+     * before unpacking in place removes any part of the archive.
+     */
+    private fun findPasswordProblem(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entries: List<ZipEntryInfo>,
+        password: String?,
+        availableBytes: Long
+    ): UnpackProblem? {
+        if (format != ArchiveFormat.ZIP && format != ArchiveFormat.APK) return null
+        val encrypted = entries.filter { it.isEncrypted && !it.isDirectory }
+        if (encrypted.isEmpty()) return null
+        if (encrypted.any { it.compressionMethod == 99 }) return UnpackProblem.UNSUPPORTED_ENCRYPTION
+        if (password.isNullOrEmpty()) return UnpackProblem.PASSWORD_NEEDED
+
+        val checkable = encrypted.filter {
+            it.crc32 != 0L && it.compressedSize >= 12L && it.localHeaderOffset + it.compressedSize <= availableBytes
+        }
+        val step = (checkable.size / MAX_PASSWORD_HEADER_CHECKS).coerceAtLeast(1)
+        val sample = checkable.filterIndexed { index, _ -> index % step == 0 }
+        for (entry in sample) {
+            if (openDecrypted(channel, format, entry, password) == null) return UnpackProblem.WRONG_PASSWORD
+        }
+        // One header check lets about 1 in 256 wrong passwords through, so a single file is also read in full
+        val onlyFile = sample.singleOrNull()
+        if (onlyFile != null && onlyFile.compressedSize <= MAX_PASSWORD_CONTENT_CHECK_BYTES &&
+            !decryptsToItsCrc(channel, format, onlyFile, password)
+        ) {
+            return UnpackProblem.WRONG_PASSWORD
+        }
+        return null
+    }
+
+    /** The cipher ready to read [entry] and where its data starts, or null when the password doesn't match. */
+    private fun openDecrypted(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entry: ZipEntryInfo,
+        password: String
+    ): Pair<ZipCryptoCipher, Long>? {
+        val localHeader = ByteArray(12)
+        readFullyAtPosition(channel, ByteBuffer.wrap(localHeader), entry.localHeaderOffset)
+        val payloadOffset = resolvePayloadOffsetPositional(channel, format, entry)
+        val header = ByteArray(12)
+        readFullyAtPosition(channel, ByteBuffer.wrap(header), payloadOffset)
+        val cipher = ZipCryptoCipher(password)
+        val matches = cipher.decryptHeaderAndVerify(header, entry.crc32, ZipCryptoCipher.timeCheckByte(localHeader))
+        return if (matches) cipher to payloadOffset + 12L else null
+    }
+
+    private fun decryptsToItsCrc(
+        channel: FileChannel,
+        format: ArchiveFormat,
+        entry: ZipEntryInfo,
+        password: String
+    ): Boolean {
+        val (cipher, start) = openDecrypted(channel, format, entry, password) ?: return false
+        val crc = CRC32()
+        val input = ByteArray(256 * 1024)
+        val output = ByteArray(256 * 1024)
+        val inflater = if (entry.compressionMethod == 8) Inflater(true) else null
+        try {
+            var position = start
+            var remaining = entry.compressedSize - 12L
+            while (remaining > 0L) {
+                val buffer = ByteBuffer.wrap(input, 0, minOf(remaining, input.size.toLong()).toInt())
+                val read = readChannelAtPosition(channel, buffer, position)
+                if (read <= 0) return false
+                position += read
+                remaining -= read
+                cipher.decryptBytesInPlace(input, 0, read)
+                if (inflater == null) {
+                    crc.update(input, 0, read)
+                } else {
+                    inflater.setInput(input, 0, read)
+                    while (true) {
+                        val count = inflater.inflate(output)
+                        if (count <= 0) break
+                        crc.update(output, 0, count)
+                    }
+                }
+            }
+        } catch (_: DataFormatException) {
+            return false
+        } finally {
+            inflater?.end()
+        }
+        return crc.value == entry.crc32
+    }
+
     private fun extractChannelInternal(
         channel: FileChannel,
         fileDescriptor: FileDescriptor?,
@@ -2284,6 +2463,7 @@ object KaiHatchEngine {
         pauseController: ExtractionPauseController? = null,
         allowMutatedDeflateTransactionRecovery: Boolean = false,
         stopAfterDeflateEntryPathForRestore: String? = null,
+        isResuming: Boolean = false,
         onFinalTruncateDelete: () -> Unit,
         onReadyToComplete: ((ExtractionProgress) -> Unit)? = null
     ): Flow<ExtractionProgress> = channelFlow {
@@ -2304,6 +2484,9 @@ object KaiHatchEngine {
         val journalCommitLock = Any()
         val totalEntriesCount = entries.size + initialCompletedPaths.size
         val atomicCompletedCount = AtomicInteger(initialCompletedPaths.size)
+        val initialFolderCount = initialCompletedPaths.count { it.endsWith("/") }
+        val totalFolderCount = entries.count { it.isDirectory } + initialFolderCount
+        val completedFolderCount = AtomicInteger(initialFolderCount)
         val atomicBytesExtracted = AtomicLong(0L)
         var bytesReclaimed = initialReclaimedBytes
         var payloadConsumedInPlace = initialCompletedPaths.isNotEmpty()
@@ -2330,6 +2513,41 @@ object KaiHatchEngine {
                 if (journalLogs.size > 100) journalLogs.removeAt(0)
                 journalSnapshot = journalLogs.toList()
             }
+        }
+
+        // Rebuilding the archive copies the encrypted data as it is, so that needs no password
+        val passwordProblem = if (stopAfterDeflateEntryPathForRestore == null) {
+            findPasswordProblem(channel, format, entries, password, currentDiskBytes)
+        } else {
+            null
+        }
+        if (passwordProblem != null) {
+            val reason = when (passwordProblem) {
+                UnpackProblem.PASSWORD_NEEDED -> "This archive is password-protected. Please enter the archive password."
+                UnpackProblem.UNSUPPORTED_ENCRYPTION -> "This archive uses AES encryption, which KaiHatch can't open."
+                else -> "Incorrect password. Nothing was unpacked or removed."
+            }
+            logJournal("ERROR: $reason")
+            send(
+                ExtractionProgress(
+                    archiveName = archiveName,
+                    isHatchMode = isHatchMode,
+                    isZeroCopySaf = isZeroCopySaf,
+                    isZip64 = isZip64,
+                    status = ExtractionStatus.ERROR,
+                    errorMessage = reason,
+                    problem = passwordProblem,
+                    totalEntries = totalEntriesCount,
+                    totalFolders = totalFolderCount,
+                    completedEntries = initialCompletedPaths.size,
+                    completedFolders = initialFolderCount,
+                    originalArchiveBytes = originalArchiveSize,
+                    currentArchiveBytesOnDisk = currentDiskBytes,
+                    bytesReclaimed = bytesReclaimed,
+                    journalLogs = journalSnapshot
+                )
+            )
+            return@channelFlow
         }
 
         val isDirectPosixTarget = StorageHelper.isDirectPosixDestination(context, targetDir, targetTreeUri)
@@ -2393,6 +2611,12 @@ object KaiHatchEngine {
             }
         }
 
+        val damagedFiles = ConcurrentLinkedQueue<String>()
+        val renames = RenameNotes()
+        for (entry in entries) {
+            entry.originalPath?.let { original -> renames.add(original, entry.path).forEach(::logJournal) }
+        }
+
         fun buildSnapshotProgress(
             status: ExtractionStatus,
             entryName: String = activeFileNameRef.get(),
@@ -2412,13 +2636,15 @@ object KaiHatchEngine {
                 isZip64 = isZip64,
                 status = status,
                 totalEntries = totalEntriesCount,
+                totalFolders = totalFolderCount,
                 completedEntries = atomicCompletedCount.get(),
+                completedFolders = completedFolderCount.get(),
                 currentFileName = entryName,
                 currentFileBytesProcessed = entryWritten,
                 currentFileTotalBytes = entryTotal,
                 totalUncompressedBytes = totalUncompressedBytes,
                 currentEntryCrc = entryCrc,
-                isCrcValid = true,
+                isCrcValid = damagedFiles.isEmpty(),
                 originalArchiveBytes = originalArchiveSize,
                 currentArchiveBytesOnDisk = diskBytesNow,
                 bytesExtracted = atomicBytesExtracted.get(),
@@ -2464,7 +2690,11 @@ object KaiHatchEngine {
             if (canUseResumeJournal) {
                 var indexSaved = true
                 if (initialCompletedPaths.isEmpty()) {
-                    indexSaved = ResumeJournalManager.saveInitialIndex(stateFilePath, orderedEntries)
+                    if (!isResuming) ResumeJournalManager.clearDamagedCopies(stateFilePath)
+                    // With a damaged file recorded, the saved index is needed as it is
+                    if (ResumeJournalManager.loadDamagedCopies(stateFilePath).isEmpty()) {
+                        indexSaved = ResumeJournalManager.saveInitialIndex(stateFilePath, orderedEntries)
+                    }
                 }
                 commitJournalCheckpoint(
                     targetArchiveBytes = currentDiskBytes,
@@ -2548,6 +2778,56 @@ object KaiHatchEngine {
             }
         }
 
+        val fatalError = AtomicReference<String?>(null)
+        val stoppedAtDamagedFile = AtomicReference<String?>(null)
+        val firstDamageDetail = AtomicReference<String?>(null)
+        val damagedCopies = LinkedHashMap<String, DamagedCopy>()
+        if (isHatchMode) {
+            damagedCopies.putAll(ResumeJournalManager.loadDamagedCopies(stateFilePath))
+            damagedCopies.keys.forEach { damagedFiles.add(it.substringAfterLast('/')) }
+            ResumeJournalManager.clearMarkersOfDamagedCopies(stateFilePath)
+        }
+        // Each file lets about 1 in 256 wrong passwords through, so three that accepted it are proof enough
+        val passwordIsRight = AtomicBoolean(
+            orderedEntries.count {
+                it.isEncrypted && !it.isDirectory && it.crc32 != 0L && it.compressedSize >= 12L &&
+                    it.localHeaderOffset + it.compressedSize <= currentDiskBytes
+            } >= 3
+        )
+
+        /** Standard keeps the archive, so it can skip a damaged file. In place stops when it couldn't keep a copy. */
+        fun stopsUnpacking(outcome: SingleEntryOutcome.Error): Boolean {
+            if (outcome.damagedFile != null && !isHatchMode) {
+                damagedFiles.add(outcome.damagedFile)
+                firstDamageDetail.compareAndSet(null, outcome.message)
+                return false
+            }
+            if (fatalError.compareAndSet(null, outcome.message)) stoppedAtDamagedFile.set(outcome.damagedFile)
+            return true
+        }
+
+        /**
+         * Unpacking in place removes a file's data as it goes, so what was read of a damaged file is kept and
+         * recorded, and unpacking goes on. Returns the CRC32 of the kept copy, or null when it must stop instead:
+         * a wrong password or an unknown compression method also looks like damage, but the data is fine.
+         */
+        fun keepDamagedCopy(entry: ZipEntryInfo, output: TargetOutput?, reason: String): Long? {
+            val isKnown = synchronized(journalCommitLock) { entry.path in damagedCopies }
+            val isRealDamage = isKnown || (format == ArchiveFormat.ZIP || format == ArchiveFormat.APK) &&
+                entry.crc32 != 0L &&
+                (entry.compressionMethod == 0 || entry.compressionMethod == 8) &&
+                (!entry.isEncrypted || passwordIsRight.get())
+            if (!isHatchMode || !isRealDamage || output == null) return null
+            val copy = StorageHelper.syncAndMeasureOutput(context, output.localFile, output.documentUri) ?: return null
+            synchronized(journalCommitLock) {
+                if (!ResumeJournalManager.saveDamagedCopies(stateFilePath, damagedCopies + (entry.path to copy))) return null
+                if (damagedCopies.put(entry.path, copy) == null) damagedFiles.add(entry.name)
+            }
+            faultInjector.onPoint(DestructivePoint.AFTER_DAMAGED_COPY_SAVED, diskBytesVolatile, entry.path)
+            logJournal("DAMAGED: ${entry.name} -> $reason. Kept ${formatSize(copy.size)} of ${formatSize(entry.uncompressedSize)} and went on.")
+            return copy.crc32
+        }
+
         suspend fun extractSingleEntryPositional(
             entryIdx: Int,
             entry: ZipEntryInfo
@@ -2569,6 +2849,7 @@ object KaiHatchEngine {
                         relativeDirPath = entry.path
                     )
                 }
+                completedFolderCount.incrementAndGet()
                 atomicCompletedCount.incrementAndGet()
                 completedPaths.add(entry.path)
                 return SingleEntryOutcome.Success(entry, entry.localHeaderOffset, entry.crc32, true)
@@ -2662,7 +2943,13 @@ object KaiHatchEngine {
                 val encHeader = ByteArray(12)
                 val encBuf = ByteBuffer.wrap(encHeader)
                 readFullyAtPosition(channel, encBuf, payloadOffset)
-                val validPass = cipher.decryptHeaderAndVerify(encHeader, entry.crc32)
+                val localHeader = ByteArray(12)
+                readFullyAtPosition(channel, ByteBuffer.wrap(localHeader), entryOffset)
+                val validPass = cipher.decryptHeaderAndVerify(
+                    encHeader,
+                    entry.crc32,
+                    ZipCryptoCipher.timeCheckByte(localHeader)
+                )
                 if (!validPass) {
                     return SingleEntryOutcome.Error("Incorrect password for encrypted entry '${entry.name}'")
                 }
@@ -2805,11 +3092,20 @@ object KaiHatchEngine {
                     targetOut?.close()
                 } catch (_: Throwable) {
                 }
-                quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
+                val keptCrc = if (t is DataFormatException) keepDamagedCopy(entry, targetOut, errDetail) else null
+                if (keptCrc != null) {
+                    verifiedEntryCrcs[entry.path] = keptCrc
+                    if (completedPaths.add(entry.path)) {
+                        atomicCompletedCount.incrementAndGet()
+                    }
+                    return SingleEntryOutcome.Success(entry, entryOffset, keptCrc, true)
+                }
+                quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 logJournal("DECOMPRESSION ERROR: ${entry.name} -> [${t.javaClass.simpleName}] $errDetail")
                 return SingleEntryOutcome.Error(
-                    "Decompression failed for '${entry.name}': $errDetail"
+                    "Decompression failed for '${entry.name}': $errDetail",
+                    damagedFile = entry.name.takeIf { t is DataFormatException }
                 )
             } finally {
                 try {
@@ -2821,21 +3117,24 @@ object KaiHatchEngine {
             val calculatedCrc = crc.value
             val isSizeMatch = entryBytesWritten == entry.uncompressedSize
             val isCrcMatch = isSizeMatch && (format == ArchiveFormat.TAR || entry.crc32 == 0L || entry.crc32 == calculatedCrc)
-            if (!isCrcMatch) {
+            val keptCrc = if (isCrcMatch) null else keepDamagedCopy(entry, targetOut, "CRC32 mismatch")
+            if (!isCrcMatch && keptCrc == null) {
                 quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 logJournal("CRC MISMATCH: ${entry.name} expected ${entry.crcHex} (${entry.uncompressedSize} B) got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)")
                 return SingleEntryOutcome.Error(
-                    "CRC32 verification failed for '${entry.name}': expected ${entry.crcHex} (${entry.uncompressedSize} B), got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)"
+                    "CRC32 verification failed for '${entry.name}': expected ${entry.crcHex} (${entry.uncompressedSize} B), got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)",
+                    damagedFile = entry.name
                 )
-            } else if (orderedEntries.size <= 250 || entryIdx % 50 == 0 || entry.uncompressedSize >= 1024 * 1024) {
+            } else if (keptCrc == null && (orderedEntries.size <= 250 || entryIdx % 50 == 0 || entry.uncompressedSize >= 1024 * 1024)) {
                 logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
             }
 
-            verifiedEntryCrcs[entry.path] = calculatedCrc
+            if (isCrcMatch && entry.isEncrypted && entry.crc32 != 0L) passwordIsRight.set(true)
+            verifiedEntryCrcs[entry.path] = keptCrc ?: calculatedCrc
             if (completedPaths.add(entry.path)) {
                 atomicCompletedCount.incrementAndGet()
             }
-            return SingleEntryOutcome.Success(entry, entryOffset, calculatedCrc, true)
+            return SingleEntryOutcome.Success(entry, entryOffset, keptCrc ?: calculatedCrc, true)
         }
 
         // Partition entries into execution windows:
@@ -2909,8 +3208,6 @@ object KaiHatchEngine {
                 executionWindows.add(currentWindow)
             }
         }
-
-        val fatalError = AtomicReference<String?>(null)
 
         try {
             // Check cooperative stop/pause before reclaiming the Central Directory tail
@@ -3003,7 +3300,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -3433,8 +3732,13 @@ object KaiHatchEngine {
                     val isStoredCrcValid = isStoredSizeValid &&
                             actualStoredCrc >= 0L &&
                             (format == ArchiveFormat.TAR || entry.crc32 == 0L || actualStoredCrc == entry.crc32)
-                    if (!isStoredCrcValid) {
-                        quarantineOutputFile(destFile ?: storedTargetOut?.localFile, context, storedTargetOut?.documentUri)
+                    val keptCrc = if (!isStoredCrcValid && isStoredSizeValid) {
+                        keepDamagedCopy(entry, storedTargetOut, "CRC32 mismatch")
+                    } else {
+                        null
+                    }
+                    if (!isStoredCrcValid && keptCrc == null) {
+                        // The archive may no longer have this data, so the unpacked copy stays
                         val stateDesc = describeArchiveConsumptionState(
                             isHatchMode = isHatchMode,
                             originalSize = originalArchiveSize,
@@ -3464,11 +3768,13 @@ object KaiHatchEngine {
                         return@channelFlow
                     }
 
-                    verifiedEntryCrcs[entry.path] = actualStoredCrc
+                    verifiedEntryCrcs[entry.path] = keptCrc ?: actualStoredCrc
                     if (completedPaths.add(entry.path)) {
                         atomicCompletedCount.incrementAndGet()
                     }
-                    logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
+                    if (keptCrc == null) {
+                        logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
+                    }
 
                     // Commit journal checkpoint BEFORE truncating the final STORED slice & Local File Header!
                     val targetFinalSlice = entryOffset.coerceAtLeast(0L)
@@ -3763,6 +4069,7 @@ object KaiHatchEngine {
                         val crc = CRC32()
                         var entryBytesWritten = 0L
                         var hasMutatedCurrentDeflateArchive = false
+                        var keptCrc: Long? = null
                         var startChunk = 0
                         var resumedFromTransactionCheckpoint = false
                         var recoveredSafTargetOutput: TargetOutput? = null
@@ -4456,37 +4763,46 @@ object KaiHatchEngine {
                                 targetOut?.close()
                             } catch (_: Throwable) {
                             }
-                            if (!hasMutatedCurrentDeflateArchive) {
-                                quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
-                            }
-                            val stateDesc = describeArchiveConsumptionState(
-                                isHatchMode = isHatchMode,
-                                originalSize = originalArchiveSize,
-                                currentDiskBytes = currentDiskBytes,
-                                bytesReclaimed = bytesReclaimed,
-                                payloadModifiedOrTruncated = payloadConsumedInPlace,
-                                verifiedFilesCount = completedPaths.size
-                            )
-                            val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
-                            val fullErr = "Decompression failed in DEFLATED entry '${entry.name}': $errDetail [$stateDesc]"
-                            logJournal("DECOMPRESSION ERROR: $fullErr")
-                            send(
-                                ExtractionProgress(
-                                    archiveName = archiveName,
-                                    isHatchMode = isHatchMode,
-                                    isZeroCopySaf = isZeroCopySaf,
-                                    isZip64 = isZip64,
-                                    status = ExtractionStatus.ERROR,
-                                    isCrcValid = false,
-                                    errorMessage = fullErr,
-                                    currentArchiveBytesOnDisk = currentDiskBytes,
-                                    originalArchiveBytes = originalArchiveSize,
-                                    bytesExtracted = atomicBytesExtracted.get(),
-                                    bytesReclaimed = bytesReclaimed,
-                                    journalLogs = journalSnapshot
+                            if (t is DataFormatException) {
+                                keptCrc = keepDamagedCopy(
+                                    entry,
+                                    targetOut,
+                                    t.localizedMessage ?: t.javaClass.simpleName
                                 )
-                            )
-                            return@channelFlow
+                            }
+                            if (keptCrc == null) {
+                                if (!hasMutatedCurrentDeflateArchive) {
+                                    quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
+                                }
+                                val stateDesc = describeArchiveConsumptionState(
+                                    isHatchMode = isHatchMode,
+                                    originalSize = originalArchiveSize,
+                                    currentDiskBytes = currentDiskBytes,
+                                    bytesReclaimed = bytesReclaimed,
+                                    payloadModifiedOrTruncated = payloadConsumedInPlace,
+                                    verifiedFilesCount = completedPaths.size
+                                )
+                                val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
+                                val fullErr = "Decompression failed in DEFLATED entry '${entry.name}': $errDetail [$stateDesc]"
+                                logJournal("DECOMPRESSION ERROR: $fullErr")
+                                send(
+                                    ExtractionProgress(
+                                        archiveName = archiveName,
+                                        isHatchMode = isHatchMode,
+                                        isZeroCopySaf = isZeroCopySaf,
+                                        isZip64 = isZip64,
+                                        status = ExtractionStatus.ERROR,
+                                        isCrcValid = false,
+                                        errorMessage = fullErr,
+                                        currentArchiveBytesOnDisk = currentDiskBytes,
+                                        originalArchiveBytes = originalArchiveSize,
+                                        bytesExtracted = atomicBytesExtracted.get(),
+                                        bytesReclaimed = bytesReclaimed,
+                                        journalLogs = journalSnapshot
+                                    )
+                                )
+                                return@channelFlow
+                            }
                         } finally {
                             try {
                                 targetOut?.close()
@@ -4494,11 +4810,14 @@ object KaiHatchEngine {
                             }
                         }
 
-                        val calculatedCrc = checkpointableInflater?.currentCrc32 ?: crc.value
-                        val isCrcMatch = entryBytesWritten == entry.uncompressedSize &&
+                        val calculatedCrc = keptCrc ?: checkpointableInflater?.currentCrc32 ?: crc.value
+                        val isCrcMatch = keptCrc == null && entryBytesWritten == entry.uncompressedSize &&
                                 (format == ArchiveFormat.TAR || entry.crc32 == 0L || entry.crc32 == calculatedCrc)
-                        if (!isCrcMatch) {
-                            quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
+                        if (!isCrcMatch && keptCrc == null) {
+                            keptCrc = keepDamagedCopy(entry, targetOut, "CRC32 mismatch")
+                        }
+                        if (!isCrcMatch && keptCrc == null) {
+                            // The archive may no longer have this data, so the unpacked copy stays
                             val stateDesc = describeArchiveConsumptionState(
                                 isHatchMode = isHatchMode,
                                 originalSize = originalArchiveSize,
@@ -4526,13 +4845,13 @@ object KaiHatchEngine {
                                 )
                             )
                             return@channelFlow
-                        } else {
+                        } else if (isCrcMatch) {
                             logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
                         }
 
                         ResumeJournalManager.clearTailSwapGuard(stateFilePath)
                         ResumeJournalManager.clearDeflateTailSwapCheckpoint(stateFilePath)
-                        verifiedEntryCrcs[entry.path] = calculatedCrc
+                        verifiedEntryCrcs[entry.path] = keptCrc ?: calculatedCrc
                         if (completedPaths.add(entry.path)) {
                             atomicCompletedCount.incrementAndGet()
                         }
@@ -4597,7 +4916,9 @@ object KaiHatchEngine {
                             isZip64 = isZip64,
                             status = ExtractionStatus.FINALIZING,
                             totalEntries = totalEntriesCount,
+                            totalFolders = totalFolderCount,
                             completedEntries = atomicCompletedCount.get(),
+                            completedFolders = completedFolderCount.get(),
                             currentFileName = "Finalizing remaining archive…",
                             currentFileBytesProcessed = entry.uncompressedSize,
                             currentFileTotalBytes = entry.uncompressedSize,
@@ -4626,7 +4947,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.TRUNCATING,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = entry.name,
                         currentFileBytesProcessed = entry.uncompressedSize,
                         currentFileTotalBytes = entry.uncompressedSize,
@@ -4658,7 +4981,7 @@ object KaiHatchEngine {
                     entry = item.entry
                 )
                 if (res is SingleEntryOutcome.Error) {
-                    fatalError.compareAndSet(null, res.message)
+                    stopsUnpacking(res)
                 } else {
                     outcomes.add(res)
                 }
@@ -4689,8 +5012,7 @@ object KaiHatchEngine {
                                             entry = item.entry
                                         )
                                         if (res is SingleEntryOutcome.Error) {
-                                            fatalError.compareAndSet(null, res.message)
-                                            break
+                                            if (stopsUnpacking(res)) break
                                         } else {
                                             synchronized(outcomeLock) {
                                                 outcomes.add(res)
@@ -4782,7 +5104,10 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         errorMessage = fullErr,
+                        problem = UnpackProblem.DAMAGED_FILE.takeIf { stoppedAtDamagedFile.get() != null },
+                        damagedFiles = listOfNotNull(stoppedAtDamagedFile.get()),
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentArchiveBytesOnDisk = currentDiskBytes,
                         originalArchiveBytes = originalArchiveSize,
                         bytesExtracted = atomicBytesExtracted.get(),
@@ -4806,7 +5131,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -4872,7 +5199,9 @@ object KaiHatchEngine {
                                 isZip64 = isZip64,
                                 status = ExtractionStatus.TRUNCATING,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = atomicCompletedCount.get(),
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = lastEntry.name,
                                 currentFileBytesProcessed = lastEntry.uncompressedSize,
                                 currentFileTotalBytes = lastEntry.uncompressedSize,
@@ -4911,7 +5240,9 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = atomicCompletedCount.get(),
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = "Cancelled",
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
@@ -5011,7 +5342,9 @@ object KaiHatchEngine {
                                 isZip64 = restoreOutcome.isZip64,
                                 status = ExtractionStatus.CANCELLED,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedPaths.size,
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = if (restoreOutcome.noRewriteNeeded) {
                                     "Stopped (archive untouched)"
                                 } else {
@@ -5026,7 +5359,10 @@ object KaiHatchEngine {
                                 outputDirectory = displayDir,
                                 startTime = startTime,
                                 elapsedTimeMs = System.currentTimeMillis() - startTime,
-                                isPauseSupported = false
+                                isPauseSupported = false,
+                                isArchiveRebuilt = !restoreOutcome.noRewriteNeeded,
+                                problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+                                damagedFiles = damagedFiles.toList()
                             )
                         )
                         return@channelFlow
@@ -5043,7 +5379,9 @@ object KaiHatchEngine {
                                 status = ExtractionStatus.ERROR,
                                 isCrcValid = false,
                                 totalEntries = totalEntriesCount,
+                                totalFolders = totalFolderCount,
                                 completedEntries = completedPaths.size,
+                                completedFolders = completedFolderCount.get(),
                                 currentFileName = "Finalization failed",
                                 errorMessage = failMsg,
                                 totalUncompressedBytes = totalUncompressedBytes,
@@ -5074,8 +5412,12 @@ object KaiHatchEngine {
                         isZip64 = isZip64,
                         status = ExtractionStatus.CANCELLED,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = completedPaths.size,
+                        completedFolders = completedFolderCount.get(),
                         currentFileName = "Stopped at safe boundary",
+                        problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+                        damagedFiles = damagedFiles.toList(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5099,7 +5441,20 @@ object KaiHatchEngine {
         // entry in orderedEntries was not verified and recorded in completedPaths.
         val missingEntriesCount = orderedEntries.count { !completedPaths.contains(it.path) }
         if (fatalError.get() != null || missingEntriesCount > 0 || finalCompletedCount < totalEntriesCount) {
+            val onlyDamagedAreMissing = fatalError.get() == null && !isHatchMode &&
+                damagedFiles.isNotEmpty() && missingEntriesCount == damagedFiles.size
             val errMsg = fatalError.get()
+                ?: firstDamageDetail.get()?.takeIf { onlyDamagedAreMissing }?.let { detail ->
+                    val stateDesc = describeArchiveConsumptionState(
+                        isHatchMode = isHatchMode,
+                        originalSize = originalArchiveSize,
+                        currentDiskBytes = currentDiskBytes,
+                        bytesReclaimed = bytesReclaimed,
+                        payloadModifiedOrTruncated = payloadConsumedInPlace,
+                        verifiedFilesCount = finalCompletedCount
+                    )
+                    "$detail [$stateDesc]"
+                }
                 ?: "Incomplete extraction: only $finalCompletedCount of $totalEntriesCount entries were verified ($missingEntriesCount entries remaining)."
             logJournal("INCOMPLETE EXTRACTION GUARD: $errMsg")
             pauseController?.onPauseRequested = null
@@ -5114,8 +5469,12 @@ object KaiHatchEngine {
                     status = ExtractionStatus.ERROR,
                     isCrcValid = false,
                     totalEntries = totalEntriesCount,
+                    totalFolders = totalFolderCount,
                     completedEntries = finalCompletedCount,
+                    completedFolders = completedFolderCount.get(),
                     errorMessage = errMsg,
+                    problem = UnpackProblem.DAMAGED_FILES_SKIPPED.takeIf { onlyDamagedAreMissing },
+                    damagedFiles = damagedFiles.toList(),
                     originalArchiveBytes = originalArchiveSize,
                     currentArchiveBytesOnDisk = currentDiskBytes,
                     bytesExtracted = finalBytesExtracted,
@@ -5157,7 +5516,9 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         totalEntries = totalEntriesCount,
+                        totalFolders = totalFolderCount,
                         completedEntries = finalCompletedCount,
+                        completedFolders = completedFolderCount.get(),
                         errorMessage = syncErr,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5196,8 +5557,14 @@ object KaiHatchEngine {
             isZeroCopySaf = isZeroCopySaf,
             isZip64 = isZip64,
             status = ExtractionStatus.COMPLETED,
+            isCrcValid = damagedFiles.isEmpty(),
+            problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+            damagedFiles = damagedFiles.toList(),
+            hasRenamedFiles = !renames.isEmpty,
             totalEntries = totalEntriesCount,
+            totalFolders = totalFolderCount,
             completedEntries = finalCompletedCount,
+            completedFolders = completedFolderCount.get(),
             currentFileName = "Complete",
             currentFileBytesProcessed = 0L,
             currentFileTotalBytes = 0L,
@@ -5388,6 +5755,7 @@ object KaiHatchEngine {
         var currentEntryTotal = 0L
         var activeTargetOut: TargetOutput? = null
         val streamExtractedOutputs = mutableListOf<TargetOutput>()
+        val renames = RenameNotes()
 
         fun buildTarGzSnapshot(status: ExtractionStatus): ExtractionProgress {
             val now = System.currentTimeMillis()
@@ -5431,6 +5799,7 @@ object KaiHatchEngine {
             GZIPInputStream(BufferedInputStream(openStream())).use { gzIn ->
                 val block = ByteArray(512)
                 val buffer = ByteArray(32 * 1024)
+                val names = SafeNames()
 
                 while (coroutineContext.isActive) {
                     pauseController?.checkpoint()
@@ -5456,18 +5825,23 @@ object KaiHatchEngine {
 
                     var end = 0
                     while (end < 100 && block[end] != 0.toByte()) end++
-                    val name = String(block, 0, end, Charsets.UTF_8).trim()
-                    if (name.isEmpty()) break
+                    val shortName = String(block, 0, end, Charsets.UTF_8).trim()
+                    if (shortName.isEmpty()) break
+                    val folderName = String(block, 345, 155, Charsets.UTF_8).substringBefore('\u0000').trim()
+                    val listedName = if (folderName.isEmpty()) shortName else "$folderName/$shortName"
 
                     var sEnd = 124
                     while (sEnd < 136 && block[sEnd] != 0.toByte()) sEnd++
                     val sizeOctal = String(block, 124, sEnd - 124, Charsets.UTF_8).trim()
                     val entrySize = sizeOctal.toLongOrNull(8) ?: 0L
-                    val isDir = block[156].toInt().toChar() == '5' || name.endsWith("/")
+                    val typeFlag = block[156].toInt().toChar()
+                    val isDir = typeFlag == '5' || listedName.endsWith("/")
+                    val isNote = typeFlag in "LKxg" // Describes the next entry and is not a file
+                    val name = (if (isNote) listedName else names.next(listedName, isDir)) ?: continue
 
-                    val shouldExtract = selectedEntryPaths == null || selectedEntryPaths.any {
+                    val shouldExtract = !isNote && (selectedEntryPaths == null || selectedEntryPaths.any {
                         name == it || name.startsWith(it.trimEnd('/') + "/")
-                    }
+                    })
 
                     if (isDir) {
                         if (shouldExtract) {
@@ -5484,6 +5858,10 @@ object KaiHatchEngine {
                             }
                         }
                     } else {
+                        if (shouldExtract) {
+                            val lines = renames.add(listedName, name)
+                            synchronized(logs) { logs.addAll(lines) }
+                        }
                         currentEntryName = name.substringAfterLast('/')
                         currentEntryProcessed = 0L
                         currentEntryTotal = entrySize
@@ -5578,6 +5956,7 @@ object KaiHatchEngine {
                     archiveName = archiveName,
                     isHatchMode = false,
                     status = ExtractionStatus.COMPLETED,
+                    hasRenamedFiles = !renames.isEmpty,
                     totalEntries = filesCount,
                     completedEntries = filesCount,
                     currentFileName = "Complete",

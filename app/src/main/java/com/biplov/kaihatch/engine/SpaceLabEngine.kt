@@ -2,6 +2,8 @@ package com.biplov.kaihatch.engine
 
 import android.content.Context
 import android.net.Uri
+import android.system.ErrnoException
+import android.system.OsConstants
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.ArchiveSummary
@@ -135,12 +137,22 @@ object SpaceLabEngine {
             }
             zipOut.closeEntry()
 
-        } finally {
             zipOut.finish()
             zipOut.close()
+        } catch (e: Throwable) {
+            // Leave no half-written sample behind, for example when storage runs out.
+            runCatching { zipOut.close() }
+            archiveFile.delete()
+            throw e
         }
 
         archiveFile
+    }
+
+    fun isOutOfSpace(error: Throwable): Boolean = generateSequence(error) { it.cause }.take(8).any {
+        (it as? ErrnoException)?.errno == OsConstants.ENOSPC ||
+            it.message?.contains("ENOSPC") == true ||
+            it.message?.contains("No space left", ignoreCase = true) == true
     }
 
     /**
@@ -252,7 +264,11 @@ object SpaceLabEngine {
      *   * Large `DEFLATE` entries account for decompress-first tail-swap (`entryUncomp` + `chunk0`
      *     temporary working file `1..32 MB`) before entry truncation.
      * - Never guarantees sufficient space when SAF storage capacity is unknown (`isDestinationCapacityReliable == false`
-     *   or `destinationFreeBytes == null`).
+     *   or `destinationFreeBytes == null`). A reliable `0` means the destination is full.
+     * - Reports `INSUFFICIENT_SPACE` only when a reliable estimate exceeds the free space even without the
+     *   safety reserve; anything closer than that is `TIGHT`.
+     * - Credits in-place extraction with reclaimed archive space only when the archive and the destination
+     *   share a volume (`isSourceOnDestinationVolume`).
      * - Avoids sorting/allocating intermediate lists when entries are already in ascending offset order
      *   (typical for 10,000+ entry ZIP/ZIP64 Central Directories).
      */
@@ -263,6 +279,7 @@ object SpaceLabEngine {
         destinationFreeBytes: Long? = null,
         isDestinationCapacityReliable: Boolean = destinationFreeBytes != null && destinationFreeBytes > 0L,
         isDirectPosixDestination: Boolean = true,
+        isSourceOnDestinationVolume: Boolean = true,
         selectedEntryPaths: Set<String>? = null,
         hasEncryptedEntries: Boolean = false,
         safetyReserveBytes: Long? = null
@@ -496,6 +513,10 @@ object SpaceLabEngine {
                 .coerceAtMost(standardPeakAdditionalBytes)
             hatchTotalPeakBytes = safeAdd(safeArchiveSize, hatchPeakAdditionalBytes)
                 .coerceAtMost(standardTotalPeakBytes)
+            if (!isSourceOnDestinationVolume) {
+                // Shrinking the archive frees space on another volume, so the destination needs every output byte.
+                hatchPeakAdditionalBytes = safeAdd(extractedSizeBytes, hatchTempWorkingBytes)
+            }
         }
 
         val hatchRequiredWithReserveBytes = safeAdd(hatchPeakAdditionalBytes, effectiveReserve)
@@ -507,7 +528,7 @@ object SpaceLabEngine {
 
         val hasReliableFreeSpace = isDestinationCapacityReliable &&
             destinationFreeBytes != null &&
-            destinationFreeBytes > 0L
+            destinationFreeBytes >= 0L
 
         val standardVerdict: PlanModeVerdict
         val hatchVerdict: PlanModeVerdict
@@ -528,19 +549,23 @@ object SpaceLabEngine {
             val standardFits = standardRequiredWithReserveBytes <= free
             val hatchFits = isHatchModeSupported && (hatchRequiredWithReserveBytes <= free)
 
-            standardVerdict = if (standardFits) {
-                PlanModeVerdict.FITS_SAFELY
-            } else {
-                PlanModeVerdict.INSUFFICIENT_SPACE
+            fun verdictFor(peakAdditionalBytes: Long, requiredWithReserveBytes: Long): PlanModeVerdict = when {
+                requiredWithReserveBytes <= free -> PlanModeVerdict.FITS_SAFELY
+                isEstimateReliable && peakAdditionalBytes > free -> PlanModeVerdict.INSUFFICIENT_SPACE
+                else -> PlanModeVerdict.TIGHT
             }
-            hatchVerdict = when {
-                !isHatchModeSupported -> PlanModeVerdict.UNSUPPORTED_MODE
-                hatchFits -> PlanModeVerdict.FITS_SAFELY
-                else -> PlanModeVerdict.INSUFFICIENT_SPACE
+
+            standardVerdict = verdictFor(standardPeakAdditionalBytes, standardRequiredWithReserveBytes)
+            hatchVerdict = if (isHatchModeSupported) {
+                verdictFor(hatchPeakAdditionalBytes, hatchRequiredWithReserveBytes)
+            } else {
+                PlanModeVerdict.UNSUPPORTED_MODE
             }
             recommendation = when {
                 standardFits -> StoragePlannerRecommendation.BOTH_MODES_FIT
                 hatchFits -> StoragePlannerRecommendation.HATCH_MODE_RECOMMENDED
+                standardVerdict == PlanModeVerdict.TIGHT || hatchVerdict == PlanModeVerdict.TIGHT ->
+                    StoragePlannerRecommendation.TIGHT_FIT
                 else -> StoragePlannerRecommendation.INSUFFICIENT_FOR_BOTH
             }
             canGuaranteeSufficientSpace = isEstimateReliable && (standardFits || hatchFits)
@@ -594,7 +619,8 @@ object SpaceLabEngine {
         file: File,
         deviceFreeBytes: Long,
         isDestinationCapacityReliable: Boolean = deviceFreeBytes > 0L,
-        isDirectPosixDestination: Boolean = true
+        isDirectPosixDestination: Boolean = true,
+        isSourceOnDestinationVolume: Boolean = true
     ): ArchiveSummary {
         val fileSizeBytes = file.length().coerceAtLeast(0L)
         val format = try {
@@ -635,9 +661,10 @@ object SpaceLabEngine {
             archiveSizeBytes = fileSizeBytes,
             entries = entries,
             format = format,
-            destinationFreeBytes = if (isDestinationCapacityReliable && deviceFreeBytes > 0L) deviceFreeBytes else null,
-            isDestinationCapacityReliable = isDestinationCapacityReliable && deviceFreeBytes > 0L,
+            destinationFreeBytes = if (isDestinationCapacityReliable) deviceFreeBytes else null,
+            isDestinationCapacityReliable = isDestinationCapacityReliable,
             isDirectPosixDestination = isDirectPosixDestination,
+            isSourceOnDestinationVolume = isSourceOnDestinationVolume,
             hasEncryptedEntries = hasEncrypted
         )
 
@@ -666,7 +693,8 @@ object SpaceLabEngine {
         uri: Uri,
         deviceFreeBytes: Long,
         isDestinationCapacityReliable: Boolean = deviceFreeBytes > 0L,
-        isDirectPosixDestination: Boolean = true
+        isDirectPosixDestination: Boolean = true,
+        isSourceOnDestinationVolume: Boolean = true
     ): ArchiveSummary? {
         return try {
             val fileName = StorageHelper.queryFileName(context, uri) ?: "External_Archive.zip"
@@ -712,9 +740,10 @@ object SpaceLabEngine {
                 archiveSizeBytes = fileSizeBytes,
                 entries = entries,
                 format = format,
-                destinationFreeBytes = if (isDestinationCapacityReliable && deviceFreeBytes > 0L) deviceFreeBytes else null,
-                isDestinationCapacityReliable = isDestinationCapacityReliable && deviceFreeBytes > 0L,
+                destinationFreeBytes = if (isDestinationCapacityReliable) deviceFreeBytes else null,
+                isDestinationCapacityReliable = isDestinationCapacityReliable,
                 isDirectPosixDestination = isDirectPosixDestination,
+                isSourceOnDestinationVolume = isSourceOnDestinationVolume,
                 hasEncryptedEntries = hasEncrypted
             )
 

@@ -30,12 +30,14 @@ data class RecoveryCardState(
     val showResumeButton: Boolean,
     val showRestoreButton: Boolean,
     val isPendingRestoreRetry: Boolean,
-    val remainingEntriesCount: Int,
-    val restoreRemainingCount: Int,
+    val remainingFilesCount: Int,
+    val restoreFilesCount: Int,
     val pendingDeflateTailSwapEntryPath: String?,
     val unavailableReason: String? = null,
     val secondaryReason: String? = null,
-    val isSafDirectPosixLimitation: Boolean = false
+    val isSafDirectPosixLimitation: Boolean = false,
+    /** The app closed after the last file came out, so only the notice is left to dismiss. */
+    val isEverythingUnpacked: Boolean = false
 )
 
 /**
@@ -56,6 +58,7 @@ fun resolveRecoveryCardState(
         .coerceAtLeast(resumeState.remainingEntries.size)
         .coerceAtLeast(0)
     val restoreRemainingCount = restorable?.remainingCount ?: remainingEntriesCount
+    val remainingFolders = resumeState.remainingEntries.count { it.isDirectory }
 
     val resumeFailReason = (resumeEligibility as? ResumeJournalManager.ResumeEligibility.Unrecoverable)?.reason
     val restoreFailReason = when (restoreEligibility) {
@@ -95,7 +98,9 @@ fun resolveRecoveryCardState(
     } else null
 
     val secondaryReason = when (kind) {
-        RecoveryCardKind.RESUME_ONLY -> restoreFailReason
+        // Only a ZIP can be restored, so for other formats the missing button needs no explanation
+        RecoveryCardKind.RESUME_ONLY ->
+            restoreFailReason.takeIf { restoreEligibility !is ResumeJournalManager.RestoreEligibility.UnsupportedFormat }
         RecoveryCardKind.RESTORE_ONLY -> resumeFailReason
         else -> null
     }
@@ -105,11 +110,13 @@ fun resolveRecoveryCardState(
         showResumeButton = canResume,
         showRestoreButton = canRestore,
         isPendingRestoreRetry = isPendingRestore,
-        remainingEntriesCount = remainingEntriesCount,
-        restoreRemainingCount = restoreRemainingCount,
+        remainingFilesCount = (remainingEntriesCount - remainingFolders).coerceAtLeast(0),
+        restoreFilesCount = (restoreRemainingCount - remainingFolders).coerceAtLeast(0),
         pendingDeflateTailSwapEntryPath = restorable?.pendingDeflateTailSwapEntryPath,
         unavailableReason = unavailableReason,
         secondaryReason = secondaryReason,
-        isSafDirectPosixLimitation = isSafLimitation
+        isSafDirectPosixLimitation = isSafLimitation,
+        isEverythingUnpacked = kind == RecoveryCardKind.UNAVAILABLE &&
+            resumeFailReason?.contains("already verified on disk") == true
     )
 }

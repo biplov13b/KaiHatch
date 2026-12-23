@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shown for a moment while the app starts, before its own theme is drawn. -->
+    <color name="launch_background">#E5EBF1</color>
+</resources>

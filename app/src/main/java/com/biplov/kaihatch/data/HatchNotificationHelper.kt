@@ -20,6 +20,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.biplov.kaihatch.MainActivity
 import com.biplov.kaihatch.R
+import com.biplov.kaihatch.model.AppAccentPalette
+import com.biplov.kaihatch.ui.theme.notificationColor
 
 class HatchNotificationCancelReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
@@ -77,16 +79,10 @@ class HatchForegroundService : Service() {
         }
 
         acquireWakeLock()
-        val title = intent?.getStringExtra(EXTRA_TITLE) ?: getString(R.string.notif_service_default_title)
-        val subtitle = intent?.getStringExtra(EXTRA_SUBTITLE) ?: getString(R.string.notif_default_subtitle)
-        val notification = HatchNotificationHelper.buildProgressNotification(
+        val notification = HatchNotificationHelper.buildStartingNotification(
             context = this,
-            title = title,
-            subtitle = subtitle,
-            detailBigText = subtitle,
-            progressFraction = 0f,
-            speedText = "",
-            indeterminate = true
+            title = intent?.getStringExtra(EXTRA_TITLE),
+            line = intent?.getStringExtra(EXTRA_SUBTITLE)
         )
 
         try {
@@ -250,44 +246,20 @@ object HatchNotificationHelper {
         return true
     }
 
-    fun formatRemainingLine(
-        remainingBytes: Long,
-        bytesPerSecond: Long,
-        context: Context? = null
-    ): String {
-        val safeRemaining = remainingBytes.coerceAtLeast(0L)
-        val sizeStr = StorageHelper.formatBytes(safeRemaining)
-        if (bytesPerSecond <= 0L || safeRemaining <= 0L) {
-            return context?.getString(R.string.notif_remaining_size_only, sizeStr)
-                ?: "Remaining: $sizeStr"
-        }
-        val totalSeconds = (safeRemaining / bytesPerSecond).coerceAtLeast(1L)
-        val etaStr = when {
-            totalSeconds >= 3600L -> {
-                val hours = totalSeconds / 3600L
-                val mins = (totalSeconds % 3600L) / 60L
-                "${hours}h ${mins}m"
-            }
-            totalSeconds >= 60L -> {
-                val mins = totalSeconds / 60L
-                val secs = totalSeconds % 60L
-                "${mins}m ${secs}s"
-            }
-            else -> "${totalSeconds}s"
-        }
-        return context?.getString(R.string.notif_remaining_eta_size, etaStr, sizeStr)
-            ?: "Remaining: $etaStr • $sizeStr"
+    /** Shown until the first real progress arrives. */
+    fun buildStartingNotification(context: Context, title: String?, line: String?): Notification {
+        val locContext = LanguageHelper.wrapContext(context)
+        return buildProgressNotification(
+            locContext,
+            ArchiveNotificationText(
+                title = title ?: locContext.getString(R.string.notif_working_title),
+                line = line ?: locContext.getString(R.string.notif_preparing),
+                indeterminate = true
+            )
+        )
     }
 
-    fun buildProgressNotification(
-        context: Context,
-        title: String,
-        subtitle: String,
-        detailBigText: String,
-        progressFraction: Float,
-        speedText: String = "",
-        indeterminate: Boolean = false
-    ): Notification {
+    internal fun buildProgressNotification(context: Context, text: ArchiveNotificationText): Notification {
         ensureChannels(context)
 
         val openIntent = Intent(context, MainActivity::class.java).apply {
@@ -299,53 +271,52 @@ object HatchNotificationHelper {
             openIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val permille = (text.fraction.coerceIn(0f, 1f) * 1000f).toInt()
 
-        val clampedFraction = progressFraction.coerceIn(0f, 1f)
-        val permille = (clampedFraction * 1000f).toInt()
-        val percent = (clampedFraction * 100f).toInt()
-        val shortChipText = if (indeterminate) context.getString(R.string.notif_chip_prep) else "$percent%"
-
-        val cleanFileLine = subtitle.trim()
-        val cleanRemainingLine = detailBigText.trim()
-        val twoLineBody = when {
-            cleanFileLine.isNotEmpty() && cleanRemainingLine.isNotEmpty() && cleanFileLine != cleanRemainingLine ->
-                "$cleanFileLine\n$cleanRemainingLine"
-            cleanFileLine.isNotEmpty() -> cleanFileLine
-            else -> cleanRemainingLine
-        }
-
-        val builder = NotificationCompat.Builder(context, CHANNEL_LIVE_PROGRESS_ID)
+        fun base() = NotificationCompat.Builder(context, CHANNEL_LIVE_PROGRESS_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle(title)
-            .setContentText(twoLineBody)
-            .setShortCriticalText(shortChipText)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setColor(0xFF10B981.toInt())
+            .setColor(accentColor(context))
+            .setProgress(1000, permille, text.indeterminate)
+
+        // The lock screen shows this one when the phone is set to hide sensitive content.
+        val withoutFileNames = base()
+            .setContentTitle(context.getString(R.string.notif_working_title))
+            .setContentText(text.percent)
+            .build()
+
+        val builder = base()
+            .setContentTitle(text.title)
+            .setContentText(text.line)
+            .setShortCriticalText(if (text.indeterminate || text.percent.isEmpty()) "…" else text.percent)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(withoutFileNames)
             .setColorized(false)
             .setOngoing(true)
             .setRequestPromotedOngoing(true)
             .setOnlyAlertOnce(true)
-            .setProgress(1000, permille, indeterminate)
             .setContentIntent(openPendingIntent)
 
-        if (speedText.isNotEmpty()) {
-            builder.setSubText(speedText)
+        if (text.percent.isNotEmpty()) builder.setSubText(text.percent)
+        if (text.detail.isNotEmpty()) {
+            builder.setStyle(NotificationCompat.BigTextStyle().bigText("${text.line}\n${text.detail}"))
         }
-
         return builder.build()
     }
 
+    /** The accent chosen in the app, so notifications match it. */
+    fun accentColor(context: Context): Int {
+        val saved = context.getSharedPreferences("kaihatch_settings", Context.MODE_PRIVATE)
+            .getString("accent_palette", null)
+        val palette = AppAccentPalette.entries.firstOrNull { it.name == saved } ?: AppAccentPalette.OCEAN
+        return palette.notificationColor(context)
+    }
+
     @SuppressLint("MissingPermission")
-    fun showLiveProgressNotification(
+    internal fun showLiveProgressNotification(
         context: Context,
-        title: String,
-        subtitle: String,
-        detailBigText: String,
-        progressFraction: Float,
-        speedText: String = "",
-        indeterminate: Boolean = false,
+        text: ArchiveNotificationText,
         forceUpdate: Boolean = false,
         alreadyThrottled: Boolean = false
     ) {
@@ -354,20 +325,12 @@ object HatchNotificationHelper {
         }
 
         if (!isForegroundServiceRunning) {
-            startForegroundExecution(context, title, subtitle)
+            startForegroundExecution(context, text.title, text.line)
         }
 
         if (!hasNotificationPermission(context)) return
 
-        val notification = buildProgressNotification(
-            context = context,
-            title = title,
-            subtitle = subtitle,
-            detailBigText = detailBigText,
-            progressFraction = progressFraction,
-            speedText = speedText,
-            indeterminate = indeterminate
-        )
+        val notification = buildProgressNotification(context, text)
 
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_PROGRESS_ID, notification)
@@ -379,13 +342,9 @@ object HatchNotificationHelper {
     internal var notificationEventObserverForTest: ((event: String, title: String, message: String) -> Unit)? = null
 
     @SuppressLint("MissingPermission")
-    fun showCompletionNotification(
-        context: Context,
-        title: String,
-        message: String
-    ) {
+    internal fun showCompletionNotification(context: Context, text: ArchiveNotificationText) {
         cancelProgressNotification(context)
-        notificationEventObserverForTest?.invoke("completed", title, message)
+        notificationEventObserverForTest?.invoke("completed", text.title, text.line)
         if (!hasNotificationPermission(context)) return
         ensureChannels(context)
 
@@ -401,11 +360,11 @@ object HatchNotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_COMPLETION_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle(title)
-            .setContentText(message)
+            .setContentTitle(text.title)
+            .setContentText(text.line)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setColor(0xFF10B981.toInt())
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setColor(accentColor(context))
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .build()
@@ -417,14 +376,10 @@ object HatchNotificationHelper {
     }
 
     @SuppressLint("MissingPermission")
-    fun showErrorNotification(
-        context: Context,
-        title: String,
-        message: String
-    ) {
+    internal fun showErrorNotification(context: Context, text: ArchiveNotificationText) {
         cancelProgressNotification(context)
         cancelCompletionNotification(context)
-        notificationEventObserverForTest?.invoke("error", title, message)
+        notificationEventObserverForTest?.invoke("error", text.title, text.line)
         if (!hasNotificationPermission(context)) return
         ensureChannels(context)
 
@@ -440,11 +395,11 @@ object HatchNotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_COMPLETION_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle(title)
-            .setContentText(message)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentTitle(text.title)
+            .setContentText(text.line)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text.line))
             .setCategory(NotificationCompat.CATEGORY_ERROR)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setColor(0xFFEF4444.toInt())
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)

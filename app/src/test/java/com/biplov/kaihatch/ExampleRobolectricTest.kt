@@ -142,12 +142,27 @@ class ExampleRobolectricTest {
         viewModel.removeGrantedFolder()
         assertNull(viewModel.grantedFolder.value)
 
-        // Verify consistent display rounding so 698.70 MB - 384.06 MB displays 314.64 MB (never 314.65 MB)
+        // Saved space must equal the difference of the two rounded sizes shown next to it
         val stdBytes = (698.704 * 1024.0 * 1024.0).toLong()
         val hatchBytes = (384.056 * 1024.0 * 1024.0).toLong()
-        assertEquals("698.70 MB", StorageHelper.formatBytes(stdBytes))
-        assertEquals("384.06 MB", StorageHelper.formatBytes(hatchBytes))
-        assertEquals("314.64 MB", StorageHelper.formatConsistentSavedBytes(stdBytes, hatchBytes))
+        assertEquals("699 MB", StorageHelper.formatBytes(stdBytes))
+        assertEquals("384 MB", StorageHelper.formatBytes(hatchBytes))
+        assertEquals("315 MB", StorageHelper.formatConsistentSavedBytes(stdBytes, hatchBytes))
+    }
+
+    @Test
+    fun testFormatBytesReadableSizes() {
+        val mb = 1024.0 * 1024.0
+        fun fmt(megabytes: Double) = StorageHelper.formatBytes((megabytes * mb).toLong())
+        assertEquals("0 B", StorageHelper.formatBytes(0L))
+        assertEquals("512 B", StorageHelper.formatBytes(512L))
+        assertEquals("1.5 KB", StorageHelper.formatBytes(1536L))
+        assertEquals("8.1 MB", fmt(8.13))
+        assertEquals("18.4 MB", fmt(18.4))
+        assertEquals("61 MB", fmt(61.0))
+        assertEquals("1,008 MB", fmt(1008.0))
+        assertEquals("1.0 GB", fmt(1023.8))
+        assertEquals("1.0 GB", fmt(1024.0))
     }
 
     @Test
@@ -734,10 +749,10 @@ class ExampleRobolectricTest {
 
         // 3. Verify Open-source licenses notices list matches verified project dependencies
         val notices = com.biplov.kaihatch.ui.screens.VERIFIED_THIRD_PARTY_NOTICES
-        assertEquals(12, notices.size)
-        assertTrue(notices.any { it.name == "Apache Commons Compress" && it.version == "1.26.2" })
+        assertEquals(8, notices.size)
+        assertTrue(notices.any { it.name == "Apache Commons Compress" && it.license == "Apache 2.0" })
         assertTrue(notices.any { it.name == "XZ for Java" && it.license.contains("0BSD") })
-        assertTrue(notices.any { it.name == "AndroidX Jetpack Compose" && it.version == "2026.03.00" })
+        assertTrue(notices.any { it.name == "Jetpack Compose" && it.license == "Apache 2.0" })
     }
 
     @Test
@@ -934,7 +949,7 @@ class ExampleRobolectricTest {
         )
         assertEquals("en", wrappedEnContext.resources.configuration.locales[0].language)
         assertEquals("English", wrappedEnContext.getString(R.string.language_english))
-        assertEquals("System Default", wrappedEnContext.getString(R.string.language_system_default))
+        assertEquals("System default", wrappedEnContext.getString(R.string.language_system_default))
 
         // 3. Restarting ViewModel preserves persisted language and recognizes returning user onboarding state
         val restartedVm = HatchViewModel(app)

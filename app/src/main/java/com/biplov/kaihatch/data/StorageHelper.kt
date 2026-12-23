@@ -20,6 +20,7 @@ import androidx.core.content.FileProvider
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.engine.ZipCryptoCipher
 import com.biplov.kaihatch.engine.ZipParser
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.ZipEntryInfo
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import java.io.File
@@ -47,7 +48,11 @@ data class FilePreviewData(
     val isImage: Boolean = false,
     val imageBytes: ByteArray? = null,
     val mimeType: String,
-    val contentPreview: String
+    val contentPreview: String,
+    /** How many bytes of the file [contentPreview] covers. */
+    val shownBytes: Int = 0,
+    /** The file could not be read at all, so there is nothing to show. */
+    val isUnreadable: Boolean = false
 )
 
 @Immutable
@@ -157,6 +162,58 @@ object StorageHelper {
         } catch (e: Exception) {
             1024L * 1024L * 1024L * 64L
         }
+    }
+
+    /** Built-in storage. App folders, `/sdcard` and `/storage/emulated` all share its free space. */
+    private const val PRIMARY_VOLUME = "primary"
+
+    /** Names the storage volume behind [path]: [PRIMARY_VOLUME], or the id of an SD card or USB drive. */
+    internal fun volumeIdForPath(path: String): String {
+        val segments = path.split('/').filter { it.isNotEmpty() }
+        val mountedId = when {
+            segments.size >= 2 && segments[0] == "storage" -> segments[1]
+            segments.size >= 3 && segments[0] == "mnt" && segments[1] == "media_rw" -> segments[2]
+            else -> return PRIMARY_VOLUME
+        }
+        return if (mountedId == "emulated" || mountedId == "self") PRIMARY_VOLUME else mountedId.uppercase(Locale.ROOT)
+    }
+
+    /** Names the storage volume behind a picked document or folder, or null when its provider doesn't say. */
+    internal fun volumeIdForUri(uri: Uri): String? {
+        if (uri.scheme.equals("file", ignoreCase = true)) return uri.path?.let { volumeIdForPath(it) }
+        if (uri.authority != "com.android.externalstorage.documents") return null
+        val segments = uri.pathSegments
+        val documentId = segments.getOrNull(segments.indexOf("document") + 1)
+            ?.takeIf { "document" in segments }
+            ?: segments.getOrNull(segments.indexOf("tree") + 1)?.takeIf { "tree" in segments }
+            ?: return null
+        val root = documentId.substringBefore(':', missingDelimiterValue = "")
+        return when {
+            root.isEmpty() -> null
+            root.equals("primary", ignoreCase = true) || root.equals("home", ignoreCase = true) -> PRIMARY_VOLUME
+            else -> root.uppercase(Locale.ROOT)
+        }
+    }
+
+    /**
+     * Whether shrinking the archive frees space where the files are saved. Only says no when both
+     * volumes are known and differ, for example an archive on an SD card unpacked to the phone.
+     */
+    fun isSourceOnDestinationVolume(
+        sourcePath: String?,
+        sourceUri: Uri?,
+        targetDir: File?,
+        targetTreeUri: Uri?
+    ): Boolean {
+        val source = sourcePath?.takeIf { it.isNotEmpty() }?.let { volumeIdForPath(it) }
+            ?: sourceUri?.let { volumeIdForUri(it) }
+            ?: return true
+        val destination = if (targetTreeUri != null) {
+            volumeIdForUri(targetTreeUri)
+        } else {
+            targetDir?.let { volumeIdForPath(it.absolutePath) }
+        } ?: return true
+        return source == destination
     }
 
     /**
@@ -629,49 +686,63 @@ object StorageHelper {
         return reclaimedFiles
     }
 
-    fun formatBytes(bytes: Long): String {
-        if (bytes <= 0) return "0 B"
-        val units = arrayOf("B", "KB", "MB", "GB", "TB")
+    private val SIZE_UNITS = arrayOf("B", "KB", "MB", "GB", "TB")
+
+    /** Scales [bytes] to the largest unit that keeps the value at 1 or more. */
+    private fun scaleToUnit(bytes: Long): Pair<Double, Int> {
         var value = bytes.toDouble()
         var unitIndex = 0
-        while (value >= 1024 && unitIndex < units.size - 1) {
-            value /= 1024
+        while (value >= 1024.0 && unitIndex < SIZE_UNITS.size - 1) {
+            value /= 1024.0
             unitIndex++
         }
-        return String.format(Locale.US, "%.2f %s", value, units[unitIndex])
+        return value to unitIndex
+    }
+
+    /** One decimal below 100, whole numbers from 100 up. */
+    private fun roundForDisplay(value: Double): Double =
+        if (value < 99.95) kotlin.math.round(value * 10.0) / 10.0 else kotlin.math.round(value)
+
+    private fun formatRounded(rounded: Double, unitIndex: Int): String {
+        val showDecimal = unitIndex > 0 && (rounded < 10.0 || (rounded < 100.0 && rounded % 1.0 != 0.0))
+        val pattern = if (showDecimal) "%.1f %s" else "%,.0f %s"
+        return String.format(Locale.US, pattern, rounded, SIZE_UNITS[unitIndex])
+    }
+
+    /** [formatBytes] kept in reading order, so right-to-left layouts show "1.0 GB" and not "GB 1.0". */
+    fun formatBytesForDisplay(bytes: Long): String = isolateLtr(formatBytes(bytes))
+
+    fun isolateLtr(text: String): String = "\u2066$text\u2069"
+
+    /** Formats a size for reading: "8.1 MB", "18.4 MB", "61 MB", "1,008 MB", "1.0 GB". */
+    fun formatBytes(bytes: Long): String {
+        if (bytes <= 0) return "0 B"
+        val (value, unitIndex) = scaleToUnit(bytes)
+        val rounded = roundForDisplay(value)
+        // 1023.7 MB rounds up to 1024 MB, which reads better as 1.0 GB
+        if (rounded >= 1024.0 && unitIndex < SIZE_UNITS.size - 1) {
+            return formatRounded(rounded / 1024.0, unitIndex + 1)
+        }
+        return formatRounded(rounded, unitIndex)
     }
 
     /**
      * Formats the storage saved between [standardPeakBytes] and [hatchPeakBytes] so that when both peaks
      * share the same display unit (e.g., MB or GB), the displayed saved value equals the exact difference
-     * of the two 2-decimal rounded peak numbers (preventing 1-ulp display rounding discrepancies such as
-     * 698.70 MB - 384.06 MB showing 314.65 MB instead of 314.64 MB).
+     * of the two rounded peak numbers shown next to it.
      */
     fun formatConsistentSavedBytes(standardPeakBytes: Long, hatchPeakBytes: Long): String {
         val rawDiff = (standardPeakBytes - hatchPeakBytes).coerceAtLeast(0L)
         if (rawDiff <= 0L) return "0 B"
-        val units = arrayOf("B", "KB", "MB", "GB", "TB")
-
-        var stdVal = standardPeakBytes.toDouble()
-        var stdUnit = 0
-        while (stdVal >= 1024.0 && stdUnit < units.size - 1) {
-            stdVal /= 1024.0
-            stdUnit++
-        }
-
-        var hatchVal = hatchPeakBytes.toDouble()
-        var hatchUnit = 0
-        while (hatchVal >= 1024.0 && hatchUnit < units.size - 1) {
-            hatchVal /= 1024.0
-            hatchUnit++
-        }
+        val (stdVal, stdUnit) = scaleToUnit(standardPeakBytes)
+        val (hatchVal, hatchUnit) = scaleToUnit(hatchPeakBytes)
 
         if (stdUnit == hatchUnit && stdUnit >= 2) {
-            val stdRounded = kotlin.math.round(stdVal * 100.0) / 100.0
-            val hatchRounded = kotlin.math.round(hatchVal * 100.0) / 100.0
-            val diffRounded = (stdRounded - hatchRounded).coerceAtLeast(0.0)
+            val diffRounded = roundForDisplay(
+                (roundForDisplay(stdVal) - roundForDisplay(hatchVal)).coerceAtLeast(0.0)
+            )
             if (diffRounded >= 1.0) {
-                return String.format(Locale.US, "%.2f %s", diffRounded, units[stdUnit])
+                return formatRounded(diffRounded, stdUnit)
             }
         }
         return formatBytes(rawDiff)
@@ -874,38 +945,6 @@ object StorageHelper {
         }
     }
 
-    fun reassembleSplitVolumesInPlace(firstVolumeFile: File): File {
-        val name = firstVolumeFile.name
-        if (!name.matches(Regex(".*\\.\\d{3}$"))) return firstVolumeFile
-
-        val baseName = name.substringBeforeLast('.')
-        val parent = firstVolumeFile.parentFile ?: return firstVolumeFile
-        val mergedFile = File(parent, if (baseName.endsWith(".zip", true)) baseName else "$baseName.zip")
-
-        if (mergedFile.exists()) mergedFile.delete()
-        firstVolumeFile.renameTo(mergedFile)
-
-        val buffer = ByteArray(64 * 1024)
-        var partIndex = 2
-        FileOutputStream(mergedFile, true).use { mergedOut ->
-            while (true) {
-                val ext = String.format(Locale.US, "%03d", partIndex)
-                val partFile = File(parent, "$baseName.$ext")
-                if (!partFile.exists()) break
-
-                FileInputStream(partFile).use { partIn ->
-                    var r: Int
-                    while (partIn.read(buffer).also { r = it } != -1) {
-                        mergedOut.write(buffer, 0, r)
-                    }
-                }
-                partFile.delete()
-                partIndex++
-            }
-        }
-        return mergedFile
-    }
-
     fun exportFileToUri(
         context: Context,
         sourceFile: File,
@@ -997,7 +1036,7 @@ object StorageHelper {
         } catch (e: Exception) {
             Toast.makeText(
                 context,
-                context.getString(R.string.toast_unable_to_share, e.localizedMessage ?: ""),
+                context.getString(R.string.toast_unable_to_share),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -1146,11 +1185,7 @@ object StorageHelper {
         } catch (e: Exception) {
             Toast.makeText(
                 context,
-                context.getString(
-                    R.string.toast_unable_to_open_error,
-                    fileName,
-                    e.localizedMessage ?: "unknown error"
-                ),
+                context.getString(R.string.toast_unable_to_open_error, fileName),
                 Toast.LENGTH_SHORT
             ).show()
             false
@@ -1270,6 +1305,19 @@ object StorageHelper {
     }
 
     /**
+     * Whether Android's own ZIP reader finds this file under its shown name. It doesn't after the
+     * name was changed, for example because two files share it; those are read by position instead.
+     */
+    private fun isListedUnderItsName(archiveFile: File, entry: ZipEntryInfo): Boolean {
+        if (entry.isEncrypted || entry.compressionMethod in listOf(70, 100) || entry.isZip64) return false
+        return try {
+            ZipFile(archiveFile).use { zip -> zip.getEntry(entry.path)?.crc == entry.crc32 }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
      * Universal Zero-Copy Entry Previewer:
      * Reads an entry from either a local File OR a Zero-Copy SAF Uri (ZIP, APK, ZIP64, 7Z, ZipCrypto, or TAR).
      */
@@ -1281,26 +1329,17 @@ object StorageHelper {
         password: String? = null,
         maxBytes: Int = 8192
     ): FilePreviewData {
-        if (entry.isDirectory) {
-            return FilePreviewData(
-                fileName = entry.name,
-                sizeBytes = 0L,
-                isBinary = false,
-                mimeType = "inode/directory",
-                contentPreview = "Directory entry"
-            )
-        }
+        val cleanName = entry.name.trimEnd('/').substringAfterLast('/')
+        val mime = getMimeTypeFromExtension(cleanName.substringAfterLast('.', ""))
+        if (entry.isDirectory) return unreadablePreview(cleanName, 0L, mime)
 
         // Fast path for standard non-encrypted local ZIP
-        if (archiveFile != null && !entry.isEncrypted && entry.compressionMethod !in listOf(70, 100) && !entry.isZip64) {
+        if (archiveFile != null && isListedUnderItsName(archiveFile, entry)) {
             return readZipEntryPreview(archiveFile, entry.path, maxBytes)
         }
 
         return try {
-            val cleanName = entry.name.substringAfterLast('/')
-            val ext = cleanName.substringAfterLast('.', "")
-            val mime = getMimeTypeFromExtension(ext)
-            val isImg = mime.startsWith("image/") && entry.uncompressedSize in 1..(4 * 1024 * 1024)
+            val isImg = isPhotoMimeType(mime) && entry.uncompressedSize in 1..MAX_PHOTO_PREVIEW_BYTES
             val readCap = if (isImg) entry.uncompressedSize.toInt() else maxBytes
 
             val extractedSlice: ByteArray? = if (archiveFile != null) {
@@ -1315,9 +1354,7 @@ object StorageHelper {
                 }
             } else null
 
-            if (extractedSlice == null) {
-                return FilePreviewData(cleanName, entry.uncompressedSize, false, mimeType = mime, contentPreview = "Unable to open archive channel for preview.")
-            }
+            if (extractedSlice == null) return unreadablePreview(cleanName, entry.uncompressedSize, mime)
 
             val previewBytes = if (extractedSlice.size > maxBytes) extractedSlice.copyOf(maxBytes) else extractedSlice
             buildPreviewFromBytes(
@@ -1325,17 +1362,12 @@ object StorageHelper {
                 totalSize = entry.uncompressedSize.coerceAtLeast(extractedSlice.size.toLong()),
                 mimeType = mime,
                 bytes = previewBytes,
-                isImage = isImg,
                 imageBytes = if (isImg) extractedSlice else null
             )
-        } catch (e: Exception) {
-            FilePreviewData(
-                fileName = entry.name.substringAfterLast('/'),
-                sizeBytes = entry.uncompressedSize,
-                isBinary = false,
-                mimeType = "text/plain",
-                contentPreview = "Preview error: ${e.message}"
-            )
+        } catch (_: Exception) {
+            unreadablePreview(cleanName, entry.uncompressedSize, mime)
+        } catch (_: OutOfMemoryError) {
+            unreadablePreview(cleanName, entry.uncompressedSize, mime)
         }
     }
 
@@ -1351,7 +1383,7 @@ object StorageHelper {
         password: String? = null
     ): File? {
         if (entry.isDirectory) return null
-        if (archiveFile != null && !entry.isEncrypted && entry.compressionMethod !in listOf(70, 100) && !entry.isZip64) {
+        if (archiveFile != null && isListedUnderItsName(archiveFile, entry)) {
             return extractSingleZipEntry(archiveFile, entry.path, destDir)
         }
 
@@ -1361,7 +1393,9 @@ object StorageHelper {
             val cleanName = entry.name.substringAfterLast('/').ifEmpty { "extracted_entry" }
             val outFile = File(destDir, cleanName)
             candidateOut = outFile
-            val cap = entry.uncompressedSize.coerceAtMost(64L * 1024L * 1024L).toInt()
+            // This way loads the whole file into memory, so better none than half a file
+            if (entry.uncompressedSize > 64L * 1024L * 1024L) return null
+            val cap = entry.uncompressedSize.toInt()
 
             val bytes = if (archiveFile != null) {
                 RandomAccessFile(archiveFile, "r").use { raf ->
@@ -1418,34 +1452,32 @@ object StorageHelper {
     ): ByteArray {
         if (entry.compressionMethod == 70) {
             // 7Z entry preview via CommonsCompressBufferStrategy buffered SevenZFile
-            return try {
-                channel.position(0L)
-                com.biplov.kaihatch.engine.CommonsCompressBufferStrategy.openBufferedSevenZFile(
-                    channel = channel,
-                    archiveName = "Archive.7z",
-                    password = password,
-                    closeChannelOnClose = false
-                ).use { archive ->
-                    while (true) {
-                        val next = archive.nextEntry ?: break
-                        val norm = next.name?.replace('\\', '/')?.trimStart('/') ?: ""
-                        if (norm == entry.path || norm.substringAfterLast('/') == entry.name) {
-                            val cap = maxBytesToRead.coerceIn(1, 8 * 1024 * 1024)
-                            val buf = ByteArray(cap)
-                            var totalRead = 0
-                            while (totalRead < cap) {
-                                val r = archive.read(buf, totalRead, cap - totalRead)
-                                if (r <= 0) break
-                                totalRead += r
-                            }
-                            return buf.copyOf(totalRead)
+            channel.position(0L)
+            com.biplov.kaihatch.engine.CommonsCompressBufferStrategy.openBufferedSevenZFile(
+                channel = channel,
+                archiveName = "Archive.7z",
+                password = password,
+                closeChannelOnClose = false
+            ).use { archive ->
+                val names = com.biplov.kaihatch.engine.SafeNames()
+                while (true) {
+                    val next = archive.nextEntry ?: break
+                    val listedPath = next.name?.replace('\\', '/')?.trimStart('/') ?: ""
+                    if (listedPath.isEmpty()) continue
+                    if (names.next(listedPath, next.isDirectory || listedPath.endsWith("/")) == entry.path) {
+                        val cap = maxBytesToRead.coerceIn(1, MAX_PHOTO_PREVIEW_BYTES.toInt())
+                        val buf = ByteArray(cap)
+                        var totalRead = 0
+                        while (totalRead < cap) {
+                            val r = archive.read(buf, totalRead, cap - totalRead)
+                            if (r <= 0) break
+                            totalRead += r
                         }
+                        return buf.copyOf(totalRead)
                     }
                 }
-                "7z Solid Container Entry (${entry.name} • ${formatBytes(entry.uncompressedSize)})".toByteArray(Charsets.UTF_8)
-            } catch (e: Throwable) {
-                "7z Entry Preview: ${entry.name} (${formatBytes(entry.uncompressedSize)})".toByteArray(Charsets.UTF_8)
             }
+            throw java.io.FileNotFoundException("Entry not found in 7z archive: ${entry.path}")
         }
 
         val dataOffset = if (entry.compressionMethod == 100) {
@@ -1542,47 +1574,31 @@ object StorageHelper {
     }
 
     fun readFilePreview(file: File, maxBytes: Int = 8192): FilePreviewData {
-        if (!file.exists() || file.isDirectory) {
-            return FilePreviewData(
-                fileName = file.name,
-                sizeBytes = 0L,
-                isBinary = false,
-                mimeType = "text/plain",
-                contentPreview = "Directory or unavailable file."
-            )
-        }
+        val mime = getMimeType(file)
+        if (!file.exists() || file.isDirectory) return unreadablePreview(file.name, 0L, mime)
         return try {
-            val mime = getMimeType(file)
-            val isImg = mime.startsWith("image/") && file.length() <= 5 * 1024 * 1024
+            val isImg = isPhotoMimeType(mime) && file.length() <= MAX_PHOTO_PREVIEW_BYTES
             val imgBytes = if (isImg) file.readBytes() else null
 
             val bytesToRead = file.length().coerceAtMost(maxBytes.toLong()).toInt()
             val buffer = ByteArray(bytesToRead)
             FileInputStream(file).use { it.read(buffer) }
-            buildPreviewFromBytes(file.name, file.length(), mime, buffer, isImg, imgBytes)
-        } catch (e: Exception) {
-            FilePreviewData(
-                fileName = file.name,
-                sizeBytes = file.length(),
-                isBinary = false,
-                mimeType = "text/plain",
-                contentPreview = "Could not read preview: ${e.message}"
-            )
+            buildPreviewFromBytes(file.name, file.length(), mime, buffer, imgBytes)
+        } catch (_: Exception) {
+            unreadablePreview(file.name, file.length(), mime)
+        } catch (_: OutOfMemoryError) {
+            unreadablePreview(file.name, file.length(), mime)
         }
     }
 
     fun readZipEntryPreview(zipFile: File, entryPath: String, maxBytes: Int = 8192): FilePreviewData {
+        val cleanName = entryPath.trimEnd('/').substringAfterLast('/')
+        val mime = getMimeTypeFromExtension(cleanName.substringAfterLast('.', ""))
         return try {
             ZipFile(zipFile).use { zip ->
                 val entry = zip.getEntry(entryPath)
-                    ?: return FilePreviewData(entryPath, 0L, false, mimeType = "text/plain", contentPreview = "Entry not found in archive.")
-                if (entry.isDirectory) {
-                    return FilePreviewData(entry.name, 0L, false, mimeType = "inode/directory", contentPreview = "Directory entry")
-                }
-                val cleanName = entry.name.substringAfterLast('/')
-                val ext = cleanName.substringAfterLast('.', "")
-                val mime = getMimeTypeFromExtension(ext)
-                val isImg = mime.startsWith("image/") && entry.size in 1..(4 * 1024 * 1024)
+                if (entry == null || entry.isDirectory) return unreadablePreview(cleanName, 0L, mime)
+                val isImg = isPhotoMimeType(mime) && entry.size in 1..MAX_PHOTO_PREVIEW_BYTES
 
                 val readCap = if (isImg) entry.size.toInt() else maxBytes
                 val buffer = ByteArray(readCap)
@@ -1601,31 +1617,43 @@ object StorageHelper {
                     totalSize = entry.size.coerceAtLeast(totalRead.toLong()),
                     mimeType = mime,
                     bytes = previewBytes,
-                    isImage = isImg,
                     imageBytes = if (isImg) slice else null
                 )
             }
-        } catch (e: Exception) {
-            FilePreviewData(
-                fileName = entryPath.substringAfterLast('/'),
-                sizeBytes = 0L,
-                isBinary = false,
-                mimeType = "text/plain",
-                contentPreview = "Unable to preview entry: ${e.message}"
-            )
+        } catch (_: Exception) {
+            unreadablePreview(cleanName, 0L, mime)
+        } catch (_: OutOfMemoryError) {
+            unreadablePreview(cleanName, 0L, mime)
         }
     }
+
+    /** Photos up to this size are loaded whole so the viewer can show them. */
+    const val MAX_PHOTO_PREVIEW_BYTES = 25L * 1024 * 1024
+
+    /** Pictures Android may be able to draw. SVG is text, and is shown as text. */
+    fun isPhotoMimeType(mimeType: String): Boolean =
+        mimeType.startsWith("image/") && mimeType != "image/svg+xml"
+
+    private fun unreadablePreview(fileName: String, sizeBytes: Long, mimeType: String) = FilePreviewData(
+        fileName = fileName,
+        sizeBytes = sizeBytes,
+        isBinary = false,
+        isImage = isPhotoMimeType(mimeType),
+        mimeType = mimeType,
+        contentPreview = "",
+        isUnreadable = true
+    )
 
     private fun buildPreviewFromBytes(
         fileName: String,
         totalSize: Long,
         mimeType: String,
         bytes: ByteArray,
-        isImage: Boolean = false,
         imageBytes: ByteArray? = null
     ): FilePreviewData {
+        val isImage = isPhotoMimeType(mimeType)
         if (bytes.isEmpty()) {
-            return FilePreviewData(fileName, totalSize, false, isImage, imageBytes, mimeType, "(Empty file - 0 bytes)")
+            return FilePreviewData(fileName, totalSize, false, isImage, imageBytes, mimeType, "")
         }
 
         var suspiciousBytes = 0
@@ -1642,8 +1670,9 @@ object StorageHelper {
         val isBinary = suspiciousBytes > (checkLen / 10).coerceAtLeast(2)
 
         return if (!isBinary) {
-            val text = String(bytes, Charsets.UTF_8)
-            val suffix = if (totalSize > bytes.size) "\n\n... [Preview truncated at ${formatBytes(bytes.size.toLong())} of ${formatBytes(totalSize)}]" else ""
+            val decoded = String(bytes, Charsets.UTF_8)
+            // A cut in the middle of a letter leaves a replacement mark at the end
+            val text = if (totalSize > bytes.size) decoded.trimEnd('\uFFFD') else decoded
             FilePreviewData(
                 fileName = fileName,
                 sizeBytes = totalSize,
@@ -1651,12 +1680,12 @@ object StorageHelper {
                 isImage = isImage,
                 imageBytes = imageBytes,
                 mimeType = mimeType,
-                contentPreview = text + suffix
+                contentPreview = text,
+                shownBytes = bytes.size
             )
         } else {
             val dumpLimit = bytes.size.coerceAtMost(512)
             val sb = StringBuilder()
-            sb.append("HEX / ASCII INSPECTOR (First $dumpLimit bytes of ${formatBytes(totalSize)})\n")
             sb.append("OFFSET    00 01 02 03 04 05 06 07  ASCII\n")
             sb.append("--------  -----------------------  --------\n")
 
@@ -1684,7 +1713,8 @@ object StorageHelper {
                 isImage = isImage,
                 imageBytes = imageBytes,
                 mimeType = mimeType,
-                contentPreview = sb.toString()
+                contentPreview = sb.toString(),
+                shownBytes = dumpLimit
             )
         }
     }
@@ -3314,6 +3344,38 @@ object StorageHelper {
         }
     }
 
+    /** Saves an unpacked file to storage and reads back its CRC32 and size. Null when that isn't possible. */
+    fun syncAndMeasureOutput(context: Context?, file: File?, documentUri: Uri?): DamagedCopy? = try {
+        val input = when {
+            file != null -> {
+                java.io.RandomAccessFile(file, "rw").use { it.fd.sync() }
+                java.io.FileInputStream(file)
+            }
+            context != null && documentUri != null -> {
+                // Not every provider can sync, and a readable copy is still worth keeping
+                runCatching {
+                    context.contentResolver.openFileDescriptor(documentUri, "rw")?.use { it.fileDescriptor.sync() }
+                }
+                context.contentResolver.openInputStream(documentUri)
+            }
+            else -> null
+        }
+        input?.use {
+            val crc = java.util.zip.CRC32()
+            val buffer = ByteArray(256 * 1024)
+            var size = 0L
+            while (true) {
+                val read = it.read(buffer)
+                if (read < 0) break
+                crc.update(buffer, 0, read)
+                size += read
+            }
+            DamagedCopy(crc32 = crc.value, size = size)
+        }
+    } catch (_: Exception) {
+        null
+    }
+
     fun deleteSafDocument(context: Context, documentUri: Uri): Boolean {
         return try {
             DocumentsContract.deleteDocument(context.contentResolver, documentUri)
@@ -3829,15 +3891,16 @@ object StorageHelper {
         sizeBytes: Long = 0L,
         maxBytes: Int = 8192
     ): FilePreviewData {
+        val mime = getMimeTypeFromExtension(fileName.substringAfterLast('.', ""))
         return try {
-            val ext = fileName.substringAfterLast('.', "")
-            val mime = getMimeTypeFromExtension(ext)
-            val isImg = mime.startsWith("image/") && sizeBytes in 1..(5 * 1024 * 1024)
+            val isImg = isPhotoMimeType(mime) && sizeBytes in 1..MAX_PHOTO_PREVIEW_BYTES
             val cap = if (isImg) sizeBytes.toInt() else maxBytes.coerceAtLeast(1)
 
             val buffer = ByteArray(cap)
             var totalRead = 0
-            context.contentResolver.openInputStream(uri)?.use { stream ->
+            val input = context.contentResolver.openInputStream(uri)
+                ?: return unreadablePreview(fileName, sizeBytes, mime)
+            input.use { stream ->
                 while (totalRead < cap) {
                     val r = stream.read(buffer, totalRead, cap - totalRead)
                     if (r <= 0) break
@@ -3851,17 +3914,12 @@ object StorageHelper {
                 totalSize = sizeBytes.coerceAtLeast(totalRead.toLong()),
                 mimeType = mime,
                 bytes = if (slice.size > maxBytes) slice.copyOf(maxBytes) else slice,
-                isImage = isImg,
                 imageBytes = if (isImg) slice else null
             )
-        } catch (e: Exception) {
-            FilePreviewData(
-                fileName = fileName,
-                sizeBytes = sizeBytes,
-                isBinary = false,
-                mimeType = "text/plain",
-                contentPreview = "Could not preview file: ${e.message}"
-            )
+        } catch (_: Exception) {
+            unreadablePreview(fileName, sizeBytes, mime)
+        } catch (_: OutOfMemoryError) {
+            unreadablePreview(fileName, sizeBytes, mime)
         }
     }
 

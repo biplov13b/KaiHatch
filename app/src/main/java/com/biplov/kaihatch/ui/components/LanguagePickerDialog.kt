@@ -25,11 +25,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Language
@@ -39,6 +39,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,13 +68,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.model.AppLanguage
-import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 
 private val PickerDialogShape = RoundedCornerShape(28.dp)
 private val SearchFieldShape = RoundedCornerShape(18.dp)
@@ -232,26 +231,11 @@ fun LanguagePickerDialog(
                         modifier = Modifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        ExpressiveCloverIcon(
-                            icon = Icons.Default.Language,
-                            containerColor = primaryContainer,
-                            iconColor = primary,
-                            size = 42.dp
+                        Text(
+                            text = stringResource(R.string.language_picker_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = onSurface
                         )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.language_picker_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.language_picker_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
                     }
 
                     IconButton(
@@ -260,16 +244,14 @@ fun LanguagePickerDialog(
                             onDismiss()
                         },
                         modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(surfaceContainerHigh)
+                            .size(48.dp)
                             .testTag("language_picker_close_button")
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = stringResource(R.string.action_cancel),
-                            tint = onSurface,
-                            modifier = Modifier.size(18.dp)
+                            tint = onSurfaceVariant,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 }
@@ -292,7 +274,7 @@ fun LanguagePickerDialog(
                         Icon(
                             imageVector = Icons.Default.Search,
                             contentDescription = null,
-                            tint = primary,
+                            tint = onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -336,8 +318,7 @@ fun LanguagePickerDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(end = 10.dp)
-                            .verticalScroll(scrollState),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .verticalScroll(scrollState)
                     ) {
                         if (filteredLanguages.isEmpty()) {
                             Box(
@@ -348,7 +329,7 @@ fun LanguagePickerDialog(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = stringResource(R.string.language_picker_empty),
+                                    text = stringResource(R.string.language_picker_empty, searchQuery.trim()),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = onSurfaceVariant
                                 )
@@ -356,104 +337,49 @@ fun LanguagePickerDialog(
                         } else {
                             filteredLanguages.forEach { language ->
                                 val isSelected = language == effectiveSelectedLanguage
-                                val itemShape = if (isSelected) SelectedLanguageItemShape else UnselectedLanguageItemShape
-                                val itemBg = if (isSelected) primaryContainer else surfaceContainerLow
-                                val borderColor = if (isSelected) primary.copy(alpha = 0.45f) else surfaceContainerHigh
-
                                 val primaryDisplayName = if (language == AppLanguage.SYSTEM) {
                                     localizedLabels[language] ?: language.nativeName
                                 } else {
                                     language.nativeName
                                 }
-                                val subtitleText = localizedSubtitles[language] ?: language.label
-                                val codeBadge = if (language == AppLanguage.SYSTEM) {
-                                    stringResource(R.string.language_auto_badge)
-                                } else {
-                                    language.tag.uppercase()
-                                }
+                                val secondaryName =
+                                    if (language == AppLanguage.SYSTEM) localizedSubtitles[language] else localizedLabels[language]
+                                val subtitleText = secondaryName?.takeIf { it != primaryDisplayName }
 
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = 58.dp)
-                                        .clip(itemShape)
-                                        .background(itemBg, itemShape)
-                                        .border(1.dp, borderColor, itemShape)
-                                        .clickable(role = Role.RadioButton) {
+                                        .heightIn(min = 56.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .selectable(selected = isSelected, role = Role.RadioButton) {
                                             HapticUtil.performUIHaptic(view)
                                             onLanguageSelected(language)
                                             onDismiss()
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                                        .padding(horizontal = 8.dp, vertical = 8.dp)
                                         .testTag("language_option_${language.name.lowercase()}"),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
-                                    Row(
-                                        modifier = Modifier.weight(1f),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .background(
-                                                    if (isSelected) primary.copy(alpha = 0.18f)
-                                                    else surfaceContainerHigh
-                                                )
-                                                .padding(horizontal = 8.dp, vertical = 4.dp),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = codeBadge,
-                                                fontSize = 10.sp,
-                                                fontFamily = JetBrainsMonoFontFamily,
-                                                fontWeight = FontWeight.Bold,
-                                                color = if (isSelected) onPrimaryContainer else onSurfaceVariant
-                                            )
-                                        }
-
-                                        Spacer(modifier = Modifier.width(12.dp))
-
-                                        Column {
-                                            Text(
-                                                text = primaryDisplayName,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = if (isSelected) onPrimaryContainer else onSurface,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = primaryDisplayName,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        if (subtitleText != null) {
                                             Text(
                                                 text = subtitleText,
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = if (isSelected) onPrimaryContainer.copy(alpha = 0.8f) else onSurfaceVariant,
+                                                color = onSurfaceVariant,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                         }
                                     }
-
-                                    Spacer(modifier = Modifier.width(10.dp))
-
-                                    Box(
-                                        modifier = Modifier
-                                            .size(24.dp)
-                                            .clip(CircleShape)
-                                            .background(
-                                                if (isSelected) primary else surfaceContainerHigh,
-                                                CircleShape
-                                            ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        if (isSelected) {
-                                            Icon(
-                                                imageVector = Icons.Default.Check,
-                                                contentDescription = null,
-                                                tint = onPrimary,
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                        }
-                                    }
+                                    RadioButton(selected = isSelected, onClick = null)
                                 }
                             }
                         }

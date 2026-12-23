@@ -241,7 +241,7 @@ object HatchCompressEngine {
             }
 
             if (!coroutineContext.isActive) {
-                cleanupPartialArchiveOutputs(targetArchiveFile)
+                cleanupPartialArchiveOutputs(targetArchiveFile, madeVolumes = settings.splitVolumeSizeMb > 0)
                 send(
                     CompressionProgress(
                         status = CompressionStatus.CANCELLED,
@@ -280,7 +280,7 @@ object HatchCompressEngine {
                 )
             )
         } catch (ce: kotlinx.coroutines.CancellationException) {
-            cleanupPartialArchiveOutputs(targetArchiveFile)
+            cleanupPartialArchiveOutputs(targetArchiveFile, madeVolumes = settings.splitVolumeSizeMb > 0)
             trySend(
                 CompressionProgress(
                     status = CompressionStatus.CANCELLED,
@@ -291,7 +291,7 @@ object HatchCompressEngine {
             )
             throw ce
         } catch (e: Exception) {
-            cleanupPartialArchiveOutputs(targetArchiveFile)
+            cleanupPartialArchiveOutputs(targetArchiveFile, madeVolumes = settings.splitVolumeSizeMb > 0)
             send(
                 CompressionProgress(
                     status = CompressionStatus.ERROR,
@@ -301,7 +301,7 @@ object HatchCompressEngine {
         }
     }.conflate().flowOn(Dispatchers.IO)
 
-    private fun cleanupPartialArchiveOutputs(targetArchiveFile: File) {
+    private fun cleanupPartialArchiveOutputs(targetArchiveFile: File, madeVolumes: Boolean) {
         runCatching {
             if (targetArchiveFile.exists()) {
                 val bytes = targetArchiveFile.length()
@@ -312,7 +312,8 @@ object HatchCompressEngine {
                 )
             }
             val parent = targetArchiveFile.parentFile
-            if (parent != null && parent.exists()) {
+            // Numbered files next to the archive belong to the user unless this run was splitting it.
+            if (madeVolumes && parent != null && parent.exists()) {
                 val prefix = "${targetArchiveFile.name}."
                 parent.listFiles()?.forEach { sibling ->
                     if (sibling.name.startsWith(prefix) &&

@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Android 12+ (API 31–36+) SplashScreen Theme (Night) -->
     <style name="Theme.App.Starting" parent="Theme.MyApplication">
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#090D16</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#10171E</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_splash_icon</item>
         <item name="android:windowSplashScreenAnimationDuration" tools:targetApi="31">300</item>
     </style>

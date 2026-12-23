@@ -101,13 +101,13 @@ class UpdateCheckWorker(
                 if (manager.shouldPostBackgroundNotificationFor(release.tagName)) {
                     val posted = if (result.cachedApkFile != null) {
                         UpdateNotificationHelper.showReadyToInstallNotification(
-                            context = applicationContext,
+                            baseContext = applicationContext,
                             release = release,
                             apkFile = result.cachedApkFile
                         )
                     } else {
                         UpdateNotificationHelper.showUpdateAvailableNotification(
-                            context = applicationContext,
+                            baseContext = applicationContext,
                             release = release
                         )
                     }
@@ -146,7 +146,7 @@ class UpdateDownloadWorker(
 
         var lastPercent = -1
         UpdateNotificationHelper.showDownloadProgressNotification(
-            context = applicationContext,
+            baseContext = applicationContext,
             release = release,
             progressPercent = 0,
             indeterminate = true
@@ -162,7 +162,7 @@ class UpdateDownloadWorker(
                         if (indeterminate && lastPercent == -1 || percent != lastPercent) {
                             lastPercent = percent
                             UpdateNotificationHelper.showDownloadProgressNotification(
-                                context = applicationContext,
+                                baseContext = applicationContext,
                                 release = release,
                                 progressPercent = percent,
                                 indeterminate = indeterminate
@@ -178,7 +178,7 @@ class UpdateDownloadWorker(
                     // Never launch installer directly from background: post an Install notification
                     // so installation is initiated strictly by user interaction.
                     UpdateNotificationHelper.showReadyToInstallNotification(
-                        context = applicationContext,
+                        baseContext = applicationContext,
                         release = outcome.release,
                         apkFile = outcome.apkFile
                     )
@@ -190,9 +190,9 @@ class UpdateDownloadWorker(
                 }
                 is UpdateDownloadOutcome.Failed -> {
                     UpdateNotificationHelper.showDownloadFailedNotification(
-                        context = applicationContext,
+                        baseContext = applicationContext,
                         release = release,
-                        detail = outcome.message
+                        detailRes = outcome.notificationMessageRes
                     )
                     Result.failure()
                 }

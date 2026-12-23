@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash screen for each accent. "System" follows the phone and has its dark version in values-night-v31. -->
+    <style name="Theme.App.Starting.Ocean.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#10171E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_ocean_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Ocean.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#E5EBF1</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_ocean_light</item>
+    </style>
+    <style name="Theme.App.Starting.Ocean.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#E5EBF1</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_ocean_light</item>
+    </style>
+    <style name="Theme.App.Starting.Emerald.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#0D1819</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_emerald_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Emerald.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#E5ECEE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_emerald_light</item>
+    </style>
+    <style name="Theme.App.Starting.Emerald.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#E5ECEE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_emerald_light</item>
+    </style>
+    <style name="Theme.App.Starting.Violet.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#14151E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_violet_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Violet.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#EAE8F4</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_violet_light</item>
+    </style>
+    <style name="Theme.App.Starting.Violet.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#EAE8F4</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_violet_light</item>
+    </style>
+    <style name="Theme.App.Starting.Coral.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#16151A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_coral_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Coral.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#EDE8EE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_coral_light</item>
+    </style>
+    <style name="Theme.App.Starting.Coral.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#EDE8EE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_coral_light</item>
+    </style>
+    <style name="Theme.App.Starting.Amber.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#161815</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_amber_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Amber.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#ECEAEB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_amber_light</item>
+    </style>
+    <style name="Theme.App.Starting.Amber.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">#ECEAEB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_amber_light</item>
+    </style>
+    <style name="Theme.App.Starting.Dynamic.Dark" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">@android:color/system_neutral1_900</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_dynamic_dark</item>
+    </style>
+    <style name="Theme.App.Starting.Dynamic.Light" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">@android:color/system_neutral1_50</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_dynamic_light</item>
+    </style>
+    <style name="Theme.App.Starting.Dynamic.System" parent="Theme.App.Starting">
+        <item name="android:windowSplashScreenBackground">@android:color/system_neutral1_50</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_dynamic_light</item>
+    </style>
+</resources>

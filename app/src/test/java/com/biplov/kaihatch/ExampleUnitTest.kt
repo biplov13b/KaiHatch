@@ -182,7 +182,7 @@ class ExampleUnitTest {
 
         val binPreview = com.biplov.kaihatch.data.StorageHelper.readZipEntryPreview(zipFile, "bin/header.bin")
         assertTrue(binPreview.isBinary)
-        assertTrue(binPreview.contentPreview.contains("HEX / ASCII INSPECTOR"))
+        assertTrue(binPreview.contentPreview.contains("00000000"))
 
         val singleOutDir = File(root, "single_out")
         val singleExtracted = com.biplov.kaihatch.data.StorageHelper.extractSingleZipEntry(zipFile, "notes/readme.txt", singleOutDir)

@@ -50,6 +50,14 @@ android {
     debug {
       signingConfig = signingConfigs.getByName("debugConfig")
     }
+    // Test build that installs next to the released app ("KaiHatch Dev", see src/dev).
+    // Built like the release, because Android runs debuggable apps much slower.
+    create("dev") {
+      initWith(getByName("release"))
+      signingConfig = signingConfigs.getByName("debugConfig")
+      applicationIdSuffix = ".dev"
+      matchingFallbacks += "release"
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -59,7 +67,15 @@ android {
     compose = true
     buildConfig = true
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      // All tests share one process, and packing a 7Z near the end no longer fits in the default 512 MB.
+      all { it.maxHeapSize = "2g" }
+      // Show why a test failed in the build log, not only which one.
+      all { it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true

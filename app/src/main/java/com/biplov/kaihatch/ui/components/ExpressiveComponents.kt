@@ -269,7 +269,7 @@ fun ExpressiveGroupedCard(
 fun ExpressiveCleanHeader(
     badgeText: String = "",
     title: String,
-    subtitle: String,
+    subtitle: String = "",
     badgeIcon: ImageVector = Icons.Default.Bolt,
     accentColor: Color = MaterialTheme.colorScheme.primary,
     modifier: Modifier = Modifier
@@ -317,12 +317,14 @@ fun ExpressiveCleanHeader(
                 }
             }
         }
-        Spacer(modifier = Modifier.height(3.dp))
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = onSurfaceVariant
-        )
+        if (subtitle.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = onSurfaceVariant
+            )
+        }
     }
 }
 

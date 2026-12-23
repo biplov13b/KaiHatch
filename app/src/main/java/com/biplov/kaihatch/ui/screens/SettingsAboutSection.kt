@@ -1,5 +1,8 @@
 package com.biplov.kaihatch.ui.screens
 
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -12,7 +15,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,8 +49,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,13 +74,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.biplov.kaihatch.BuildConfig
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.ui.components.HapticUtil
-import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 
 internal const val ABOUT_WEBSITE_URL = "https://github.com/biplov13b/KaiHatch"
 internal const val ABOUT_EMAIL_ADDRESS = "biplovbiswas13@gmail.com"
@@ -94,7 +90,7 @@ private val AboutAppIconShape = RoundedCornerShape(22.dp)
 private val ContactButtonShape = RoundedCornerShape(18.dp)
 private val SupportButtonShape = RoundedCornerShape(18.dp)
 private val LicensesRowShape = RoundedCornerShape(18.dp)
-private val LicenseItemCardShape = RoundedCornerShape(20.dp)
+private val LicenseItemCardShape = RoundedCornerShape(24.dp)
 
 internal fun createExternalUrlIntent(url: String): Intent =
     Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
@@ -149,109 +145,51 @@ internal fun openEmailContact(context: Context, emailAddress: String): Boolean {
 
 internal data class ThirdPartyLicenseNotice(
     val name: String,
-    val coordinates: String,
-    val version: String,
     val license: String,
-    val copyrightHolder: String,
-    val scope: String
+    val copyrightHolder: String
 )
 
+/** Software that ships inside the app. Libraries used only by the tests are not listed. */
 internal val VERIFIED_THIRD_PARTY_NOTICES: List<ThirdPartyLicenseNotice> = listOf(
     ThirdPartyLicenseNotice(
         name = "Apache Commons Compress",
-        coordinates = "org.apache.commons:commons-compress",
-        version = "1.26.2",
-        license = "Apache License 2.0",
-        copyrightHolder = "Copyright 2002–2024 The Apache Software Foundation",
-        scope = "Runtime"
+        license = "Apache 2.0",
+        copyrightHolder = "Copyright 2002–2024 The Apache Software Foundation"
     ),
     ThirdPartyLicenseNotice(
-        name = "XZ for Java",
-        coordinates = "org.tukaani:xz",
-        version = "1.10",
-        license = "Zero-Clause BSD (0BSD)",
-        copyrightHolder = "Lasse Collin <lasse.collin@tukaani.org>",
-        scope = "Runtime"
-    ),
-    ThirdPartyLicenseNotice(
-        name = "AndroidX Core KTX",
-        coordinates = "androidx.core:core-ktx",
-        version = "1.18.0",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Runtime"
+        name = "AndroidX Core",
+        license = "Apache 2.0",
+        copyrightHolder = "The Android Open Source Project"
     ),
     ThirdPartyLicenseNotice(
         name = "AndroidX Lifecycle",
-        coordinates = "androidx.lifecycle:lifecycle-runtime-ktx, lifecycle-viewmodel-compose, lifecycle-runtime-compose",
-        version = "2.10.0",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Runtime"
+        license = "Apache 2.0",
+        copyrightHolder = "The Android Open Source Project"
     ),
     ThirdPartyLicenseNotice(
         name = "AndroidX Activity Compose",
-        coordinates = "androidx.activity:activity-compose",
-        version = "1.13.0",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Runtime"
+        license = "Apache 2.0",
+        copyrightHolder = "The Android Open Source Project"
     ),
     ThirdPartyLicenseNotice(
-        name = "AndroidX Jetpack Compose",
-        coordinates = "androidx.compose:compose-bom (ui, material3, material-icons-extended)",
-        version = "2026.03.00",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Runtime"
+        name = "Jetpack Compose",
+        license = "Apache 2.0",
+        copyrightHolder = "The Android Open Source Project"
     ),
     ThirdPartyLicenseNotice(
-        name = "AndroidX WorkManager KTX",
-        coordinates = "androidx.work:work-runtime-ktx",
-        version = "2.10.0",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Runtime"
+        name = "AndroidX WorkManager",
+        license = "Apache 2.0",
+        copyrightHolder = "The Android Open Source Project"
     ),
     ThirdPartyLicenseNotice(
         name = "Kotlin Standard Library & KotlinX Coroutines",
-        coordinates = "org.jetbrains.kotlinx:kotlinx-coroutines-core, kotlinx-coroutines-android",
-        version = "1.10.2",
-        license = "Apache License 2.0",
-        copyrightHolder = "Copyright 2010–2024 JetBrains s.r.o. and Kotlin Programming Language contributors",
-        scope = "Runtime"
+        license = "Apache 2.0",
+        copyrightHolder = "Copyright 2010–2024 JetBrains s.r.o. and Kotlin Programming Language contributors"
     ),
     ThirdPartyLicenseNotice(
-        name = "JUnit 4",
-        coordinates = "junit:junit",
-        version = "4.13.2",
-        license = "Eclipse Public License 1.0 (EPL-1.0)",
-        copyrightHolder = "JUnit Contributors",
-        scope = "Test-Only (Not Distributed in APK)"
-    ),
-    ThirdPartyLicenseNotice(
-        name = "Robolectric",
-        coordinates = "org.robolectric:robolectric",
-        version = "4.16",
-        license = "MIT / Apache License 2.0",
-        copyrightHolder = "Robolectric Contributors / Google Inc.",
-        scope = "Test-Only (Not Distributed in APK)"
-    ),
-    ThirdPartyLicenseNotice(
-        name = "AndroidX Test Core & Ext JUnit",
-        coordinates = "androidx.test:core (1.6.1), androidx.test.ext:junit (1.3.0)",
-        version = "1.6.1 / 1.3.0",
-        license = "Apache License 2.0",
-        copyrightHolder = "The Android Open Source Project",
-        scope = "Test-Only (Not Distributed in APK)"
-    ),
-    ThirdPartyLicenseNotice(
-        name = "KotlinX Coroutines Test",
-        coordinates = "org.jetbrains.kotlinx:kotlinx-coroutines-test",
-        version = "1.10.2",
-        license = "Apache License 2.0",
-        copyrightHolder = "JetBrains s.r.o. and Kotlin Programming Language contributors",
-        scope = "Test-Only (Not Distributed in APK)"
+        name = "XZ for Java",
+        license = "0BSD",
+        copyrightHolder = "Lasse Collin"
     )
 )
 
@@ -260,12 +198,11 @@ fun SettingsAboutCard(
     isDark: Boolean,
     isCheckingForUpdates: Boolean = false,
     onCheckForUpdates: () -> Unit = {},
+    onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-
-    var showLicensesModal by rememberSaveable { mutableStateOf(false) }
 
     val primary = MaterialTheme.colorScheme.primary
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
@@ -578,7 +515,7 @@ fun SettingsAboutCard(
                 .border(1.dp, licensesRowBorder, LicensesRowShape)
                 .clickable {
                     HapticUtil.performUIHaptic(view)
-                    showLicensesModal = true
+                    onOpenLicenses()
                 }
                 .semantics {
                     role = Role.Button
@@ -626,12 +563,6 @@ fun SettingsAboutCard(
                 modifier = Modifier.size(20.dp)
             )
         }
-    }
-
-    if (showLicensesModal) {
-        OpenSourceLicensesDialog(
-            onDismiss = { showLicensesModal = false }
-        )
     }
 }
 
@@ -852,8 +783,9 @@ private fun KofiCoffeeCupIcon(
     }
 }
 
+/** Covers the whole app. A separate window would start below the camera cutout and lose its end on some phones. */
 @Composable
-internal fun OpenSourceLicensesDialog(
+internal fun OpenSourceLicensesScreen(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -861,264 +793,158 @@ internal fun OpenSourceLicensesDialog(
 
     BackHandler(onBack = onDismiss)
 
-    val primary = MaterialTheme.colorScheme.primary
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
-    val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
-    val surfaceContainerLow = MaterialTheme.colorScheme.surfaceContainerLow
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
-    val outlineVariant = MaterialTheme.colorScheme.outlineVariant
-
     val topBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottomBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("open_source_licenses_screen"),
+        color = MaterialTheme.colorScheme.background
     ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag("open_source_licenses_screen"),
-            color = MaterialTheme.colorScheme.background
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopCenter
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 640.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        top = topBarInset + 12.dp,
+                        bottom = bottomBarInset + 28.dp,
+                        start = 16.dp,
+                        end = 16.dp
+                    ),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            onDismiss()
+                        },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("close_licenses_screen_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.nav_back_to_settings),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.about_licenses_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                LicenseSectionLabel(stringResource(R.string.about_app_name))
+                LicenseCard {
+                    LicenseTitle(stringResource(R.string.licenses_app_copyright))
+                    LicenseBody(stringResource(R.string.licenses_app_body))
+                    TextButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            openExternalUrl(context, APACHE_2_LICENSE_URL)
+                        },
+                        contentPadding = PaddingValues(0.dp),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("licenses_view_apache2_button")
+                    ) {
+                        Text(stringResource(R.string.licenses_apache_button))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+
+                LicenseSectionLabel(stringResource(R.string.licenses_inspiration_badge))
+                LicenseCard {
+                    LicenseTitle(stringResource(R.string.licenses_inspiration_title))
+                    LicenseBody(stringResource(R.string.licenses_inspiration_body))
+                }
+
+                LicenseSectionLabel(stringResource(R.string.licenses_third_party_header))
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .widthIn(max = 640.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(
-                            top = topBarInset + 12.dp,
-                            bottom = bottomBarInset + 28.dp,
-                            start = 16.dp,
-                            end = 16.dp
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .fillMaxWidth()
+                        .clip(LicenseItemCardShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
                 ) {
-                    // Top header bar
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        IconButton(
-                            onClick = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                onDismiss()
-                            },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(primaryContainer, RoundedCornerShape(16.dp))
-                                .border(1.dp, primary.copy(alpha = 0.32f), RoundedCornerShape(16.dp))
-                                .testTag("close_licenses_screen_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.nav_back_to_settings),
-                                tint = onPrimaryContainer,
-                                modifier = Modifier.size(20.dp)
-                            )
+                    VERIFIED_THIRD_PARTY_NOTICES.forEachIndexed { index, notice ->
+                        if (index > 0) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                         }
-
-                        Spacer(modifier = Modifier.width(14.dp))
-
-                        Column {
-                            Text(
-                                text = stringResource(R.string.about_licenses_title),
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.licenses_dialog_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    // 1. KaiHatch Project License Card
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(LicenseItemCardShape)
-                            .background(surfaceContainer, LicenseItemCardShape)
-                            .border(1.dp, primary.copy(alpha = 0.28f), LicenseItemCardShape)
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.licenses_app_license_badge),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = primary,
-                            fontFamily = JetBrainsMonoFontFamily
-                        )
-                        Text(
-                            text = stringResource(R.string.about_app_name),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.licenses_app_copyright),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.licenses_app_body),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(primaryContainer.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
-                                .clickable {
-                                    HapticUtil.performUIHaptic(view)
-                                    openExternalUrl(context, APACHE_2_LICENSE_URL)
-                                }
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                                .testTag("licenses_view_apache2_button"),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.licenses_apache_button),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = stringResource(R.string.licenses_open_apache_cd),
-                                tint = onPrimaryContainer,
-                                modifier = Modifier.size(14.dp)
-                            )
-                        }
-                    }
-
-                    // 2. Conceptual Inspiration & Independence Notice
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(LicenseItemCardShape)
-                            .background(surfaceContainer, LicenseItemCardShape)
-                            .border(1.dp, outlineVariant.copy(alpha = 0.45f), LicenseItemCardShape)
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.licenses_inspiration_badge),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = primary,
-                            fontFamily = JetBrainsMonoFontFamily
-                        )
-                        Text(
-                            text = stringResource(R.string.licenses_inspiration_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.licenses_inspiration_body),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = onSurfaceVariant
-                        )
-                    }
-
-                    // 3. Verified Third-Party Software Notices
-                    Text(
-                        text = stringResource(R.string.licenses_third_party_header),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = onSurface,
-                        modifier = Modifier.padding(top = 6.dp, start = 4.dp)
-                    )
-
-                    VERIFIED_THIRD_PARTY_NOTICES.forEach { notice ->
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(LicenseItemCardShape)
-                                .background(surfaceContainerLow, LicenseItemCardShape)
-                                .border(1.dp, outlineVariant.copy(alpha = 0.4f), LicenseItemCardShape)
-                                .padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = notice.name,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = onSurface,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = notice.license,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = primary,
-                                    fontFamily = JetBrainsMonoFontFamily
-                                )
-                            }
-                            Text(
-                                text = "${notice.coordinates} • v${notice.version} (${notice.scope})",
-                                fontSize = 11.sp,
-                                color = onSurfaceVariant,
-                                fontFamily = JetBrainsMonoFontFamily
-                            )
-                            Text(
-                                text = notice.copyrightHolder,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = onSurfaceVariant
-                            )
+                            LicenseTitle(notice.name)
+                            LicenseBody("${notice.license} · ${notice.copyrightHolder}")
                         }
                     }
+                }
 
-                    // 4. Zero-Clause BSD (0BSD) Text for XZ for Java
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(LicenseItemCardShape)
-                            .background(surfaceContainerLow, LicenseItemCardShape)
-                            .border(1.dp, outlineVariant.copy(alpha = 0.4f), LicenseItemCardShape)
-                            .padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.licenses_0bsd_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.licenses_0bsd_body),
-                            fontSize = 11.sp,
-                            color = onSurfaceVariant,
-                            fontFamily = JetBrainsMonoFontFamily
-                        )
-                    }
+                LicenseSectionLabel(stringResource(R.string.licenses_0bsd_title))
+                LicenseCard {
+                    LicenseBody(stringResource(R.string.licenses_0bsd_body))
                 }
             }
         }
     }
+}
+
+@Composable
+private fun LicenseSectionLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 8.dp)
+    )
+}
+
+@Composable
+private fun LicenseCard(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(LicenseItemCardShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        content = content
+    )
+}
+
+@Composable
+private fun LicenseTitle(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+@Composable
+private fun LicenseBody(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
 }

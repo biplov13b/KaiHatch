@@ -439,13 +439,13 @@ enum class ArchiveFormat(
     val extension: String,
     @StringRes val labelResId: Int
 ) {
-    ZIP("ZIP / ZIP64", "zip", R.string.format_label_zip),
-    SEVEN_Z("7Z (7-Zip LZMA2)", "7z", R.string.format_label_7z),
-    RAR("RAR Archive", "rar", R.string.format_label_rar),
-    APK("APK Package (ZIP)", "apk", R.string.format_label_apk),
-    TAR("TAR (Block-Truncatable)", "tar", R.string.format_label_tar),
-    TAR_GZ("TAR.GZ (Gzip Stream)", "tar.gz", R.string.format_label_tar_gz),
-    SPLIT_ZIP("Multi-Part Split ZIP", "zip.001", R.string.format_label_split_zip)
+    ZIP("ZIP", "zip", R.string.format_label_zip),
+    SEVEN_Z("7Z", "7z", R.string.format_label_7z),
+    RAR("RAR", "rar", R.string.format_label_rar),
+    APK("APK", "apk", R.string.format_label_apk),
+    TAR("TAR", "tar", R.string.format_label_tar),
+    TAR_GZ("TAR.GZ", "tar.gz", R.string.format_label_tar_gz),
+    SPLIT_ZIP("Split ZIP", "zip.001", R.string.format_label_split_zip)
 }
 
 @Immutable
@@ -460,7 +460,9 @@ data class ZipEntryInfo(
     val localHeaderOffset: Long,
     val lastModified: Long = System.currentTimeMillis(),
     val isEncrypted: Boolean = false,
-    val isZip64: Boolean = false
+    val isZip64: Boolean = false,
+    /** The path as the archive lists it, when [path] had to be changed. Not kept in the recovery journal. */
+    val originalPath: String? = null
 ) {
     val crcHex: String get() = String.format("0x%08X", crc32)
     val ratio: Float
@@ -472,6 +474,8 @@ data class ZipEntryInfo(
 @Immutable
 enum class PlanModeVerdict {
     FITS_SAFELY,
+    /** Probably fits, but uses up the safety reserve or relies on an approximate estimate. */
+    TIGHT,
     INSUFFICIENT_SPACE,
     CAPACITY_UNKNOWN,
     UNSUPPORTED_MODE
@@ -481,6 +485,7 @@ enum class PlanModeVerdict {
 enum class StoragePlannerRecommendation {
     BOTH_MODES_FIT,
     HATCH_MODE_RECOMMENDED,
+    TIGHT_FIT,
     INSUFFICIENT_FOR_BOTH,
     CAPACITY_UNKNOWN_PROCEED_WITH_CAUTION
 }
@@ -529,7 +534,13 @@ data class ArchiveSummary(
     val spaceSavedWithHatch: Long,
     val deviceFreeSpace: Long,
     val storagePlan: PreExtractionStoragePlan? = null
-)
+) {
+    val folderCount: Int = entries.count { it.isDirectory }
+
+    /** The count to show: files only. [entryCount] includes folders. */
+    val fileCount: Int
+        get() = (entryCount - folderCount).coerceAtLeast(0)
+}
 
 @Immutable
 enum class VerificationLevel {
@@ -614,6 +625,33 @@ data class ArchiveVerificationState(
     }
 }
 
+enum class ArchiveOpenFailure {
+    NOT_AN_ARCHIVE,
+    DAMAGED,
+
+    /** Something else went wrong. The reported reason says what. */
+    OTHER
+}
+
+/** A problem with a plain explanation for the user. The reported error message keeps the technical details. */
+enum class UnpackProblem {
+    WRONG_PASSWORD,
+    PASSWORD_NEEDED,
+    UNSUPPORTED_ENCRYPTION,
+
+    /** Unpacking in place stopped at a file that looks damaged but may only have the wrong password. */
+    DAMAGED_FILE,
+
+    /** Unpacking in place kept what it could read of the damaged files and went on. */
+    DAMAGED_FILES_KEPT,
+
+    /** Standard unpacked everything except the damaged files. */
+    DAMAGED_FILES_SKIPPED
+}
+
+/** What was unpacked of a file that is damaged in the archive. */
+data class DamagedCopy(val crc32: Long, val size: Long)
+
 @Immutable
 data class ExtractionProgress(
     val archiveName: String = "",
@@ -639,8 +677,47 @@ data class ExtractionProgress(
     val outputDirectory: String? = null,
     val startTime: Long = 0L,
     val elapsedTimeMs: Long = 0L,
-    val isPauseSupported: Boolean = true
+    val isPauseSupported: Boolean = true,
+    /** True once Stop has rebuilt a working archive from the files that were left. */
+    val isArchiveRebuilt: Boolean = false,
+    /** Set when the archive couldn't be opened at all, so nothing was unpacked. */
+    val openFailure: ArchiveOpenFailure? = null,
+    val problem: UnpackProblem? = null,
+    /** The names of the damaged files, when [problem] is about damage. */
+    val damagedFiles: List<String> = emptyList(),
+    /** How many of [totalEntries] and [completedEntries] are folders. Both counts include them. */
+    val totalFolders: Int = 0,
+    val completedFolders: Int = 0,
+    /** Some names had to be changed. The log lists them. */
+    val hasRenamedFiles: Boolean = false,
+    /** The one file that the parts of a split archive were joined into, when it is still there. */
+    val joinedArchiveName: String? = null
 ) {
+    /** The counts to show: files only. */
+    val totalFiles: Int
+        get() = (totalEntries - totalFolders).coerceAtLeast(0)
+
+    val completedFiles: Int
+        get() = (completedEntries - completedFolders).coerceAtLeast(0)
+
+    /** False as soon as unpacking in place has removed anything from the archive. */
+    val isArchiveUnchanged: Boolean
+        get() = !isHatchMode || (bytesReclaimed <= 0L && currentArchiveBytesOnDisk >= originalArchiveBytes)
+
+    val isOutOfSpace: Boolean
+        get() = status == ExtractionStatus.ERROR && errorMessage != null &&
+            (errorMessage.contains("ENOSPC") || errorMessage.contains("No space left", ignoreCase = true))
+
+    /** Keeps the totals from [previous] when a final error or stop report leaves them out. */
+    fun withTotalsFrom(previous: ExtractionProgress): ExtractionProgress {
+        if (archiveName != previous.archiveName) return this
+        return copy(
+            totalEntries = if (totalEntries > 0) totalEntries else previous.totalEntries,
+            totalFolders = if (totalEntries > 0) totalFolders else previous.totalFolders,
+            outputDirectory = outputDirectory ?: previous.outputDirectory
+        )
+    }
+
     val overallProgressFraction: Float
         get() = when {
             status == ExtractionStatus.COMPLETED -> 1f
@@ -674,7 +751,16 @@ data class ResumeJournalState(
     val targetTreeUriString: String? = null,
     val targetFolderDocUriString: String? = null,
     val hasPendingRestoration: Boolean = false
-)
+) {
+    val completedFolders: Int
+        get() = completedPaths.count { it.endsWith("/") }
+
+    val totalFolders: Int
+        get() = completedFolders + remainingEntries.count { it.isDirectory }
+
+    val totalFiles: Int
+        get() = (totalEntries - totalFolders).coerceAtLeast(0)
+}
 
 @Immutable
 enum class RestorationPhase(val code: Int) {

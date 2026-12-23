@@ -209,19 +209,10 @@ class HatchArchiveWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
-        val locContext = LanguageHelper.wrapContext(applicationContext)
-        val title = inputData.getString(ArchiveJobRunner.KEY_TASK_TITLE)
-            ?: locContext.getString(R.string.notif_worker_default_title)
-        val subtitle = inputData.getString(ArchiveJobRunner.KEY_TASK_SUBTITLE)
-            ?: locContext.getString(R.string.notif_default_subtitle)
-        val notification = HatchNotificationHelper.buildProgressNotification(
-            context = locContext,
-            title = title,
-            subtitle = subtitle,
-            detailBigText = subtitle,
-            progressFraction = 0f,
-            speedText = "",
-            indeterminate = true
+        val notification = HatchNotificationHelper.buildStartingNotification(
+            context = applicationContext,
+            title = inputData.getString(ArchiveJobRunner.KEY_TASK_TITLE),
+            line = inputData.getString(ArchiveJobRunner.KEY_TASK_SUBTITLE)
         )
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ForegroundInfo(
@@ -301,95 +292,36 @@ class HatchArchiveWorker(
                 }
                 val locContext = LanguageHelper.wrapContext(applicationContext)
                 when (progress.status) {
-                    ExtractionStatus.EXTRACTING, ExtractionStatus.TRUNCATING -> {
-                        val countLabel = if (progress.totalEntries == 1) {
-                            locContext.getString(R.string.notif_count_one_file)
-                        } else {
-                            locContext.getString(R.string.notif_count_many_files, progress.totalEntries)
-                        }
-                        val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                        val speedText = if (progress.bytesPerSecond > 0L) {
-                            "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s"
-                        } else ""
-                        HatchNotificationHelper.showLiveProgressNotification(
-                            context = locContext,
-                            title = locContext.getString(R.string.notif_extracting_title, countLabel),
-                            subtitle = progress.currentFileName.substringAfterLast('/').ifEmpty { latestJournal.archiveName },
-                            detailBigText = HatchNotificationHelper.formatRemainingLine(
-                                remainingBytes = remainingBytes,
-                                bytesPerSecond = progress.bytesPerSecond,
-                                context = locContext
-                            ),
-                            progressFraction = progress.overallProgressFraction,
-                            speedText = speedText
-                        )
-                    }
-                    ExtractionStatus.PAUSING -> {
-                        val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                        HatchNotificationHelper.showLiveProgressNotification(
-                            context = locContext,
-                            title = locContext.getString(R.string.notif_pausing_title),
-                            subtitle = progress.currentFileName.substringAfterLast('/').ifEmpty { latestJournal.archiveName },
-                            detailBigText = locContext.getString(
-                                R.string.notif_pausing_detail,
-                                StorageHelper.formatBytes(remainingBytes)
-                            ),
-                            progressFraction = progress.overallProgressFraction,
-                            speedText = locContext.getString(R.string.extract_hud_prefix_pausing),
-                            forceUpdate = true
-                        )
-                    }
-                    ExtractionStatus.PAUSED -> {
-                        val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
-                        HatchNotificationHelper.showLiveProgressNotification(
-                            context = locContext,
-                            title = locContext.getString(R.string.notif_paused_title),
-                            subtitle = progress.currentFileName.substringAfterLast('/').ifEmpty { latestJournal.archiveName },
-                            detailBigText = locContext.getString(
-                                R.string.notif_paused_detail,
-                                (progress.overallProgressFraction * 100f).toInt(),
-                                StorageHelper.formatBytes(remainingBytes)
-                            ),
-                            progressFraction = progress.overallProgressFraction,
-                            speedText = locContext.getString(R.string.extract_hud_prefix_paused),
-                            forceUpdate = true
-                        )
-                    }
-                    ExtractionStatus.COMPLETED -> {
-                        val doneCountText = if (progress.totalEntries == 1) {
-                            locContext.getString(R.string.notif_count_one_file)
-                        } else {
-                            locContext.getString(R.string.notif_count_many_files, progress.totalEntries)
-                        }
-                        val summaryMsg = "${latestJournal.archiveName} • ${StorageHelper.formatBytes(progress.bytesExtracted)}"
-                        HatchNotificationHelper.showCompletionNotification(
-                            context = locContext,
-                            title = locContext.getString(R.string.notif_extracted_title, doneCountText),
-                            message = summaryMsg
-                        )
-                    }
-                    ExtractionStatus.ERROR -> {
-                        val errSummary = progress.errorMessage?.takeIf { it.isNotBlank() } ?: latestJournal.archiveName
-                        HatchNotificationHelper.showErrorNotification(
-                            context = locContext,
-                            title = locContext.getString(R.string.extract_error_title),
-                            message = errSummary
-                        )
-                    }
+                    ExtractionStatus.COMPLETED -> HatchNotificationHelper.showCompletionNotification(
+                        locContext,
+                        ArchiveNotificationTexts.unpacked(locContext, progress, latestJournal.archiveName)
+                    )
+                    ExtractionStatus.ERROR -> HatchNotificationHelper.showErrorNotification(
+                        locContext,
+                        ArchiveNotificationTexts.unpackFailed(locContext, latestJournal.archiveName, progress)
+                    )
                     ExtractionStatus.CANCELLED -> {
                         HatchNotificationHelper.cancelProgressNotification(locContext)
                         HatchNotificationHelper.cancelCompletionNotification(locContext)
                     }
-                    else -> {}
+                    else -> ArchiveNotificationTexts.unpacking(locContext, progress, latestJournal.archiveName)?.let {
+                        val isRoutineUpdate = progress.status == ExtractionStatus.ANALYZING ||
+                            progress.status == ExtractionStatus.EXTRACTING ||
+                            progress.status == ExtractionStatus.TRUNCATING
+                        HatchNotificationHelper.showLiveProgressNotification(locContext, it, forceUpdate = !isRoutineUpdate)
+                    }
                 }
             }
             if (encounteredError) Result.failure() else Result.success()
         } catch (t: Throwable) {
             val locContext = LanguageHelper.wrapContext(applicationContext)
             HatchNotificationHelper.showErrorNotification(
-                context = locContext,
-                title = locContext.getString(R.string.extract_error_title),
-                message = t.localizedMessage ?: t.javaClass.simpleName
+                locContext,
+                ArchiveNotificationTexts.unpackFailed(
+                    locContext,
+                    latestJournal.archiveName,
+                    t.localizedMessage?.takeIf { locContext.readsEnglish() }
+                )
             )
             // Never loop with Result.retry() on an interrupted Hatch Mode archive
             Result.failure()

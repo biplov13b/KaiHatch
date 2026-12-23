@@ -22,6 +22,13 @@ class ZipCryptoCipher(password: String) {
             }
         }
 
+        /** The time check byte from a ZIP local file header, or null when the file uses the CRC32 instead. */
+        fun timeCheckByte(localHeader: ByteArray): Int? {
+            if (localHeader.size < 12) return null
+            val writesSizesAfterData = (localHeader[6].toInt() and 0x08) != 0
+            return if (writesSizesAfterData) localHeader[11].toInt() and 0xFF else null
+        }
+
         private fun crc32Byte(oldCrc: Int, byteVal: Int): Int {
             return (oldCrc ushr 8) xor CRC_TABLE[(oldCrc xor byteVal) and 0xFF]
         }
@@ -44,7 +51,11 @@ class ZipCryptoCipher(password: String) {
         return ((temp * (temp xor 1)) ushr 8) and 0xFF
     }
 
-    fun decryptHeaderAndVerify(header12: ByteArray, expectedCrc: Long): Boolean {
+    /**
+     * [timeCheckByte] is the high byte of the file time. Tools that write sizes after the data, such as `zip -e`,
+     * check the password against that instead of the CRC32.
+     */
+    fun decryptHeaderAndVerify(header12: ByteArray, expectedCrc: Long, timeCheckByte: Int? = null): Boolean {
         if (header12.size < 12) return false
         var lastByte = 0
         for (i in 0 until 12) {
@@ -55,7 +66,7 @@ class ZipCryptoCipher(password: String) {
         }
         // Check byte is either high byte of CRC32 or high byte of DOS time
         val expectedCheck = ((expectedCrc ushr 24) and 0xFFL).toInt()
-        return expectedCrc == 0L || lastByte == expectedCheck
+        return expectedCrc == 0L || lastByte == expectedCheck || lastByte == timeCheckByte
     }
 
     fun generateEncryptedHeader(crc32: Long): ByteArray {

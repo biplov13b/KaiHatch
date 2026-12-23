@@ -22,12 +22,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import com.biplov.kaihatch.data.LanguageHelper
 import com.biplov.kaihatch.model.AppAccentPalette
@@ -41,6 +43,29 @@ val ExpressiveShapes = Shapes(
     medium = RoundedCornerShape(24.dp),
     large = RoundedCornerShape(32.dp),
     extraLarge = RoundedCornerShape(44.dp)
+)
+
+/** Yellow for warnings and rose for errors, whatever the accent. The wallpaper must not recolor them. */
+private fun ColorScheme.withDarkStatusColors(): ColorScheme = copy(
+    tertiary = ExpressiveAmber,
+    onTertiary = ExpressiveAmberOnPrimary,
+    tertiaryContainer = ExpressiveAmberContainer,
+    onTertiaryContainer = ExpressiveAmberOnContainer,
+    error = ExpressiveRoseError,
+    onError = Color(0xFF2D040E),
+    errorContainer = ExpressiveRoseContainer,
+    onErrorContainer = ExpressiveRoseOnContainer
+)
+
+private fun ColorScheme.withLightStatusColors(): ColorScheme = copy(
+    tertiary = Color(0xFF9A3412),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFED7AA),
+    onTertiaryContainer = Color(0xFF431407),
+    error = Color(0xFF991B1B),
+    onError = Color.White,
+    errorContainer = Color(0xFFFECDD3),
+    onErrorContainer = Color(0xFF4C0519)
 )
 
 private fun buildExpressiveDarkScheme(
@@ -71,16 +96,12 @@ private fun buildExpressiveDarkScheme(
         onSecondary = onPrimary,
         secondaryContainer = secondaryContainer,
         onSecondaryContainer = onSecondaryContainer,
-        tertiary = ExpressiveAmber,
-        onTertiary = ExpressiveAmberOnPrimary,
-        tertiaryContainer = ExpressiveAmberContainer,
-        onTertiaryContainer = ExpressiveAmberOnContainer,
         background = bgLowest,
         onBackground = Color(0xFFF1F5F9),
         surface = surfaceDim,
         onSurface = Color(0xFFF1F5F9),
         surfaceVariant = containerHigh,
-        onSurfaceVariant = lerp(Color(0xFF94A3B8), primary, 0.18f),
+        onSurfaceVariant = lerp(Color(0xFFB3BCCB), primary, 0.18f),
         surfaceContainerLowest = bgLowest,
         surfaceContainerLow = containerLow,
         surfaceContainer = container,
@@ -88,12 +109,8 @@ private fun buildExpressiveDarkScheme(
         surfaceContainerHighest = containerHighest,
         surfaceTint = surfaceTintBase,
         outline = outlineColor,
-        outlineVariant = outlineVariantColor,
-        error = ExpressiveRoseError,
-        onError = Color(0xFF2D040E),
-        errorContainer = ExpressiveRoseContainer,
-        onErrorContainer = ExpressiveRoseOnContainer
-    )
+        outlineVariant = outlineVariantColor
+    ).withDarkStatusColors()
 }
 
 private fun buildExpressiveLightScheme(
@@ -108,7 +125,7 @@ private fun buildExpressiveLightScheme(
     // Balanced warm-slate neutral hierarchy: eliminates harsh glare while keeping cards,
     // grouped sections, inner wells, and interactive controls clearly differentiated.
     val bgLowest = lerp(Color(0xFFFAFBFD), primary, 0.015f)
-    val surfaceCanvas = lerp(Color(0xFFF1F3F7), primary, 0.02f)
+    val surfaceCanvas = lerp(Color(0xFFF1F3F7), primary, 0.05f)
     val containerLow = lerp(Color(0xFFE5E9F1), primary, 0.035f)
     val container = lerp(Color(0xFFDCE2EC), primary, 0.05f)
     val containerHigh = lerp(Color(0xFFCFD7E4), primary, 0.065f)
@@ -125,10 +142,6 @@ private fun buildExpressiveLightScheme(
         onSecondary = onPrimary,
         secondaryContainer = secondaryContainer,
         onSecondaryContainer = onSecondaryContainer,
-        tertiary = Color(0xFF9A3412),
-        onTertiary = Color.White,
-        tertiaryContainer = Color(0xFFFED7AA),
-        onTertiaryContainer = Color(0xFF431407),
         background = surfaceCanvas,
         onBackground = Color(0xFF0F172A),
         surface = surfaceCanvas,
@@ -142,12 +155,8 @@ private fun buildExpressiveLightScheme(
         surfaceContainerHighest = containerHighest,
         surfaceTint = primary,
         outline = outlineColor,
-        outlineVariant = outlineVariantColor,
-        error = Color(0xFFBE123C),
-        onError = Color.White,
-        errorContainer = Color(0xFFFECDD3),
-        onErrorContainer = Color(0xFF4C0519)
-    )
+        outlineVariant = outlineVariantColor
+    ).withLightStatusColors()
 }
 
 internal fun resolveIsDarkTheme(
@@ -214,7 +223,7 @@ fun KaiHatchTheme(
         when {
             accentPalette == AppAccentPalette.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 if (isDark) {
-                    dynamicDarkColorScheme(context)
+                    dynamicDarkColorScheme(context).withDarkStatusColors()
                 } else {
                     val dyn = dynamicLightColorScheme(context)
                     dyn.copy(
@@ -230,7 +239,7 @@ fun KaiHatchTheme(
                         surfaceContainerHighest = lerp(dyn.surfaceContainerHighest, Color(0xFFC1CBD9), 0.6f),
                         outline = lerp(Color(0xFF64748B), dyn.primary, 0.15f),
                         outlineVariant = lerp(Color(0xFF94A3B8), dyn.primary, 0.12f)
-                    )
+                    ).withLightStatusColors()
                 }
             }
             isDark -> when (accentPalette) {
@@ -297,7 +306,7 @@ fun KaiHatchTheme(
             }
             else -> when (accentPalette) {
                 AppAccentPalette.DYNAMIC -> buildExpressiveLightScheme(
-                    primary = Color(0xFF0F766E),
+                    primary = Color(0xFF115E59),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFB8E8E2),
                     onPrimaryContainer = Color(0xFF062E2B),
@@ -306,7 +315,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF0A3632)
                 )
                 AppAccentPalette.EMERALD -> buildExpressiveLightScheme(
-                    primary = Color(0xFF047857),
+                    primary = Color(0xFF065F46),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFB6EED7),
                     onPrimaryContainer = Color(0xFF032E20),
@@ -315,7 +324,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF063927)
                 )
                 AppAccentPalette.OCEAN -> buildExpressiveLightScheme(
-                    primary = Color(0xFF0369A1),
+                    primary = Color(0xFF075985),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFBAE0F7),
                     onPrimaryContainer = Color(0xFF072A44),
@@ -324,7 +333,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF0A3452)
                 )
                 AppAccentPalette.VIOLET -> buildExpressiveLightScheme(
-                    primary = Color(0xFF6D28D9),
+                    primary = Color(0xFF5B21B6),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFDAD0FA),
                     onPrimaryContainer = Color(0xFF2B0B5E),
@@ -333,7 +342,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF34116E)
                 )
                 AppAccentPalette.CORAL -> buildExpressiveLightScheme(
-                    primary = Color(0xFFBE123C),
+                    primary = Color(0xFF9F1239),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFFBCAD5),
                     onPrimaryContainer = Color(0xFF4C0519),
@@ -342,7 +351,7 @@ fun KaiHatchTheme(
                     onSecondaryContainer = Color(0xFF59081E)
                 )
                 AppAccentPalette.AMBER -> buildExpressiveLightScheme(
-                    primary = Color(0xFFB45309),
+                    primary = Color(0xFF92400E),
                     onPrimary = Color.White,
                     primaryContainer = Color(0xFFF9DFA7),
                     onPrimaryContainer = Color(0xFF451A03),
@@ -366,6 +375,7 @@ fun KaiHatchTheme(
             view.layoutDirection = androidLayoutDir
             view.context.findActivity()?.window?.let { window ->
                 window.decorView.layoutDirection = androidLayoutDir
+                window.setBackgroundDrawable(colorScheme.background.toArgb().toDrawable())
                 applySystemBarAppearance(window, view, useDarkSystemBarIcons)
             }
         }

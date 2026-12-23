@@ -1,5 +1,7 @@
 package com.biplov.kaihatch.updater
 
+import androidx.annotation.StringRes
+import com.biplov.kaihatch.R
 import android.content.ClipData
 import android.content.ComponentName
 import android.content.Context
@@ -48,7 +50,24 @@ sealed class UpdateDownloadOutcome {
     ) : UpdateDownloadOutcome()
 
     data object Cancelled : UpdateDownloadOutcome()
-    data class Failed(val message: String, val reason: ApkValidationFailureReason? = null) : UpdateDownloadOutcome()
+    /** [message] is for logs. What people read comes from [dialogMessageRes] or [notificationMessageRes]. */
+    data class Failed(
+        val message: String,
+        val reason: ApkValidationFailureReason? = null,
+        val isOffline: Boolean = false
+    ) : UpdateDownloadOutcome() {
+        @get:StringRes
+        val dialogMessageRes: Int
+            get() = if (isOffline) R.string.update_toast_offline else notificationMessageRes
+
+        @get:StringRes
+        val notificationMessageRes: Int
+            get() = when {
+                isOffline -> R.string.update_failed_offline
+                reason != null -> R.string.update_failed_unsafe
+                else -> R.string.update_failed_other
+            }
+    }
 }
 
 class AppUpdateManager(
@@ -182,7 +201,7 @@ class AppUpdateManager(
 
             // 2. Check connectivity & official URL before downloading
             if (!networkStatusProvider.isNetworkAvailable(context)) {
-                return@withLock UpdateDownloadOutcome.Failed("No internet connection")
+                return@withLock UpdateDownloadOutcome.Failed("No internet connection", isOffline = true)
             }
             if (!GitHubReleaseClient.isAllowedGitHubUrl(release.apkDownloadUrl)) {
                 return@withLock UpdateDownloadOutcome.Failed(

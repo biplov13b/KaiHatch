@@ -4,7 +4,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,11 +16,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -28,31 +31,25 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CreateNewFolder
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.FolderSpecial
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -64,45 +61,47 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import com.biplov.kaihatch.ui.components.PasswordVisibilityButton
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.biplov.kaihatch.R
+import com.biplov.kaihatch.data.ExtractedFolderEntry
 import com.biplov.kaihatch.data.GrantedFolderInfo
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.data.readsEnglish
 import com.biplov.kaihatch.model.ArchiveFormat
 import com.biplov.kaihatch.model.CompressionProgress
 import com.biplov.kaihatch.model.CompressionSettings
 import com.biplov.kaihatch.model.CompressionStatus
 import com.biplov.kaihatch.ui.HatchViewModel
 import com.biplov.kaihatch.ui.ScreenTab
-import com.biplov.kaihatch.ui.components.ExpressiveBentoTile
 import com.biplov.kaihatch.ui.components.ExpressiveCleanHeader
-import com.biplov.kaihatch.ui.components.ExpressiveCloverIcon
-import com.biplov.kaihatch.ui.components.ExpressiveGroupPosition
-import com.biplov.kaihatch.ui.components.ExpressiveGroupedCard
-import com.biplov.kaihatch.ui.components.ExpressiveMorphButton
-import com.biplov.kaihatch.ui.components.ExpressiveSectionHeader
-import com.biplov.kaihatch.ui.components.ExpressiveShapes
-import com.biplov.kaihatch.ui.components.ExpressiveWaveProgressIndicator
-import com.biplov.kaihatch.ui.components.groupPositionFor
-import com.biplov.kaihatch.ui.theme.JetBrainsMonoFontFamily
 import java.io.File
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CompressScreen(
     viewModel: HatchViewModel,
     topInsetPadding: androidx.compose.ui.unit.Dp = 0.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true
 ) {
     val context = LocalContext.current
 
@@ -118,16 +117,9 @@ fun CompressScreen(
         derivedStateOf { progressState.value.status }
     }
 
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
-    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
-    val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
-    val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
-    val onSecondaryContainer = MaterialTheme.colorScheme.onSecondaryContainer
-
     var archiveNameInput by remember(settings.archiveName) { mutableStateOf(settings.archiveName) }
     var passwordInput by remember(settings.password) { mutableStateOf(settings.password) }
-    var showPasswordField by remember { mutableStateOf(settings.password.isNotEmpty()) }
+    var showPasswordField by remember { mutableStateOf(false) }
 
     val addFilesPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments()
@@ -155,781 +147,657 @@ fun CompressScreen(
         }
     }
 
-    if (showPersistentFolderPrompt) {
+    if (showPersistentFolderPrompt && isActive) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissPersistentFolderPrompt() },
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.FolderSpecial,
-                    contentDescription = null,
-                    tint = primary
-                )
-            },
-            title = {
-                Text(
-                    text = stringResource(R.string.dialog_output_folder_title),
-                    fontWeight = FontWeight.ExtraBold
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.dialog_output_folder_compress_body)
-                )
-            },
+            title = { Text(stringResource(R.string.dialog_persistent_folder_extract_title)) },
+            text = { Text(stringResource(R.string.dialog_output_folder_compress_body)) },
             confirmButton = {
-                Button(
+                TextButton(
                     onClick = {
                         viewModel.onPersistentFolderPickerLaunched()
                         destinationFolderPickerLauncher.launch(null)
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = primary,
-                        contentColor = onPrimary
-                    ),
                     modifier = Modifier.testTag("confirm_select_persistent_folder_compress_button")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.FolderOpen,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.dialog_output_folder_compress_confirm), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.extract_destination_select_folder))
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { viewModel.dismissPersistentFolderPrompt() }
-                ) {
+                TextButton(onClick = { viewModel.dismissPersistentFolderPrompt() }) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
         )
     }
 
+    val isPacking = compressionStatus == CompressionStatus.COMPRESSING ||
+        compressionStatus == CompressionStatus.PREPARING
+    // Folders KaiHatch can only reach through the system picker cannot be packed from here.
+    val packableFolders = remember(extractedFolders) { extractedFolders.filter { it.localFile != null } }
+    val queuedFiles = remember(itemsToCompress) { itemsToCompress.toSet() }
+    val addFiles = { addFilesPickerLauncher.launch(arrayOf("*/*")) }
+    val addFolder = { addFolderPickerLauncher.launch(null) }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 16.dp)
+            .testTag("compress_list"),
         contentPadding = PaddingValues(top = topInsetPadding + 8.dp, bottom = 244.dp)
     ) {
-        item(key = "compress_top_controls", contentType = "compress_top_controls") {
+        item(key = "compress_header", contentType = "compress_header") {
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-        Column {
-            Spacer(modifier = Modifier.height(4.dp))
-            ExpressiveCleanHeader(
-                badgeText = stringResource(R.string.compress_header_badge),
-                title = stringResource(R.string.compress_header_title),
-                subtitle = stringResource(R.string.compress_header_subtitle)
-            )
-        }
-
-        // Archive Configuration Expressive Bento Surface
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("compression_settings_card"),
-            shape = ExpressiveShapes.HeroCard,
-            color = MaterialTheme.colorScheme.surfaceContainer
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Text(
-                    text = stringResource(R.string.compress_container_format_label),
-                    fontSize = 10.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    letterSpacing = 0.8.sp
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                val allFormats = listOf(
-                    ArchiveFormat.ZIP to "ZIP",
-                    ArchiveFormat.SEVEN_Z to "7Z",
-                    ArchiveFormat.RAR to "RAR",
-                    ArchiveFormat.TAR to "TAR",
-                    ArchiveFormat.TAR_GZ to "TAR.GZ"
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    allFormats.forEach { (fmt, shortTitle) ->
-                        val selected = settings.format == fmt
-                        val corner = if (selected) 20.dp else 14.dp
-                        val bg = if (selected) primary else MaterialTheme.colorScheme.surfaceContainerLow
-
-                        Surface(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(corner))
-                                .clickable {
-                                    viewModel.updateCompressionSettings(settings.copy(format = fmt))
-                                }
-                                .testTag("format_chip_${fmt.name.lowercase()}"),
-                            shape = RoundedCornerShape(corner),
-                            color = bg
-                        ) {
-                            Box(
-                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = shortTitle,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 12.sp,
-                                    color = if (selected) onPrimary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                val formatCaption = when (settings.format) {
-                    ArchiveFormat.ZIP -> stringResource(R.string.compress_format_desc_zip)
-                    ArchiveFormat.SEVEN_Z -> stringResource(R.string.compress_format_desc_7z)
-                    ArchiveFormat.RAR -> stringResource(R.string.compress_format_desc_rar)
-                    ArchiveFormat.TAR -> stringResource(R.string.compress_format_desc_tar)
-                    ArchiveFormat.TAR_GZ -> stringResource(R.string.compress_format_desc_tar_gz)
-                    else -> stringResource(R.string.compress_format_desc_default)
-                }
-                Text(
-                    text = formatCaption,
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                OutlinedTextField(
-                    value = archiveNameInput,
-                    onValueChange = {
-                        archiveNameInput = it
-                        viewModel.updateCompressionSettings(
-                            settings.copy(archiveName = it),
-                            userEditedName = true
-                        )
-                    },
-                    label = { Text(stringResource(R.string.compress_output_name_label)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("archive_name_input"),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        focusedBorderColor = primary,
-                        unfocusedBorderColor = Color.Transparent,
-                        focusedLabelColor = primary,
-                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    shape = RoundedCornerShape(22.dp)
-                )
-
-                if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z, ArchiveFormat.RAR)) {
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(R.string.compress_level_label),
-                            fontSize = 10.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            letterSpacing = 0.8.sp
-                        )
-
-                        if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.RAR)) {
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = if (settings.password.isNotEmpty() || showPasswordField) {
-                                    primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainerLow
-                                },
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .clickable { showPasswordField = !showPasswordField }
-                                    .testTag("toggle_compress_password_button")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Lock,
-                                        contentDescription = null,
-                                        tint = primary,
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(5.dp))
-                                    Text(
-                                        text = if (settings.password.isNotEmpty()) {
-                                            stringResource(R.string.extract_password_set)
-                                        } else {
-                                            stringResource(R.string.extract_password_label)
-                                        },
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (settings.password.isNotEmpty() || showPasswordField) {
-                                            onPrimaryContainer
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    val levels = listOf(
-                        0 to stringResource(R.string.compress_level_store),
-                        1 to stringResource(R.string.compress_level_fast),
-                        6 to stringResource(R.string.compress_level_balanced),
-                        9 to stringResource(R.string.compress_level_ultra)
-                    )
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        levels.forEach { (lvl, label) ->
-                            val selected = settings.compressionLevel == lvl
-                            ExpressivePillChip(
-                                label = label,
-                                selected = selected,
-                                activeContainer = primary,
-                                activeContent = onPrimary,
-                                onClick = {
-                                    viewModel.updateCompressionSettings(settings.copy(compressionLevel = lvl))
-                                }
-                            )
-                        }
-                    }
-                }
-
-                if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.RAR) && showPasswordField) {
-                    val applyAndClosePassword = {
-                        viewModel.updateCompressionSettings(settings.copy(password = passwordInput))
-                        showPasswordField = false
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    OutlinedTextField(
-                        value = passwordInput,
-                        onValueChange = {
-                            passwordInput = it
-                            viewModel.updateCompressionSettings(settings.copy(password = it))
-                        },
-                        label = { Text(stringResource(R.string.compress_password_optional_label)) },
-                        leadingIcon = {
-                            Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = primary)
-                        },
-                        trailingIcon = {
-                            Button(
-                                onClick = applyAndClosePassword,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = primary,
-                                    contentColor = onPrimary
-                                ),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                modifier = Modifier
-                                    .padding(end = 6.dp)
-                                    .height(34.dp)
-                                    .testTag("apply_compress_password_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = stringResource(R.string.extract_password_ok),
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp
-                                )
-                            }
-                        },
-                        visualTransformation = PasswordVisualTransformation(),
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { applyAndClosePassword() }),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("compress_password_input"),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            focusedBorderColor = primary,
-                            unfocusedBorderColor = Color.Transparent,
-                            focusedLabelColor = primary,
-                            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        shape = RoundedCornerShape(18.dp)
-                    )
-                }
-            }
-        }
-
-        // Destination Folder Bar (Same persistent folder used for extraction)
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("compression_destination_card"),
-            shape = RoundedCornerShape(22.dp),
-            color = if (grantedFolder != null) primaryContainer.copy(alpha = 0.45f) else MaterialTheme.colorScheme.surfaceContainer
-        ) {
-            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .padding(top = 4.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = if (grantedFolder != null) Icons.Default.FolderSpecial else Icons.Default.CreateNewFolder,
-                        contentDescription = null,
-                        tint = primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = if (grantedFolder != null) {
-                                stringResource(R.string.compress_save_to_format, grantedFolder!!.displayName)
-                            } else {
-                                stringResource(R.string.compress_output_folder_not_selected)
-                            },
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = if (grantedFolder != null) {
-                                stringResource(R.string.compress_save_to_subtitle_granted)
-                            } else {
-                                stringResource(R.string.compress_save_to_subtitle_ungranted)
-                            },
-                            fontSize = 10.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                ExpressiveCleanHeader(
+                    title = stringResource(R.string.compress_header_title),
+                    subtitle = stringResource(R.string.compress_header_subtitle)
+                )
+                when (compressionStatus) {
+                    CompressionStatus.PREPARING, CompressionStatus.COMPRESSING ->
+                        ActiveCompressionProgressCard(progressState = progressState, settings = settings)
 
-                Button(
-                    onClick = { destinationFolderPickerLauncher.launch(null) },
-                    shape = RoundedCornerShape(50),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (grantedFolder != null) MaterialTheme.colorScheme.surfaceContainerHigh else primary,
-                        contentColor = if (grantedFolder != null) MaterialTheme.colorScheme.onSurface else onPrimary
-                    ),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                    modifier = Modifier.height(32.dp)
-                ) {
-                    Text(
-                        text = if (grantedFolder != null) {
-                            stringResource(R.string.extract_destination_change)
-                        } else {
-                            stringResource(R.string.extract_destination_select_folder)
-                        },
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-
-        // Active Compression Wavy In-App Progress Card
-        if (compressionStatus == CompressionStatus.COMPRESSING || compressionStatus == CompressionStatus.PREPARING) {
-            ActiveCompressionProgressCard(
-                progressState = progressState,
-                settings = settings,
-                primary = primary,
-                primaryContainer = primaryContainer,
-                onPrimaryContainer = onPrimaryContainer
-            )
-        }
-
-        // Compression Complete State (Auto-saved directly to the selected folder)
-        if (compressionStatus == CompressionStatus.COMPLETED) {
-            CompletedCompressionCard(
-                progressState = progressState,
-                settings = settings,
-                grantedFolder = grantedFolder,
-                primary = primary,
-                primaryContainer = primaryContainer,
-                onPrimaryContainer = onPrimaryContainer,
-                onOpenInExtractor = { localFile, safUri ->
-                    if (localFile != null) {
-                        viewModel.selectArchive(localFile)
-                        viewModel.switchTab(ScreenTab.EXTRACT)
-                    } else if (safUri != null) {
-                        viewModel.selectSafUriZeroCopy(safUri)
-                        viewModel.switchTab(ScreenTab.EXTRACT)
-                    }
-                }
-            )
-        }
-
-        // Files to Compress (M3 Expressive Stacked Group)
-        ExpressiveSectionHeader(
-            title = stringResource(R.string.compress_files_section_title),
-            countText = "${itemsToCompress.size}",
-            accentColor = primary,
-            trailingContent = {
-                if (itemsToCompress.isNotEmpty()) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = primaryContainer,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(50))
-                                .clickable { addFilesPickerLauncher.launch(arrayOf("*/*")) }
-                                .testTag("add_files_to_compress_button")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = onPrimaryContainer, modifier = Modifier.size(12.dp))
-                                Spacer(modifier = Modifier.width(3.dp))
-                                Text(
-                                    text = stringResource(R.string.compress_add_files_chip),
-                                    fontSize = 11.sp,
-                                    color = onPrimaryContainer,
-                                    fontWeight = FontWeight.ExtraBold
-                                )
+                    CompressionStatus.COMPLETED -> CompletedCompressionCard(
+                        progressState = progressState,
+                        settings = settings,
+                        grantedFolder = grantedFolder,
+                        onOpenInExtractor = { localFile, safUri ->
+                            if (localFile != null) {
+                                viewModel.selectArchive(localFile)
+                                viewModel.switchTab(ScreenTab.EXTRACT)
+                            } else if (safUri != null) {
+                                viewModel.selectSafUriZeroCopy(safUri)
+                                viewModel.switchTab(ScreenTab.EXTRACT)
                             }
                         }
+                    )
 
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = secondaryContainer,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(50))
-                                .clickable { addFolderPickerLauncher.launch(null) }
-                                .testTag("add_folder_to_compress_button")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(imageVector = Icons.Default.CreateNewFolder, contentDescription = null, tint = onSecondaryContainer, modifier = Modifier.size(12.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = stringResource(R.string.compress_add_folder_chip),
-                                    fontSize = 11.sp,
-                                    color = onSecondaryContainer,
-                                    fontWeight = FontWeight.ExtraBold
-                                )
-                            }
-                        }
+                    CompressionStatus.ERROR -> PackingResultCard(
+                        icon = Icons.Default.ErrorOutline,
+                        iconTint = MaterialTheme.colorScheme.error,
+                        title = stringResource(R.string.compress_failed_title),
+                        body = listOfNotNull(
+                            progressState.value.errorMessage
+                                ?.removePrefix("Compression failed: ")
+                                ?.takeIf { it.isNotBlank() && it != "null" && context.readsEnglish() },
+                            stringResource(R.string.compress_failed_body)
+                        ).joinToString("\n"),
+                        onDismiss = { viewModel.dismissCompressionResult() },
+                        modifier = Modifier.testTag("compression_failed_card")
+                    )
 
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.errorContainer,
-                            modifier = Modifier.clickable { viewModel.clearItemsToCompress() }
-                        ) {
-                            Text(
-                                text = stringResource(R.string.compress_clear_chip),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                                fontWeight = FontWeight.ExtraBold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
+                    CompressionStatus.CANCELLED -> PackingResultCard(
+                        icon = Icons.Default.StopCircle,
+                        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        title = stringResource(R.string.compress_stopped_title),
+                        body = stringResource(R.string.compress_stopped_body),
+                        onDismiss = { viewModel.dismissCompressionResult() },
+                        modifier = Modifier.testTag("compression_stopped_card")
+                    )
+
+                    CompressionStatus.IDLE -> Unit
                 }
-            }
-        )
-                Spacer(modifier = Modifier.height(14.dp))
             }
         }
 
         if (itemsToCompress.isEmpty()) {
             item(key = "compress_empty_queue", contentType = "compress_empty_queue") {
-                ExpressiveGroupedCard(
-                    position = ExpressiveGroupPosition.SINGLE,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = PackCardShape,
+                    color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        ExpressiveCloverIcon(
-                            icon = Icons.AutoMirrored.Filled.InsertDriveFile,
-                            containerColor = primaryContainer,
-                            iconColor = primary,
-                            size = 50.dp
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        SectionLabel(stringResource(R.string.compress_files_section_title))
+                        Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = stringResource(R.string.compress_empty_queue_title),
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Text(
-                            text = stringResource(R.string.compress_empty_queue_subtitle),
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
-                        )
-                        Spacer(modifier = Modifier.height(14.dp))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            FilledTonalButton(
-                                onClick = { addFilesPickerLauncher.launch(arrayOf("*/*")) },
-                                shape = ExpressiveShapes.SubItem,
-                                colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = primaryContainer,
-                                    contentColor = onPrimaryContainer
-                                )
-                            ) {
-                                Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.compress_add_files_button),
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp
-                                )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        val addFilesText = stringResource(R.string.compress_add_files_button)
+                        val addFolderText = stringResource(R.string.compress_add_folder_button)
+                        val addFilesButton = @Composable { buttonModifier: Modifier ->
+                            CardActionButton(
+                                text = addFilesText,
+                                icon = Icons.Default.Add,
+                                onClick = addFiles,
+                                modifier = buttonModifier.testTag("add_files_to_compress_button")
+                            )
+                        }
+                        val addFolderButton = @Composable { buttonModifier: Modifier ->
+                            CardActionButton(
+                                text = addFolderText,
+                                icon = Icons.Default.CreateNewFolder,
+                                filled = false,
+                                onClick = addFolder,
+                                modifier = buttonModifier.testTag("add_folder_to_compress_button")
+                            )
+                        }
+                        // Longer translations do not fit side by side on small phones.
+                        if (maxOf(addFilesText.length, addFolderText.length) <= 12) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                addFilesButton(Modifier.weight(1f))
+                                addFolderButton(Modifier.weight(1f))
                             }
-
-                            FilledTonalButton(
-                                onClick = { addFolderPickerLauncher.launch(null) },
-                                shape = ExpressiveShapes.SubItem,
-                                colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = secondaryContainer,
-                                    contentColor = onSecondaryContainer
-                                )
-                            ) {
-                                Icon(imageVector = Icons.Default.CreateNewFolder, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.compress_add_folder_button),
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp
-                                )
+                        } else {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                addFilesButton(Modifier)
+                                addFolderButton(Modifier)
                             }
                         }
                     }
                 }
             }
         } else {
-            itemsIndexed(
-                items = itemsToCompress,
-                key = { _, file -> "queue_${file.absolutePath}" },
-                contentType = { _, _ -> "compress_queue_item" }
-            ) { idx, file ->
-                val pos = groupPositionFor(idx, itemsToCompress.size)
-                val isDir = remember(file.absolutePath) { file.isDirectory }
-                val size = fileSizesCache[file.absolutePath] ?: 0L
-                val formattedSize = remember(size) { StorageHelper.formatBytes(size) }
-
-                ExpressiveGroupedCard(
-                    position = pos,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.padding(bottom = 4.dp)
+            item(key = "compress_queue_header", contentType = "section_header") {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(ExpressiveShapes.Small)
-                                    .background(if (isDir) secondaryContainer else primaryContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = if (isDir) Icons.Default.Folder else Icons.AutoMirrored.Filled.InsertDriveFile,
-                                    contentDescription = null,
-                                    tint = if (isDir) onSecondaryContainer else primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    text = file.name,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = formattedSize,
-                                    fontSize = 11.sp,
-                                    fontFamily = JetBrainsMonoFontFamily,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-
-                        IconButton(onClick = { viewModel.removeItemToCompress(file) }) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.compress_remove_item_cd),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
+                    SectionLabel(
+                        text = stringResource(R.string.compress_files_section_title),
+                        modifier = Modifier.weight(1f)
+                    )
+                    var showAddMenu by remember { mutableStateOf(false) }
+                    Box {
+                        QuietTextButton(
+                            text = stringResource(R.string.compress_add_action),
+                            onClick = { showAddMenu = true },
+                            modifier = Modifier.testTag("add_to_compress_menu_button")
+                        )
+                        DropdownMenu(expanded = showAddMenu, onDismissRequest = { showAddMenu = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.compress_add_files_chip)) },
+                                onClick = {
+                                    showAddMenu = false
+                                    addFiles()
+                                },
+                                modifier = Modifier.testTag("add_files_to_compress_button")
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.compress_add_folder_chip)) },
+                                onClick = {
+                                    showAddMenu = false
+                                    addFolder()
+                                },
+                                modifier = Modifier.testTag("add_folder_to_compress_button")
                             )
                         }
                     }
-                }
-            }
-        }
-
-        // Expressive Shape-Morphing Start Compression Button
-        if (itemsToCompress.isNotEmpty() && compressionStatus != CompressionStatus.COMPRESSING) {
-            item(key = "compress_start_action", contentType = "compress_start_action") {
-                val defaultOutFolder = stringResource(R.string.compress_completed_default_folder)
-                ExpressiveMorphButton(
-                    text = stringResource(
-                        R.string.compress_create_archive_button,
-                        stringResource(settings.format.labelResId)
-                    ),
-                    subtitle = stringResource(
-                        R.string.compress_create_archive_subtitle,
-                        itemsToCompress.size,
-                        grantedFolder?.displayName ?: defaultOutFolder
-                    ),
-                    icon = Icons.Default.Archive,
-                    onClick = { viewModel.startCompression() },
-                    containerColor = primary,
-                    contentColor = onPrimary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 10.dp)
-                        .testTag("start_compression_button")
-                )
-            }
-        }
-
-        // Extracted Folders Quick Add (M3 Expressive Stacked Group)
-        if (extractedFolders.isNotEmpty()) {
-            item(key = "compress_recompress_header", contentType = "section_header") {
-                Column(modifier = Modifier.padding(top = 20.dp, bottom = 14.dp)) {
-                    ExpressiveSectionHeader(
-                        title = stringResource(R.string.compress_recompress_section_title),
-                        countText = "${extractedFolders.size}",
-                        accentColor = primary
+                    QuietTextButton(
+                        text = stringResource(R.string.compress_clear_chip),
+                        onClick = { viewModel.clearItemsToCompress() },
+                        modifier = Modifier.testTag("clear_compress_queue_button")
                     )
                 }
             }
 
             itemsIndexed(
-                items = extractedFolders,
-                key = { _, folder -> "recompress_${folder.id}" },
-                contentType = { _, _ -> "recompress_folder_item" }
-            ) { idx, folder ->
-                val pos = groupPositionFor(idx, extractedFolders.size)
-                val formattedFolderBytes = remember(folder.totalSizeBytes) {
-                    StorageHelper.formatBytes(folder.totalSizeBytes)
-                }
-
-                ExpressiveGroupedCard(
-                    position = pos,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    onClick = {
-                        folder.localFile?.let { viewModel.addItemToCompress(it) }
-                    },
-                    modifier = Modifier.padding(bottom = 4.dp)
+                items = itemsToCompress,
+                key = { _, file -> "queue_${file.absolutePath}" },
+                contentType = { _, _ -> "compress_queue_item" }
+            ) { idx, file ->
+                val isDir = remember(file.absolutePath) { file.isDirectory }
+                val size = StorageHelper.formatBytesForDisplay(fileSizesCache[file.absolutePath] ?: 0L)
+                PackListRow(
+                    icon = if (isDir) Icons.Default.Folder else Icons.AutoMirrored.Filled.InsertDriveFile,
+                    name = file.name,
+                    meta = if (isDir) size + " · " + stringResource(R.string.compress_add_folder_chip) else size,
+                    shape = packRowShape(idx, itemsToCompress.size),
+                    modifier = Modifier.padding(bottom = 2.dp)
                 ) {
-                    Row(
+                    RowIconButton(
+                        icon = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.compress_remove_item_cd),
+                        onClick = { viewModel.removeItemToCompress(file) }
+                    )
+                }
+            }
+        }
+
+        item(key = "compress_options", contentType = "compress_options") {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+                    .testTag("compression_settings_card"),
+                shape = PackCardShape,
+                color = MaterialTheme.colorScheme.surfaceContainer
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    SectionLabel(stringResource(R.string.compress_container_format_label))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    SegmentedChoice(
+                        options = PackFormats,
+                        selected = settings.format,
+                        label = { it.second },
+                        value = { it.first },
+                        tag = { "format_chip_${it.first.name.lowercase()}" },
+                        onSelect = { viewModel.updateCompressionSettings(settings.copy(format = it)) }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = when (settings.format) {
+                            ArchiveFormat.SEVEN_Z -> stringResource(R.string.compress_format_desc_7z)
+                            ArchiveFormat.TAR -> stringResource(R.string.compress_format_desc_tar)
+                            ArchiveFormat.TAR_GZ -> stringResource(R.string.compress_format_desc_tar_gz)
+                            else -> stringResource(R.string.compress_format_desc_zip)
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    TextField(
+                        value = archiveNameInput,
+                        onValueChange = {
+                            archiveNameInput = it
+                            viewModel.updateCompressionSettings(
+                                settings.copy(archiveName = it),
+                                userEditedName = true
+                            )
+                        },
+                        label = { Text(stringResource(R.string.compress_output_name_label)) },
+                        singleLine = true,
+                        colors = packFieldColors(),
+                        shape = PackFieldShape,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Folder,
-                                contentDescription = null,
-                                tint = primary,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    text = folder.name,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = if (folder.isSaf) {
-                                        stringResource(R.string.compress_folder_meta_saf, formattedFolderBytes)
-                                    } else {
-                                        stringResource(R.string.compress_folder_meta_local, formattedFolderBytes)
-                                    },
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
+                            .testTag("archive_name_input")
+                    )
 
-                        Surface(
-                            shape = CircleShape,
-                            color = primaryContainer
-                        ) {
-                            Text(
-                                text = stringResource(R.string.compress_add_badge),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    if (settings.format == ArchiveFormat.ZIP || settings.format == ArchiveFormat.SEVEN_Z) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        SectionLabel(stringResource(R.string.compress_level_label))
+                        Spacer(modifier = Modifier.height(8.dp))
+                        SegmentedChoice(
+                            options = listOf(
+                                0 to stringResource(R.string.compress_level_store),
+                                1 to stringResource(R.string.compress_level_fast),
+                                6 to stringResource(R.string.compress_level_balanced),
+                                9 to stringResource(R.string.compress_level_ultra)
+                            ),
+                            selected = settings.compressionLevel,
+                            label = { it.second },
+                            value = { it.first },
+                            tag = { "compression_level_${it.first}" },
+                            onSelect = { viewModel.updateCompressionSettings(settings.copy(compressionLevel = it)) }
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    if (settings.format == ArchiveFormat.ZIP) {
+                        val hasPassword = settings.password.isNotEmpty()
+                        PackOptionRow(
+                            icon = Icons.Default.Lock,
+                            label = stringResource(R.string.extract_password_label),
+                            value = if (hasPassword) "••••••" else stringResource(R.string.compress_password_none),
+                            action = stringResource(
+                                if (hasPassword) R.string.extract_destination_change else R.string.compress_password_set_action
+                            ),
+                            onAction = { showPasswordField = !showPasswordField },
+                            actionTag = "toggle_compress_password_button"
+                        )
+                        if (showPasswordField) {
+                            val applyAndClosePassword = {
+                                viewModel.updateCompressionSettings(settings.copy(password = passwordInput))
+                                showPasswordField = false
+                            }
+                            var passwordVisible by remember { mutableStateOf(false) }
+                            TextField(
+                                value = passwordInput,
+                                onValueChange = {
+                                    passwordInput = it
+                                    viewModel.updateCompressionSettings(settings.copy(password = it))
+                                },
+                                label = { Text(stringResource(R.string.compress_password_optional_label)) },
+                                trailingIcon = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        PasswordVisibilityButton(passwordVisible) { passwordVisible = !passwordVisible }
+                                        QuietTextButton(
+                                            text = stringResource(R.string.extract_password_ok),
+                                            onClick = applyAndClosePassword,
+                                            modifier = Modifier.testTag("apply_compress_password_button")
+                                        )
+                                    }
+                                },
+                                visualTransformation = if (passwordVisible) {
+                                    VisualTransformation.None
+                                } else {
+                                    PasswordVisualTransformation()
+                                },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Password,
+                                    imeAction = ImeAction.Done
+                                ),
+                                keyboardActions = KeyboardActions(onDone = { applyAndClosePassword() }),
+                                colors = packFieldColors(),
+                                shape = PackFieldShape,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 12.dp)
+                                    .testTag("compress_password_input")
                             )
                         }
                     }
+
+                    PackOptionRow(
+                        icon = Icons.Default.Folder,
+                        label = stringResource(R.string.compress_save_to_label),
+                        value = grantedFolder?.displayName
+                            ?: stringResource(R.string.extract_destination_select_prompt),
+                        action = if (grantedFolder != null) {
+                            stringResource(R.string.extract_destination_change)
+                        } else {
+                            stringResource(R.string.extract_destination_select_folder)
+                        },
+                        onAction = { destinationFolderPickerLauncher.launch(null) },
+                        actionTag = "change_compress_destination_button",
+                        modifier = Modifier.testTag("compression_destination_card")
+                    )
                 }
             }
+        }
+
+        if (itemsToCompress.isNotEmpty() && !isPacking) {
+            item(key = "compress_start_action", contentType = "compress_start_action") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    CardActionButton(
+                        text = stringResource(
+                            R.string.compress_create_archive_button,
+                            PackFormats.firstOrNull { it.first == settings.format }?.second ?: "ZIP"
+                        ),
+                        onClick = { viewModel.startCompression() },
+                        minHeight = 56.dp,
+                        modifier = Modifier.testTag("start_compression_button")
+                    )
+                    val itemCount = pluralStringResource(
+                        R.plurals.item_count,
+                        itemsToCompress.size,
+                        itemsToCompress.size
+                    )
+                    Text(
+                        text = grantedFolder?.let {
+                            itemCount + " · " + stringResource(R.string.compress_save_to_label) + ": " + it.displayName
+                        } ?: itemCount,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
+        }
+
+        if (packableFolders.isNotEmpty()) {
+            item(key = "compress_recompress_header", contentType = "section_header") {
+                SectionLabel(
+                    text = stringResource(R.string.compress_recompress_section_title),
+                    modifier = Modifier.padding(top = 14.dp, bottom = 8.dp)
+                )
+            }
+            itemsIndexed(
+                items = packableFolders,
+                key = { _, folder -> "recompress_${folder.id}" },
+                contentType = { _, _ -> "recompress_folder_item" }
+            ) { idx, folder ->
+                Surface(
+                    shape = packRowShape(idx, packableFolders.size),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.padding(bottom = 2.dp)
+                ) {
+                    ExtractedFolderPackRow(
+                        folder = folder,
+                        isAdded = folder.localFile in queuedFiles,
+                        onAdd = { folder.localFile?.let { viewModel.addItemToCompress(it) } },
+                        modifier = Modifier.padding(start = 16.dp, end = 8.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val PackCardShape = RoundedCornerShape(24.dp)
+private val PackFieldShape = RoundedCornerShape(12.dp)
+
+private val PackFormats = listOf(
+    ArchiveFormat.ZIP to "ZIP",
+    ArchiveFormat.SEVEN_Z to "7Z",
+    ArchiveFormat.TAR to "TAR",
+    ArchiveFormat.TAR_GZ to "TAR.GZ"
+)
+
+private fun packRowShape(index: Int, count: Int): RoundedCornerShape {
+    val top = if (index == 0) 24.dp else 4.dp
+    val bottom = if (index == count - 1) 24.dp else 4.dp
+    return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+}
+
+@Composable
+private fun packFieldColors() = TextFieldDefaults.colors(
+    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    focusedIndicatorColor = Color.Transparent,
+    unfocusedIndicatorColor = Color.Transparent,
+    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
+)
+
+/** Text-only action in the text color, for the second choice next to a filled button. */
+@Composable
+internal fun QuietTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(
+        onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        modifier = modifier.heightIn(min = 48.dp)
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1
+        )
+    }
+}
+
+/** One choice out of a few, shown side by side. The chosen one has an outline. */
+@Composable
+internal fun <O, V> SegmentedChoice(
+    options: List<O>,
+    selected: V,
+    label: (O) -> String,
+    value: (O) -> V,
+    tag: (O) -> String,
+    onSelect: (V) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(3.dp)
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        options.forEach { option ->
+            val isSelected = value(option) == selected
+            Box(
+                modifier = Modifier
+                    // Longer words get more room, so translations fit on small phones.
+                    .weight(label(option).length.coerceIn(5, 14).toFloat())
+                    .heightIn(min = 42.dp)
+                    .clip(CircleShape)
+                    .then(
+                        if (isSelected) {
+                            Modifier
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                .border(1.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .selectable(
+                        selected = isSelected,
+                        role = Role.RadioButton,
+                        onClick = { onSelect(value(option)) }
+                    )
+                    .testTag(tag(option)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label(option),
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, letterSpacing = 0.sp),
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
+        }
+    }
+}
+
+/** Option with its current value and a text action, such as "Save to · Content · Change". */
+@Composable
+private fun PackOptionRow(
+    icon: ImageVector,
+    label: String,
+    value: String,
+    action: String,
+    onAction: () -> Unit,
+    actionTag: String,
+    modifier: Modifier = Modifier
+) {
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        QuietTextButton(text = action, onClick = onAction, modifier = Modifier.testTag(actionTag))
+    }
+}
+
+@Composable
+private fun PackListRow(
+    icon: ImageVector,
+    name: String,
+    meta: String,
+    shape: Shape,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit
+) {
+    Surface(modifier = modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainer) {
+        PackRowContent(icon, name, meta, Modifier.padding(start = 16.dp, end = 8.dp), trailing)
+    }
+}
+
+@Composable
+private fun PackRowContent(
+    icon: ImageVector,
+    name: String,
+    meta: String,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = shortenMiddle(name, 28),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = meta,
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        trailing()
+    }
+}
+
+@Composable
+private fun ExtractedFolderPackRow(
+    folder: ExtractedFolderEntry,
+    isAdded: Boolean,
+    onAdd: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    PackRowContent(
+        icon = Icons.Default.Folder,
+        name = folder.name,
+        meta = StorageHelper.formatBytesForDisplay(folder.totalSizeBytes),
+        modifier = modifier
+    ) {
+        if (isAdded) {
+            Text(
+                text = stringResource(R.string.compress_added_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp)
+            )
+        } else {
+            QuietTextButton(
+                text = stringResource(R.string.compress_add_action),
+                onClick = onAdd,
+                modifier = Modifier.testTag("add_extracted_folder_${folder.name}")
+            )
         }
     }
 }
@@ -937,133 +805,94 @@ fun CompressScreen(
 @Composable
 private fun ActiveCompressionProgressCard(
     progressState: State<CompressionProgress>,
-    settings: CompressionSettings,
-    primary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color
+    settings: CompressionSettings
 ) {
     val progress = progressState.value
-    val rawFrac = progress.overallProgressFraction
+    val fraction = progress.overallProgressFraction
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("compression_progress_card"),
-        shape = RoundedCornerShape(30.dp),
+        shape = PackCardShape,
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(22.dp),
-                        color = primary,
-                        strokeWidth = 3.dp
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .alignByBaseline()
+                ) {
                     Text(
                         text = stringResource(
                             R.string.compress_packing_title,
-                            stringResource(settings.format.labelResId)
+                            PackFormats.firstOrNull { it.first == settings.format }?.second ?: "ZIP"
                         ),
-                        fontWeight = FontWeight.ExtraBold,
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = shortenMiddle(progress.currentFileName)
+                            .ifEmpty { stringResource(R.string.compress_working) },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Text(
+                    text = "${(fraction * 100).toInt()}%",
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontSize = 32.sp,
+                        fontFeatureSettings = "tnum"
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                        .alignByBaseline()
+                )
+            }
+            LinearProgressIndicator(
+                progress = { fraction },
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp)
+                    .height(8.dp)
+                    .testTag("in_app_compression_progress_bar")
+            )
+            val facts = buildList {
+                if (progress.totalFiles > 0) {
+                    add(
+                        stringResource(
+                            R.string.extract_hud_file_position,
+                            (progress.currentFileIndex + 1).coerceAtMost(progress.totalFiles),
+                            progress.totalFiles
+                        )
+                    )
+                }
+                if (progress.bytesPerSecond > 0L) {
+                    add(StorageHelper.isolateLtr("${StorageHelper.formatBytes(progress.bytesPerSecond)}/s"))
+                }
+                if (progress.currentOutputBytes > 0L) {
+                    add(
+                        stringResource(
+                            R.string.compress_output_bytes_format,
+                            StorageHelper.formatBytesForDisplay(progress.currentOutputBytes)
+                        )
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
+            if (facts.isNotEmpty()) {
                 Text(
-                    text = stringResource(
-                        R.string.compress_overall_progress_format,
-                        progress.currentFileIndex,
-                        progress.totalFiles
-                    ),
-                    fontSize = 10.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "${(rawFrac * 100).toInt()}%",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    color = primary
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            ExpressiveWaveProgressIndicator(
-                progress = rawFrac,
-                activeColor = primary,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                isWaveAnimated = true,
-                height = 18.dp,
-                modifier = Modifier.testTag("in_app_compression_progress_bar")
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            val workingFallback = stringResource(R.string.compress_working)
-            Text(
-                text = progress.currentFileName.ifEmpty { workingFallback },
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = primaryContainer
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Speed,
-                            contentDescription = null,
-                            tint = primary,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s",
-                            fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            color = onPrimaryContainer
-                        )
-                    }
-                }
-
-                Text(
-                    text = stringResource(
-                        R.string.compress_output_bytes_format,
-                        StorageHelper.formatBytes(progress.currentOutputBytes)
-                    ),
-                    fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
+                    text = facts.joinToString(" · ").replaceFirstChar { it.uppercase() },
+                    style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1071,184 +900,136 @@ private fun ActiveCompressionProgressCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CompletedCompressionCard(
     progressState: State<CompressionProgress>,
     settings: CompressionSettings,
     grantedFolder: GrantedFolderInfo?,
-    primary: Color,
-    primaryContainer: Color,
-    onPrimaryContainer: Color,
     onOpenInExtractor: (File?, Uri?) -> Unit
 ) {
     val context = LocalContext.current
     val progress = progressState.value
+    val localFile = { progress.outputFilePath?.let { File(it) }?.takeIf { it.exists() } }
+    val safUri = { progress.outputUriString?.let { Uri.parse(it) } }
+    val sizes = StorageHelper.isolateLtr(
+        "${StorageHelper.formatBytes(progress.totalInputBytes)} → ${StorageHelper.formatBytes(progress.currentOutputBytes)}"
+    )
+    val percentSmaller = if (progress.totalInputBytes > 0L) {
+        ((progress.totalInputBytes - progress.currentOutputBytes) * 100f / progress.totalInputBytes)
+            .roundToInt()
+            .coerceAtMost(99)
+    } else {
+        0
+    }
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("compression_completed_card"),
-        shape = RoundedCornerShape(30.dp),
+        shape = PackCardShape,
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            ExpressiveCloverIcon(
-                icon = Icons.Default.CheckCircle,
-                containerColor = primaryContainer,
-                iconColor = primary,
-                size = 64.dp
+            Icon(
+                imageVector = Icons.Default.CheckCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp)
             )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = stringResource(R.string.compress_completed_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = primaryContainer
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.compress_completed_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = stringResource(
+                        R.string.compress_completed_saved_to,
+                        progress.savedLocationLabel ?: grantedFolder?.displayName
+                            ?: stringResource(R.string.compress_completed_default_folder)
+                    ) + "\n" + if (percentSmaller > 0) {
+                        sizes + " · " + stringResource(R.string.size_percent_smaller, percentSmaller)
+                    } else {
+                        sizes
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.FolderSpecial,
-                        contentDescription = null,
-                        tint = primary,
-                        modifier = Modifier.size(14.dp)
+                    QuietChip(
+                        text = stringResource(R.string.action_share),
+                        onClick = {
+                            val file = localFile()
+                            StorageHelper.shareFileOrUri(
+                                context = context,
+                                file = file,
+                                uri = safUri(),
+                                fileName = file?.name ?: settings.archiveName
+                            )
+                        },
+                        modifier = Modifier.testTag("share_created_zip_button")
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    val defaultFolderLabel = stringResource(R.string.compress_completed_default_folder)
-                    Text(
-                        text = stringResource(
-                            R.string.compress_completed_saved_to,
-                            progress.savedLocationLabel ?: grantedFolder?.displayName ?: defaultFolderLabel
-                        ),
-                        fontSize = 11.sp,
-                        color = onPrimaryContainer,
-                        fontWeight = FontWeight.Bold
+                    QuietChip(
+                        text = stringResource(R.string.compress_open_in_unpack, stringResource(R.string.nav_unpack)),
+                        onClick = { onOpenInExtractor(localFile(), safUri()) },
+                        modifier = Modifier.testTag("open_created_archive_button")
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            val ratioPercent = if (progress.totalInputBytes > 0) {
-                (((progress.totalInputBytes - progress.currentOutputBytes).toFloat() / progress.totalInputBytes.toFloat()) * 100f).toInt().coerceAtLeast(0)
-            } else 0
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                ExpressiveBentoTile(
-                    label = stringResource(R.string.compress_bento_input),
-                    value = StorageHelper.formatBytes(progress.totalInputBytes),
-                    accentColor = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-                ExpressiveBentoTile(
-                    label = stringResource(R.string.compress_bento_compressed),
-                    value = StorageHelper.formatBytes(progress.currentOutputBytes),
-                    accentColor = primary,
-                    modifier = Modifier.weight(1f)
-                )
-                ExpressiveBentoTile(
-                    label = stringResource(R.string.compress_bento_reduced),
-                    value = "$ratioPercent%",
-                    accentColor = primary,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Button(
-                onClick = {
-                    val localFile = progress.outputFilePath?.let { File(it) }?.takeIf { it.exists() }
-                    val safUri = progress.outputUriString?.let { Uri.parse(it) }
-                    val shareName = localFile?.name ?: settings.archiveName
-                    StorageHelper.shareFileOrUri(
-                        context = context,
-                        file = localFile,
-                        uri = safUri,
-                        fileName = shareName
-                    )
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .testTag("share_created_zip_button"),
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                )
-            ) {
-                Icon(imageVector = Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.compress_share_archive),
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 13.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            ExpressiveMorphButton(
-                text = stringResource(R.string.compress_open_in_extractor),
-                icon = Icons.Default.Archive,
-                onClick = {
-                    val localFile = progress.outputFilePath?.let { File(it) }?.takeIf { it.exists() }
-                    val safUri = progress.outputUriString?.let { Uri.parse(it) }
-                    onOpenInExtractor(localFile, safUri)
-                },
-                containerColor = primaryContainer,
-                contentColor = onPrimaryContainer,
-                height = 54.dp,
-                modifier = Modifier.fillMaxWidth()
-            )
         }
     }
 }
 
+/** Says why packing ended without an archive. */
 @Composable
-private fun ExpressivePillChip(
-    label: String,
-    selected: Boolean,
-    activeContainer: Color,
-    activeContent: Color,
-    onClick: () -> Unit
+private fun PackingResultCard(
+    icon: ImageVector,
+    iconTint: Color,
+    title: String,
+    body: String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val corner = if (selected) 24.dp else 14.dp
-    val bg = if (selected) activeContainer else MaterialTheme.colorScheme.surfaceContainerLow
-
     Surface(
-        shape = RoundedCornerShape(corner),
-        color = bg,
-        modifier = Modifier
-            .clip(RoundedCornerShape(corner))
-            .clickable(onClick = onClick)
+        modifier = modifier.fillMaxWidth(),
+        shape = PackCardShape,
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = if (selected) activeContent else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-        )
+        Row(modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 8.dp)) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = body,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            RowIconButton(
+                icon = Icons.Default.Close,
+                contentDescription = stringResource(R.string.action_close),
+                onClick = onDismiss
+            )
+        }
     }
 }
