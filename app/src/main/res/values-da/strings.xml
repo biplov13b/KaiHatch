@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s er beskadiget i arkivet, så udpakningen stoppede dér.</string>
     <string name="unpack_damaged_restore_hint">Gendan ZIP-filen, og pak den ud med %1$s for at få de andre filer.</string>
     <string name="unpack_damaged_skipped">Beskadiget i arkivet og sprunget over: %1$s. Alt andet blev pakket ud.</string>
+    <string name="unpack_damaged_kept">Beskadiget i arkivet: %1$s. KaiHatch beholdt det, der kunne læses, så det kan måske ikke åbnes.</string>
     <string name="password_show">Vis adgangskode</string>
     <string name="password_hide">Skjul adgangskode</string>
     <string name="error_selected_file_fallback">Valgt fil</string>

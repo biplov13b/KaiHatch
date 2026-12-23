@@ -20,6 +20,7 @@ import androidx.core.content.FileProvider
 import com.biplov.kaihatch.R
 import com.biplov.kaihatch.engine.ZipCryptoCipher
 import com.biplov.kaihatch.engine.ZipParser
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.ZipEntryInfo
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import java.io.File
@@ -3356,6 +3357,38 @@ object StorageHelper {
         } catch (_: Throwable) {
             false
         }
+    }
+
+    /** Saves an unpacked file to storage and reads back its CRC32 and size. Null when that isn't possible. */
+    fun syncAndMeasureOutput(context: Context?, file: File?, documentUri: Uri?): DamagedCopy? = try {
+        val input = when {
+            file != null -> {
+                java.io.RandomAccessFile(file, "rw").use { it.fd.sync() }
+                java.io.FileInputStream(file)
+            }
+            context != null && documentUri != null -> {
+                // Not every provider can sync, and a readable copy is still worth keeping
+                runCatching {
+                    context.contentResolver.openFileDescriptor(documentUri, "rw")?.use { it.fileDescriptor.sync() }
+                }
+                context.contentResolver.openInputStream(documentUri)
+            }
+            else -> null
+        }
+        input?.use {
+            val crc = java.util.zip.CRC32()
+            val buffer = ByteArray(256 * 1024)
+            var size = 0L
+            while (true) {
+                val read = it.read(buffer)
+                if (read < 0) break
+                crc.update(buffer, 0, read)
+                size += read
+            }
+            DamagedCopy(crc32 = crc.value, size = size)
+        }
+    } catch (_: Exception) {
+        null
     }
 
     fun deleteSafDocument(context: Context, documentUri: Uri): Boolean {

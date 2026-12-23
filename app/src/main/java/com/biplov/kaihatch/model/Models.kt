@@ -637,12 +637,18 @@ enum class UnpackProblem {
     PASSWORD_NEEDED,
     UNSUPPORTED_ENCRYPTION,
 
-    /** Unpacking in place stopped at a damaged file, so nothing before it is lost. */
+    /** Unpacking in place stopped at a file that looks damaged but may only have the wrong password. */
     DAMAGED_FILE,
+
+    /** Unpacking in place kept what it could read of the damaged files and went on. */
+    DAMAGED_FILES_KEPT,
 
     /** Standard unpacked everything except the damaged files. */
     DAMAGED_FILES_SKIPPED
 }
+
+/** What was unpacked of a file that is damaged in the archive. */
+data class DamagedCopy(val crc32: Long, val size: Long)
 
 @Immutable
 data class ExtractionProgress(

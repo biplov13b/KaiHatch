@@ -10,6 +10,7 @@ import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.RestorationCheckpointState
 import com.biplov.kaihatch.model.RestorationPhase
 import com.biplov.kaihatch.model.ResumeJournalState
+import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.ZipEntryInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -48,7 +49,9 @@ object ZipInPlaceRestoreEngine {
             val finalArchiveBytes: Long,
             val remainingEntryCount: Int,
             val isZip64: Boolean,
-            val noRewriteNeeded: Boolean = false
+            val noRewriteNeeded: Boolean = false,
+            /** Names of the damaged files whose unpacked copies were kept. */
+            val damagedFiles: List<String> = emptyList()
         ) : RestoreOutcome()
 
         data class Failed(
@@ -146,6 +149,8 @@ object ZipInPlaceRestoreEngine {
             )
             if (structuralError == null) {
                 onLog?.invoke("[RESTORE] No archive bytes were reclaimed; original ZIP is intact (${StorageHelper.formatBytes(initialPhysicalSize)}).")
+                val keptDamagedFiles =
+                    ResumeJournalManager.loadDamagedCopies(stateFilePath).keys.map { it.substringAfterLast('/') }
                 if (!deferJournalDeletion) {
                     ResumeJournalManager.deleteState(stateFilePath)
                 }
@@ -153,7 +158,8 @@ object ZipInPlaceRestoreEngine {
                     finalArchiveBytes = initialPhysicalSize,
                     remainingEntryCount = allEntries.size,
                     isZip64 = allEntries.any { it.isZip64 },
-                    noRewriteNeeded = true
+                    noRewriteNeeded = true,
+                    damagedFiles = keptDamagedFiles
                 )
             }
         }
@@ -271,6 +277,7 @@ object ZipInPlaceRestoreEngine {
                 currentPhysicalSize < minPayloadEnd
             ) {
                 val recovered = tryCompleteInterruptedStoredEntry(
+                    stateFilePath = stateFilePath,
                     channel = channel,
                     fd = fd,
                     entry = candidate,
@@ -334,13 +341,20 @@ object ZipInPlaceRestoreEngine {
         }
 
         // Validate every remaining entry's Local File Header & payload bounds in [0 .. currentPhysicalSize)
+        // A damaged file that is still in the archive keeps the archive's own CRC32, so it is still found damaged later
+        val damagedCopies = ResumeJournalManager.loadDamagedCopies(stateFilePath)
+        val archiveEntries = if (damagedCopies.isEmpty()) {
+            emptyMap()
+        } else {
+            ResumeJournalManager.loadArchiveIndex(stateFilePath).orEmpty().filter { it.path in damagedCopies }.associateBy { it.path }
+        }
         val lfhHeaderBuf = ByteBuffer.allocate(30).order(ByteOrder.LITTLE_ENDIAN)
         val validatedEntries = ArrayList<ValidatedRemainingEntry>(remainingIndices.size)
         var prevEndOffset = 0L
 
         for (pos in remainingIndices.indices) {
             val origIdx = remainingIndices[pos]
-            val entry = allAscending[origIdx]
+            val entry = allAscending[origIdx].let { archiveEntries[it.path] ?: it }
             if (entry.localHeaderOffset < prevEndOffset) {
                 return RestoreOutcome.Failed(
                     "Invalid overlapping entry offset for '${entry.path}' (${entry.localHeaderOffset} < $prevEndOffset)."
@@ -647,6 +661,8 @@ object ZipInPlaceRestoreEngine {
                 "verifiedEntries=${parsedRestored.size}"
             )
 
+            val damagedFiles = ResumeJournalManager.loadDamagedCopies(stateFilePath).keys.map { it.substringAfterLast('/') }
+
             // Only after full verification succeeds (and descriptor closes cleanly when deferred)
             // do we delete recovery metadata
             if (!deferJournalDeletion) {
@@ -660,7 +676,8 @@ object ZipInPlaceRestoreEngine {
                 finalArchiveBytes = actualFinalSize,
                 remainingEntryCount = validatedEntries.size,
                 isZip64 = archiveNeedsZip64,
-                noRewriteNeeded = false
+                noRewriteNeeded = false,
+                damagedFiles = damagedFiles
             )
         } catch (fault: SimulatedFaultException) {
             throw fault
@@ -831,6 +848,8 @@ object ZipInPlaceRestoreEngine {
                         completedEntries = (resumeState.totalEntries - outcome.remainingEntryCount).coerceAtLeast(0),
                         completedFolders = resumeState.completedFolders,
                         currentFileName = "Restored remaining archive (${outcome.remainingEntryCount} entries intact)",
+                        problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { outcome.damagedFiles.isNotEmpty() },
+                        damagedFiles = outcome.damagedFiles,
                         originalArchiveBytes = resumeState.originalArchiveBytes,
                         currentArchiveBytesOnDisk = outcome.finalArchiveBytes,
                         bytesReclaimed = reclaimed,
@@ -930,6 +949,7 @@ object ZipInPlaceRestoreEngine {
     }
 
     private fun tryCompleteInterruptedStoredEntry(
+        stateFilePath: String,
         channel: FileChannel,
         fd: FileDescriptor?,
         entry: ZipEntryInfo,
@@ -977,7 +997,10 @@ object ZipInPlaceRestoreEngine {
             }
 
             if (!ResumeJournalManager.verifyOutputFileIntegrity(destFile, entry.uncompressedSize, entry.crc32)) {
-                return null
+                // Every byte was copied, so the file was already damaged in the archive. Keep it and save the rest
+                val copy = StorageHelper.syncAndMeasureOutput(null, destFile, null) ?: return null
+                val copies = ResumeJournalManager.loadDamagedCopies(stateFilePath) + (entry.path to copy)
+                if (!ResumeJournalManager.saveDamagedCopies(stateFilePath, copies)) return null
             }
 
             truncateChannelToSize(channel, fd, entry.localHeaderOffset)

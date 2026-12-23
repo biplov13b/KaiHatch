@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s arşivin içinde hasarlı, bu yüzden çıkarma orada durdu.</string>
     <string name="unpack_damaged_restore_hint">Diğer dosyaları almak için ZIP\'i geri yükleyin, ardından %1$s yöntemiyle çıkarın.</string>
     <string name="unpack_damaged_skipped">Arşivde hasarlı olduğu için atlandı: %1$s. Diğer her şey çıkarıldı.</string>
+    <string name="unpack_damaged_kept">Arşivde bozuk: %1$s. KaiHatch okuyabildiği kısmı sakladı, bu yüzden açılmayabilir.</string>
     <string name="password_show">Parolayı göster</string>
     <string name="password_hide">Parolayı gizle</string>
     <string name="error_selected_file_fallback">Seçilen dosya</string>

@@ -11,6 +11,7 @@ import android.os.ParcelFileDescriptor
 import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.ResumeJournalState
 import kotlinx.coroutines.flow.toList
@@ -466,6 +467,53 @@ class SafLocalStorageCompatibilityTest {
      * StorageHelper.takePersistablePermission requests read+write persistable URI permissions
      * without throwing when invoked on a picker URI.
      */
+    @Test
+    fun aDamagedFileInAWritableSafArchiveIsKeptAndTheRestUnpacked() = runBlocking {
+        val archiveFile = File(tempRoot, "damaged_saf.zip")
+        val files = mapOf("a.bin" to ByteArray(300_000) { (it * 7).toByte() }, "b.bin" to ByteArray(300_000) { (it % 251).toByte() })
+        ZipOutputStream(FileOutputStream(archiveFile)).use { zip ->
+            for ((name, data) in files) {
+                zip.putNextEntry(ZipEntry(name).apply {
+                    method = ZipEntry.STORED
+                    size = data.size.toLong()
+                    crc = CRC32().apply { update(data) }.value
+                })
+                zip.write(data)
+                zip.closeEntry()
+            }
+        }
+        val bytes = archiveFile.readBytes()
+        val at = (ZipParser.parseArchive(archiveFile).single { it.path == "b.bin" }.localHeaderOffset + 1000).toInt()
+        bytes[at] = (bytes[at].toInt() xor 0x55).toByte()
+        archiveFile.writeBytes(bytes)
+        val outputDir = File(tempRoot, "damaged_saf_out")
+
+        val last = KaiHatchEngine.extractSafUriZeroCopy(
+            context = context,
+            uri = LocalTestSafProvider.registerFile("damaged_saf", archiveFile, ProviderMode.READ_WRITE_FILE),
+            archiveName = archiveFile.name,
+            entries = ZipParser.parseArchive(archiveFile),
+            targetDir = outputDir,
+            isHatchMode = true
+        ).toList().last()
+
+        assertEquals(last.errorMessage, ExtractionStatus.COMPLETED, last.status)
+        assertEquals(listOf("b.bin"), last.damagedFiles)
+        assertTrue(files.getValue("a.bin").contentEquals(File(outputDir, "a.bin").readBytes()))
+        assertEquals(300_000L, File(outputDir, "b.bin").length())
+    }
+
+    @Test
+    fun anUnpackedDocumentIsMeasuredFromWhatWasSaved() {
+        val data = ByteArray(700_000) { (it % 253).toByte() }
+        val file = File(tempRoot, "document.bin").apply { writeBytes(data) }
+        val uri = LocalTestSafProvider.registerFile("measured", file, ProviderMode.READ_WRITE_FILE)
+        val expected = DamagedCopy(crc32 = CRC32().apply { update(data) }.value, size = data.size.toLong())
+        assertEquals(expected, StorageHelper.syncAndMeasureOutput(context, null, uri))
+        assertEquals(expected, StorageHelper.syncAndMeasureOutput(null, file, null))
+        assertEquals(null, StorageHelper.syncAndMeasureOutput(context, null, Uri.parse("content://missing/file")))
+    }
+
     @Test
     fun takePersistablePermission_invokesContentResolverWithoutCrashing() {
         val dummyFile = File(tempRoot, "perm_test.zip").apply { writeBytes(ByteArray(64)) }

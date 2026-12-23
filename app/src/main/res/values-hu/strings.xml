@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">A(z) %1$s sérült az archívumban, ezért a kicsomagolás ott leállt.</string>
     <string name="unpack_damaged_restore_hint">A többi fájlhoz állítsa vissza a ZIP-et, majd csomagolja ki ezzel a módszerrel: %1$s.</string>
     <string name="unpack_damaged_skipped">Sérült és kihagyva: %1$s. Minden más ki lett csomagolva.</string>
+    <string name="unpack_damaged_kept">Sérült az archívumban: %1$s. A KaiHatch megtartotta, amit el tudott olvasni, ezért lehet, hogy nem nyílik meg.</string>
     <string name="password_show">Jelszó megjelenítése</string>
     <string name="password_hide">Jelszó elrejtése</string>
     <string name="error_selected_file_fallback">Kiválasztott fájl</string>

@@ -2,6 +2,7 @@ package com.biplov.kaihatch.data
 
 import android.content.Context
 import com.biplov.kaihatch.engine.CheckpointableInflateEngine
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.RestorationCheckpointState
 import com.biplov.kaihatch.model.RestorationPhase
 import com.biplov.kaihatch.model.ResumeJournalState
@@ -37,6 +38,7 @@ object ResumeJournalManager {
 
     private const val INDEX_MAGIC = 0x4B484958 // "KHIX"
     private const val INDEX_VERSION = 1
+    private const val DAMAGED_MAGIC = 0x4B484443 // "KHDC"
     private const val CKPT_MAGIC = 0x4B484350 // "KHCP"
     private const val CKPT_VERSION = 2
     private const val RESTORE_CKPT_MAGIC = 0x4B485253 // "KHRS"
@@ -75,6 +77,7 @@ object ResumeJournalManager {
     private fun getIndexFile(stateFilePath: String): File = File("$stateFilePath.index.bin")
     private fun getRestorationCheckpointFile(stateFilePath: String): File = File("$stateFilePath.restore.ckpt")
     private fun getBinaryCheckpointFile(stateFilePath: String): File = File("$stateFilePath.ckpt.bin")
+    private fun getDamagedCopiesFile(stateFilePath: String): File = File("$stateFilePath.damaged.bin")
     private fun getBackupFile(file: File): File = File("${file.absolutePath}.bak")
     private fun getTempFile(file: File): File = File("${file.absolutePath}.tmp")
     private fun getBackupTempFile(file: File): File = File("${file.absolutePath}.bak.tmp")
@@ -317,10 +320,86 @@ object ResumeJournalManager {
      * Returns `null` if no CRC-valid copy exists.
      */
     fun loadInitialIndex(stateFilePath: String): List<ZipEntryInfo>? {
+        val index = loadArchiveIndex(stateFilePath) ?: return null
+        val damaged = loadDamagedCopies(stateFilePath)
+        if (damaged.isEmpty()) return index
+        // The archive's own CRC32 can't match a damaged file, so compare it with the copy that was kept
+        return index.map { entry ->
+            damaged[entry.path]?.let { entry.copy(crc32 = it.crc32, uncompressedSize = it.size) } ?: entry
+        }
+    }
+
+    /** The index exactly as the archive had it, including the CRC32 of files that turned out to be damaged. */
+    fun loadArchiveIndex(stateFilePath: String): List<ZipEntryInfo>? {
         val indexFile = getIndexFile(stateFilePath)
-        readInitialIndexFile(indexFile)?.let { return it }
-        readInitialIndexFile(getBackupFile(indexFile))?.let { return it }
-        return readInitialIndexFile(getTempFile(indexFile))
+        return readInitialIndexFile(indexFile)
+            ?: readInitialIndexFile(getBackupFile(indexFile))
+            ?: readInitialIndexFile(getTempFile(indexFile))
+    }
+
+    /**
+     * Durably records which damaged files were kept while unpacking in place, by path. Must be saved before
+     * their data leaves the archive. Returns false when nothing was recorded.
+     */
+    fun saveDamagedCopies(stateFilePath: String, copies: Map<String, DamagedCopy>): Boolean {
+        return try {
+            val target = getDamagedCopiesFile(stateFilePath)
+            writeAtomicFileWithBackup(target) { fos, beforeFooterSyncHook ->
+                val crc = CRC32()
+                val buffered = BufferedOutputStream(fos)
+                val dos = DataOutputStream(CheckedOutputStream(buffered, crc))
+                dos.writeInt(DAMAGED_MAGIC)
+                dos.writeInt(copies.size)
+                for ((path, copy) in copies) {
+                    dos.writeUTF(path)
+                    dos.writeLong(copy.crc32)
+                    dos.writeLong(copy.size)
+                }
+                dos.flush()
+                beforeFooterSyncHook()
+                DataOutputStream(fos).writeLong(crc.value)
+            } && readDamagedCopiesFile(target) == copies
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun loadDamagedCopies(stateFilePath: String): Map<String, DamagedCopy> {
+        val file = getDamagedCopiesFile(stateFilePath)
+        return readDamagedCopiesFile(file) ?: readDamagedCopiesFile(getBackupFile(file)) ?: emptyMap()
+    }
+
+    private fun readDamagedCopiesFile(file: File): Map<String, DamagedCopy>? {
+        if (!file.exists()) return null
+        return try {
+            FileInputStream(file).use { fis ->
+                val crc = CRC32()
+                val buffered = BufferedInputStream(fis)
+                val dis = DataInputStream(CheckedInputStream(buffered, crc))
+                if (dis.readInt() != DAMAGED_MAGIC) return null
+                val copies = LinkedHashMap<String, DamagedCopy>()
+                repeat(dis.readInt()) {
+                    copies[dis.readUTF()] = DamagedCopy(crc32 = dis.readLong(), size = dis.readLong())
+                }
+                if (DataInputStream(buffered).readLong() == crc.value) copies else null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** Removes the half-done markers of damaged files that were kept, so they can't be mistaken for the next file's. */
+    fun clearMarkersOfDamagedCopies(stateFilePath: String) {
+        val paths = loadDamagedCopies(stateFilePath).keys
+        if (readTailSwapGuard(stateFilePath)?.entryPath in paths) clearTailSwapGuard(stateFilePath)
+        if (readDeflateTailSwapCheckpoint(stateFilePath)?.entryPath in paths) clearDeflateTailSwapCheckpoint(stateFilePath)
+    }
+
+    fun clearDamagedCopies(stateFilePath: String) {
+        val base = getDamagedCopiesFile(stateFilePath)
+        for (f in listOf(base, getBackupFile(base), getTempFile(base), getBackupTempFile(base))) {
+            if (f.exists()) f.delete()
+        }
     }
 
     /**
@@ -776,7 +855,7 @@ object ResumeJournalManager {
      * Enforces fail-closed monotonic preference: if any CRC-valid copy has `overwriteStarted == true`,
      * it strictly takes precedence over any older copy with `overwriteStarted == false`.
      */
-    fun loadTailSwapGuard(stateFilePath: String): TailSwapGuardState? {
+    private fun readTailSwapGuard(stateFilePath: String): TailSwapGuardState? {
         val guardFile = getTailSwapGuardFile(stateFilePath)
         val candidates = listOfNotNull(
             readTailSwapGuardFile(guardFile),
@@ -787,13 +866,17 @@ object ResumeJournalManager {
         return candidates.firstOrNull { it.overwriteStarted } ?: candidates.first()
     }
 
+    /** The guard of a file that is still half done. A damaged file that was already kept is finished. */
+    fun loadTailSwapGuard(stateFilePath: String): TailSwapGuardState? =
+        readTailSwapGuard(stateFilePath)?.takeUnless { it.entryPath in loadDamagedCopies(stateFilePath) }
+
     /**
      * Returns `true` when a committed tail-swap guard artifact exists on disk (primary or `.bak`)
      * but NO valid CRC-verified copy can be loaded. Callers must fail closed (`Unrecoverable`)
      * rather than treating a corrupted guard as absent.
      */
     fun hasCorruptedTailSwapGuard(stateFilePath: String): Boolean {
-        if (loadTailSwapGuard(stateFilePath) != null) return false
+        if (readTailSwapGuard(stateFilePath) != null) return false
         val guardFile = getTailSwapGuardFile(stateFilePath)
         return guardFile.exists() || getBackupFile(guardFile).exists()
     }
@@ -1271,7 +1354,10 @@ object ResumeJournalManager {
     /**
      * Loads and CRC-verifies the active [DeflateTailSwapCheckpoint] from primary, `.bak`, or `.tmp`.
      */
-    fun loadDeflateTailSwapCheckpoint(stateFilePath: String): DeflateTailSwapCheckpoint? {
+    fun loadDeflateTailSwapCheckpoint(stateFilePath: String): DeflateTailSwapCheckpoint? =
+        readDeflateTailSwapCheckpoint(stateFilePath)?.takeUnless { it.entryPath in loadDamagedCopies(stateFilePath) }
+
+    private fun readDeflateTailSwapCheckpoint(stateFilePath: String): DeflateTailSwapCheckpoint? {
         val ckptFile = getDeflateTailSwapCheckpointFile(stateFilePath)
         readDeflateTailSwapCheckpointFile(ckptFile)?.let { return it }
         readDeflateTailSwapCheckpointFile(getBackupFile(ckptFile))?.let { return it }
@@ -1283,7 +1369,7 @@ object ResumeJournalManager {
      * (primary or `.bak`) but no valid CRC-verified copy can be loaded.
      */
     fun hasCorruptedDeflateTailSwapCheckpoint(stateFilePath: String): Boolean {
-        if (loadDeflateTailSwapCheckpoint(stateFilePath) != null) return false
+        if (readDeflateTailSwapCheckpoint(stateFilePath) != null) return false
         val ckptFile = getDeflateTailSwapCheckpointFile(stateFilePath)
         return ckptFile.exists() || getBackupFile(ckptFile).exists()
     }
@@ -2610,7 +2696,8 @@ object ResumeJournalManager {
                 getBinaryCheckpointFile(stateFilePath),
                 getTailSwapGuardFile(stateFilePath),
                 getDeflateTailSwapCheckpointFile(stateFilePath),
-                getRestorationCheckpointFile(stateFilePath)
+                getRestorationCheckpointFile(stateFilePath),
+                getDamagedCopiesFile(stateFilePath)
             )
             for (base in baseFiles) {
                 for (f in listOf(base, getBackupFile(base), getTempFile(base), getBackupTempFile(base))) {

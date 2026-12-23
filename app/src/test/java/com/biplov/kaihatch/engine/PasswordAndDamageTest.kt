@@ -10,6 +10,7 @@ import com.biplov.kaihatch.model.CompressionStatus
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.UnpackProblem
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -26,6 +27,7 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Random
+import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -179,19 +181,34 @@ class PasswordAndDamageTest {
         assertEquals(2, found)
     }
 
-    private fun damagedZip(files: Map<String, ByteArray> = contents): File {
+    private fun damagedZip(
+        files: Map<String, ByteArray> = contents,
+        storedPath: String? = null,
+        damaged: Set<String> = setOf("b_broken.bin")
+    ): File {
         val archive = File(workDir, "damaged.zip")
         ZipOutputStream(archive.outputStream()).use { zip ->
             files.forEach { (path, data) ->
-                zip.putNextEntry(ZipEntry(path))
+                zip.putNextEntry(ZipEntry(path).apply {
+                    if (path == storedPath) {
+                        method = ZipEntry.STORED
+                        size = data.size.toLong()
+                        crc = CRC32().apply { update(data) }.value
+                    }
+                })
                 zip.write(data)
                 zip.closeEntry()
             }
         }
+        return damage(archive, damaged)
+    }
+
+    private fun damage(archive: File, damaged: Set<String>): File {
         val bytes = archive.readBytes()
-        val broken = ZipParser.parseArchive(archive).single { it.path == "b_broken.bin" }
-        val middle = (broken.localHeaderOffset + broken.compressedSize / 2).toInt()
-        for (i in middle until middle + 64) bytes[i] = (bytes[i].toInt() xor 0x55).toByte()
+        for (broken in ZipParser.parseArchive(archive).filter { it.path in damaged }) {
+            val middle = (broken.localHeaderOffset + 30 + broken.path.length + broken.compressedSize / 2).toInt()
+            for (i in middle until minOf(middle + 64, bytes.size)) bytes[i] = (bytes[i].toInt() xor 0x55).toByte()
+        }
         archive.writeBytes(bytes)
         return archive
     }
@@ -217,33 +234,242 @@ class PasswordAndDamageTest {
         assertTrue(last.problemText(context, canRestore = false)!!.contains("b_broken.bin"))
     }
 
-    @Test
-    fun inPlaceStopsAtADamagedFileAndTheRestCanBeSaved() = restoreThenStandard(contents, 4)
-
-    @Test
-    fun theRestCanBeSavedWhenTheDamagedFileIsLarge() =
-        restoreThenStandard(contents + ("b_broken.bin" to random(9L, 6_000_000)), 4)
-
-    @Test
-    fun theRestCanBeSavedWhenTheDamagedFileIsLargeAndPacksWell() {
+    private val kept = "b_broken.bin"
+    private val largeStored = random(9L, 9_000_000)
+    private val largeDeflated by lazy {
         val words = Random(5L)
-        val text = buildString { while (length < 30_000_000) append(words.nextInt(1_000_000)).append(' ') }
-        restoreThenStandard(contents + ("b_broken.bin" to text.toByteArray()), 4)
+        buildString { while (length < 14_000_000) append(words.nextInt(1_000_000)).append(' ') }.toByteArray()
     }
 
-    private fun restoreThenStandard(files: Map<String, ByteArray>, total: Int) = runBlocking {
-        val archive = damagedZip(files)
-        val stopped = unpack(archive, inPlace = true)
-        assertEquals(ExtractionStatus.ERROR, stopped.status)
-        assertEquals(stopped.errorMessage, UnpackProblem.DAMAGED_FILE, stopped.problem)
-        assertEquals(listOf("b_broken.bin"), stopped.damagedFiles)
-        val saved = ResumeJournalManager.loadPendingStates(context).single { it.archivePath == archive.absolutePath }
-        assertEquals(total, saved.totalFiles)
+    /** A small file, a large stored one and a large packed one, damaged in the data or in the packing itself. */
+    private fun damagedArchives(): Map<String, () -> File> = linkedMapOf(
+        "small" to { damagedZip() },
+        "small stored" to { damagedZip(storedPath = kept) },
+        "large stored" to { damagedZip(contents + (kept to largeStored), storedPath = kept) },
+        "large deflated" to { damagedZip(contents + (kept to largeDeflated)) }
+    )
 
-        val restored = KaiHatchEngine.restoreInterruptedZipArchive(context, saved).toList().last()
+    private fun pending(archive: File) =
+        ResumeJournalManager.loadPendingStates(context).filter { it.archivePath == archive.absolutePath }
+
+    private fun assertKept(name: String, result: ExtractionProgress) {
+        assertEquals("$name: ${result.errorMessage}", UnpackProblem.DAMAGED_FILES_KEPT, result.problem)
+        assertEquals(name, listOf(kept), result.damagedFiles)
+        if (result.status == ExtractionStatus.COMPLETED) assertFalse(name, result.isCrcValid)
+        assertTrue(name, result.problemText(context, canRestore = false)!!.contains(kept))
+        assertTrue(name, File(outputDir, kept).exists())
+    }
+
+    private fun assertOthersUnpacked(name: String) = contents.filterKeys { it != kept }.forEach { (path, bytes) ->
+        assertArrayEquals("$name $path", bytes, File(outputDir, path).readBytes())
+    }
+
+    private fun startOver() {
+        outputDir.deleteRecursively()
+        File(context.filesDir, "journals").deleteRecursively()
+        workDir.listFiles()?.forEach { it.deleteRecursively() }
+    }
+
+    @Test
+    fun inPlaceKeepsADamagedFileAndUnpacksTheRest() {
+        for ((name, create) in damagedArchives()) {
+            val archive = create()
+            val last = unpack(archive, inPlace = true)
+            assertEquals("$name: ${last.errorMessage}", ExtractionStatus.COMPLETED, last.status)
+            assertKept(name, last)
+            assertOthersUnpacked(name)
+            assertEquals(name, 4, last.completedFiles)
+            assertFalse(name, archive.exists() && archive.length() > 0L)
+            assertTrue(name, pending(archive).isEmpty())
+            startOver()
+        }
+    }
+
+    @Test
+    fun aStoredDamagedFileKeepsAllItsData() {
+        val archive = damagedZip(contents + (kept to largeStored), storedPath = kept)
+        val inArchive = largeStored.copyOf()
+        val entry = ZipParser.parseArchive(archive).single { it.path == kept }
+        val at = (entry.localHeaderOffset + 30 + kept.length + entry.compressedSize / 2).toInt()
+        val payload = (entry.localHeaderOffset + 30 + kept.length).toInt()
+        for (i in at - payload until at - payload + 64) inArchive[i] = (inArchive[i].toInt() xor 0x55).toByte()
+        unpack(archive, inPlace = true)
+        assertArrayEquals(inArchive, File(outputDir, kept).readBytes())
+    }
+
+    /** The app can be closed at any moment. Every moment must end with the same files, by resuming or by restoring. */
+    private fun closeEverywhere(create: () -> File, name: String, restore: Boolean) = runBlocking {
+        val points = listOf(
+            DestructivePoint.AFTER_CD_TRUNCATE,
+            DestructivePoint.BEFORE_STORED_SLICE_TRUNCATE,
+            DestructivePoint.AFTER_STORED_SLICE_TRUNCATE,
+            DestructivePoint.BEFORE_TAILSWAP_PWRITE,
+            DestructivePoint.AFTER_TAILSWAP_PREPARED_CKPT,
+            DestructivePoint.AFTER_TAILSWAP_RELOCATED_CKPT_BEFORE_TRUNCATE,
+            DestructivePoint.AFTER_TAILSWAP_TRUNCATE,
+            DestructivePoint.AFTER_TAILSWAP_COMMITTED_CKPT,
+            DestructivePoint.BEFORE_WINDOW_TRUNCATE,
+            DestructivePoint.AFTER_WINDOW_TRUNCATE_BEFORE_JOURNAL,
+            DestructivePoint.AFTER_JOURNAL_SAVE,
+            DestructivePoint.AFTER_DAMAGED_COPY_SAVED
+        )
+        val packed = create().readBytes()
+        var closed = 0
+        for (point in points) for (occurrence in 1..4) {
+            val label = "$name closed at $point #$occurrence"
+            val archive = File(workDir, "damaged.zip").apply { writeBytes(packed) }
+            val injector = RecordingFaultInjector(triggerPoint = point, triggerOnOccurrence = occurrence)
+            KaiHatchEngine.faultInjector = injector
+            val last = try {
+                runCatching { unpack(archive, inPlace = true) }.getOrNull()
+            } finally {
+                KaiHatchEngine.faultInjector = TruncationFaultInjector.NoOp
+            }
+            val saved = pending(archive).singleOrNull()
+            if (last?.status == ExtractionStatus.COMPLETED || saved == null) {
+                startOver()
+                break
+            }
+            closed++
+            val canRestore = ResumeJournalManager.assessRestoreEligibility(saved, context) is
+                ResumeJournalManager.RestoreEligibility.Restorable
+            if (restore && canRestore) {
+                val restored = KaiHatchEngine.restoreInterruptedZipArchive(context, saved).toList().last()
+                assertFalse("$label: ${restored.errorMessage}", restored.status == ExtractionStatus.ERROR)
+                val left = ZipParser.parseArchive(archive).map { it.path }
+                contents.filterKeys { it != kept && it !in left }.forEach { (path, bytes) ->
+                    assertArrayEquals("$label $path", bytes, File(outputDir, path).readBytes())
+                }
+                if (kept in left) {
+                    // Still in the ZIP, so it must still be found damaged there
+                    assertEquals(label, UnpackProblem.DAMAGED_FILES_SKIPPED, unpack(archive, inPlace = false).problem)
+                } else {
+                    assertKept(label, restored)
+                    val rest = unpack(archive, inPlace = false)
+                    assertEquals("$label: ${rest.errorMessage}", ExtractionStatus.COMPLETED, rest.status)
+                }
+            } else {
+                val everythingWasDone = archive.length() == 0L
+                val resumed = KaiHatchEngine.resumeInterruptedExtraction(context, saved).toList().last()
+                if (everythingWasDone) {
+                    // Closed after the last cut: there is nothing to resume, and every file is already saved
+                    assertTrue(label, resumed.errorMessage.orEmpty().contains("already verified on disk"))
+                    assertTrue(label, File(outputDir, kept).exists())
+                    assertOthersUnpacked(label)
+                    startOver()
+                    continue
+                }
+                assertEquals("$label: ${resumed.errorMessage}", ExtractionStatus.COMPLETED, resumed.status)
+                assertKept(label, resumed)
+            }
+            assertOthersUnpacked(label)
+            startOver()
+        }
+        println("CLOSED $name restore=$restore: $closed moments")
+        assertTrue(name, closed > 0)
+    }
+
+    @Test
+    fun closingTheAppThenResumingSmall() = closeEverywhere(damagedArchives().getValue("small"), "small", false)
+
+    @Test
+    fun closingTheAppThenResumingLargeStored() =
+        closeEverywhere(damagedArchives().getValue("large stored"), "large stored", false)
+
+    @Test
+    fun closingTheAppThenResumingLargeDeflated() =
+        closeEverywhere(damagedArchives().getValue("large deflated"), "large deflated", false)
+
+    @Test
+    fun closingTheAppThenRestoringSmall() = closeEverywhere(damagedArchives().getValue("small"), "small", true)
+
+    @Test
+    fun closingTheAppThenRestoringLargeStored() =
+        closeEverywhere(damagedArchives().getValue("large stored"), "large stored", true)
+
+    @Test
+    fun closingTheAppThenRestoringLargeDeflated() =
+        closeEverywhere(damagedArchives().getValue("large deflated"), "large deflated", true)
+
+    @Test
+    fun stoppingAfterADamagedFileSavesTheRest() = runBlocking {
+        val before = (1..4).associate { "0_big_$it.bin" to random(20L + it, 6_000_000) }
+        for ((name, content) in mapOf("small" to contents.getValue(kept), "large" to largeStored)) {
+            val archive = damagedZip(before + contents + (kept to content))
+            val controller = ExtractionPauseController()
+            val last = KaiHatchEngine.extractArchive(
+                archiveFile = archive,
+                targetDir = outputDir,
+                isHatchMode = true,
+                context = context,
+                pauseController = controller
+            ).onEach { if (!it.isCrcValid && it.status == ExtractionStatus.EXTRACTING) controller.cancel() }.toList().last()
+            assertEquals("$name: ${last.errorMessage}", ExtractionStatus.CANCELLED, last.status)
+            assertKept(name, last)
+            assertTrue(name, pending(archive).isEmpty())
+            val left = ZipParser.parseArchive(archive).map { it.path }
+            assertTrue("$name $left", left.isNotEmpty() && kept !in left)
+            val rest = unpack(archive, inPlace = false)
+            assertEquals("$name: ${rest.errorMessage}", ExtractionStatus.COMPLETED, rest.status)
+            (before + contents).filterKeys { it != kept }.forEach { (path, bytes) ->
+                assertArrayEquals("$name $path", bytes, File(outputDir, path).readBytes())
+            }
+            startOver()
+        }
+    }
+
+    @Test
+    fun aDamagedFileBehindTheRightPasswordIsKept() {
+        val archive = damage(protectedZip(), setOf(kept))
+        val last = unpack(archive, inPlace = true, password = "right")
+        assertEquals(last.errorMessage, ExtractionStatus.COMPLETED, last.status)
+        assertKept("password", last)
+        assertOthersUnpacked("password")
+    }
+
+    /** With one or two locked files the password isn't proven, so nothing may be given up. */
+    @Test
+    fun aDamagedFileBehindAnUnprovenPasswordLosesNothing() {
+        val archive = damage(protectedZip(mapOf("a.bin" to random(1L, 300_000), kept to random(2L, 300_000))), setOf("a.bin", kept))
+        val before = archive.readBytes()
+        val last = unpack(archive, inPlace = true, password = "right")
+        assertEquals(ExtractionStatus.ERROR, last.status)
+        val payload = ZipParser.parseArchive(File(workDir, "copy.zip").apply { writeBytes(before) })
+            .maxOf { it.localHeaderOffset + 30 + it.path.length + it.compressedSize }.toInt()
+        assertArrayEquals(before.copyOf(payload), archive.readBytes().copyOf(payload))
+    }
+
+    @Test
+    fun everyFileCanBeDamaged() {
+        val archive = damagedZip(damaged = contents.keys)
+        val last = unpack(archive, inPlace = true)
+        assertEquals(last.errorMessage, ExtractionStatus.COMPLETED, last.status)
+        assertEquals(contents.keys, last.damagedFiles.toSet())
+        assertEquals(4, last.damagedFiles.size)
+    }
+
+    @Test
+    fun aHealthyArchiveReportsNoDamage() {
+        val archive = damagedZip(contents + (kept to largeDeflated), damaged = emptySet())
+        val last = unpack(archive, inPlace = true)
+        assertEquals(last.errorMessage, ExtractionStatus.COMPLETED, last.status)
+        assertEquals(null, last.problem)
+        assertTrue(last.isCrcValid)
+        assertArrayEquals(largeDeflated, File(outputDir, kept).readBytes())
+    }
+
+    /** An unknown compression method can't be read, but its data is fine, so it must stay in the archive. */
+    @Test
+    fun anUnknownCompressionMethodStopsWithoutLosingTheFile() {
+        val archive = damagedZip()
+        val bytes = archive.readBytes()
+        patchHeaders(bytes, kept) { buffer, header, central -> buffer.putShort(header + if (central) 10 else 8, 12) }
+        archive.writeBytes(bytes)
+        val last = unpack(archive, inPlace = true)
+        assertEquals(ExtractionStatus.ERROR, last.status)
+        val saved = pending(archive).single()
+        val restored = KaiHatchEngine.restoreInterruptedZipArchive(context, saved).let { runBlocking { it.toList().last() } }
         assertFalse(restored.errorMessage, restored.status == ExtractionStatus.ERROR)
-        val last = unpack(archive, inPlace = false)
-        assertEquals(last.errorMessage, UnpackProblem.DAMAGED_FILES_SKIPPED, last.problem)
-        assertOnlyTheDamagedFileIsMissing()
+        assertTrue(ZipParser.parseArchive(archive).any { it.path == kept })
     }
 }

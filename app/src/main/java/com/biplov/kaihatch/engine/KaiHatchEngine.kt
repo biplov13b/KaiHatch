@@ -9,6 +9,7 @@ import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.data.StorageHelper
 import com.biplov.kaihatch.data.TargetOutput
 import com.biplov.kaihatch.model.ArchiveFormat
+import com.biplov.kaihatch.model.DamagedCopy
 import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.ResumeJournalState
@@ -42,6 +43,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -1123,6 +1125,33 @@ object KaiHatchEngine {
                 }
             }
 
+            // The app may have closed after a damaged file was kept but before it was counted as done
+            for (path in ResumeJournalManager.loadDamagedCopies(resumeState.stateFilePath).keys) {
+                val meta = indexByPath[path]
+                if (meta == null || path in verifiedCompleted) continue
+                val isIntact = if (isDirectPosixTarget) {
+                    ResumeJournalManager.verifyOutputFileIntegrity(
+                        file = resolveSafeDestFile(targetDir, path),
+                        expectedSize = meta.uncompressedSize,
+                        expectedCrc32 = meta.crc32
+                    )
+                } else {
+                    resumeTreeUri != null && effectiveSafFolderDocUri != null &&
+                        StorageHelper.verifySafOutputFileIntegrity(
+                            context = context,
+                            treeUri = resumeTreeUri,
+                            rootFolderDocUri = effectiveSafFolderDocUri,
+                            relativePath = path,
+                            expectedSize = meta.uncompressedSize,
+                            expectedCrc32 = meta.crc32
+                        )
+                }
+                if (isIntact) {
+                    verifiedCompleted.add(path)
+                    reQueuedEntries.removeAll { it.path == path }
+                }
+            }
+
             val effectiveRemaining = if (fullIndex != null) {
                 fullIndex.filter { !verifiedCompleted.contains(it.path) }
             } else {
@@ -1235,6 +1264,7 @@ object KaiHatchEngine {
                                 pauseController = pauseController,
                                 allowMutatedDeflateTransactionRecovery = allowMutatedDeflateTransactionRecovery,
                                 stopAfterDeflateEntryPathForRestore = stopAfterDeflateEntryPathForRestore,
+                                isResuming = true,
                                 onFinalTruncateDelete = {},
                                 onReadyToComplete = { completed -> pendingCompletion = completed }
                             ).collect { progress ->
@@ -1340,6 +1370,7 @@ object KaiHatchEngine {
                             pauseController = pauseController,
                             allowMutatedDeflateTransactionRecovery = allowMutatedDeflateTransactionRecovery,
                             stopAfterDeflateEntryPathForRestore = stopAfterDeflateEntryPathForRestore,
+                            isResuming = true,
                             onFinalTruncateDelete = {},
                             onReadyToComplete = { completed -> pendingCompletion = completed }
                         ).collect { progress ->
@@ -2306,7 +2337,7 @@ object KaiHatchEngine {
      * Checks the password against the encrypted files without writing anything, so a wrong one is found
      * before unpacking in place removes any part of the archive.
      */
-    private suspend fun findPasswordProblem(
+    private fun findPasswordProblem(
         channel: FileChannel,
         format: ArchiveFormat,
         entries: List<ZipEntryInfo>,
@@ -2354,39 +2385,27 @@ object KaiHatchEngine {
         return if (matches) cipher to payloadOffset + 12L else null
     }
 
-    private suspend fun decryptsToItsCrc(
+    private fun decryptsToItsCrc(
         channel: FileChannel,
         format: ArchiveFormat,
         entry: ZipEntryInfo,
         password: String
     ): Boolean {
         val (cipher, start) = openDecrypted(channel, format, entry, password) ?: return false
-        return matchesItsCrc(channel, entry, start, entry.compressedSize - 12L, cipher)
-    }
-
-    /** Reads the packed data of [entry] and compares it with its CRC32. Writes nothing. */
-    private suspend fun matchesItsCrc(
-        channel: FileChannel,
-        entry: ZipEntryInfo,
-        start: Long,
-        length: Long,
-        cipher: ZipCryptoCipher? = null,
-        onRead: suspend (Int) -> Unit = {}
-    ): Boolean {
         val crc = CRC32()
         val input = ByteArray(256 * 1024)
         val output = ByteArray(256 * 1024)
         val inflater = if (entry.compressionMethod == 8) Inflater(true) else null
         try {
             var position = start
-            var remaining = length
+            var remaining = entry.compressedSize - 12L
             while (remaining > 0L) {
                 val buffer = ByteBuffer.wrap(input, 0, minOf(remaining, input.size.toLong()).toInt())
                 val read = readChannelAtPosition(channel, buffer, position)
                 if (read <= 0) return false
                 position += read
                 remaining -= read
-                cipher?.decryptBytesInPlace(input, 0, read)
+                cipher.decryptBytesInPlace(input, 0, read)
                 if (inflater == null) {
                     crc.update(input, 0, read)
                 } else {
@@ -2397,7 +2416,6 @@ object KaiHatchEngine {
                         crc.update(output, 0, count)
                     }
                 }
-                onRead(read)
             }
         } catch (_: DataFormatException) {
             return false
@@ -2430,6 +2448,7 @@ object KaiHatchEngine {
         pauseController: ExtractionPauseController? = null,
         allowMutatedDeflateTransactionRecovery: Boolean = false,
         stopAfterDeflateEntryPathForRestore: String? = null,
+        isResuming: Boolean = false,
         onFinalTruncateDelete: () -> Unit,
         onReadyToComplete: ((ExtractionProgress) -> Unit)? = null
     ): Flow<ExtractionProgress> = channelFlow {
@@ -2577,6 +2596,8 @@ object KaiHatchEngine {
             }
         }
 
+        val damagedFiles = ConcurrentLinkedQueue<String>()
+
         fun buildSnapshotProgress(
             status: ExtractionStatus,
             entryName: String = activeFileNameRef.get(),
@@ -2604,7 +2625,7 @@ object KaiHatchEngine {
                 currentFileTotalBytes = entryTotal,
                 totalUncompressedBytes = totalUncompressedBytes,
                 currentEntryCrc = entryCrc,
-                isCrcValid = true,
+                isCrcValid = damagedFiles.isEmpty(),
                 originalArchiveBytes = originalArchiveSize,
                 currentArchiveBytesOnDisk = diskBytesNow,
                 bytesExtracted = atomicBytesExtracted.get(),
@@ -2650,7 +2671,11 @@ object KaiHatchEngine {
             if (canUseResumeJournal) {
                 var indexSaved = true
                 if (initialCompletedPaths.isEmpty()) {
-                    indexSaved = ResumeJournalManager.saveInitialIndex(stateFilePath, orderedEntries)
+                    if (!isResuming) ResumeJournalManager.clearDamagedCopies(stateFilePath)
+                    // With a damaged file recorded, the saved index is needed as it is
+                    if (ResumeJournalManager.loadDamagedCopies(stateFilePath).isEmpty()) {
+                        indexSaved = ResumeJournalManager.saveInitialIndex(stateFilePath, orderedEntries)
+                    }
                 }
                 commitJournalCheckpoint(
                     targetArchiveBytes = currentDiskBytes,
@@ -2732,6 +2757,56 @@ object KaiHatchEngine {
                     )
                 )
             }
+        }
+
+        val fatalError = AtomicReference<String?>(null)
+        val stoppedAtDamagedFile = AtomicReference<String?>(null)
+        val firstDamageDetail = AtomicReference<String?>(null)
+        val damagedCopies = LinkedHashMap<String, DamagedCopy>()
+        if (isHatchMode) {
+            damagedCopies.putAll(ResumeJournalManager.loadDamagedCopies(stateFilePath))
+            damagedCopies.keys.forEach { damagedFiles.add(it.substringAfterLast('/')) }
+            ResumeJournalManager.clearMarkersOfDamagedCopies(stateFilePath)
+        }
+        // Each file lets about 1 in 256 wrong passwords through, so three that accepted it are proof enough
+        val passwordIsRight = AtomicBoolean(
+            orderedEntries.count {
+                it.isEncrypted && !it.isDirectory && it.crc32 != 0L && it.compressedSize >= 12L &&
+                    it.localHeaderOffset + it.compressedSize <= currentDiskBytes
+            } >= 3
+        )
+
+        /** Standard keeps the archive, so it can skip a damaged file. In place stops when it couldn't keep a copy. */
+        fun stopsUnpacking(outcome: SingleEntryOutcome.Error): Boolean {
+            if (outcome.damagedFile != null && !isHatchMode) {
+                damagedFiles.add(outcome.damagedFile)
+                firstDamageDetail.compareAndSet(null, outcome.message)
+                return false
+            }
+            if (fatalError.compareAndSet(null, outcome.message)) stoppedAtDamagedFile.set(outcome.damagedFile)
+            return true
+        }
+
+        /**
+         * Unpacking in place removes a file's data as it goes, so what was read of a damaged file is kept and
+         * recorded, and unpacking goes on. Returns the CRC32 of the kept copy, or null when it must stop instead:
+         * a wrong password or an unknown compression method also looks like damage, but the data is fine.
+         */
+        fun keepDamagedCopy(entry: ZipEntryInfo, output: TargetOutput?, reason: String): Long? {
+            val isKnown = synchronized(journalCommitLock) { entry.path in damagedCopies }
+            val isRealDamage = isKnown || (format == ArchiveFormat.ZIP || format == ArchiveFormat.APK) &&
+                entry.crc32 != 0L &&
+                (entry.compressionMethod == 0 || entry.compressionMethod == 8) &&
+                (!entry.isEncrypted || passwordIsRight.get())
+            if (!isHatchMode || !isRealDamage || output == null) return null
+            val copy = StorageHelper.syncAndMeasureOutput(context, output.localFile, output.documentUri) ?: return null
+            synchronized(journalCommitLock) {
+                if (!ResumeJournalManager.saveDamagedCopies(stateFilePath, damagedCopies + (entry.path to copy))) return null
+                if (damagedCopies.put(entry.path, copy) == null) damagedFiles.add(entry.name)
+            }
+            faultInjector.onPoint(DestructivePoint.AFTER_DAMAGED_COPY_SAVED, diskBytesVolatile, entry.path)
+            logJournal("DAMAGED: ${entry.name} -> $reason. Kept ${formatSize(copy.size)} of ${formatSize(entry.uncompressedSize)} and went on.")
+            return copy.crc32
         }
 
         suspend fun extractSingleEntryPositional(
@@ -2998,8 +3073,16 @@ object KaiHatchEngine {
                     targetOut?.close()
                 } catch (_: Throwable) {
                 }
-                quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
+                val keptCrc = if (t is DataFormatException) keepDamagedCopy(entry, targetOut, errDetail) else null
+                if (keptCrc != null) {
+                    verifiedEntryCrcs[entry.path] = keptCrc
+                    if (completedPaths.add(entry.path)) {
+                        atomicCompletedCount.incrementAndGet()
+                    }
+                    return SingleEntryOutcome.Success(entry, entryOffset, keptCrc, true)
+                }
+                quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 logJournal("DECOMPRESSION ERROR: ${entry.name} -> [${t.javaClass.simpleName}] $errDetail")
                 return SingleEntryOutcome.Error(
                     "Decompression failed for '${entry.name}': $errDetail",
@@ -3015,22 +3098,24 @@ object KaiHatchEngine {
             val calculatedCrc = crc.value
             val isSizeMatch = entryBytesWritten == entry.uncompressedSize
             val isCrcMatch = isSizeMatch && (format == ArchiveFormat.TAR || entry.crc32 == 0L || entry.crc32 == calculatedCrc)
-            if (!isCrcMatch) {
+            val keptCrc = if (isCrcMatch) null else keepDamagedCopy(entry, targetOut, "CRC32 mismatch")
+            if (!isCrcMatch && keptCrc == null) {
                 quarantineOutputFile(targetOut?.localFile, context, targetOut?.documentUri)
                 logJournal("CRC MISMATCH: ${entry.name} expected ${entry.crcHex} (${entry.uncompressedSize} B) got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)")
                 return SingleEntryOutcome.Error(
                     "CRC32 verification failed for '${entry.name}': expected ${entry.crcHex} (${entry.uncompressedSize} B), got 0x${String.format("%08X", calculatedCrc)} ($entryBytesWritten B)",
                     damagedFile = entry.name
                 )
-            } else if (orderedEntries.size <= 250 || entryIdx % 50 == 0 || entry.uncompressedSize >= 1024 * 1024) {
+            } else if (keptCrc == null && (orderedEntries.size <= 250 || entryIdx % 50 == 0 || entry.uncompressedSize >= 1024 * 1024)) {
                 logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
             }
 
-            verifiedEntryCrcs[entry.path] = calculatedCrc
+            if (isCrcMatch && entry.isEncrypted && entry.crc32 != 0L) passwordIsRight.set(true)
+            verifiedEntryCrcs[entry.path] = keptCrc ?: calculatedCrc
             if (completedPaths.add(entry.path)) {
                 atomicCompletedCount.incrementAndGet()
             }
-            return SingleEntryOutcome.Success(entry, entryOffset, calculatedCrc, true)
+            return SingleEntryOutcome.Success(entry, entryOffset, keptCrc ?: calculatedCrc, true)
         }
 
         // Partition entries into execution windows:
@@ -3103,21 +3188,6 @@ object KaiHatchEngine {
             if (currentWindow.isNotEmpty()) {
                 executionWindows.add(currentWindow)
             }
-        }
-
-        val fatalError = AtomicReference<String?>(null)
-        val damagedFiles = ConcurrentLinkedQueue<String>()
-        val firstDamageDetail = AtomicReference<String?>(null)
-
-        /** Standard keeps the archive, so it can skip a damaged file. In place stops, because going on would delete it. */
-        fun stopsUnpacking(outcome: SingleEntryOutcome.Error): Boolean {
-            outcome.damagedFile?.let {
-                damagedFiles.add(it)
-                firstDamageDetail.compareAndSet(null, outcome.message)
-            }
-            if (outcome.damagedFile != null && !isHatchMode) return false
-            fatalError.compareAndSet(null, outcome.message)
-            return true
         }
 
         try {
@@ -3233,52 +3303,6 @@ object KaiHatchEngine {
                 val entryOffset = entry.localHeaderOffset
                 val payloadOffset = resolvePayloadOffsetPositional(channel, format, entry)
                 val compressedPayloadSize = entry.compressedSize.coerceAtLeast(0L)
-
-                // A large file is removed from the archive while it unpacks, so damage found at the end would be too
-                // late: the file would be gone and the ones before it stuck. Check it first, unless it is half done.
-                val isHalfDone = payloadOffset + compressedPayloadSize > currentDiskBytes ||
-                    ResumeJournalManager.loadTailSwapGuard(stateFilePath) != null ||
-                    ResumeJournalManager.hasCorruptedTailSwapGuard(stateFilePath) ||
-                    ResumeJournalManager.loadDeflateTailSwapCheckpoint(stateFilePath) != null ||
-                    ResumeJournalManager.hasCorruptedDeflateTailSwapCheckpoint(stateFilePath)
-                if (format != ArchiveFormat.TAR && entry.crc32 != 0L && !isHalfDone) {
-                    val isIntact = matchesItsCrc(channel, entry, payloadOffset, compressedPayloadSize) { read ->
-                        atomicBytesSinceSpeedCheck.addAndGet(read.toLong())
-                        updateSpeedAndMaybeEmit(
-                            entryName = entry.name,
-                            entryWritten = 0L,
-                            entryTotal = entry.uncompressedSize,
-                            entryCrc = entry.crc32
-                        )
-                        pauseController?.checkpoint()
-                    }
-                    if (!isIntact) {
-                        val stateDesc = describeArchiveConsumptionState(
-                            isHatchMode = isHatchMode,
-                            originalSize = originalArchiveSize,
-                            currentDiskBytes = currentDiskBytes,
-                            bytesReclaimed = bytesReclaimed,
-                            payloadModifiedOrTruncated = payloadConsumedInPlace,
-                            verifiedFilesCount = completedPaths.size
-                        )
-                        val fullErr = "CRC32 verification failed for '${entry.name}' before unpacking it [$stateDesc]"
-                        logJournal("INTEGRITY HALT: $fullErr")
-                        send(
-                            buildSnapshotProgress(
-                                status = ExtractionStatus.ERROR,
-                                diskBytesNow = currentDiskBytes,
-                                reclaimedNow = bytesReclaimed,
-                                speedNow = 0L
-                            ).copy(
-                                isCrcValid = false,
-                                errorMessage = fullErr,
-                                problem = UnpackProblem.DAMAGED_FILE,
-                                damagedFiles = listOf(entry.name)
-                            )
-                        )
-                        return@channelFlow
-                    }
-                }
 
                 // Reclaim any trailing bytes after this entry's payload before chunking
                 val entryPayloadEnd = payloadOffset + compressedPayloadSize
@@ -3689,8 +3713,13 @@ object KaiHatchEngine {
                     val isStoredCrcValid = isStoredSizeValid &&
                             actualStoredCrc >= 0L &&
                             (format == ArchiveFormat.TAR || entry.crc32 == 0L || actualStoredCrc == entry.crc32)
-                    if (!isStoredCrcValid) {
-                        quarantineOutputFile(destFile ?: storedTargetOut?.localFile, context, storedTargetOut?.documentUri)
+                    val keptCrc = if (!isStoredCrcValid && isStoredSizeValid) {
+                        keepDamagedCopy(entry, storedTargetOut, "CRC32 mismatch")
+                    } else {
+                        null
+                    }
+                    if (!isStoredCrcValid && keptCrc == null) {
+                        // The archive may no longer have this data, so the unpacked copy stays
                         val stateDesc = describeArchiveConsumptionState(
                             isHatchMode = isHatchMode,
                             originalSize = originalArchiveSize,
@@ -3720,11 +3749,13 @@ object KaiHatchEngine {
                         return@channelFlow
                     }
 
-                    verifiedEntryCrcs[entry.path] = actualStoredCrc
+                    verifiedEntryCrcs[entry.path] = keptCrc ?: actualStoredCrc
                     if (completedPaths.add(entry.path)) {
                         atomicCompletedCount.incrementAndGet()
                     }
-                    logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
+                    if (keptCrc == null) {
+                        logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
+                    }
 
                     // Commit journal checkpoint BEFORE truncating the final STORED slice & Local File Header!
                     val targetFinalSlice = entryOffset.coerceAtLeast(0L)
@@ -4019,6 +4050,7 @@ object KaiHatchEngine {
                         val crc = CRC32()
                         var entryBytesWritten = 0L
                         var hasMutatedCurrentDeflateArchive = false
+                        var keptCrc: Long? = null
                         var startChunk = 0
                         var resumedFromTransactionCheckpoint = false
                         var recoveredSafTargetOutput: TargetOutput? = null
@@ -4712,37 +4744,46 @@ object KaiHatchEngine {
                                 targetOut?.close()
                             } catch (_: Throwable) {
                             }
-                            if (!hasMutatedCurrentDeflateArchive) {
-                                quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
-                            }
-                            val stateDesc = describeArchiveConsumptionState(
-                                isHatchMode = isHatchMode,
-                                originalSize = originalArchiveSize,
-                                currentDiskBytes = currentDiskBytes,
-                                bytesReclaimed = bytesReclaimed,
-                                payloadModifiedOrTruncated = payloadConsumedInPlace,
-                                verifiedFilesCount = completedPaths.size
-                            )
-                            val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
-                            val fullErr = "Decompression failed in DEFLATED entry '${entry.name}': $errDetail [$stateDesc]"
-                            logJournal("DECOMPRESSION ERROR: $fullErr")
-                            send(
-                                ExtractionProgress(
-                                    archiveName = archiveName,
-                                    isHatchMode = isHatchMode,
-                                    isZeroCopySaf = isZeroCopySaf,
-                                    isZip64 = isZip64,
-                                    status = ExtractionStatus.ERROR,
-                                    isCrcValid = false,
-                                    errorMessage = fullErr,
-                                    currentArchiveBytesOnDisk = currentDiskBytes,
-                                    originalArchiveBytes = originalArchiveSize,
-                                    bytesExtracted = atomicBytesExtracted.get(),
-                                    bytesReclaimed = bytesReclaimed,
-                                    journalLogs = journalSnapshot
+                            if (t is DataFormatException) {
+                                keptCrc = keepDamagedCopy(
+                                    entry,
+                                    targetOut,
+                                    t.localizedMessage ?: t.javaClass.simpleName
                                 )
-                            )
-                            return@channelFlow
+                            }
+                            if (keptCrc == null) {
+                                if (!hasMutatedCurrentDeflateArchive) {
+                                    quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
+                                }
+                                val stateDesc = describeArchiveConsumptionState(
+                                    isHatchMode = isHatchMode,
+                                    originalSize = originalArchiveSize,
+                                    currentDiskBytes = currentDiskBytes,
+                                    bytesReclaimed = bytesReclaimed,
+                                    payloadModifiedOrTruncated = payloadConsumedInPlace,
+                                    verifiedFilesCount = completedPaths.size
+                                )
+                                val errDetail = t.localizedMessage ?: t.message ?: t.javaClass.simpleName
+                                val fullErr = "Decompression failed in DEFLATED entry '${entry.name}': $errDetail [$stateDesc]"
+                                logJournal("DECOMPRESSION ERROR: $fullErr")
+                                send(
+                                    ExtractionProgress(
+                                        archiveName = archiveName,
+                                        isHatchMode = isHatchMode,
+                                        isZeroCopySaf = isZeroCopySaf,
+                                        isZip64 = isZip64,
+                                        status = ExtractionStatus.ERROR,
+                                        isCrcValid = false,
+                                        errorMessage = fullErr,
+                                        currentArchiveBytesOnDisk = currentDiskBytes,
+                                        originalArchiveBytes = originalArchiveSize,
+                                        bytesExtracted = atomicBytesExtracted.get(),
+                                        bytesReclaimed = bytesReclaimed,
+                                        journalLogs = journalSnapshot
+                                    )
+                                )
+                                return@channelFlow
+                            }
                         } finally {
                             try {
                                 targetOut?.close()
@@ -4750,11 +4791,14 @@ object KaiHatchEngine {
                             }
                         }
 
-                        val calculatedCrc = checkpointableInflater?.currentCrc32 ?: crc.value
-                        val isCrcMatch = entryBytesWritten == entry.uncompressedSize &&
+                        val calculatedCrc = keptCrc ?: checkpointableInflater?.currentCrc32 ?: crc.value
+                        val isCrcMatch = keptCrc == null && entryBytesWritten == entry.uncompressedSize &&
                                 (format == ArchiveFormat.TAR || entry.crc32 == 0L || entry.crc32 == calculatedCrc)
-                        if (!isCrcMatch) {
-                            quarantineOutputFile(destFile ?: targetOut?.localFile, context, targetOut?.documentUri)
+                        if (!isCrcMatch && keptCrc == null) {
+                            keptCrc = keepDamagedCopy(entry, targetOut, "CRC32 mismatch")
+                        }
+                        if (!isCrcMatch && keptCrc == null) {
+                            // The archive may no longer have this data, so the unpacked copy stays
                             val stateDesc = describeArchiveConsumptionState(
                                 isHatchMode = isHatchMode,
                                 originalSize = originalArchiveSize,
@@ -4782,13 +4826,13 @@ object KaiHatchEngine {
                                 )
                             )
                             return@channelFlow
-                        } else {
+                        } else if (isCrcMatch) {
                             logJournal("CRC OK [${entry.crcHex}]: ${entry.name} (${formatSize(entry.uncompressedSize)})")
                         }
 
                         ResumeJournalManager.clearTailSwapGuard(stateFilePath)
                         ResumeJournalManager.clearDeflateTailSwapCheckpoint(stateFilePath)
-                        verifiedEntryCrcs[entry.path] = calculatedCrc
+                        verifiedEntryCrcs[entry.path] = keptCrc ?: calculatedCrc
                         if (completedPaths.add(entry.path)) {
                             atomicCompletedCount.incrementAndGet()
                         }
@@ -5041,8 +5085,8 @@ object KaiHatchEngine {
                         status = ExtractionStatus.ERROR,
                         isCrcValid = false,
                         errorMessage = fullErr,
-                        problem = UnpackProblem.DAMAGED_FILE.takeIf { damagedFiles.isNotEmpty() },
-                        damagedFiles = damagedFiles.toList(),
+                        problem = UnpackProblem.DAMAGED_FILE.takeIf { stoppedAtDamagedFile.get() != null },
+                        damagedFiles = listOfNotNull(stoppedAtDamagedFile.get()),
                         completedEntries = atomicCompletedCount.get(),
                         completedFolders = completedFolderCount.get(),
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5297,7 +5341,9 @@ object KaiHatchEngine {
                                 startTime = startTime,
                                 elapsedTimeMs = System.currentTimeMillis() - startTime,
                                 isPauseSupported = false,
-                                isArchiveRebuilt = !restoreOutcome.noRewriteNeeded
+                                isArchiveRebuilt = !restoreOutcome.noRewriteNeeded,
+                                problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+                                damagedFiles = damagedFiles.toList()
                             )
                         )
                         return@channelFlow
@@ -5351,6 +5397,8 @@ object KaiHatchEngine {
                         completedEntries = completedPaths.size,
                         completedFolders = completedFolderCount.get(),
                         currentFileName = "Stopped at safe boundary",
+                        problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+                        damagedFiles = damagedFiles.toList(),
                         totalUncompressedBytes = totalUncompressedBytes,
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = currentDiskBytes,
@@ -5490,6 +5538,9 @@ object KaiHatchEngine {
             isZeroCopySaf = isZeroCopySaf,
             isZip64 = isZip64,
             status = ExtractionStatus.COMPLETED,
+            isCrcValid = damagedFiles.isEmpty(),
+            problem = UnpackProblem.DAMAGED_FILES_KEPT.takeIf { damagedFiles.isNotEmpty() },
+            damagedFiles = damagedFiles.toList(),
             totalEntries = totalEntriesCount,
             totalFolders = totalFolderCount,
             completedEntries = finalCompletedCount,

@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">الملف %1$s تالف داخل الأرشيف، لذلك توقف فك الضغط عنده.</string>
     <string name="unpack_damaged_restore_hint">للحصول على الملفات الأخرى، استعد ملف ZIP ثم فك ضغطه بوضع «%1$s».</string>
     <string name="unpack_damaged_skipped">ملفات تالفة في الأرشيف وتم تخطيها: %1$s. تم فك ضغط كل ما عداها.</string>
+    <string name="unpack_damaged_kept">تالف في الأرشيف: %1$s. احتفظ KaiHatch بما أمكنه قراءته، لذا قد لا يُفتح.</string>
     <string name="password_show">إظهار كلمة المرور</string>
     <string name="password_hide">إخفاء كلمة المرور</string>
     <string name="error_selected_file_fallback">الملف المحدد</string>

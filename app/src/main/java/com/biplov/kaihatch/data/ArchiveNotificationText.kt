@@ -82,7 +82,8 @@ internal object ArchiveNotificationTexts {
 
     fun unpacked(context: Context, progress: ExtractionProgress, archiveName: String) = ArchiveNotificationText(
         title = context.getString(R.string.notif_extracted_title, archiveName),
-        line = countAndSize(context, progress.totalFiles, progress.bytesExtracted)
+        line = progress.problemText(context, canRestore = false)
+            ?: countAndSize(context, progress.totalFiles, progress.bytesExtracted)
     )
 
     fun unpackFailed(context: Context, archiveName: String, progress: ExtractionProgress) =

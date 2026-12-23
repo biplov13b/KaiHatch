@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s está danificado dentro do arquivo, por isso a extração parou aí.</string>
     <string name="unpack_damaged_restore_hint">Para obter os outros ficheiros, restaure o ZIP e extraia-o com o método %1$s.</string>
     <string name="unpack_damaged_skipped">Danificados no arquivo e ignorados: %1$s. Tudo o resto foi extraído.</string>
+    <string name="unpack_damaged_kept">Danificado no arquivo comprimido: %1$s. O KaiHatch guardou o que conseguiu ler, por isso pode não abrir.</string>
     <string name="password_show">Mostrar palavra-passe</string>
     <string name="password_hide">Ocultar palavra-passe</string>
     <string name="error_selected_file_fallback">Ficheiro selecionado</string>

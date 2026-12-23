@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s bị hỏng trong tệp nén nên quá trình giải nén đã dừng ở đó.</string>
     <string name="unpack_damaged_restore_hint">Để lấy các tệp khác, hãy khôi phục ZIP rồi giải nén bằng cách %1$s.</string>
     <string name="unpack_damaged_skipped">Bị hỏng trong tệp nén và đã bỏ qua: %1$s. Mọi tệp khác đã được giải nén.</string>
+    <string name="unpack_damaged_kept">Bị hỏng trong tệp nén: %1$s. KaiHatch đã giữ lại phần đọc được, nên có thể không mở được.</string>
     <string name="password_show">Hiện mật khẩu</string>
     <string name="password_hide">Ẩn mật khẩu</string>
     <string name="error_selected_file_fallback">Tệp đã chọn</string>

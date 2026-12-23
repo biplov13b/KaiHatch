@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">アーカイブ内の %1$s が破損しているため、そこで展開を停止しました。</string>
     <string name="unpack_damaged_restore_hint">ほかのファイルを取り出すには、ZIP を復元してから「%1$s」で展開してください。</string>
     <string name="unpack_damaged_skipped">破損のためスキップ: %1$s。ほかはすべて展開しました。</string>
+    <string name="unpack_damaged_kept">アーカイブ内で破損: %1$s。KaiHatch は読み取れた部分を残しましたが、開けない可能性があります。</string>
     <string name="password_show">パスワードを表示</string>
     <string name="password_hide">パスワードを非表示</string>
     <string name="error_selected_file_fallback">選択されたファイル</string>

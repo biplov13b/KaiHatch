@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s rusak di dalam arsip, jadi ekstraksi berhenti di sana.</string>
     <string name="unpack_damaged_restore_hint">Untuk mendapatkan file lainnya, pulihkan ZIP, lalu ekstrak dengan metode %1$s.</string>
     <string name="unpack_damaged_skipped">Rusak di arsip dan dilewati: %1$s. Semua yang lain telah diekstrak.</string>
+    <string name="unpack_damaged_kept">Rusak di dalam arsip: %1$s. KaiHatch menyimpan bagian yang bisa dibaca, jadi mungkin tidak bisa dibuka.</string>
     <string name="password_show">Tampilkan kata sandi</string>
     <string name="password_hide">Sembunyikan kata sandi</string>
     <string name="error_selected_file_fallback">File yang dipilih</string>

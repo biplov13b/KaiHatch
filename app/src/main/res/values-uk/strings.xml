@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">Файл %1$s пошкоджено в архіві, тому розпакування зупинилося на ньому.</string>
     <string name="unpack_damaged_restore_hint">Щоб отримати інші файли, відновіть ZIP, а потім розпакуйте його способом «%1$s».</string>
     <string name="unpack_damaged_skipped">Пошкоджено в архіві та пропущено: %1$s. Усе інше розпаковано.</string>
+    <string name="unpack_damaged_kept">Пошкоджено в архіві: %1$s. KaiHatch зберіг усе, що вдалося прочитати, тому може не відкритися.</string>
     <string name="password_show">Показати пароль</string>
     <string name="password_hide">Приховати пароль</string>
     <string name="error_selected_file_fallback">Вибраний файл</string>

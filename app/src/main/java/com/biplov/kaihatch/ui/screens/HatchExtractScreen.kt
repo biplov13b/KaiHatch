@@ -2609,6 +2609,7 @@ private fun ExtractionStoppedCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                DamagedFilesNote(progress, modifier = Modifier.padding(top = 8.dp))
             }
             IconButton(
                 onClick = onDismiss,
@@ -3044,6 +3045,8 @@ private fun ExtractionCompletedCard(
                 }
             }
 
+            DamagedFilesNote(progress, modifier = Modifier.padding(top = 12.dp))
+
             LogsDisclosure(
                 logs = consoleLogsState.value.ifEmpty { progress.journalLogs },
                 onClearLogs = onClearLogs
@@ -3052,6 +3055,31 @@ private fun ExtractionCompletedCard(
     }
 }
 
+/** Names the files that were damaged in the archive, when unpacking in place kept what it could read of them. */
+@Composable
+private fun DamagedFilesNote(progress: ExtractionProgress, modifier: Modifier = Modifier) {
+    if (progress.problem != UnpackProblem.DAMAGED_FILES_KEPT) return
+    val text = progress.problemText(LocalContext.current, canRestore = false) ?: return
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("damaged_files_note"),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Icon(
+            imageVector = Icons.Default.Warning,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.tertiary,
+            modifier = Modifier.size(24.dp)
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
 
 @Composable
 private fun ExtractedFolderAnimatedSubtree(

@@ -3,7 +3,9 @@ package com.biplov.kaihatch.engine
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.ResumeJournalManager
+import com.biplov.kaihatch.model.ExtractionProgress
 import com.biplov.kaihatch.model.ExtractionStatus
+import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.ResumeJournalState
 import com.biplov.kaihatch.model.ZipEntryInfo
 import kotlinx.coroutines.flow.toList
@@ -41,18 +43,16 @@ import java.util.zip.ZipOutputStream
  *
  * Verifies:
  * 1. Reverse-slice CRC32 combination (GF(2) polynomial matrix squaring) for large STORED entries (>= 4 MB).
- * 2. Corruption detected before payload truncation across ZIP (STORED & DEFLATE), 7z, and TAR.GZ:
+ * 2. Corruption detected before payload truncation across ZIP in Standard, 7z, and TAR.GZ:
  *    - Stops destructive operations and never reports COMPLETED.
  *    - Prevents final archive deletion or truncation to zero.
  *    - Quarantines/removes invalid partial output files.
  *    - Clearly reports SOURCE ARCHIVE STATE: INTACT or PAYLOAD INTACT.
- * 3. Corruption detected during progressive extraction and after partial source consumption:
- *    - Preserves previously verified output files with exact SHA-256 hashes.
- *    - Quarantines only the corrupted entry's partial output.
- *    - Retains the partially consumed archive without zero-truncating or deleting it.
- *    - Clearly reports SOURCE ARCHIVE STATE: PARTIALLY CONSUMED IN-PLACE.
- * 4. Large DEFLATE tail-swap corruption after partial source consumption.
- * 5. Crash-recovery eligibility hardening (never marks an incomplete or overwritten archive as safely resumable).
+ * 3. Corruption in a ZIP unpacked in place, before and after partial source consumption, for small, large STORED
+ *    and large DEFLATE entries:
+ *    - Preserves the other output files with exact SHA-256 hashes.
+ *    - Keeps what could be read of the corrupted entry, goes on, and names it in the result.
+ * 4. Crash-recovery eligibility hardening (never marks an incomplete or overwritten archive as safely resumable).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -142,26 +142,11 @@ class CrcAndExtractionIntegrityRegressionTest {
         ).toList()
 
         val finalState = emissions.last()
-        assertEquals(
-            "Corrupted large STORED entry must fail with ERROR, never COMPLETED",
-            ExtractionStatus.ERROR,
-            finalState.status
-        )
-        assertFalse("isCrcValid must be false on CRC32 mismatch", finalState.isCrcValid)
-
-        val extractedFile = File(outputDir, "large_stored_video.bin")
-        assertFalse(
-            "Corrupted large STORED output file must be quarantined/deleted upon CRC mismatch",
-            extractedFile.exists()
-        )
-        assertTrue(
-            "Source archive must not be deleted after integrity failure",
-            archiveFile.exists()
-        )
-        assertTrue(
-            "The damage must be found before any of the file is removed from the archive",
-            finalState.errorMessage?.contains("SOURCE ARCHIVE STATE: PAYLOAD INTACT") == true
-        )
+        assertDamagedCopyKept(finalState, "large_stored_video.bin")
+        val expected = payload.copyOf()
+        val extracted = File(outputDir, "large_stored_video.bin").readBytes()
+        assertEquals("Every byte that was in the archive must be kept", expected.size, extracted.size)
+        assertEquals("Only the damaged byte may differ", 1, expected.indices.count { expected[it] != extracted[it] })
     }
 
     @Test
@@ -205,15 +190,8 @@ class CrcAndExtractionIntegrityRegressionTest {
             context = context
         ).toList().last()
 
-        assertEquals(ExtractionStatus.ERROR, hatchSingleResult.status)
-        assertFalse(hatchSingleResult.isCrcValid)
-        assertFalse("Quarantined file must not remain on disk", File(zipHatchOut, "single_payload.bin").exists())
-        assertTrue("Archive must still exist and hold full payload", zipHatchFile.exists() && zipHatchFile.length() > 0L)
-        assertTrue(
-            "Expected PAYLOAD INTACT or INTACT diagnostic, got: ${hatchSingleResult.errorMessage}",
-            hatchSingleResult.errorMessage?.contains("SOURCE ARCHIVE STATE: PAYLOAD INTACT") == true ||
-                hatchSingleResult.errorMessage?.contains("SOURCE ARCHIVE STATE: INTACT") == true
-        )
+        assertDamagedCopyKept(hatchSingleResult, "single_payload.bin")
+        assertEquals(sha256Hex(rawData), sha256Hex(File(zipHatchOut, "single_payload.bin").readBytes()))
 
         // Case 3: 7z archive with corrupted compressed payload (detected before chunk overwrite/truncation)
         val sevenZFile = File(workDir, "corrupt_archive.7z")
@@ -290,7 +268,7 @@ class CrcAndExtractionIntegrityRegressionTest {
     }
 
     @Test
-    fun corruptionDetectedDuringProgressiveExtractionAndAfterPartialConsumption_preservesVerifiedFilesAndHaltsTruncation() = runBlocking {
+    fun corruptionDetectedDuringProgressiveExtractionAndAfterPartialConsumption_preservesVerifiedFilesAndKeepsTheDamagedCopy() = runBlocking {
         val archiveFile = File(workDir, "multi_entry_progressive_corrupt.zip")
         val outputDir = File(workDir, "out_multi_progressive").apply { mkdirs() }
 
@@ -334,12 +312,7 @@ class CrcAndExtractionIntegrityRegressionTest {
         ).toList()
 
         val finalState = emissions.last()
-        assertEquals(
-            "Progressive extraction must halt with ERROR when head entry fails CRC",
-            ExtractionStatus.ERROR,
-            finalState.status
-        )
-        assertFalse("isCrcValid must be false", finalState.isCrcValid)
+        assertDamagedCopyKept(finalState, "entry_head_corrupt.bin")
 
         // 1. Previously verified files (tail and middle) MUST be preserved intact on disk
         val tailFile = File(outputDir, "entry_tail_valid.bin")
@@ -351,27 +324,12 @@ class CrcAndExtractionIntegrityRegressionTest {
         assertEquals(expectedTailSha256, sha256Hex(tailFile.readBytes()))
         assertEquals(expectedMiddleSha256, sha256Hex(middleFile.readBytes()))
 
-        // 2. Corrupted head file MUST be quarantined/removed
-        assertFalse("Corrupted head output file must be quarantined/removed", headFile.exists())
-
-        // 3. Source archive MUST still exist, be smaller than originalArchiveSize (since tail entries were truncated),
-        //    and MUST NOT be zero-truncated or deleted.
-        assertTrue("Source archive must not be deleted on integrity error", archiveFile.exists())
-        val remainingArchiveSize = archiveFile.length()
-        assertTrue(
-            "Remaining archive size ($remainingArchiveSize) must be > 0 and < original ($originalArchiveSize)",
-            remainingArchiveSize in 1 until originalArchiveSize
-        )
-
-        // 4. Error message MUST explicitly distinguish that the archive was partially consumed in-place
-        assertTrue(
-            "Error message must state SOURCE ARCHIVE STATE: PARTIALLY CONSUMED IN-PLACE, got: ${finalState.errorMessage}",
-            finalState.errorMessage?.contains("SOURCE ARCHIVE STATE: PARTIALLY CONSUMED IN-PLACE") == true
-        )
+        // 2. Only the declared CRC32 is wrong here, so the kept copy has all its data
+        assertEquals(sha256Hex(payloadHead), sha256Hex(headFile.readBytes()))
     }
 
     @Test
-    fun largeDeflateTailSwapCorruptionAfterPartialConsumption_haltsAndQuarantinesWithoutDeletingArchive() = runBlocking {
+    fun largeDeflateTailSwapCorruptionAfterPartialConsumption_keepsTheDamagedCopyAndReportsIt() = runBlocking {
         val archiveFile = File(workDir, "large_deflate_tailswap_corrupt.zip")
         val outputDir = File(workDir, "out_large_deflate_corrupt").apply { mkdirs() }
 
@@ -404,28 +362,15 @@ class CrcAndExtractionIntegrityRegressionTest {
             context = context
         ).toList().last()
 
-        assertEquals(ExtractionStatus.ERROR, finalState.status)
-        assertFalse(finalState.isCrcValid)
+        assertDamagedCopyKept(finalState, "01_large_deflate.bin")
 
         // Valid tail file must remain intact
         val tailFile = File(outputDir, "02_tail_valid.bin")
         assertTrue("Previously verified tail file must remain intact", tailFile.exists())
         assertEquals(expectedTailSha256, sha256Hex(tailFile.readBytes()))
 
-        // Corrupted large DEFLATE file must be quarantined/removed
-        val largeOutFile = File(outputDir, "01_large_deflate.bin")
-        assertFalse("Corrupted large DEFLATE output must be quarantined", largeOutFile.exists())
-
-        // Archive must not be deleted or zero-truncated, and must report PARTIALLY CONSUMED IN-PLACE
-        assertTrue("Archive must still exist on disk", archiveFile.exists())
-        assertTrue(
-            "Archive must be partially consumed (0 < ${archiveFile.length()} < $originalArchiveSize)",
-            archiveFile.length() in 1 until originalArchiveSize
-        )
-        assertTrue(
-            "Expected PARTIALLY CONSUMED IN-PLACE diagnostic, got: ${finalState.errorMessage}",
-            finalState.errorMessage?.contains("SOURCE ARCHIVE STATE: PARTIALLY CONSUMED IN-PLACE") == true
-        )
+        // Only the declared CRC32 is wrong here, so the kept copy has all its data
+        assertEquals(sha256Hex(largePayload), sha256Hex(File(outputDir, "01_large_deflate.bin").readBytes()))
     }
 
     @Test
@@ -607,6 +552,13 @@ class CrcAndExtractionIntegrityRegressionTest {
             zos.write(payload)
             zos.closeEntry()
         }
+    }
+
+    private fun assertDamagedCopyKept(result: ExtractionProgress, name: String) {
+        assertEquals(result.errorMessage, ExtractionStatus.COMPLETED, result.status)
+        assertEquals(UnpackProblem.DAMAGED_FILES_KEPT, result.problem)
+        assertEquals(listOf(name), result.damagedFiles)
+        assertFalse("isCrcValid must be false on CRC32 mismatch", result.isCrcValid)
     }
 
     /**

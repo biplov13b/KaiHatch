@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">Plik %1$s jest uszkodzony w archiwum, więc rozpakowywanie zatrzymało się na nim.</string>
     <string name="unpack_damaged_restore_hint">Aby odzyskać pozostałe pliki, przywróć ZIP, a potem rozpakuj go metodą %1$s.</string>
     <string name="unpack_damaged_skipped">Uszkodzone w archiwum i pominięte: %1$s. Wszystko inne rozpakowano.</string>
+    <string name="unpack_damaged_kept">Uszkodzone w archiwum: %1$s. KaiHatch zachował to, co dało się odczytać, więc może się nie otworzyć.</string>
     <string name="password_show">Pokaż hasło</string>
     <string name="password_hide">Ukryj hasło</string>
     <string name="error_selected_file_fallback">Wybrany plik</string>

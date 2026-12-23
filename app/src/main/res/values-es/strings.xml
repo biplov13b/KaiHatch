@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s está dañado dentro del archivo comprimido, así que la descompresión se detuvo ahí.</string>
     <string name="unpack_damaged_restore_hint">Para obtener los demás archivos, restaura el ZIP y descomprímelo con el método %1$s.</string>
     <string name="unpack_damaged_skipped">Dañados y omitidos: %1$s. Todo lo demás se descomprimió.</string>
+    <string name="unpack_damaged_kept">Dañado en el archivo comprimido: %1$s. KaiHatch conservó lo que pudo leer, así que puede que no se abra.</string>
     <string name="password_show">Mostrar contraseña</string>
     <string name="password_hide">Ocultar contraseña</string>
     <string name="error_selected_file_fallback">Archivo seleccionado</string>

@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">%1$s เสียหายอยู่ในไฟล์บีบอัด การแตกไฟล์จึงหยุดที่ไฟล์นั้น</string>
     <string name="unpack_damaged_restore_hint">หากต้องการไฟล์อื่น ให้กู้คืน ZIP แล้วแตกไฟล์ด้วยวิธี %1$s</string>
     <string name="unpack_damaged_skipped">เสียหายและถูกข้าม: %1$s ไฟล์อื่นทั้งหมดแตกเรียบร้อยแล้ว</string>
+    <string name="unpack_damaged_kept">เสียหายในไฟล์บีบอัด: %1$s KaiHatch เก็บส่วนที่อ่านได้ไว้ จึงอาจเปิดไม่ได้</string>
     <string name="password_show">แสดงรหัสผ่าน</string>
     <string name="password_hide">ซ่อนรหัสผ่าน</string>
     <string name="error_selected_file_fallback">ไฟล์ที่เลือก</string>

@@ -611,6 +611,7 @@
     <string name="unpack_damaged_stopped">Το %1$s είναι κατεστραμμένο μέσα στο συμπιεσμένο αρχείο, γι\' αυτό η αποσυμπίεση σταμάτησε εκεί.</string>
     <string name="unpack_damaged_restore_hint">Για να πάρετε τα υπόλοιπα αρχεία, επαναφέρετε το ZIP και αποσυμπιέστε το με τη μέθοδο «%1$s».</string>
     <string name="unpack_damaged_skipped">Κατεστραμμένα και παραλείφθηκαν: %1$s. Όλα τα άλλα αποσυμπιέστηκαν.</string>
+    <string name="unpack_damaged_kept">Κατεστραμμένα στο συμπιεσμένο αρχείο: %1$s. Το KaiHatch κράτησε ό,τι μπόρεσε να διαβάσει, οπότε ίσως να μην ανοίγει.</string>
     <string name="password_show">Εμφάνιση κωδικού</string>
     <string name="password_hide">Απόκρυψη κωδικού</string>
     <string name="error_selected_file_fallback">Επιλεγμένο αρχείο</string>

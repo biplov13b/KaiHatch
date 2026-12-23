@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.biplov.kaihatch.data.ResumeJournalManager
 import com.biplov.kaihatch.model.ExtractionStatus
+import com.biplov.kaihatch.model.UnpackProblem
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.apache.commons.compress.archivers.sevenz.SevenZMethod
@@ -14,6 +15,7 @@ import org.apache.commons.compress.archivers.zip.Zip64Mode
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -740,7 +742,7 @@ class ExtractionBaselineAndFaultInjectionTest {
     }
 
     @Test
-    fun faultInjection_corruptedLargeStoredEntry_mustDetectCrcMismatchAndPreserveRemainingArchive() = runBlocking {
+    fun faultInjection_corruptedLargeStoredEntry_isKeptAndReported() = runBlocking {
         val archiveFile = tempFolder.newFile("corrupt_large_stored.zip")
         val outputDir = tempFolder.newFolder("out_corrupt_stored")
 
@@ -775,15 +777,13 @@ class ExtractionBaselineAndFaultInjectionTest {
         ).toList()
 
         val finalState = emissions.last()
-        assertEquals(
-            "Corrupted >=4MB STORED entry must fail with ExtractionStatus.ERROR instead of reporting COMPLETED",
-            ExtractionStatus.ERROR,
-            finalState.status
-        )
+        assertEquals("A damaged file must never go unreported", UnpackProblem.DAMAGED_FILES_KEPT, finalState.problem)
+        assertEquals(listOf("corrupt_video.raw"), finalState.damagedFiles)
+        assertEquals(payload.size.toLong(), File(outputDir, "corrupt_video.raw").length())
     }
 
     @Test
-    fun faultInjection_corruptedDeflateEntry_mustHaltDeletionAndReportError() = runBlocking {
+    fun faultInjection_corruptedDeflateEntry_isKeptAndReported() = runBlocking {
         val archiveFile = tempFolder.newFile("corrupt_deflate.zip")
         val outputDir = tempFolder.newFolder("out_corrupt_deflate")
 
@@ -822,14 +822,8 @@ class ExtractionBaselineAndFaultInjectionTest {
         ).toList()
 
         val finalState = emissions.last()
-        assertEquals(
-            "CRC mismatch must emit ExtractionStatus.ERROR instead of silently succeeding",
-            ExtractionStatus.ERROR,
-            finalState.status
-        )
-        assertTrue(
-            "Source archive must NOT be deleted when an entry fails CRC verification",
-            archiveFile.exists()
-        )
+        assertEquals("A damaged file must never go unreported", UnpackProblem.DAMAGED_FILES_KEPT, finalState.problem)
+        assertEquals(listOf("tampered.bin"), finalState.damagedFiles)
+        assertArrayEquals(payload, File(outputDir, "tampered.bin").readBytes())
     }
 }
