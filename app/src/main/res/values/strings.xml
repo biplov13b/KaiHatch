@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Some files couldn\'t be unpacked</string>
     <string name="unpack_damaged_stopped">%1$s was already damaged in the archive, so unpacking stopped there.</string>
     <string name="unpack_damaged_restore_hint">To get the other files, restore the ZIP, then unpack it with %1$s.</string>
+    <string name="unpack_rar_rest_hint">To get the other files, unpack it with %1$s.</string>
     <string name="unpack_damaged_skipped">Already damaged in the archive, so skipped: %1$s. Everything else was unpacked.</string>
     <string name="unpack_damaged_kept">Already damaged in the archive before unpacking: %1$s. KaiHatch saved what it could read, but it may not open.</string>
     <string name="unpack_failed_other">Unpacking stopped because of an unexpected error. The details are in the full diagnostics.</string>

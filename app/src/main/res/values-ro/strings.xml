@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Unele fișiere nu au putut fi despachetate</string>
     <string name="unpack_damaged_stopped">%1$s era deja deteriorat în arhivă, așa că despachetarea s-a oprit acolo.</string>
     <string name="unpack_damaged_restore_hint">Pentru a obține celelalte fișiere, restaurează ZIP-ul, apoi despachetează-l cu metoda %1$s.</string>
+    <string name="unpack_rar_rest_hint">Pentru a obține celelalte fișiere, extrage arhiva cu %1$s.</string>
     <string name="unpack_damaged_skipped">Deteriorat deja în arhivă, așa că a fost omis: %1$s. Restul a fost despachetat.</string>
     <string name="unpack_damaged_kept">Deteriorat în arhivă încă dinainte de despachetare: %1$s. KaiHatch a salvat ce a putut citi, dar s-ar putea să nu se deschidă.</string>
     <string name="unpack_failed_other">Dezarhivarea s-a oprit din cauza unei erori neașteptate. Detaliile se află în diagnosticul complet.</string>

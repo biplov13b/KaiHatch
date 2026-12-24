@@ -28,7 +28,9 @@ internal object RarEntries {
 
     /** Reads the list, or a stand-in for it when the names need a password. */
     fun list(channel: FileChannel, fileName: String, password: String?): List<ZipEntryInfo> = try {
-        of(RarArchive.open(channel, password).files).map { it.info }
+        val archive = RarArchive.open(channel, password)
+        val method = if (canUnpackInPlace(archive)) METHOD else METHOD_STANDARD_ONLY
+        of(archive.files).map { it.info.copy(compressionMethod = method) }
     } catch (_: RarPasswordException) {
         val base = fileName.substringBeforeLast('.').ifEmpty { "encrypted_rar_archive" }
         val size = channel.size()
@@ -45,6 +47,20 @@ internal object RarEntries {
                 isEncrypted = true
             )
         )
+    }
+
+    /**
+     * Whether the archive can be shortened file by file. Every file must stand on its own, be complete
+     * and have a checksum, because its packed data is gone once it has been unpacked. Archives with
+     * hidden names are left out, because closing the rest would need an encrypted end.
+     */
+    fun canUnpackInPlace(archive: RarArchive): Boolean {
+        val listing = archive.listing
+        return listing.areAllHeadersValid && listing.hasEndMarker && !listing.isSolid &&
+            !listing.hasEncryptedNames && listing.files.all { file ->
+                file.isDirectory || (!file.isSolid && file.link == null && file.size >= 0 &&
+                    (file.size == 0L || file.hasChecksum) && archive.canUnpack(file))
+            }
     }
 
     /**
@@ -67,7 +83,7 @@ internal object RarEntries {
                     uncompressedSize = if (file.size >= 0) file.size else file.packedSize,
                     // A keyed checksum can't be compared with the unpacked file
                     crc32 = file.crc32?.takeUnless { file.encryption?.hasKeyedChecksums == true } ?: 0L,
-                    compressionMethod = METHOD_STANDARD_ONLY,
+                    compressionMethod = METHOD,
                     localHeaderOffset = file.headerStart,
                     lastModified = file.lastModified,
                     isEncrypted = file.encryption != null,

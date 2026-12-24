@@ -474,7 +474,7 @@ object ArchiveVerifierEngine {
         channelFlow {
             var current: RarFile? = null
             try {
-                val archive = RarArchive.open(channel, password) { ensureActive() }
+                val archive = RarArchive.open(channel, password, checkStop = { ensureActive() })
                 val files = archive.files.filter { !it.isDirectory && it.link == null }
                 val total = files.sumOf { it.size.coerceAtLeast(0L) }
                 var checkedBytes = 0L

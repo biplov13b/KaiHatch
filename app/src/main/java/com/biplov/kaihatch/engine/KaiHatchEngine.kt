@@ -945,7 +945,8 @@ object KaiHatchEngine {
             } else null
 
             val isDirectPosixTarget = StorageHelper.isDirectPosixDestination(context, targetDir, resumeTreeUri)
-            val format = ZipParser.detectFormat(resumeState.archiveName)
+            val isRar = ResumeJournalManager.loadInitialIndex(resumeState.stateFilePath)?.firstOrNull()?.let(RarEntries::isRar) == true
+            val format = if (isRar) ArchiveFormat.RAR else ZipParser.detectFormat(resumeState.archiveName)
 
             val effectiveSafFolderDocUri = if (!isDirectPosixTarget) {
                 if (resumeTreeUri == null) {
@@ -1061,7 +1062,7 @@ object KaiHatchEngine {
                         if (isSafIntact) {
                             verifiedCompleted.add(compPath)
                         } else if (meta != null) {
-                            val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                            val approxEnd = SafeNames.leastEndInArchive(meta)
                             if (approxEnd <= physicalArchiveLen) {
                                 reQueuedEntries.add(meta)
                             } else {
@@ -1096,7 +1097,7 @@ object KaiHatchEngine {
                     if (isIntact) {
                         verifiedCompleted.add(compPath)
                     } else {
-                        val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                        val approxEnd = SafeNames.leastEndInArchive(meta)
                         if (approxEnd <= physicalArchiveLen) {
                             reQueuedEntries.add(meta)
                         } else {
@@ -2473,7 +2474,24 @@ object KaiHatchEngine {
                 archiveName = archiveName,
                 wanted = entries,
                 targetDir = targetDir,
-                isHatchMode = isHatchMode,
+                inPlaceJob = if (isHatchMode) {
+                    RarJob(
+                        archiveName = archiveName,
+                        archivePath = archivePath,
+                        sourceUri = sourceUriString,
+                        stateFilePath = stateFilePath,
+                        targetDirPath = targetDir.absolutePath,
+                        targetTreeUri = targetTreeUri?.toString(),
+                        targetFolderDocUri = targetFolderDocUri?.toString(),
+                        originalSize = originalArchiveSize,
+                        password = password
+                    )
+                } else {
+                    null
+                },
+                fd = fileDescriptor,
+                resumeAfter = initialCompletedPaths.takeIf { isResuming },
+                resumeChecksums = initialVerifiedCrcs,
                 isZeroCopySaf = isZeroCopySaf,
                 originalSize = originalArchiveSize,
                 password = password,
@@ -5693,7 +5711,7 @@ object KaiHatchEngine {
         }
     }
 
-    private fun syncTargetOutputOrThrow(openedTarget: TargetOutput, entryName: String) {
+    internal fun syncTargetOutputOrThrow(openedTarget: TargetOutput, entryName: String) {
         val synced = outputSyncFaultHookForTest?.invoke(entryName) ?: openedTarget.sync()
         if (!synced) {
             throw java.io.IOException(
@@ -5702,7 +5720,7 @@ object KaiHatchEngine {
         }
     }
 
-    private fun checkSourceSyncForFinalization(
+    internal fun checkSourceSyncForFinalization(
         channel: FileChannel,
         fd: FileDescriptor?,
         archiveName: String
@@ -5718,7 +5736,7 @@ object KaiHatchEngine {
         return StorageHelper.syncFileDescriptorStrict(fd, channel)
     }
 
-    private fun truncateDescriptor(channel: FileChannel, fd: FileDescriptor?, newLength: Long): Boolean {
+    internal fun truncateDescriptor(channel: FileChannel, fd: FileDescriptor?, newLength: Long): Boolean {
         val safeLen = newLength.coerceAtLeast(0L)
         try {
             channel.truncate(safeLen)

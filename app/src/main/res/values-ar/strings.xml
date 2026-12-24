@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">تعذّر فك ضغط بعض الملفات</string>
     <string name="unpack_damaged_stopped">كان %1$s تالفًا في الأرشيف من قبل، لذلك توقف فك الضغط عنده.</string>
     <string name="unpack_damaged_restore_hint">للحصول على الملفات الأخرى، استعد ملف ZIP ثم فك ضغطه بوضع «%1$s».</string>
+    <string name="unpack_rar_rest_hint">للحصول على بقية الملفات، فك ضغطه بالوضع %1$s.</string>
     <string name="unpack_damaged_skipped">تالف في الأرشيف من قبل، لذلك تم تخطيه: %1$s. تم فك ضغط كل ما عداه.</string>
     <string name="unpack_damaged_kept">تالف في الأرشيف من قبل فك الضغط: %1$s. حفظ KaiHatch ما أمكنه قراءته، لكن قد لا يُفتح.</string>
     <string name="unpack_failed_other">توقف فك الضغط بسبب خطأ غير متوقع. التفاصيل موجودة في التشخيص الكامل.</string>

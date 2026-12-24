@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Bazı dosyalar çıkarılamadı</string>
     <string name="unpack_damaged_stopped">%1$s arşivde zaten hasarlıydı, bu yüzden çıkarma orada durdu.</string>
     <string name="unpack_damaged_restore_hint">Diğer dosyaları almak için ZIP\'i geri yükleyin, ardından %1$s yöntemiyle çıkarın.</string>
+    <string name="unpack_rar_rest_hint">Diğer dosyaları almak için %1$s ile çıkarın.</string>
     <string name="unpack_damaged_skipped">Arşivde zaten hasarlı olduğu için atlandı: %1$s. Diğer her şey çıkarıldı.</string>
     <string name="unpack_damaged_kept">Çıkarmadan önce arşivde zaten hasarlıydı: %1$s. KaiHatch okuyabildiği kısmı kaydetti ama açılmayabilir.</string>
     <string name="unpack_failed_other">Beklenmeyen bir hata nedeniyle çıkarma durdu. Ayrıntılar tam tanılamada yer alıyor.</string>

@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">일부 파일의 압축을 풀 수 없습니다</string>
     <string name="unpack_damaged_stopped">%1$s 파일이 압축 파일 안에서 이미 손상되어 거기서 압축 풀기를 멈췄습니다.</string>
     <string name="unpack_damaged_restore_hint">다른 파일을 가져오려면 ZIP을 복원한 다음 \'%1$s\' 방식으로 압축을 푸세요.</string>
+    <string name="unpack_rar_rest_hint">나머지 파일을 꺼내려면 %1$s 방식으로 풀어 주세요.</string>
     <string name="unpack_damaged_skipped">압축 파일 안에서 이미 손상되어 건너뜀: %1$s. 나머지는 모두 압축을 풀었습니다.</string>
     <string name="unpack_damaged_kept">압축을 풀기 전부터 압축 파일 안에서 손상됨: %1$s. KaiHatch가 읽을 수 있는 부분을 저장했지만 열리지 않을 수 있습니다.</string>
     <string name="unpack_failed_other">예기치 않은 오류로 압축 해제가 중지되었습니다. 자세한 내용은 전체 진단에서 확인하세요.</string>

@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">一部のファイルを展開できませんでした</string>
     <string name="unpack_damaged_stopped">%1$s はもともとアーカイブ内で破損していたため、そこで展開を停止しました。</string>
     <string name="unpack_damaged_restore_hint">ほかのファイルを取り出すには、ZIP を復元してから「%1$s」で展開してください。</string>
+    <string name="unpack_rar_rest_hint">ほかのファイルを取り出すには「%1$s」で展開してください。</string>
     <string name="unpack_damaged_skipped">もともとアーカイブ内で破損していたためスキップ: %1$s。ほかはすべて展開しました。</string>
     <string name="unpack_damaged_kept">展開前からアーカイブ内で破損: %1$s。KaiHatch は読み取れた部分を保存しましたが、開けない可能性があります。</string>
     <string name="unpack_failed_other">予期しないエラーのため、展開が停止しました。詳細は完全な診断情報で確認できます。</string>

@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Sommige bestanden konden niet worden uitgepakt</string>
     <string name="unpack_damaged_stopped">%1$s was al beschadigd in het archief, dus het uitpakken is daar gestopt.</string>
     <string name="unpack_damaged_restore_hint">Herstel de ZIP en pak die uit met %1$s om de andere bestanden te krijgen.</string>
+    <string name="unpack_rar_rest_hint">Pak het uit met %1$s om de andere bestanden te krijgen.</string>
     <string name="unpack_damaged_skipped">Al beschadigd in het archief en daarom overgeslagen: %1$s. Al het andere is uitgepakt.</string>
     <string name="unpack_damaged_kept">Al vóór het uitpakken beschadigd in het archief: %1$s. KaiHatch heeft opgeslagen wat leesbaar was, maar het gaat mogelijk niet open.</string>
     <string name="unpack_failed_other">Het uitpakken is gestopt door een onverwachte fout. De details staan in de volledige diagnose.</string>

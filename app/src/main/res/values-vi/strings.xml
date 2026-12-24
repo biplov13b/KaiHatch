@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Không thể giải nén một số tệp</string>
     <string name="unpack_damaged_stopped">%1$s đã bị hỏng sẵn trong tệp nén nên quá trình giải nén đã dừng ở đó.</string>
     <string name="unpack_damaged_restore_hint">Để lấy các tệp khác, hãy khôi phục ZIP rồi giải nén bằng cách %1$s.</string>
+    <string name="unpack_rar_rest_hint">Để lấy các tệp còn lại, hãy giải nén bằng %1$s.</string>
     <string name="unpack_damaged_skipped">Đã bị hỏng sẵn trong tệp nén nên bỏ qua: %1$s. Mọi tệp khác đã được giải nén.</string>
     <string name="unpack_damaged_kept">Đã bị hỏng sẵn trong tệp nén trước khi giải nén: %1$s. KaiHatch đã lưu phần đọc được, nhưng có thể không mở được.</string>
     <string name="unpack_failed_other">Quá trình giải nén đã dừng do lỗi không mong muốn. Chi tiết có trong phần chẩn đoán đầy đủ.</string>

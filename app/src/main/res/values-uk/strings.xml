@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Деякі файли не вдалося розпакувати</string>
     <string name="unpack_damaged_stopped">Файл %1$s уже був пошкоджений в архіві, тому розпакування зупинилося на ньому.</string>
     <string name="unpack_damaged_restore_hint">Щоб отримати інші файли, відновіть ZIP, а потім розпакуйте його способом «%1$s».</string>
+    <string name="unpack_rar_rest_hint">Щоб отримати решту файлів, розпакуйте архів способом «%1$s».</string>
     <string name="unpack_damaged_skipped">Уже було пошкоджено в архіві, тому пропущено: %1$s. Усе інше розпаковано.</string>
     <string name="unpack_damaged_kept">Пошкоджено в архіві ще до розпакування: %1$s. KaiHatch зберіг усе, що вдалося прочитати, але може не відкритися.</string>
     <string name="unpack_failed_other">Розпакування зупинилося через неочікувану помилку. Подробиці є в повній діагностиці.</string>

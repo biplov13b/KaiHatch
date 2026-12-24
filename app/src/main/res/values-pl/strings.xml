@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Nie udało się rozpakować niektórych plików</string>
     <string name="unpack_damaged_stopped">Plik %1$s był już uszkodzony w archiwum, więc rozpakowywanie zatrzymało się na nim.</string>
     <string name="unpack_damaged_restore_hint">Aby odzyskać pozostałe pliki, przywróć ZIP, a potem rozpakuj go metodą %1$s.</string>
+    <string name="unpack_rar_rest_hint">Aby uzyskać pozostałe pliki, wypakuj archiwum w trybie %1$s.</string>
     <string name="unpack_damaged_skipped">Uszkodzone już w archiwum, więc pominięte: %1$s. Wszystko inne rozpakowano.</string>
     <string name="unpack_damaged_kept">Uszkodzone w archiwum już przed rozpakowaniem: %1$s. KaiHatch zapisał to, co dało się odczytać, ale może się nie otworzyć.</string>
     <string name="unpack_failed_other">Rozpakowywanie zatrzymał nieoczekiwany błąd. Szczegóły znajdziesz w pełnej diagnostyce.</string>

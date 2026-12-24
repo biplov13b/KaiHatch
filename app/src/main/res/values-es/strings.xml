@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">No se pudieron descomprimir algunos archivos</string>
     <string name="unpack_damaged_stopped">%1$s ya estaba dañado en el archivo comprimido, así que la descompresión se detuvo ahí.</string>
     <string name="unpack_damaged_restore_hint">Para obtener los demás archivos, restaura el ZIP y descomprímelo con el método %1$s.</string>
+    <string name="unpack_rar_rest_hint">Para obtener los demás archivos, descomprímelo con %1$s.</string>
     <string name="unpack_damaged_skipped">Ya estaba dañado en el archivo comprimido y se omitió: %1$s. Todo lo demás se descomprimió.</string>
     <string name="unpack_damaged_kept">Ya estaba dañado en el archivo comprimido antes de descomprimir: %1$s. KaiHatch guardó lo que pudo leer, pero puede que no se abra.</string>
     <string name="unpack_failed_other">La extracción se detuvo por un error inesperado. Los detalles están en el diagnóstico completo.</string>

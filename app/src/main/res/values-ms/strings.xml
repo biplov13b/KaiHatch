@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Sesetengah fail tidak dapat diekstrak</string>
     <string name="unpack_damaged_stopped">%1$s sudah rosak dalam arkib, jadi pengekstrakan berhenti di situ.</string>
     <string name="unpack_damaged_restore_hint">Untuk mendapatkan fail lain, pulihkan ZIP, kemudian ekstrak dengan kaedah %1$s.</string>
+    <string name="unpack_rar_rest_hint">Untuk mendapatkan fail lain, ekstrak dengan %1$s.</string>
     <string name="unpack_damaged_skipped">Sudah rosak dalam arkib, jadi dilangkau: %1$s. Semua yang lain telah diekstrak.</string>
     <string name="unpack_damaged_kept">Sudah rosak dalam arkib sebelum diekstrak: %1$s. KaiHatch menyimpan apa yang dapat dibaca, tetapi ia mungkin tidak dapat dibuka.</string>
     <string name="unpack_failed_other">Pembongkaran terhenti kerana ralat yang tidak dijangka. Butirannya ada dalam diagnostik penuh.</string>

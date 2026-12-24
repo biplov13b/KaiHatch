@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Não foi possível extrair alguns arquivos</string>
     <string name="unpack_damaged_stopped">%1$s já estava danificado no arquivo compactado, então a extração parou ali.</string>
     <string name="unpack_damaged_restore_hint">Para obter os outros arquivos, restaure o ZIP e extraia-o com o método %1$s.</string>
+    <string name="unpack_rar_rest_hint">Para obter os outros arquivos, extraia com %1$s.</string>
     <string name="unpack_damaged_skipped">Já estava danificado no arquivo compactado e foi ignorado: %1$s. Todo o resto foi extraído.</string>
     <string name="unpack_damaged_kept">Já estava danificado no arquivo compactado antes da extração: %1$s. O KaiHatch salvou o que conseguiu ler, mas pode não abrir.</string>
     <string name="unpack_failed_other">A extração parou por causa de um erro inesperado. Os detalhes estão no diagnóstico completo.</string>

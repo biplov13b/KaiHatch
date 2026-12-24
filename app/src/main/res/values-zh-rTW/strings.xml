@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">部分檔案無法解壓縮</string>
     <string name="unpack_damaged_stopped">%1$s 在壓縮檔中原本就已損毀，因此解壓縮在該處停止。</string>
     <string name="unpack_damaged_restore_hint">若要取得其他檔案，請先還原 ZIP，再用「%1$s」方式解壓縮。</string>
+    <string name="unpack_rar_rest_hint">若要取得其他檔案，請用「%1$s」方式解壓縮。</string>
     <string name="unpack_damaged_skipped">在壓縮檔中原本就已損毀，已略過：%1$s。其他檔案皆已解壓縮。</string>
     <string name="unpack_damaged_kept">解壓縮前就已在壓縮檔中損毀：%1$s。KaiHatch 儲存了可讀取的部分，但可能無法開啟。</string>
     <string name="unpack_failed_other">解壓縮因未預期的錯誤而停止。詳細資訊請查看完整診斷。</string>

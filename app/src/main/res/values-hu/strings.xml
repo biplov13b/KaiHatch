@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Néhány fájlt nem sikerült kicsomagolni</string>
     <string name="unpack_damaged_stopped">A(z) %1$s már az archívumban sérült volt, ezért a kicsomagolás ott leállt.</string>
     <string name="unpack_damaged_restore_hint">A többi fájlhoz állítsa vissza a ZIP-et, majd csomagolja ki ezzel a módszerrel: %1$s.</string>
+    <string name="unpack_rar_rest_hint">A többi fájlhoz ezzel bontsa ki: %1$s.</string>
     <string name="unpack_damaged_skipped">Már az archívumban sérült volt, ezért kimaradt: %1$s. Minden más ki lett csomagolva.</string>
     <string name="unpack_damaged_kept">Már a kicsomagolás előtt sérült volt az archívumban: %1$s. A KaiHatch elmentette, amit el tudott olvasni, de lehet, hogy nem nyílik meg.</string>
     <string name="unpack_failed_other">A kicsomagolás váratlan hiba miatt leállt. A részletek a teljes diagnosztikában találhatók.</string>

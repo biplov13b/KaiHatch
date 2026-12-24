@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Non è stato possibile estrarre alcuni file</string>
     <string name="unpack_damaged_stopped">%1$s era già danneggiato nell\'archivio, quindi l\'estrazione si è fermata lì.</string>
     <string name="unpack_damaged_restore_hint">Per ottenere gli altri file, ripristina lo ZIP, poi estrailo con il metodo %1$s.</string>
+    <string name="unpack_rar_rest_hint">Per ottenere gli altri file, estrailo con %1$s.</string>
     <string name="unpack_damaged_skipped">Già danneggiato nell\'archivio, quindi saltato: %1$s. Tutto il resto è stato estratto.</string>
     <string name="unpack_damaged_kept">Già danneggiato nell\'archivio prima dell\'estrazione: %1$s. KaiHatch ha salvato ciò che è riuscito a leggere, ma potrebbe non aprirsi.</string>
     <string name="unpack_failed_other">L’estrazione si è interrotta per un errore imprevisto. I dettagli sono nella diagnostica completa.</string>

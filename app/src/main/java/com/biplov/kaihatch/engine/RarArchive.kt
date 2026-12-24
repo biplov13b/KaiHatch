@@ -78,21 +78,21 @@ internal class RarArchive private constructor(
     /** @throws RarMemoryException if one of [files] needs more memory than the app can get. */
     fun requireMemoryFor(files: List<RarFile>) = checkMemory(files.maxOfOrNull(::memoryNeeded) ?: 0L)
 
-    fun endMarker(): ByteArray {
-        val plain = RarKeys.plainEndMarker(listing.isRar5)
-        if (!listing.hasEncryptedNames) return plain
-        val secret = password.orEmpty()
-        return if (listing.isRar5) {
-            val encryption = checkNotNull(listing.headerEncryption)
-            val iv = ByteArray(16).also(java.security.SecureRandom()::nextBytes)
-            val cipher = Cipher.getInstance("AES/CBC/NoPadding")
-            cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(keys.rar5(secret, encryption).aes, "AES"), IvParameterSpec(iv))
-            iv + cipher.doFinal(plain.copyOf(16))
-        } else {
-            val salt = ByteArray(8).also(java.security.SecureRandom()::nextBytes)
-            salt + keys.rar4Cipher(secret, salt, Cipher.ENCRYPT_MODE).doFinal(plain.copyOf(16))
+    /** Whether the compression of [file] is one this app knows and has the memory for. */
+    fun canUnpack(file: RarFile): Boolean {
+        if (!usesDecoder(file)) return true
+        if (memoryNeeded(file) > Runtime.getRuntime().maxMemory() - MEMORY_RESERVE) return false
+        if (listing.isRar5) return file.dictionarySize >= 0
+        return try {
+            Rar4DecompressorRegistry().resolve(file.method + 0x30, file.rar4Version)
+            true
+        } catch (_: IOException) {
+            false
         }
     }
+
+    /** What a complete archive of this kind ends with. Only for archives with readable names. */
+    fun endMarker(): ByteArray = RarKeys.plainEndMarker(listing.isRar5)
 
     private fun usesDecoder(file: RarFile) =
         !file.isDirectory && file.method != 0 && file.link != RarLink.SAME_AS_OTHER_FILE
@@ -333,13 +333,23 @@ internal class RarArchive private constructor(
          * Reads the list of files. Takes all parts of a set in order, or a single archive.
          *
          * @param checkStop called often. It may wait or throw to stop the work.
+         * @param limit reads as if the archive ended here
          */
-        fun open(channel: FileChannel, password: String?, checkStop: () -> Unit = {}): RarArchive =
-            open(listOf(channel), password, checkStop)
+        fun open(
+            channel: FileChannel,
+            password: String?,
+            checkStop: () -> Unit = {},
+            limit: Long = Long.MAX_VALUE
+        ): RarArchive = open(listOf(channel), password, checkStop, limit)
 
-        fun open(volumes: List<FileChannel>, password: String?, checkStop: () -> Unit = {}): RarArchive {
+        fun open(
+            volumes: List<FileChannel>,
+            password: String?,
+            checkStop: () -> Unit = {},
+            limit: Long = Long.MAX_VALUE
+        ): RarArchive {
             val keys = RarKeys(checkStop)
-            return RarArchive(volumes, password, keys, checkStop, RarHeaderReader(volumes, password, keys).read())
+            return RarArchive(volumes, password, keys, checkStop, RarHeaderReader(volumes, password, keys, limit).read())
         }
     }
 }

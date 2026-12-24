@@ -1028,7 +1028,7 @@ object ZipInPlaceRestoreEngine {
         return true
     }
 
-    private fun writeBufferFullyAt(
+    internal fun writeBufferFullyAt(
         channel: FileChannel,
         fd: FileDescriptor?,
         src: ByteBuffer,

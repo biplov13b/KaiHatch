@@ -22,6 +22,8 @@ internal fun ExtractionProgress.problemText(context: Context, canRestore: Boolea
             stopped
         }
     }
+    UnpackProblem.DAMAGED_FILE_IN_RAR -> context.getString(R.string.unpack_damaged_stopped, damagedNames()) + " " +
+        context.getString(R.string.unpack_rar_rest_hint, context.getString(R.string.extract_method_standard_title))
     UnpackProblem.DAMAGED_FILES_KEPT -> context.getString(R.string.unpack_damaged_kept, damagedNames())
     UnpackProblem.DAMAGED_FILES_SKIPPED -> context.getString(R.string.unpack_damaged_skipped, damagedNames())
     UnpackProblem.NOT_ENOUGH_MEMORY -> context.getString(R.string.unpack_needs_memory)

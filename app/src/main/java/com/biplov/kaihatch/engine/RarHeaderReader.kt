@@ -10,19 +10,22 @@ import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
+/** A reason in the archive or its password why it can't be read, never trouble with the storage. */
+internal sealed class RarException(message: String, cause: Throwable? = null) : IOException(message, cause)
+
 /** The archive itself is broken: a wrong checksum, a cut-short file or an impossible value. */
-internal open class RarDamagedException(message: String, cause: Throwable? = null) : IOException(message, cause)
+internal class RarDamagedException(message: String, cause: Throwable? = null) : RarException(message, cause)
 
 internal class RarPasswordException(val isWrong: Boolean) :
-    IOException(if (isWrong) "The password is wrong" else "This RAR needs a password")
+    RarException(if (isWrong) "The password is wrong" else "This RAR needs a password")
 
 /** One part of a set. Sets can't be opened yet. */
-internal class RarMultiPartException : IOException("This is one part of a multi-part RAR, which isn't supported yet")
+internal class RarMultiPartException : RarException("This is one part of a multi-part RAR, which isn't supported yet")
 
-internal class RarUnsupportedException(message: String) : IOException(message)
+internal class RarUnsupportedException(message: String) : RarException(message)
 
 internal class RarMemoryException(val neededBytes: Long) :
-    IOException("This RAR needs ${neededBytes / (1024 * 1024)} MB of memory, more than the phone allows")
+    RarException("This RAR needs ${neededBytes / (1024 * 1024)} MB of memory, more than the phone allows")
 
 /** The packed data of a file, or of the piece of it that one part of a set holds. */
 internal class RarPiece(val volume: Int, val headerStart: Long, val dataStart: Long, val dataSize: Long)
@@ -79,9 +82,7 @@ internal class RarListing(
     /** False when the archive ends without saying so. Files may be missing. */
     val hasEndMarker: Boolean,
     /** False when a part that isn't needed for unpacking, such as a comment, didn't match its checksum. */
-    val areAllHeadersValid: Boolean,
-    /** How the names of a RAR5 archive are encrypted. */
-    val headerEncryption: RarEncryption? = null
+    val areAllHeadersValid: Boolean
 )
 
 /**
@@ -93,7 +94,9 @@ internal class RarListing(
 internal class RarHeaderReader(
     private val volumes: List<FileChannel>,
     private val password: String?,
-    private val keys: RarKeys
+    private val keys: RarKeys,
+    /** Reads as if the archive ended here. */
+    private val limit: Long = Long.MAX_VALUE
 ) {
     private val found = ArrayList<Found>()
     private var isRar5 = false
@@ -103,7 +106,6 @@ internal class RarHeaderReader(
     private var expectsMoreParts = false
     private var isPart = false
     private var areAllHeadersValid = true
-    private var headerEncryption: RarEncryption? = null
 
     /** A file while its pieces are being collected. */
     private class Found(val name: ByteArray, val unicodeName: String?, val file: (Int, String, List<RarPiece>, Found) -> RarFile) {
@@ -119,7 +121,7 @@ internal class RarHeaderReader(
             if (number > 0 && !expectsMoreParts) throw RarDamagedException("There is an extra part after the last one")
             expectsMoreParts = false
             hasEndMarker = false
-            val window = HeaderWindow(channel)
+            val window = HeaderWindow(channel, limit)
             val rar5 = isRar5(window)
             if (number > 0 && rar5 != isRar5) throw RarDamagedException("The parts belong to different sets")
             isRar5 = rar5
@@ -138,7 +140,7 @@ internal class RarHeaderReader(
                 ?: String(item.name, charset)
             item.file(index, name.replace('\\', '/').trimStart('/'), item.pieces, item)
         }
-        return RarListing(isRar5, files, isSolid, hasEncryptedNames, hasEndMarker, areAllHeadersValid, headerEncryption)
+        return RarListing(isRar5, files, isSolid, hasEncryptedNames, hasEndMarker, areAllHeadersValid)
     }
 
     private fun add(open: Found?, item: Found, piece: RarPiece, continuesBefore: Boolean, continuesAfter: Boolean): Found? {
@@ -233,7 +235,6 @@ internal class RarHeaderReader(
                     val log2 = header.byte()
                     val salt = header.bytes(16)
                     val encryption = RarEncryption(salt, null, log2, if (hasCheck) header.bytes(12) else null)
-                    headerEncryption = encryption
                     headerKey = SecretKeySpec(keys.rar5(password, encryption).aes, "AES")
                 }
                 5 -> {
@@ -498,8 +499,8 @@ internal class RarHeaderReader(
         if (isFirst) RarPasswordException(isWrong = true) else RarDamagedException("A header doesn't match its checksum")
 
     /** Reads headers through a small buffer, because they are short and often close together. */
-    private class HeaderWindow(private val channel: FileChannel) {
-        val size: Long = channel.size()
+    private class HeaderWindow(private val channel: FileChannel, limit: Long) {
+        val size: Long = minOf(channel.size(), limit)
         private var start = 0L
         private var buffer = ByteArray(0)
 

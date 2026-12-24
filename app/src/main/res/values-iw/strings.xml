@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">לא ניתן היה לחלץ חלק מהקבצים</string>
     <string name="unpack_damaged_stopped">%1$s היה פגום בארכיון מלכתחילה, ולכן החילוץ נעצר שם.</string>
     <string name="unpack_damaged_restore_hint">כדי לקבל את שאר הקבצים, יש לשחזר את ה-ZIP ואז לחלץ אותו בשיטה „%1$s”.</string>
+    <string name="unpack_rar_rest_hint">כדי לקבל את שאר הקבצים, חלץ אותו בשיטה %1$s.</string>
     <string name="unpack_damaged_skipped">היה פגום בארכיון מלכתחילה ולכן דולג: %1$s. כל השאר חולץ.</string>
     <string name="unpack_damaged_kept">היה פגום בארכיון עוד לפני החילוץ: %1$s. KaiHatch שמר את מה שהצליח לקרוא, אבל ייתכן שלא ייפתח.</string>
     <string name="unpack_failed_other">החילוץ נעצר בגלל שגיאה לא צפויה. הפרטים נמצאים באבחון המלא.</string>

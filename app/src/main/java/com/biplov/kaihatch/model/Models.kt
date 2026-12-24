@@ -645,6 +645,9 @@ enum class UnpackProblem {
     /** Unpacking in place stopped at a file that looks damaged but may only have the wrong password. */
     DAMAGED_FILE,
 
+    /** The same in a RAR, which was closed properly so that the rest still opens. */
+    DAMAGED_FILE_IN_RAR,
+
     /** Unpacking in place kept what it could read of the damaged files and went on. */
     DAMAGED_FILES_KEPT,
 

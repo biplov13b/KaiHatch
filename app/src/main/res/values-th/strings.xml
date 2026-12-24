@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">แตกไฟล์บางไฟล์ไม่ได้</string>
     <string name="unpack_damaged_stopped">%1$s เสียหายในไฟล์บีบอัดอยู่แล้ว การแตกไฟล์จึงหยุดที่ไฟล์นั้น</string>
     <string name="unpack_damaged_restore_hint">หากต้องการไฟล์อื่น ให้กู้คืน ZIP แล้วแตกไฟล์ด้วยวิธี %1$s</string>
+    <string name="unpack_rar_rest_hint">หากต้องการไฟล์อื่น ให้แตกไฟล์ด้วยวิธี %1$s</string>
     <string name="unpack_damaged_skipped">เสียหายในไฟล์บีบอัดอยู่แล้ว จึงข้ามไป: %1$s ไฟล์อื่นทั้งหมดแตกเรียบร้อยแล้ว</string>
     <string name="unpack_damaged_kept">เสียหายในไฟล์บีบอัดอยู่แล้วก่อนแตกไฟล์: %1$s KaiHatch บันทึกส่วนที่อ่านได้ไว้ แต่อาจเปิดไม่ได้</string>
     <string name="unpack_failed_other">การแตกไฟล์หยุดลงเพราะข้อผิดพลาดที่ไม่คาดคิด ดูรายละเอียดได้ในการวินิจฉัยฉบับเต็ม</string>

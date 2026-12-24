@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">May mga file na hindi na-unpack</string>
     <string name="unpack_damaged_stopped">Sira na ang %1$s sa archive, kaya doon huminto ang pag-unpack.</string>
     <string name="unpack_damaged_restore_hint">Para makuha ang ibang file, i-restore ang ZIP, pagkatapos ay i-unpack ito gamit ang %1$s.</string>
+    <string name="unpack_rar_rest_hint">Para makuha ang iba pang file, i-unpack ito gamit ang %1$s.</string>
     <string name="unpack_damaged_skipped">Sira na sa archive kaya nilaktawan: %1$s. Na-unpack ang lahat ng iba pa.</string>
     <string name="unpack_damaged_kept">Sira na sa archive bago pa i-unpack: %1$s. Na-save ng KaiHatch ang nabasa nito, pero maaaring hindi ito mabuksan.</string>
     <string name="unpack_failed_other">Huminto ang pag-unpack dahil sa hindi inaasahang error. Nasa buong diagnostics ang mga detalye.</string>

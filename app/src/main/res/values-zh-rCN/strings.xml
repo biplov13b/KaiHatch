@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">部分文件无法解压</string>
     <string name="unpack_damaged_stopped">%1$s 在压缩包中原本就已损坏，因此解压在该处停止。</string>
     <string name="unpack_damaged_restore_hint">要获取其他文件，请先恢复 ZIP，再用“%1$s”方式解压。</string>
+    <string name="unpack_rar_rest_hint">要取得其他文件，请用“%1$s”方式解压。</string>
     <string name="unpack_damaged_skipped">在压缩包中原本就已损坏，已跳过：%1$s。其他文件均已解压。</string>
     <string name="unpack_damaged_kept">解压前就已在压缩包中损坏：%1$s。KaiHatch 保存了能读取的部分，但可能无法打开。</string>
     <string name="unpack_failed_other">解压因意外错误而停止。详细信息请查看完整诊断。</string>

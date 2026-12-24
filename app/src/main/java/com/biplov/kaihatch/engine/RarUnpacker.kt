@@ -10,11 +10,14 @@ import com.biplov.kaihatch.model.ExtractionStatus
 import com.biplov.kaihatch.model.UnpackProblem
 import com.biplov.kaihatch.model.ZipEntryInfo
 import java.io.File
+import java.io.FileDescriptor
+import java.io.IOException
 import java.io.OutputStream
 import java.nio.channels.FileChannel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.zip.CRC32
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
@@ -29,7 +32,12 @@ internal class RarUnpacker(
     /** What to unpack. Everything, when the names were still locked. */
     private val wanted: List<ZipEntryInfo>,
     private val targetDir: File,
-    private val isHatchMode: Boolean,
+    /** Set to unpack in place. */
+    private val inPlaceJob: RarJob?,
+    private val fd: FileDescriptor?,
+    /** The files that are already unpacked, when an interrupted job goes on. */
+    private val resumeAfter: Set<String>?,
+    private val resumeChecksums: Map<String, Long>,
     private val isZeroCopySaf: Boolean,
     private val originalSize: Long,
     private val password: String?,
@@ -69,8 +77,15 @@ internal class RarUnpacker(
     private var speedBytes = 0L
     private var lastReport = 0L
 
+    private val isHatchMode = inPlaceJob != null
+    private var inPlace: RarInPlace? = null
+
+    @Volatile
+    private var archiveSize = originalSize
     private var openOutput: TargetOutput? = null
     private var openStream: OutputStream? = null
+
+    private val outputCrc = CRC32()
 
     /** False while a broken file could also mean that the password is wrong. */
     private var isPasswordRight = false
@@ -94,7 +109,7 @@ internal class RarUnpacker(
                 }
             )
             log("RAR ENGINE: opening $archiveName (${StorageHelper.formatBytes(originalSize)})")
-            val result = unpack(scope, checkStop)
+            val result = if (inPlaceJob != null) unpackInPlace(scope, inPlaceJob, checkStop) else unpack(scope, checkStop)
             if (result.status == ExtractionStatus.COMPLETED && onReadyToComplete != null) {
                 onReadyToComplete(result)
             } else {
@@ -103,10 +118,14 @@ internal class RarUnpacker(
         } catch (_: CooperativeStopException) {
             discardOpenOutput()
             log("STOPPED: RAR unpacking stopped at a safe point")
-            scope.send(
+            val stopped = try {
+                val isRebuilt = closeRest()
                 progress(ExtractionStatus.CANCELLED, 0L)
-                    .copy(currentFileName = "Stopped at safe boundary", isPauseSupported = false)
-            )
+                    .copy(currentFileName = "Stopped at safe boundary", isPauseSupported = false, isArchiveRebuilt = isRebuilt)
+            } catch (e: Exception) {
+                failure(e)
+            }
+            scope.send(stopped)
         } catch (e: CancellationException) {
             discardOpenOutput()
             throw e
@@ -122,7 +141,6 @@ internal class RarUnpacker(
     }
 
     private fun unpack(scope: ProducerScope<ExtractionProgress>, checkStop: () -> Unit): ExtractionProgress {
-        if (isHatchMode) throw RarUnsupportedException("This RAR can only be unpacked with Standard. It hasn't been changed.")
         if (isDirectTarget) targetDir.mkdirs()
 
         val archive = RarArchive.open(channel, password, checkStop)
@@ -183,6 +201,105 @@ internal class RarUnpacker(
         )
     }
 
+    private fun unpackInPlace(
+        scope: ProducerScope<ExtractionProgress>,
+        job: RarJob,
+        checkStop: () -> Unit
+    ): ExtractionProgress {
+        if (isDirectTarget) targetDir.mkdirs()
+        val source = if (resumeAfter == null) {
+            RarInPlace.start(channel, fd, job, checkStop)
+        } else {
+            RarInPlace.resume(channel, fd, job, resumeAfter, resumeChecksums, checkStop)
+        }
+        val done = resumeAfter.orEmpty()
+        totalCount = source.index.size
+        totalFolders = source.index.count { it.isDirectory }
+        totalBytes = source.index.sumOf { it.uncompressedSize }
+        doneCount = done.size
+        doneFolders = source.index.count { it.isDirectory && it.path in done }
+        bytesDone = source.index.filter { it.path in done }.sumOf { it.uncompressedSize }
+        archiveSize = source.length
+        log(
+            "RAR${if (source.archive.listing.isRar5) "5" else "4"} IN PLACE: ${source.work.size} entries left, " +
+                "${StorageHelper.formatBytes(source.length)} in the archive"
+        )
+        if (resumeAfter == null && wanted.mapTo(HashSet()) { it.path } != source.index.mapTo(HashSet()) { it.path }) {
+            throw RarUnsupportedException("The RAR has changed since it was opened. Open it again.")
+        }
+        checkPassword(source.archive, source.work)
+        inPlace = source
+
+        for (entry in source.work.filter { it.info.isDirectory }) {
+            createFolder(entry.info.path)
+            source.markUnpacked(entry.info, null)
+            doneFolders++
+            doneCount++
+        }
+        var waitingBytes = 0L
+        var waitingFiles = 0
+        for (entry in source.work.filter { !it.info.isDirectory }) {
+            checkStop()
+            entry.info.originalPath?.let { renames.add(it, entry.info.path).forEach(::log) }
+            try {
+                unpackFile(scope, source.archive, entry, emptyMap())
+            } catch (e: RarException) {
+                discardOpenOutput()
+                return stoppedAt(entry, e)
+            }
+            source.markUnpacked(entry.info, outputCrc.value)
+            doneCount++
+            waitingBytes += entry.info.compressedSize
+            if (++waitingFiles >= commitFiles || waitingBytes >= COMMIT_BYTES) {
+                commit(source)
+                waitingBytes = 0L
+                waitingFiles = 0
+            }
+            scope.trySend(progress(if (pause?.isPausing == true) ExtractionStatus.PAUSING else ExtractionStatus.EXTRACTING))
+        }
+        source.finish()
+        archiveSize = 0L
+        log("RAR COMPLETE: ${doneCount - doneFolders} files, ${StorageHelper.formatBytes(originalSize)} freed")
+        return progress(ExtractionStatus.COMPLETED, 0L).copy(
+            currentFileName = "Complete",
+            currentFileBytesProcessed = 0L,
+            currentFileTotalBytes = 0L,
+            hasRenamedFiles = !renames.isEmpty
+        )
+    }
+
+    private fun commit(source: RarInPlace) {
+        source.commit()
+        archiveSize = source.length
+        log("FREED: the archive is now ${StorageHelper.formatBytes(source.length)}")
+    }
+
+    /** Leaves the rest of the archive as a complete RAR, so another app or Standard can still open it. */
+    private fun closeRest(): Boolean {
+        val source = inPlace ?: return false
+        val isRebuilt = source.close()
+        archiveSize = source.length
+        if (isRebuilt) log("CLOSED: the archive holds the ${totalCount - doneCount} files that weren't unpacked")
+        return isRebuilt
+    }
+
+    /**
+     * In place never goes past a file it can't prove, because its packed data would be gone and
+     * another app might still be able to read it.
+     */
+    private fun stoppedAt(entry: RarEntry, cause: RarException): ExtractionProgress {
+        log("STOPPED at ${entry.info.path}: ${cause.message}")
+        val isRebuilt = closeRest()
+        val mayBePassword = cause is RarDamagedException && mayBeWrongPassword(entry)
+        val base = failure(if (mayBePassword && !isRebuilt) RarPasswordException(isWrong = true) else cause)
+        return base.copy(
+            isArchiveRebuilt = isRebuilt,
+            openFailure = null,
+            problem = if (cause is RarDamagedException && base.problem == null) UnpackProblem.DAMAGED_FILE_IN_RAR else base.problem,
+            damagedFiles = if (cause is RarDamagedException && base.problem == null) listOf(entry.info.name) else emptyList()
+        )
+    }
+
     private fun workFrom(archive: RarArchive): List<RarEntry> {
         val all = RarEntries.of(archive.files)
         if (wanted.any { it.compressionMethod == RarEntries.METHOD_LOCKED_LIST }) return all
@@ -217,6 +334,7 @@ internal class RarUnpacker(
         val stream = CommonsCompressBufferStrategy.wrapBufferedOutput(target.outputStream, fileTotal)
         openStream = stream
         val counted = CountedOutput(scope, stream)
+        outputCrc.reset()
         val copy = unpackedOriginals[content.index].takeIf { content !== entry.file }
         val isProven = if (copy != null) {
             copy.inputStream().use { it.copyTo(counted, COPY_BUFFER) }
@@ -225,9 +343,13 @@ internal class RarUnpacker(
             archive.unpack(content, counted)
         }
         stream.flush()
+        if (isHatchMode) KaiHatchEngine.syncTargetOutputOrThrow(target, entry.info.name)
         target.closeStrict()
         openStream = null
         openOutput = null
+        if (isHatchMode && target.localFile != null && target.localFile.length() != fileBytes) {
+            throw IOException("$fileName wasn't written completely")
+        }
         if (!isProven) log("NOT CHECKED: the archive has no checksum for $fileName")
         if (content.encryption != null && isProven) isPasswordRight = true
         return target.localFile
@@ -299,6 +421,7 @@ internal class RarUnpacker(
 
         override fun write(data: ByteArray, offset: Int, length: Int) {
             out.write(data, offset, length)
+            if (isHatchMode) outputCrc.update(data, offset, length)
             fileBytes += length
             bytesDone += length
             speedBytes += length
@@ -369,7 +492,8 @@ internal class RarUnpacker(
             isCrcValid = damaged.isEmpty(),
             damagedFiles = damaged.toList(),
             originalArchiveBytes = originalSize,
-            currentArchiveBytesOnDisk = originalSize,
+            currentArchiveBytesOnDisk = archiveSize,
+            bytesReclaimed = (originalSize - archiveSize).coerceAtLeast(0L),
             bytesExtracted = bytesDone,
             bytesPerSecond = speedNow,
             journalLogs = logs,
@@ -380,9 +504,16 @@ internal class RarUnpacker(
         )
     }
 
-    private companion object {
-        const val MAX_LINK_LINES = 20
-        const val MAX_SAMPLE_BYTES = 16L * 1024 * 1024
-        const val COPY_BUFFER = 256 * 1024
+    companion object {
+        private const val MAX_LINK_LINES = 20
+        private const val MAX_SAMPLE_BYTES = 16L * 1024 * 1024
+        private const val COPY_BUFFER = 256 * 1024
+
+        /** Each commit syncs several files, so small ones share one. */
+        const val COMMIT_FILES = 64
+        private const val COMMIT_BYTES = 8L * 1024 * 1024
+
+        /** Tests commit after every file. */
+        var commitFiles = COMMIT_FILES
     }
 }

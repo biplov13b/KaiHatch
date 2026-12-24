@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Nogle filer kunne ikke pakkes ud</string>
     <string name="unpack_damaged_stopped">%1$s var allerede beskadiget i arkivet, så udpakningen stoppede dér.</string>
     <string name="unpack_damaged_restore_hint">Gendan ZIP-filen, og pak den ud med %1$s for at få de andre filer.</string>
+    <string name="unpack_rar_rest_hint">Pak den ud med %1$s for at få de andre filer.</string>
     <string name="unpack_damaged_skipped">Allerede beskadiget i arkivet og derfor sprunget over: %1$s. Alt andet blev pakket ud.</string>
     <string name="unpack_damaged_kept">Allerede beskadiget i arkivet før udpakning: %1$s. KaiHatch gemte det, der kunne læses, men det kan måske ikke åbnes.</string>
     <string name="unpack_failed_other">Udpakningen stoppede på grund af en uventet fejl. Detaljerne findes i den fulde diagnostik.</string>

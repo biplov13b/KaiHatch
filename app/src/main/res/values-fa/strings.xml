@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">برخی فایل‌ها استخراج نشدند</string>
     <string name="unpack_damaged_stopped">%1$s از قبل در آرشیو خراب بود، بنابراین استخراج همان‌جا متوقف شد.</string>
     <string name="unpack_damaged_restore_hint">برای گرفتن بقیه فایل‌ها، فایل ZIP را بازیابی کنید و سپس آن را با روش «%1$s» استخراج کنید.</string>
+    <string name="unpack_rar_rest_hint">برای گرفتن بقیه فایل‌ها، آن را با روش %1$s باز کنید.</string>
     <string name="unpack_damaged_skipped">از قبل در آرشیو خراب بود و رد شد: %1$s. بقیه موارد استخراج شدند.</string>
     <string name="unpack_damaged_kept">پیش از استخراج در آرشیو خراب بود: %1$s. KaiHatch هرچه را توانست بخواند ذخیره کرد، اما شاید باز نشود.</string>
     <string name="unpack_failed_other">باز کردن فایل به‌دلیل خطایی غیرمنتظره متوقف شد. جزئیات در عیب‌یابی کامل آمده است.</string>

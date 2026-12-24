@@ -622,6 +622,7 @@
     <string name="unpack_damaged_title">Joitakin tiedostoja ei voitu purkaa</string>
     <string name="unpack_damaged_stopped">%1$s oli jo valmiiksi vioittunut arkistossa, joten purkaminen pysähtyi siihen.</string>
     <string name="unpack_damaged_restore_hint">Saat muut tiedostot palauttamalla ZIP-tiedoston ja purkamalla sen tavalla %1$s.</string>
+    <string name="unpack_rar_rest_hint">Saat muut tiedostot purkamalla sen tavalla %1$s.</string>
     <string name="unpack_damaged_skipped">Vioittunut arkistossa jo valmiiksi, joten ohitettiin: %1$s. Kaikki muu purettiin.</string>
     <string name="unpack_damaged_kept">Vioittunut arkistossa jo ennen purkamista: %1$s. KaiHatch tallensi sen, minkä pystyi lukemaan, mutta se ei ehkä avaudu.</string>
     <string name="unpack_failed_other">Purkaminen keskeytyi odottamattoman virheen vuoksi. Tiedot löytyvät täydellisestä diagnostiikasta.</string>

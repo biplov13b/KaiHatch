@@ -60,14 +60,14 @@ internal class RarKeys(private val checkStop: () -> Unit = {}) {
         return !folded.contentEquals(stored!!.copyOf(8))
     }
 
-    fun rar4Cipher(password: String, salt: ByteArray, mode: Int = Cipher.DECRYPT_MODE): Cipher {
+    fun rar4Cipher(password: String, salt: ByteArray): Cipher {
         // RAR 1.5 and 2 store no salt and use other ciphers
         if (salt.size != 8) throw RarUnsupportedException("Passwords from RAR versions before 3 aren't supported")
         val (key, iv) = rar4Keys.getOrPut("${salt.joinToString()}:$password") {
             checkStop()
             Rar4Crypto.deriveKeyAndIv(password, salt).let { it[0] to it[1] }
         }
-        return Cipher.getInstance("AES/CBC/NoPadding").apply { init(mode, SecretKeySpec(key, "AES"), IvParameterSpec(iv)) }
+        return Cipher.getInstance("AES/CBC/NoPadding").apply { init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv)) }
     }
 
     companion object {
