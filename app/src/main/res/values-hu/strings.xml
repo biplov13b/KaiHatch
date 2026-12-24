@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Bontson ki okosabban. Használjon kevesebb helyet.</string>
-    <string name="extract_empty_body">Koppintson a Megnyitás gombra ZIP, 7Z, APK, TAR vagy TAR.GZ fájl kiválasztásához. A kibontási mappa archívumai is itt jelennek meg.</string>
+    <string name="extract_empty_body">Koppintson a Megnyitás gombra ZIP, 7Z, RAR, APK, TAR vagy TAR.GZ fájl kiválasztásához. A kibontási mappa archívumai is itt jelennek meg.</string>
     <string name="extract_empty_title">Nincs megnyitott archívum</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Készítsen ZIP, 7Z, TAR vagy TAR.GZ archívumot a fájljaiból.</string>
     <string name="explorer_header_title">Fájlkezelő</string>
     <string name="explorer_header_subtitle_default">Vizsgáljon meg mappákat, tekintsen meg fájlokat, és csak azt bontsa ki, amire szüksége van</string>
-    <string name="explorer_empty_subtitle">Nyisson meg egy ZIP, 7Z, APK, TAR vagy TAR.GZ fájlt, nézzen bele, és csak azt csomagolja ki, amire szüksége van.</string>
+    <string name="explorer_empty_subtitle">Nyisson meg egy ZIP, 7Z, RAR, APK, TAR vagy TAR.GZ fájlt, nézzen bele, és csak azt csomagolja ki, amire szüksége van.</string>
     <string name="history_header_title">Megtakarítási napló</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Nézze meg, hogyan szabadít fel helyet a helyben kicsomagolás, és próbálja ki egy mintán</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Felszabadítja a helyet az archívumból a fájlok kibontása közben.</string>
     <string name="onboarding_feature_local_title">Helyi tárhelyre tervezve</string>
     <string name="onboarding_feature_local_subtitle">Közvetlenül a helyi archívumokkal dolgozik teljes ideiglenes másolatok nélkül.</string>
-    <string name="onboarding_supported_formats">Támogatja a ZIP, ZIP64, APK, TAR, TAR.GZ és 7Z archívumokat</string>
+    <string name="onboarding_supported_formats">Támogatja a ZIP, ZIP64, APK, RAR, TAR, TAR.GZ és 7Z archívumokat</string>
 
     <string name="onboarding_what_is_title">Mi az a KaiHatch?</string>
     <string name="onboarding_what_is_p1">A KaiHatch egy valódi helyben történő (in-place) kibontásra épülő Androidos archívumkibontó.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Normál</string>
     <string name="extract_method_standard_subtitle">Megőrzi az eredeti archívumot</string>
     <string name="extract_inplace_destructive_notice">A forrásarchívum fokozatosan zsugorodik és felemésztődik a helyben történő kibontás során.</string>
+    <string name="extract_rar_standard_only">Ez a RAR csak ezzel bontható ki: %1$s. A fájl nem változik.</string>
     <string name="extract_low_storage_warning_title">Nincs elég szabad hely a normál kibontáshoz</string>
     <string name="extract_low_storage_warning_body">Csúcsértékben %1$s szükséges (%2$s szabad). Váltson In-Place kibontásra.</string>
     <string name="extract_low_storage_use_inplace">In-Place használata</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">kb. %1$d perc van hátra</string>
     <string name="notif_time_hours">kb. %1$d óra %2$d perc van hátra</string>
     <string name="open_failed_title">Nem nyitható meg: %1$s</string>
-    <string name="open_failed_not_archive">Ez nem olyan archívum, amelyet a KaiHatch olvasni tud. ZIP, 7Z, APK, TAR és TAR.GZ fájlokat nyit meg.</string>
+    <string name="open_failed_not_archive">Ez nem olyan archívum, amelyet a KaiHatch olvasni tud. ZIP, 7Z, RAR, APK, TAR és TAR.GZ fájlokat nyit meg.</string>
     <string name="open_failed_damaged">Az archívum sérültnek vagy hiányosnak tűnik. Töltse le vagy másolja át újra.</string>
+    <string name="open_failed_multi_part_rar">Ez egy többrészes RAR egyik része. Ezeket a KaiHatch még nem tudja megnyitni.</string>
     <string name="split_joining">A(z) %1$s részeinek összefűzése. Nagy archívumoknál ez eltart egy ideig.</string>
     <string name="split_joined">Összefűzve ide: %1$s. A különálló részek törölve lettek.</string>
     <string name="split_part_missing">Hiányzik: %1$s. Tegye az összes részt egy mappába, és próbálja újra. A fájljai nem változtak.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Hibás jelszó. Az archívum nem változott. Ellenőrizze a jelszót, és próbálja újra.</string>
     <string name="unpack_password_needed">Ez az archívum jelszóval védett. Adja meg, és próbálja újra.</string>
     <string name="unpack_encryption_unsupported">Ezt a ZIP-et AES-titkosítás zárja, amelyet a KaiHatch nem tud megnyitni. Az archívum nem változott.</string>
+    <string name="unpack_needs_memory">Ezt a RAR fájlt több memóriával tömörítették, mint amennyit a telefon az alkalmazásnak adhat, ezért itt nem bontható ki.</string>
     <string name="unpack_damaged_title">Néhány fájlt nem sikerült kicsomagolni</string>
     <string name="unpack_damaged_stopped">A(z) %1$s már az archívumban sérült volt, ezért a kicsomagolás ott leállt.</string>
     <string name="unpack_damaged_restore_hint">A többi fájlhoz állítsa vissza a ZIP-et, majd csomagolja ki ezzel a módszerrel: %1$s.</string>

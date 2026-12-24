@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Mag-extract nang mas matalino. Gumamit ng mas kaunting espasyo.</string>
-    <string name="extract_empty_body">I-tap ang Buksan para pumili ng ZIP, 7Z, APK, TAR o TAR.GZ na file. Lalabas din dito ang mga archive sa iyong folder ng pag-extract.</string>
+    <string name="extract_empty_body">I-tap ang Buksan para pumili ng ZIP, 7Z, RAR, APK, TAR o TAR.GZ na file. Lalabas din dito ang mga archive sa iyong folder ng pag-extract.</string>
     <string name="extract_empty_title">Walang nakabukas na archive</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Gumawa ng ZIP, 7Z, TAR o TAR.GZ mula sa iyong mga file.</string>
     <string name="explorer_header_title">Explorer</string>
     <string name="explorer_header_subtitle_default">Suriin ang mga folder, i-preview ang mga file, at i-extract lang ang kailangan mo</string>
-    <string name="explorer_empty_subtitle">Magbukas ng ZIP, 7Z, APK, TAR o TAR.GZ para tingnan ang laman at i-extract lang ang kailangan mo.</string>
+    <string name="explorer_empty_subtitle">Magbukas ng ZIP, 7Z, RAR, APK, TAR o TAR.GZ para tingnan ang laman at i-extract lang ang kailangan mo.</string>
     <string name="history_header_title">Savings Ledger</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Tingnan kung paano nagbabakante ng espasyo ang pag-unpack sa mismong lugar, at subukan ito sa sample</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Binabawi ang espasyo mula sa archive habang ini-extract ang mga file.</string>
     <string name="onboarding_feature_local_title">Ginawa para sa lokal na storage</string>
     <string name="onboarding_feature_local_subtitle">Direktang gumagana sa mga lokal na archive nang walang buong pansamantalang kopya.</string>
-    <string name="onboarding_supported_formats">Sinusuportahan ang mga archive na ZIP, ZIP64, APK, TAR, TAR.GZ at 7Z</string>
+    <string name="onboarding_supported_formats">Sinusuportahan ang mga archive na ZIP, ZIP64, APK, RAR, TAR, TAR.GZ at 7Z</string>
 
     <string name="onboarding_what_is_title">Ano ang KaiHatch?</string>
     <string name="onboarding_what_is_p1">Ang KaiHatch ay isang Android archive extractor na ginawa para sa tunay na in-place extraction.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standard</string>
     <string name="extract_method_standard_subtitle">Pinapanatili ang orihinal na archive</string>
     <string name="extract_inplace_destructive_notice">Ang source archive ay unti-unting pinapaliit at kinokonsumo habang isinasagawa ang In-Place Extraction.</string>
+    <string name="extract_rar_standard_only">Sa %1$s lang puwedeng i-unpack ang RAR na ito. Hindi ito mababago.</string>
     <string name="extract_low_storage_warning_title">Hindi Sapat ang Libreng Espasyo para sa Standard Extraction</string>
     <string name="extract_low_storage_warning_body">Nangangailangan ng %1$s peak (%2$s libre). Lumipat sa In-Place Extraction.</string>
     <string name="extract_low_storage_use_inplace">Gamitin ang In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">mga %1$d min na lang</string>
     <string name="notif_time_hours">mga %1$d oras %2$d min na lang</string>
     <string name="open_failed_title">Hindi mabuksan ang %1$s</string>
-    <string name="open_failed_not_archive">Hindi ito archive na nababasa ng KaiHatch. Binubuksan nito ang ZIP, 7Z, APK, TAR at TAR.GZ.</string>
+    <string name="open_failed_not_archive">Hindi ito archive na nababasa ng KaiHatch. Binubuksan nito ang ZIP, 7Z, RAR, APK, TAR at TAR.GZ.</string>
     <string name="open_failed_damaged">Mukhang sira o kulang ang archive. Subukang i-download o kopyahin ito muli.</string>
+    <string name="open_failed_multi_part_rar">Isang bahagi lang ito ng RAR na may maraming bahagi. Hindi pa ito nabubuksan ng KaiHatch.</string>
     <string name="split_joining">Pinagsasama ang mga bahagi ng %1$s. Matagal ito para sa malalaking archive.</string>
     <string name="split_joined">Pinagsama sa %1$s. Inalis ang magkakahiwalay na bahagi.</string>
     <string name="split_part_missing">Nawawala ang %1$s. Ilagay ang lahat ng bahagi sa isang folder at subukan ulit. Hindi nabago ang mga file mo.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Mali ang password. Hindi nabago ang archive. Tingnan ang password at subukan ulit.</string>
     <string name="unpack_password_needed">May password ang archive na ito. Ilagay ito at subukan ulit.</string>
     <string name="unpack_encryption_unsupported">Naka-lock ang ZIP na ito gamit ang AES encryption, na hindi kayang buksan ng KaiHatch. Hindi nabago ang archive.</string>
+    <string name="unpack_needs_memory">Mas malaking memory ang ginamit sa RAR na ito kaysa sa kayang ibigay ng telepono mo sa app, kaya hindi ito ma-unpack dito.</string>
     <string name="unpack_damaged_title">May mga file na hindi na-unpack</string>
     <string name="unpack_damaged_stopped">Sira na ang %1$s sa archive, kaya doon huminto ang pag-unpack.</string>
     <string name="unpack_damaged_restore_hint">Para makuha ang ibang file, i-restore ang ZIP, pagkatapos ay i-unpack ito gamit ang %1$s.</string>

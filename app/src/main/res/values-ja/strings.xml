@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">よりスマートに展開。より少ない容量で。</string>
-    <string name="extract_empty_body">「開く」をタップして ZIP、7Z、APK、TAR、TAR.GZ ファイルを選択します。展開先フォルダ内のアーカイブもここに表示されます。</string>
+    <string name="extract_empty_body">「開く」をタップして ZIP、7Z、RAR、APK、TAR、TAR.GZ ファイルを選択します。展開先フォルダ内のアーカイブもここに表示されます。</string>
     <string name="extract_empty_title">アーカイブが開かれていません</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">ファイルから ZIP、7Z、TAR、TAR.GZ を作成します。</string>
     <string name="explorer_header_title">エクスプローラー</string>
     <string name="explorer_header_subtitle_default">フォルダの検査、ファイルのプレビュー、必要なものだけを展開</string>
-    <string name="explorer_empty_subtitle">ZIP、7Z、APK、TAR、TAR.GZ を開いて中身を確認し、必要なものだけを取り出せます。</string>
+    <string name="explorer_empty_subtitle">ZIP、7Z、RAR、APK、TAR、TAR.GZ を開いて中身を確認し、必要なものだけを取り出せます。</string>
     <string name="history_header_title">節約台帳</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">その場での展開で空き容量が増える仕組みを確認し、サンプルで試せます</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">ファイルを展開しながらアーカイブから容量を回収します。</string>
     <string name="onboarding_feature_local_title">ローカルストレージ向けに設計</string>
     <string name="onboarding_feature_local_subtitle">完全な一時コピーを作らずにローカルアーカイブを直接処理します。</string>
-    <string name="onboarding_supported_formats">ZIP、ZIP64、APK、TAR、TAR.GZ、7Z アーカイブに対応</string>
+    <string name="onboarding_supported_formats">ZIP、ZIP64、APK、RAR、TAR、TAR.GZ、7Z アーカイブに対応</string>
 
     <string name="onboarding_what_is_title">KaiHatch とは？</string>
     <string name="onboarding_what_is_p1">KaiHatch は、真のインプレース展開を中心に構築された Android 用アーカイブ展開ツールです。</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">標準</string>
     <string name="extract_method_standard_subtitle">元のアーカイブを保持します</string>
     <string name="extract_inplace_destructive_notice">インプレース展開中、元のアーカイブは段階的に縮小・消費されます。</string>
+    <string name="extract_rar_standard_only">この RAR は「%1$s」でのみ展開できます。元のファイルは変更されません。</string>
     <string name="extract_low_storage_warning_title">標準展開に必要な空き容量が不足しています</string>
     <string name="extract_low_storage_warning_body">ピーク時に %1$s 必要です（空き容量 %2$s）。インプレース展開に切り替えてください。</string>
     <string name="extract_low_storage_use_inplace">インプレースを使用</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">残り約 %1$d 分</string>
     <string name="notif_time_hours">残り約 %1$d 時間 %2$d 分</string>
     <string name="open_failed_title">%1$s を開けません</string>
-    <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、APK、TAR、TAR.GZ を開けます。</string>
+    <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、RAR、APK、TAR、TAR.GZ を開けます。</string>
     <string name="open_failed_damaged">アーカイブが破損しているか不完全なようです。もう一度ダウンロードまたはコピーしてください。</string>
+    <string name="open_failed_multi_part_rar">これは分割 RAR の一部です。KaiHatch ではまだ開けません。</string>
     <string name="split_joining">%1$s の分割ファイルを結合しています。大きなアーカイブは時間がかかります。</string>
     <string name="split_joined">%1$s に結合しました。元の分割ファイルは削除しました。</string>
     <string name="split_part_missing">%1$s が見つかりません。すべての分割ファイルを同じフォルダに入れて、もう一度お試しください。ファイルは変更されていません。</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">パスワードが違います。アーカイブは変更されていません。パスワードを確認して、もう一度お試しください。</string>
     <string name="unpack_password_needed">このアーカイブにはパスワードがあります。入力して、もう一度お試しください。</string>
     <string name="unpack_encryption_unsupported">この ZIP は AES 暗号化でロックされており、KaiHatch では開けません。アーカイブは変更されていません。</string>
+    <string name="unpack_needs_memory">この RAR は、スマートフォンがアプリに割り当てられる量より多くのメモリを使って圧縮されているため、ここでは展開できません。</string>
     <string name="unpack_damaged_title">一部のファイルを展開できませんでした</string>
     <string name="unpack_damaged_stopped">%1$s はもともとアーカイブ内で破損していたため、そこで展開を停止しました。</string>
     <string name="unpack_damaged_restore_hint">ほかのファイルを取り出すには、ZIP を復元してから「%1$s」で展開してください。</string>

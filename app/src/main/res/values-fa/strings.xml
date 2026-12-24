@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">هوشمندانه‌تر استخراج کنید. فضای کمتری مصرف کنید.</string>
-    <string name="extract_empty_body">برای انتخاب فایل ZIP، 7Z، APK، TAR یا TAR.GZ روی «باز کردن» بزنید. آرشیوهای پوشه استخراج هم اینجا نشان داده می‌شوند.</string>
+    <string name="extract_empty_body">برای انتخاب فایل ZIP، 7Z، RAR، APK، TAR یا TAR.GZ روی «باز کردن» بزنید. آرشیوهای پوشه استخراج هم اینجا نشان داده می‌شوند.</string>
     <string name="extract_empty_title">آرشیوی باز نیست</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">از فایل‌های خود ZIP، ‏7Z، ‏TAR یا TAR.GZ بسازید.</string>
     <string name="explorer_header_title">مرورگر</string>
     <string name="explorer_header_subtitle_default">پوشه‌ها را بررسی کنید، فایل‌ها را پیش‌نمایش دهید و فقط آنچه نیاز دارید استخراج کنید</string>
-    <string name="explorer_empty_subtitle">یک ZIP، ‏7Z، ‏APK، ‏TAR یا TAR.GZ باز کنید تا داخل آن را ببینید و فقط آنچه نیاز دارید استخراج کنید.</string>
+    <string name="explorer_empty_subtitle">یک ZIP، ‏7Z، ‏RAR، ‏APK، ‏TAR یا TAR.GZ باز کنید تا داخل آن را ببینید و فقط آنچه نیاز دارید استخراج کنید.</string>
     <string name="history_header_title">دفتر صرفه‌جویی</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">ببینید باز کردن در محل چگونه فضا آزاد می‌کند و آن را روی یک نمونه امتحان کنید</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">هم‌زمان با استخراج فایل‌ها، فضا را از آرشیو بازپس می‌گیرد.</string>
     <string name="onboarding_feature_local_title">ساخته‌شده برای حافظه محلی</string>
     <string name="onboarding_feature_local_subtitle">مستقیماً با آرشیوهای محلی بدون کپی‌های موقت کامل کار می‌کند.</string>
-    <string name="onboarding_supported_formats">پشتیبانی از آرشیوهای ZIP، ZIP64، APK، TAR، TAR.GZ و 7Z</string>
+    <string name="onboarding_supported_formats">پشتیبانی از آرشیوهای ZIP، ZIP64، APK، RAR، TAR، TAR.GZ و 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch چیست؟</string>
     <string name="onboarding_what_is_p1">KaiHatch یک استخراج‌کننده آرشیو اندروید است که بر پایه استخراج درجای واقعی ساخته شده است.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">استاندارد</string>
     <string name="extract_method_standard_subtitle">آرشیو اصلی را حفظ می‌کند</string>
     <string name="extract_inplace_destructive_notice">آرشیو مبدأ در طول استخراج درجا به‌تدریج کوچک و مصرف می‌شود.</string>
+    <string name="extract_rar_standard_only">این RAR فقط با روش %1$s باز می‌شود و تغییری نمی‌کند.</string>
     <string name="extract_low_storage_warning_title">فضای خالی برای استخراج استاندارد کافی نیست</string>
     <string name="extract_low_storage_warning_body">نیازمند حداکثر %1$s (%2$s خالی). به استخراج درجا تغییر دهید.</string>
     <string name="extract_low_storage_use_inplace">استفاده از درجا</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">حدود %1$d دقیقه مانده</string>
     <string name="notif_time_hours">حدود %1$d ساعت و %2$d دقیقه مانده</string>
     <string name="open_failed_title">%1$s باز نمی‌شود</string>
-    <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، APK، TAR و TAR.GZ باز می‌شوند.</string>
+    <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، RAR، APK، TAR و TAR.GZ باز می‌شوند.</string>
     <string name="open_failed_damaged">آرشیو خراب یا ناقص به نظر می‌رسد. دوباره آن را دانلود یا کپی کنید.</string>
+    <string name="open_failed_multi_part_rar">این فقط یک بخش از یک RAR چندبخشی است. KaiHatch هنوز نمی‌تواند آن‌ها را باز کند.</string>
     <string name="split_joining">در حال پیوستن بخش‌های %1$s. آرشیوهای بزرگ کمی زمان می‌برند.</string>
     <string name="split_joined">بخش‌ها در %1$s به هم پیوستند. بخش‌های جداگانه حذف شدند.</string>
     <string name="split_part_missing">%1$s وجود ندارد. همه بخش‌ها را در یک پوشه بگذارید و دوباره امتحان کنید. فایل‌های شما تغییر نکردند.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">رمز عبور اشتباه است. آرشیو تغییری نکرده است. رمز عبور را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="unpack_password_needed">این آرشیو رمز عبور دارد. آن را وارد کنید و دوباره امتحان کنید.</string>
     <string name="unpack_encryption_unsupported">این فایل ZIP با رمزنگاری AES قفل شده است و KaiHatch نمی‌تواند آن را باز کند. آرشیو تغییری نکرده است.</string>
+    <string name="unpack_needs_memory">این RAR با حافظه‌ای بیشتر از آنچه گوشی می‌تواند به برنامه بدهد ساخته شده است، پس اینجا باز نمی‌شود.</string>
     <string name="unpack_damaged_title">برخی فایل‌ها استخراج نشدند</string>
     <string name="unpack_damaged_stopped">%1$s از قبل در آرشیو خراب بود، بنابراین استخراج همان‌جا متوقف شد.</string>
     <string name="unpack_damaged_restore_hint">برای گرفتن بقیه فایل‌ها، فایل ZIP را بازیابی کنید و سپس آن را با روش «%1$s» استخراج کنید.</string>

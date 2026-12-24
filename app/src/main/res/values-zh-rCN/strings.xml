@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">更聪明地解压，占用更少空间。</string>
-    <string name="extract_empty_body">点按“打开”选择 ZIP、7Z、APK、TAR 或 TAR.GZ 文件。解压文件夹中的压缩包也会显示在这里。</string>
+    <string name="extract_empty_body">点按“打开”选择 ZIP、7Z、RAR、APK、TAR 或 TAR.GZ 文件。解压文件夹中的压缩包也会显示在这里。</string>
     <string name="extract_empty_title">未打开压缩包</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">将您的文件打包为 ZIP、7Z、TAR 或 TAR.GZ。</string>
     <string name="explorer_header_title">资源管理器</string>
     <string name="explorer_header_subtitle_default">检查文件夹、预览文件，并只提取您需要的内容</string>
-    <string name="explorer_empty_subtitle">打开 ZIP、7Z、APK、TAR 或 TAR.GZ 查看内容，只解压您需要的文件。</string>
+    <string name="explorer_empty_subtitle">打开 ZIP、7Z、RAR、APK、TAR 或 TAR.GZ 查看内容，只解压您需要的文件。</string>
     <string name="history_header_title">空间节省账本</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">了解就地解压如何释放空间，并用示例试一试</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">在提取文件的同时从压缩包中回收空间。</string>
     <string name="onboarding_feature_local_title">专为本地存储打造</string>
     <string name="onboarding_feature_local_subtitle">直接处理本地压缩包，无需完整的临时副本。</string>
-    <string name="onboarding_supported_formats">支持 ZIP、ZIP64、APK、TAR、TAR.GZ 和 7Z 压缩包</string>
+    <string name="onboarding_supported_formats">支持 ZIP、ZIP64、APK、RAR、TAR、TAR.GZ 和 7Z 压缩包</string>
 
     <string name="onboarding_what_is_title">什么是 KaiHatch？</string>
     <string name="onboarding_what_is_p1">KaiHatch 是一款围绕真正的原位解压技术构建的 Android 解压工具。</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">标准</string>
     <string name="extract_method_standard_subtitle">保留原始压缩包</string>
     <string name="extract_inplace_destructive_notice">在原位解压过程中，源压缩包会被渐进式缩小并消耗。</string>
+    <string name="extract_rar_standard_only">这个 RAR 只能用“%1$s”方式解压。原文件不会改变。</string>
     <string name="extract_low_storage_warning_title">可用空间不足以进行标准解压</string>
     <string name="extract_low_storage_warning_body">峰值需 %1$s（当前可用 %2$s）。请切换为原位解压。</string>
     <string name="extract_low_storage_use_inplace">使用原位解压</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">剩余约 %1$d 分钟</string>
     <string name="notif_time_hours">剩余约 %1$d 小时 %2$d 分钟</string>
     <string name="open_failed_title">无法打开 %1$s</string>
-    <string name="open_failed_not_archive">这不是 KaiHatch 能读取的压缩包。支持 ZIP、7Z、APK、TAR 和 TAR.GZ。</string>
+    <string name="open_failed_not_archive">这不是 KaiHatch 能读取的压缩包。支持 ZIP、7Z、RAR、APK、TAR 和 TAR.GZ。</string>
     <string name="open_failed_damaged">压缩包似乎已损坏或不完整。请重新下载或复制。</string>
+    <string name="open_failed_multi_part_rar">这只是分卷 RAR 的其中一部分。KaiHatch 还不能打开分卷 RAR。</string>
     <string name="split_joining">正在合并 %1$s 的各个分卷。大型压缩包需要一些时间。</string>
     <string name="split_joined">已合并为 %1$s。单独的分卷已删除。</string>
     <string name="split_part_missing">缺少 %1$s。请将所有分卷放在同一文件夹中，然后重试。您的文件未被更改。</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">密码错误。压缩包未作任何更改。请检查密码后重试。</string>
     <string name="unpack_password_needed">此压缩包有密码。请输入密码后重试。</string>
     <string name="unpack_encryption_unsupported">此 ZIP 使用 AES 加密锁定，KaiHatch 无法打开。压缩包未作任何更改。</string>
+    <string name="unpack_needs_memory">这个 RAR 压缩时使用的内存超过了手机能分配给应用的内存，因此无法在此解压。</string>
     <string name="unpack_damaged_title">部分文件无法解压</string>
     <string name="unpack_damaged_stopped">%1$s 在压缩包中原本就已损坏，因此解压在该处停止。</string>
     <string name="unpack_damaged_restore_hint">要获取其他文件，请先恢复 ZIP，再用“%1$s”方式解压。</string>

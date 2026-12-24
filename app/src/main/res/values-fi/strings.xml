@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Pura fiksummin. Käytä vähemmän tilaa.</string>
-    <string name="extract_empty_body">Valitse ZIP-, 7Z-, APK-, TAR- tai TAR.GZ-tiedosto napauttamalla Avaa. Myös purkukansion arkistot näkyvät täällä.</string>
+    <string name="extract_empty_body">Valitse ZIP-, 7Z-, RAR-, APK-, TAR- tai TAR.GZ-tiedosto napauttamalla Avaa. Myös purkukansion arkistot näkyvät täällä.</string>
     <string name="extract_empty_title">Ei avointa arkistoa</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Tee tiedostoistasi ZIP, 7Z, TAR tai TAR.GZ.</string>
     <string name="explorer_header_title">Selailu</string>
     <string name="explorer_header_subtitle_default">Tutki kansioita, esikatsele tiedostoja ja pura vain tarvitsemasi</string>
-    <string name="explorer_empty_subtitle">Avaa ZIP, 7Z, APK, TAR tai TAR.GZ, katso sisälle ja pura vain tarvitsemasi.</string>
+    <string name="explorer_empty_subtitle">Avaa ZIP, 7Z, RAR, APK, TAR tai TAR.GZ, katso sisälle ja pura vain tarvitsemasi.</string>
     <string name="history_header_title">Säästökirjanpito</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Katso, miten paikallaan purkaminen vapauttaa tilaa, ja kokeile sitä näytteellä</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Vapauttaa tilaa arkistosta samalla kun tiedostoja puretaan.</string>
     <string name="onboarding_feature_local_title">Tehty paikalliselle tallennustilalle</string>
     <string name="onboarding_feature_local_subtitle">Toimii suoraan paikallisten arkistojen kanssa ilman täysiä väliaikaisia kopioita.</string>
-    <string name="onboarding_supported_formats">Tukee ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- ja 7Z-arkistoja</string>
+    <string name="onboarding_supported_formats">Tukee ZIP-, ZIP64-, APK-, RAR-, TAR-, TAR.GZ- ja 7Z-arkistoja</string>
 
     <string name="onboarding_what_is_title">Mikä on KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch on Android-arkistonpurkaja, joka on rakennettu aidon paikallaan tapahtuvan (In-Place) purkamisen ympärille.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Tavallinen</string>
     <string name="extract_method_standard_subtitle">Säilyttää alkuperäisen arkiston</string>
     <string name="extract_inplace_destructive_notice">Lähdearkistoa pienennetään ja kulutetaan asteittain In-Place-purkamisen aikana.</string>
+    <string name="extract_rar_standard_only">Tämän RARin voi purkaa vain tavalla %1$s. Se pysyy ennallaan.</string>
     <string name="extract_low_storage_warning_title">Vapaa tila ei riitä tavalliseen purkamiseen</string>
     <string name="extract_low_storage_warning_body">Vaatii enimmillään %1$s (%2$s vapaana). Vaihda In-Place-purkamiseen.</string>
     <string name="extract_low_storage_use_inplace">Käytä In-Place-tapaa</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">noin %1$d min jäljellä</string>
     <string name="notif_time_hours">noin %1$d t %2$d min jäljellä</string>
     <string name="open_failed_title">Kohdetta %1$s ei voi avata</string>
-    <string name="open_failed_not_archive">KaiHatch ei osaa lukea tätä tiedostoa. Se avaa ZIP-, 7Z-, APK-, TAR- ja TAR.GZ-arkistot.</string>
+    <string name="open_failed_not_archive">KaiHatch ei osaa lukea tätä tiedostoa. Se avaa ZIP-, 7Z-, RAR-, APK-, TAR- ja TAR.GZ-arkistot.</string>
     <string name="open_failed_damaged">Arkisto näyttää vioittuneelta tai puutteelliselta. Lataa tai kopioi se uudelleen.</string>
+    <string name="open_failed_multi_part_rar">Tämä on vain yksi osa moniosaisesta RAR-arkistosta. KaiHatch ei osaa vielä avata niitä.</string>
     <string name="split_joining">Yhdistetään arkiston %1$s osia. Suurilla arkistoilla tämä kestää hetken.</string>
     <string name="split_joined">Yhdistetty tiedostoksi %1$s. Erilliset osat poistettiin.</string>
     <string name="split_part_missing">%1$s puuttuu. Laita kaikki osat samaan kansioon ja yritä uudelleen. Tiedostojasi ei muutettu.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Väärä salasana. Arkistoa ei ole muutettu. Tarkista salasana ja yritä uudelleen.</string>
     <string name="unpack_password_needed">Tällä arkistolla on salasana. Anna se ja yritä uudelleen.</string>
     <string name="unpack_encryption_unsupported">Tämä ZIP on lukittu AES-salauksella, jota KaiHatch ei voi avata. Arkistoa ei ole muutettu.</string>
+    <string name="unpack_needs_memory">Tämä RAR on pakattu suuremmalla muistilla kuin puhelin voi antaa sovellukselle, joten sitä ei voi purkaa täällä.</string>
     <string name="unpack_damaged_title">Joitakin tiedostoja ei voitu purkaa</string>
     <string name="unpack_damaged_stopped">%1$s oli jo valmiiksi vioittunut arkistossa, joten purkaminen pysähtyi siihen.</string>
     <string name="unpack_damaged_restore_hint">Saat muut tiedostot palauttamalla ZIP-tiedoston ja purkamalla sen tavalla %1$s.</string>

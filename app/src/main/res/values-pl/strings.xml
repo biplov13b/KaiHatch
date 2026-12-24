@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Wypakowuj mądrzej. Zajmuj mniej miejsca.</string>
-    <string name="extract_empty_body">Dotknij Otwórz, aby wybrać plik ZIP, 7Z, APK, TAR lub TAR.GZ. Pojawiają się tu też archiwa z folderu wypakowywania.</string>
+    <string name="extract_empty_body">Dotknij Otwórz, aby wybrać plik ZIP, 7Z, RAR, APK, TAR lub TAR.GZ. Pojawiają się tu też archiwa z folderu wypakowywania.</string>
     <string name="extract_empty_title">Brak otwartego archiwum</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Utwórz ZIP, 7Z, TAR lub TAR.GZ ze swoich plików.</string>
     <string name="explorer_header_title">Eksplorator</string>
     <string name="explorer_header_subtitle_default">Przeglądaj foldery, sprawdzaj pliki i wypakowuj tylko to, czego potrzebujesz</string>
-    <string name="explorer_empty_subtitle">Otwórz ZIP, 7Z, APK, TAR lub TAR.GZ, aby zobaczyć zawartość i wypakować tylko to, czego potrzebujesz.</string>
+    <string name="explorer_empty_subtitle">Otwórz ZIP, 7Z, RAR, APK, TAR lub TAR.GZ, aby zobaczyć zawartość i wypakować tylko to, czego potrzebujesz.</string>
     <string name="history_header_title">Rejestr Oszczędności</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Zobacz, jak rozpakowywanie w miejscu zwalnia miejsce, i wypróbuj je na próbce</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Odzyskuje miejsce z archiwum w trakcie wypakowywania plików.</string>
     <string name="onboarding_feature_local_title">Stworzony dla pamięci lokalnej</string>
     <string name="onboarding_feature_local_subtitle">Działa bezpośrednio na lokalnych archiwach bez pełnych kopii tymczasowych.</string>
-    <string name="onboarding_supported_formats">Obsługuje archiwa ZIP, ZIP64, APK, TAR, TAR.GZ oraz 7Z</string>
+    <string name="onboarding_supported_formats">Obsługuje archiwa ZIP, ZIP64, APK, RAR, TAR, TAR.GZ oraz 7Z</string>
 
     <string name="onboarding_what_is_title">Czym jest KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch to narzędzie do wypakowywania archiwów na Androida, zbudowane wokół prawdziwego wypakowywania w miejscu (in-place).</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standardowo</string>
     <string name="extract_method_standard_subtitle">Zachowuje oryginalne archiwum</string>
     <string name="extract_inplace_destructive_notice">Archiwum źródłowe jest stopniowo zmniejszane i zużywane podczas wypakowywania w miejscu.</string>
+    <string name="extract_rar_standard_only">Ten RAR można wypakować tylko w trybie %1$s. Plik się nie zmieni.</string>
     <string name="extract_low_storage_warning_title">Za mało wolnego miejsca na wypakowywanie standardowe</string>
     <string name="extract_low_storage_warning_body">Wymaga %1$s w szczycie (%2$s wolne). Przełącz na wypakowywanie In-Place.</string>
     <string name="extract_low_storage_use_inplace">Użyj In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">pozostało około %1$d min</string>
     <string name="notif_time_hours">pozostało około %1$d godz. %2$d min</string>
     <string name="open_failed_title">Nie można otworzyć %1$s</string>
-    <string name="open_failed_not_archive">To nie jest archiwum, które KaiHatch potrafi odczytać. Otwiera ZIP, 7Z, APK, TAR i TAR.GZ.</string>
+    <string name="open_failed_not_archive">To nie jest archiwum, które KaiHatch potrafi odczytać. Otwiera ZIP, 7Z, RAR, APK, TAR i TAR.GZ.</string>
     <string name="open_failed_damaged">Archiwum wygląda na uszkodzone lub niekompletne. Spróbuj pobrać lub skopiować je ponownie.</string>
+    <string name="open_failed_multi_part_rar">To tylko jedna część wieloczęściowego archiwum RAR. KaiHatch jeszcze ich nie otwiera.</string>
     <string name="split_joining">Łączenie części archiwum %1$s. Przy dużych archiwach to chwilę potrwa.</string>
     <string name="split_joined">Połączono w %1$s. Osobne części zostały usunięte.</string>
     <string name="split_part_missing">Brakuje %1$s. Umieść wszystkie części w jednym folderze i spróbuj ponownie. Twoje pliki nie zostały zmienione.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Nieprawidłowe hasło. Archiwum nie zostało zmienione. Sprawdź hasło i spróbuj ponownie.</string>
     <string name="unpack_password_needed">To archiwum ma hasło. Wpisz je i spróbuj ponownie.</string>
     <string name="unpack_encryption_unsupported">Ten plik ZIP jest zablokowany szyfrowaniem AES, którego KaiHatch nie może otworzyć. Archiwum nie zostało zmienione.</string>
+    <string name="unpack_needs_memory">Ten RAR spakowano z użyciem większej ilości pamięci, niż telefon może dać aplikacji, więc nie da się go tu wypakować.</string>
     <string name="unpack_damaged_title">Nie udało się rozpakować niektórych plików</string>
     <string name="unpack_damaged_stopped">Plik %1$s był już uszkodzony w archiwum, więc rozpakowywanie zatrzymało się na nim.</string>
     <string name="unpack_damaged_restore_hint">Aby odzyskać pozostałe pliki, przywróć ZIP, a potem rozpakuj go metodą %1$s.</string>

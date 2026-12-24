@@ -260,9 +260,9 @@ class VerifyBeforeHatchTest {
 
     @Test
     fun `unsupported formats and methods report UNSUPPORTED rather than false success`() = runBlocking {
-        // 1. RAR archive -> UNSUPPORTED
+        // 1. One part of a multi-part RAR -> UNSUPPORTED
         val rarFile = tempFolder.newFile("unsupported.rar")
-        rarFile.writeBytes(byteArrayOf(0x52, 0x61, 0x72, 0x21, 0x1A, 0x07, 0x01, 0x00, 0x00, 0x00))
+        rarFile.writeBytes(RarSamples.bytes("set.part01.rar"))
 
         val rarQuick = KaiHatchEngine.verifyArchive(rarFile, VerificationLevel.QUICK_CHECK).last()
         assertEquals(VerificationStatus.UNSUPPORTED, rarQuick.status)

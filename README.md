@@ -136,6 +136,7 @@ Japanese · Korean · Chinese (Simplified) · Chinese (Traditional) · Indonesia
 | 7z (non-solid) | ✅ | ✅* | Hatch Mode requires independently accessible blocks and compatible storage. |
 | 7z (solid) | ✅ | ❌ | Use Standard Extraction. |
 | TAR.GZ / TGZ / GZ | ✅ | ❌ | Forward-only compressed stream; Standard Extraction only. |
+| RAR (RAR4 and RAR5) | ✅ | ❌ | Opening and unpacking only, including passwords. Multi-part sets are not supported yet. |
 
 \* Actual Hatch Mode eligibility depends on the archive layout and the storage provider. KaiHatch does not silently switch from Hatch Mode to Standard Extraction when an in-place operation is unsupported.
 

@@ -102,5 +102,6 @@ internal val ArchiveOpenFailure.messageRes: Int?
     get() = when (this) {
         ArchiveOpenFailure.NOT_AN_ARCHIVE -> R.string.open_failed_not_archive
         ArchiveOpenFailure.DAMAGED -> R.string.open_failed_damaged
+        ArchiveOpenFailure.MULTI_PART_RAR -> R.string.open_failed_multi_part_rar
         ArchiveOpenFailure.OTHER -> null
     }

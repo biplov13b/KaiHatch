@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Udpak smartere. Brug mindre plads.</string>
-    <string name="extract_empty_body">Tryk på Åbn for at vælge en ZIP-, 7Z-, APK-, TAR- eller TAR.GZ-fil. Arkiver i din udpakningsmappe vises også her.</string>
+    <string name="extract_empty_body">Tryk på Åbn for at vælge en ZIP-, 7Z-, RAR-, APK-, TAR- eller TAR.GZ-fil. Arkiver i din udpakningsmappe vises også her.</string>
     <string name="extract_empty_title">Intet arkiv åbent</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Lav en ZIP, 7Z, TAR eller TAR.GZ af dine filer.</string>
     <string name="explorer_header_title">Stifinder</string>
     <string name="explorer_header_subtitle_default">Inspicer mapper, forhåndsvis filer, og udpak kun det, du har brug for</string>
-    <string name="explorer_empty_subtitle">Åbn en ZIP, 7Z, APK, TAR eller TAR.GZ for at se indholdet og kun udpakke det, du skal bruge.</string>
+    <string name="explorer_empty_subtitle">Åbn en ZIP, 7Z, RAR, APK, TAR eller TAR.GZ for at se indholdet og kun udpakke det, du skal bruge.</string>
     <string name="history_header_title">Sparebog</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Se, hvordan udpakning på stedet frigør plads, og prøv det på en prøve</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Frigør plads fra arkivet, mens filerne udpakkes.</string>
     <string name="onboarding_feature_local_title">Bygget til lokalt lager</string>
     <string name="onboarding_feature_local_subtitle">Arbejder direkte med lokale arkiver uden fulde midlertidige kopier.</string>
-    <string name="onboarding_supported_formats">Understøtter ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- og 7Z-arkiver</string>
+    <string name="onboarding_supported_formats">Understøtter ZIP-, ZIP64-, APK-, RAR-, TAR-, TAR.GZ- og 7Z-arkiver</string>
 
     <string name="onboarding_what_is_title">Hvad er KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch er et Android-arkivudpakningsprogram bygget op omkring ægte In-Place-udpakning.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standard</string>
     <string name="extract_method_standard_subtitle">Bevarer oprindeligt arkiv</string>
     <string name="extract_inplace_destructive_notice">Kildearkivet krympes gradvist og forbruges under In-Place-udpakning.</string>
+    <string name="extract_rar_standard_only">Denne RAR kan kun pakkes ud med %1$s. Den ændres ikke.</string>
     <string name="extract_low_storage_warning_title">Utilstrækkelig ledig plads til standardudpakning</string>
     <string name="extract_low_storage_warning_body">Kræver maks. %1$s (%2$s ledig). Skift til In-Place-udpakning.</string>
     <string name="extract_low_storage_use_inplace">Brug In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">ca. %1$d min tilbage</string>
     <string name="notif_time_hours">ca. %1$d t %2$d min tilbage</string>
     <string name="open_failed_title">Kan ikke åbne %1$s</string>
-    <string name="open_failed_not_archive">Det er ikke et arkiv, KaiHatch kan læse. Den åbner ZIP, 7Z, APK, TAR og TAR.GZ.</string>
+    <string name="open_failed_not_archive">Det er ikke et arkiv, KaiHatch kan læse. Den åbner ZIP, 7Z, RAR, APK, TAR og TAR.GZ.</string>
     <string name="open_failed_damaged">Arkivet ser beskadiget eller ufuldstændigt ud. Prøv at downloade eller kopiere det igen.</string>
+    <string name="open_failed_multi_part_rar">Dette er kun én del af et RAR-arkiv i flere dele. Dem kan KaiHatch ikke åbne endnu.</string>
     <string name="split_joining">Samler delene af %1$s. Store arkiver tager lidt tid.</string>
     <string name="split_joined">Samlet til %1$s. De enkelte dele blev fjernet.</string>
     <string name="split_part_missing">%1$s mangler. Læg alle delene i én mappe, og prøv igen. Dine filer blev ikke ændret.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Forkert adgangskode. Arkivet er ikke ændret. Tjek adgangskoden, og prøv igen.</string>
     <string name="unpack_password_needed">Dette arkiv har en adgangskode. Indtast den, og prøv igen.</string>
     <string name="unpack_encryption_unsupported">Denne ZIP er låst med AES-kryptering, som KaiHatch ikke kan åbne. Arkivet er ikke ændret.</string>
+    <string name="unpack_needs_memory">Denne RAR er pakket med mere hukommelse, end din telefon kan give appen, så den kan ikke pakkes ud her.</string>
     <string name="unpack_damaged_title">Nogle filer kunne ikke pakkes ud</string>
     <string name="unpack_damaged_stopped">%1$s var allerede beskadiget i arkivet, så udpakningen stoppede dér.</string>
     <string name="unpack_damaged_restore_hint">Gendan ZIP-filen, og pak den ud med %1$s for at få de andre filer.</string>

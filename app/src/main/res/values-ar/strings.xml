@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">استخرج بذكاء. استخدم مساحة أقل.</string>
-    <string name="extract_empty_body">اضغط على «فتح» لاختيار ملف ZIP أو 7Z أو APK أو TAR أو TAR.GZ. تظهر هنا أيضًا الأرشيفات الموجودة في مجلد الاستخراج.</string>
+    <string name="extract_empty_body">اضغط على «فتح» لاختيار ملف ZIP أو 7Z أو RAR أو APK أو TAR أو TAR.GZ. تظهر هنا أيضًا الأرشيفات الموجودة في مجلد الاستخراج.</string>
     <string name="extract_empty_title">لا يوجد أرشيف مفتوح</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">أنشئ ملف ZIP أو 7Z أو TAR أو TAR.GZ من ملفاتك.</string>
     <string name="explorer_header_title">المستكشف</string>
     <string name="explorer_header_subtitle_default">افحص المجلدات، وعاين الملفات، واستخرج ما تحتاجه فقط</string>
-    <string name="explorer_empty_subtitle">افتح ملف ZIP أو 7Z أو APK أو TAR أو TAR.GZ لتصفح محتواه واستخراج ما تحتاجه فقط.</string>
+    <string name="explorer_empty_subtitle">افتح ملف ZIP أو 7Z أو RAR أو APK أو TAR أو TAR.GZ لتصفح محتواه واستخراج ما تحتاجه فقط.</string>
     <string name="history_header_title">دفتر التوفير</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">شاهد كيف يوفر فك الضغط في المكان المساحة، وجرّبه على عينة</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">يسترد المساحة من الأرشيف أثناء استخراج الملفات.</string>
     <string name="onboarding_feature_local_title">مصمم للتخزين المحلي</string>
     <string name="onboarding_feature_local_subtitle">يعمل مباشرة مع الأرشيفات المحلية دون نسخ مؤقتة كاملة.</string>
-    <string name="onboarding_supported_formats">يدعم أرشيفات ZIP و ZIP64 و APK و TAR و TAR.GZ و 7Z</string>
+    <string name="onboarding_supported_formats">يدعم أرشيفات ZIP و ZIP64 و APK و RAR و TAR و TAR.GZ و 7Z</string>
 
     <string name="onboarding_what_is_title">ما هو KaiHatch؟</string>
     <string name="onboarding_what_is_p1">KaiHatch هو أداة استخراج أرشيف لنظام Android مبنية حول الاستخراج الموضعي الحقيقي.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">قياسي</string>
     <string name="extract_method_standard_subtitle">يحافظ على الأرشيف الأصلي</string>
     <string name="extract_inplace_destructive_notice">يتم تقليص الأرشيف المصدر واستهلاكه تدريجيًا أثناء الاستخراج الموضعي.</string>
+    <string name="extract_rar_standard_only">لا يمكن فك ضغط ملف RAR هذا إلا بالوضع %1$s. سيبقى الملف كما هو.</string>
     <string name="extract_low_storage_warning_title">مساحة حرة غير كافية للاستخراج القياسي</string>
     <string name="extract_low_storage_warning_body">يتطلب ذروة %1$s (%2$s متاح). انتقل إلى الاستخراج الموضعي.</string>
     <string name="extract_low_storage_use_inplace">استخدام الموضعي</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">بقي نحو %1$d د</string>
     <string name="notif_time_hours">بقي نحو %1$d س و%2$d د</string>
     <string name="open_failed_title">لا يمكن فتح %1$s</string>
-    <string name="open_failed_not_archive">ليس أرشيفًا يستطيع KaiHatch قراءته. يفتح التطبيق ZIP و7Z وAPK وTAR وTAR.GZ.</string>
+    <string name="open_failed_not_archive">ليس أرشيفًا يستطيع KaiHatch قراءته. يفتح التطبيق ZIP و7Z وRAR وAPK وTAR وTAR.GZ.</string>
     <string name="open_failed_damaged">يبدو الأرشيف تالفًا أو غير مكتمل. حاول تنزيله أو نسخه مرة أخرى.</string>
+    <string name="open_failed_multi_part_rar">هذا جزء واحد من أرشيف RAR متعدد الأجزاء. لا يستطيع KaiHatch فتح هذا النوع بعد.</string>
     <string name="split_joining">جارٍ دمج أجزاء %1$s. تستغرق الأرشيفات الكبيرة بعض الوقت.</string>
     <string name="split_joined">تم الدمج في %1$s. أُزيلت الأجزاء المنفصلة.</string>
     <string name="split_part_missing">الجزء %1$s مفقود. ضع كل الأجزاء في مجلد واحد وحاول مرة أخرى. لم تتغير ملفاتك.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">كلمة المرور خاطئة. لم يتغير الأرشيف. تحقق من كلمة المرور وحاول مرة أخرى.</string>
     <string name="unpack_password_needed">هذا الأرشيف محمي بكلمة مرور. أدخلها وحاول مرة أخرى.</string>
     <string name="unpack_encryption_unsupported">ملف ZIP هذا مقفل بتشفير AES، ولا يستطيع KaiHatch فتحه. لم يتغير الأرشيف.</string>
+    <string name="unpack_needs_memory">حُزم ملف RAR هذا بذاكرة أكبر مما يستطيع هاتفك منحه للتطبيق، لذلك لا يمكن فك ضغطه هنا.</string>
     <string name="unpack_damaged_title">تعذّر فك ضغط بعض الملفات</string>
     <string name="unpack_damaged_stopped">كان %1$s تالفًا في الأرشيف من قبل، لذلك توقف فك الضغط عنده.</string>
     <string name="unpack_damaged_restore_hint">للحصول على الملفات الأخرى، استعد ملف ZIP ثم فك ضغطه بوضع «%1$s».</string>

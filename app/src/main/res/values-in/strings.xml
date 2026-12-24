@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Ekstrak lebih cerdas. Gunakan lebih sedikit ruang.</string>
-    <string name="extract_empty_body">Ketuk Buka untuk memilih file ZIP, 7Z, APK, TAR, atau TAR.GZ. Arsip di folder ekstraksi juga muncul di sini.</string>
+    <string name="extract_empty_body">Ketuk Buka untuk memilih file ZIP, 7Z, RAR, APK, TAR, atau TAR.GZ. Arsip di folder ekstraksi juga muncul di sini.</string>
     <string name="extract_empty_title">Tidak ada arsip terbuka</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Buat ZIP, 7Z, TAR, atau TAR.GZ dari file Anda.</string>
     <string name="explorer_header_title">Penjelajah</string>
     <string name="explorer_header_subtitle_default">Periksa folder, pratinjau file, dan ekstrak hanya yang Anda butuhkan</string>
-    <string name="explorer_empty_subtitle">Buka ZIP, 7Z, APK, TAR, atau TAR.GZ untuk melihat isinya dan ekstrak hanya yang Anda perlukan.</string>
+    <string name="explorer_empty_subtitle">Buka ZIP, 7Z, RAR, APK, TAR, atau TAR.GZ untuk melihat isinya dan ekstrak hanya yang Anda perlukan.</string>
     <string name="history_header_title">Catatan Penghematan</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Lihat cara pembongkaran di tempat mengosongkan ruang, lalu coba dengan sampel</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Memulihkan ruang dari arsip saat file sedang diekstrak.</string>
     <string name="onboarding_feature_local_title">Dibuat untuk penyimpanan lokal</string>
     <string name="onboarding_feature_local_subtitle">Bekerja langsung dengan arsip lokal tanpa salinan sementara penuh.</string>
-    <string name="onboarding_supported_formats">Mendukung arsip ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
+    <string name="onboarding_supported_formats">Mendukung arsip ZIP, ZIP64, APK, RAR, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">Apa itu KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch adalah ekstraktor arsip Android yang dibangun dengan ekstraksi di tempat (in-place) sejati.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standar</string>
     <string name="extract_method_standard_subtitle">Mempertahankan arsip asli</string>
     <string name="extract_inplace_destructive_notice">Arsip sumber secara bertahap disusutkan dan dihabiskan selama Ekstraksi Di Tempat.</string>
+    <string name="extract_rar_standard_only">RAR ini hanya bisa diekstrak dengan %1$s. File ini tidak berubah.</string>
     <string name="extract_low_storage_warning_title">Ruang Kosong Tidak Cukup untuk Ekstraksi Standar</string>
     <string name="extract_low_storage_warning_body">Memerlukan puncak %1$s (%2$s tersedia). Beralihlah ke Ekstraksi Di Tempat.</string>
     <string name="extract_low_storage_use_inplace">Gunakan Di Tempat</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">sisa sekitar %1$d mnt</string>
     <string name="notif_time_hours">sisa sekitar %1$d jam %2$d mnt</string>
     <string name="open_failed_title">Tidak dapat membuka %1$s</string>
-    <string name="open_failed_not_archive">Ini bukan arsip yang dapat dibaca KaiHatch. KaiHatch membuka ZIP, 7Z, APK, TAR, dan TAR.GZ.</string>
+    <string name="open_failed_not_archive">Ini bukan arsip yang dapat dibaca KaiHatch. KaiHatch membuka ZIP, 7Z, RAR, APK, TAR, dan TAR.GZ.</string>
     <string name="open_failed_damaged">Arsip tampak rusak atau tidak lengkap. Coba unduh atau salin lagi.</string>
+    <string name="open_failed_multi_part_rar">Ini hanya satu bagian dari RAR multi-bagian. KaiHatch belum bisa membukanya.</string>
     <string name="split_joining">Menggabungkan bagian-bagian %1$s. Arsip besar butuh waktu.</string>
     <string name="split_joined">Digabungkan menjadi %1$s. Bagian yang terpisah telah dihapus.</string>
     <string name="split_part_missing">%1$s tidak ada. Letakkan semua bagian di satu folder lalu coba lagi. File Anda tidak berubah.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Kata sandi salah. Arsip tidak berubah. Periksa kata sandi dan coba lagi.</string>
     <string name="unpack_password_needed">Arsip ini memiliki kata sandi. Masukkan lalu coba lagi.</string>
     <string name="unpack_encryption_unsupported">ZIP ini dikunci dengan enkripsi AES, yang tidak dapat dibuka KaiHatch. Arsip tidak berubah.</string>
+    <string name="unpack_needs_memory">RAR ini dikemas dengan memori lebih besar daripada yang bisa diberikan ponsel ke aplikasi, jadi tidak bisa diekstrak di sini.</string>
     <string name="unpack_damaged_title">Beberapa file tidak dapat diekstrak</string>
     <string name="unpack_damaged_stopped">%1$s sudah rusak di dalam arsip, jadi ekstraksi berhenti di sana.</string>
     <string name="unpack_damaged_restore_hint">Untuk mendapatkan file lainnya, pulihkan ZIP, lalu ekstrak dengan metode %1$s.</string>

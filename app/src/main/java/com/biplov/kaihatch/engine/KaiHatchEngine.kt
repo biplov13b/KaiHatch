@@ -2175,7 +2175,7 @@ object KaiHatchEngine {
             "(device safe decoder limit: ${budget.safeDecoderLimitKb} KB / $limitMb; max app heap $maxHeapMb). [$stateDesc]"
     }
 
-    private fun quarantineOutputFile(
+    internal fun quarantineOutputFile(
         file: File?,
         context: Context? = null,
         docUri: Uri? = null
@@ -2467,6 +2467,24 @@ object KaiHatchEngine {
         onFinalTruncateDelete: () -> Unit,
         onReadyToComplete: ((ExtractionProgress) -> Unit)? = null
     ): Flow<ExtractionProgress> = channelFlow {
+        if (format == ArchiveFormat.RAR) {
+            RarUnpacker(
+                channel = channel,
+                archiveName = archiveName,
+                wanted = entries,
+                targetDir = targetDir,
+                isHatchMode = isHatchMode,
+                isZeroCopySaf = isZeroCopySaf,
+                originalSize = originalArchiveSize,
+                password = password,
+                context = context,
+                targetTreeUri = targetTreeUri,
+                targetFolderDocUri = targetFolderDocUri,
+                pause = pauseController
+            ).run(this, onReadyToComplete)
+            return@channelFlow
+        }
+
         val startTime = System.currentTimeMillis()
         val atomicLastSpeedCalcTime = AtomicLong(startTime)
         val atomicLastEmitTime = AtomicLong(0L)

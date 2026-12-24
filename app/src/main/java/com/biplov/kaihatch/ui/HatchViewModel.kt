@@ -22,6 +22,7 @@ import com.biplov.kaihatch.engine.ArchiveOpenFailures
 import com.biplov.kaihatch.engine.ArchiveVerifierEngine
 import com.biplov.kaihatch.engine.HatchCompressEngine
 import com.biplov.kaihatch.engine.KaiHatchEngine
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.engine.SpaceLabEngine
 import com.biplov.kaihatch.engine.SplitArchives
 import com.biplov.kaihatch.engine.ZipParser
@@ -1586,7 +1587,8 @@ class HatchViewModel(application: Application) : AndroidViewModel(application) {
         val targetTreeUri = granted?.let { Uri.parse(it.uriString) }
         val startTime = System.currentTimeMillis()
         val originalArchiveSize = summary.fileSizeBytes
-        val hatchMode = _isHatchMode.value && selectedEntriesOnly == null && summary.format != ArchiveFormat.TAR_GZ
+        val hatchMode = _isHatchMode.value && selectedEntriesOnly == null &&
+            summary.format != ArchiveFormat.TAR_GZ && !RarEntries.needStandard(summary.entries)
         val pass = _archivePassword.value.ifEmpty { null }
 
         isUnpackingSelection = selectedEntriesOnly != null

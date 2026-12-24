@@ -16,14 +16,14 @@ class ArchiveOpenFailuresTest {
 
     @Test
     fun otherFilesAreNotArchives() {
-        listOf("notes.pdf", "photo.jpg", "old.rar", "no extension").forEach {
+        listOf("notes.pdf", "photo.jpg", "no extension").forEach {
             assertEquals(it, ArchiveOpenFailure.NOT_AN_ARCHIVE, ArchiveOpenFailures.classify(it, "%PDF-1.7".toByteArray()))
         }
     }
 
     @Test
     fun supportedNamesAreDamagedInAnyCase() {
-        listOf("Holiday.ZIP", "a.7z", "app.apk", "b.tar", "b.tar.gz", "b.tgz", "split.zip.001").forEach {
+        listOf("Holiday.ZIP", "a.7z", "old.rar", "app.apk", "b.tar", "b.tar.gz", "b.tgz", "split.zip.001").forEach {
             assertEquals(it, ArchiveOpenFailure.DAMAGED, ArchiveOpenFailures.classify(it, nothing))
         }
     }

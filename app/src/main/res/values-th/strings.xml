@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">แตกไฟล์อย่างชาญฉลาด ใช้พื้นที่น้อยลง</string>
-    <string name="extract_empty_body">แตะเปิดเพื่อเลือกไฟล์ ZIP, 7Z, APK, TAR หรือ TAR.GZ ไฟล์อาร์ไคฟ์ในโฟลเดอร์สำหรับแตกไฟล์จะแสดงที่นี่ด้วย</string>
+    <string name="extract_empty_body">แตะเปิดเพื่อเลือกไฟล์ ZIP, 7Z, RAR, APK, TAR หรือ TAR.GZ ไฟล์อาร์ไคฟ์ในโฟลเดอร์สำหรับแตกไฟล์จะแสดงที่นี่ด้วย</string>
     <string name="extract_empty_title">ยังไม่ได้เปิดไฟล์อาร์ไคฟ์</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">สร้าง ZIP, 7Z, TAR หรือ TAR.GZ จากไฟล์ของคุณ</string>
     <string name="explorer_header_title">ตัวสำรวจไฟล์</string>
     <string name="explorer_header_subtitle_default">ตรวจสอบโฟลเดอร์ ดูตัวอย่างไฟล์ และแตกเฉพาะสิ่งที่คุณต้องการ</string>
-    <string name="explorer_empty_subtitle">เปิด ZIP, 7Z, APK, TAR หรือ TAR.GZ เพื่อดูข้างในและแตกเฉพาะไฟล์ที่ต้องการ</string>
+    <string name="explorer_empty_subtitle">เปิด ZIP, 7Z, RAR, APK, TAR หรือ TAR.GZ เพื่อดูข้างในและแตกเฉพาะไฟล์ที่ต้องการ</string>
     <string name="history_header_title">สมุดบันทึกการประหยัดพื้นที่</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">ดูว่าการแตกไฟล์ในที่เดิมช่วยคืนพื้นที่อย่างไร แล้วลองกับไฟล์ตัวอย่าง</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">เรียกคืนพื้นที่จากไฟล์อาร์ไคฟ์ในขณะที่กำลังแตกไฟล์ออกมา</string>
     <string name="onboarding_feature_local_title">สร้างมาเพื่อพื้นที่จัดเก็บในเครื่อง</string>
     <string name="onboarding_feature_local_subtitle">ทำงานกับไฟล์อาร์ไคฟ์ในเครื่องโดยตรงโดยไม่ต้องสร้างสำเนาชั่วคราวทั้งไฟล์</string>
-    <string name="onboarding_supported_formats">รองรับไฟล์อาร์ไคฟ์ ZIP, ZIP64, APK, TAR, TAR.GZ และ 7Z</string>
+    <string name="onboarding_supported_formats">รองรับไฟล์อาร์ไคฟ์ ZIP, ZIP64, APK, RAR, TAR, TAR.GZ และ 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch คืออะไร?</string>
     <string name="onboarding_what_is_p1">KaiHatch คือเครื่องมือแตกไฟล์อาร์ไคฟ์บน Android ที่สร้างขึ้นรอบแนวคิดการแตกไฟล์ในที่เดียว (In-Place Extraction) อย่างแท้จริง</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">มาตรฐาน</string>
     <string name="extract_method_standard_subtitle">เก็บไฟล์อาร์ไคฟ์ต้นฉบับไว้</string>
     <string name="extract_inplace_destructive_notice">ไฟล์อาร์ไคฟ์ต้นฉบับจะถูกย่อขนาดและใช้พื้นที่ไปอย่างต่อเนื่องระหว่างการแตกไฟล์ในที่เดียว</string>
+    <string name="extract_rar_standard_only">RAR นี้แตกไฟล์ได้ด้วยวิธี %1$s เท่านั้น ไฟล์เดิมจะไม่เปลี่ยน</string>
     <string name="extract_low_storage_warning_title">พื้นที่ว่างไม่เพียงพอสำหรับการแตกไฟล์มาตรฐาน</string>
     <string name="extract_low_storage_warning_body">ต้องการพื้นที่สูงสุด %1$s (ว่างอยู่ %2$s) โปรดเปลี่ยนเป็นแบบในที่เดียว</string>
     <string name="extract_low_storage_use_inplace">ใช้แบบในที่เดียว</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">เหลือประมาณ %1$d นาที</string>
     <string name="notif_time_hours">เหลือประมาณ %1$d ชม. %2$d นาที</string>
     <string name="open_failed_title">เปิด %1$s ไม่ได้</string>
-    <string name="open_failed_not_archive">ไฟล์นี้ไม่ใช่ไฟล์บีบอัดที่ KaiHatch อ่านได้ แอปเปิด ZIP, 7Z, APK, TAR และ TAR.GZ</string>
+    <string name="open_failed_not_archive">ไฟล์นี้ไม่ใช่ไฟล์บีบอัดที่ KaiHatch อ่านได้ แอปเปิด ZIP, 7Z, RAR, APK, TAR และ TAR.GZ</string>
     <string name="open_failed_damaged">ไฟล์บีบอัดอาจเสียหายหรือไม่สมบูรณ์ ลองดาวน์โหลดหรือคัดลอกใหม่อีกครั้ง</string>
+    <string name="open_failed_multi_part_rar">นี่เป็นเพียงส่วนหนึ่งของ RAR ที่แบ่งเป็นหลายส่วน KaiHatch ยังเปิดไฟล์แบบนี้ไม่ได้</string>
     <string name="split_joining">กำลังรวมส่วนต่าง ๆ ของ %1$s ไฟล์บีบอัดขนาดใหญ่จะใช้เวลาสักครู่</string>
     <string name="split_joined">รวมเป็น %1$s แล้ว และลบไฟล์ส่วนที่แยกกันแล้ว</string>
     <string name="split_part_missing">ไม่พบ %1$s ใส่ทุกส่วนไว้ในโฟลเดอร์เดียวกันแล้วลองอีกครั้ง ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">รหัสผ่านไม่ถูกต้อง ไฟล์บีบอัดไม่ถูกเปลี่ยนแปลง ตรวจสอบรหัสผ่านแล้วลองอีกครั้ง</string>
     <string name="unpack_password_needed">ไฟล์บีบอัดนี้มีรหัสผ่าน ป้อนรหัสผ่านแล้วลองอีกครั้ง</string>
     <string name="unpack_encryption_unsupported">ZIP นี้ล็อกด้วยการเข้ารหัส AES ซึ่ง KaiHatch เปิดไม่ได้ ไฟล์บีบอัดไม่ถูกเปลี่ยนแปลง</string>
+    <string name="unpack_needs_memory">RAR นี้บีบอัดโดยใช้หน่วยความจำมากกว่าที่โทรศัพท์ให้แอปได้ จึงแตกไฟล์ที่นี่ไม่ได้</string>
     <string name="unpack_damaged_title">แตกไฟล์บางไฟล์ไม่ได้</string>
     <string name="unpack_damaged_stopped">%1$s เสียหายในไฟล์บีบอัดอยู่แล้ว การแตกไฟล์จึงหยุดที่ไฟล์นั้น</string>
     <string name="unpack_damaged_restore_hint">หากต้องการไฟล์อื่น ให้กู้คืน ZIP แล้วแตกไฟล์ด้วยวิธี %1$s</string>

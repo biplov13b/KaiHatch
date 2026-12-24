@@ -24,6 +24,7 @@ internal fun ExtractionProgress.problemText(context: Context, canRestore: Boolea
     }
     UnpackProblem.DAMAGED_FILES_KEPT -> context.getString(R.string.unpack_damaged_kept, damagedNames())
     UnpackProblem.DAMAGED_FILES_SKIPPED -> context.getString(R.string.unpack_damaged_skipped, damagedNames())
+    UnpackProblem.NOT_ENOUGH_MEMORY -> context.getString(R.string.unpack_needs_memory)
 }
 
 /**

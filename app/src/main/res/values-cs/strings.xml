@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Rozbalujte chytřeji. Zabírejte méně místa.</string>
-    <string name="extract_empty_body">Klepnutím na Otevřít vyberte soubor ZIP, 7Z, APK, TAR nebo TAR.GZ. Zobrazí se tu i archivy ze složky pro rozbalení.</string>
+    <string name="extract_empty_body">Klepnutím na Otevřít vyberte soubor ZIP, 7Z, RAR, APK, TAR nebo TAR.GZ. Zobrazí se tu i archivy ze složky pro rozbalení.</string>
     <string name="extract_empty_title">Není otevřen žádný archiv</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Vytvořte ze svých souborů ZIP, 7Z, TAR nebo TAR.GZ.</string>
     <string name="explorer_header_title">Průzkumník</string>
     <string name="explorer_header_subtitle_default">Prohlížejte složky, zobrazujte náhledy souborů a rozbalujte jen to, co potřebujete</string>
-    <string name="explorer_empty_subtitle">Otevřete ZIP, 7Z, APK, TAR nebo TAR.GZ, podívejte se dovnitř a rozbalte jen to, co potřebujete.</string>
+    <string name="explorer_empty_subtitle">Otevřete ZIP, 7Z, RAR, APK, TAR nebo TAR.GZ, podívejte se dovnitř a rozbalte jen to, co potřebujete.</string>
     <string name="history_header_title">Přehled úspor</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Podívejte se, jak rozbalování na místě uvolňuje místo, a vyzkoušejte ho na ukázce</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Uvolňuje místo ze samotného archivu souběžně s rozbalováním souborů.</string>
     <string name="onboarding_feature_local_title">Vytvořeno pro místní úložiště</string>
     <string name="onboarding_feature_local_subtitle">Pracuje přímo s místními archivy bez úplných dočasných kopií.</string>
-    <string name="onboarding_supported_formats">Podporuje archivy ZIP, ZIP64, APK, TAR, TAR.GZ a 7Z</string>
+    <string name="onboarding_supported_formats">Podporuje archivy ZIP, ZIP64, APK, RAR, TAR, TAR.GZ a 7Z</string>
 
     <string name="onboarding_what_is_title">Co je KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch je nástroj pro rozbalování archivů v systému Android postavený na skutečném rozbalování na místě (in-place).</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standardní</string>
     <string name="extract_method_standard_subtitle">Zachová původní archiv</string>
     <string name="extract_inplace_destructive_notice">Zdrojový archiv se během rozbalování na místě postupně zmenšuje a spotřebovává.</string>
+    <string name="extract_rar_standard_only">Tento RAR lze rozbalit jen v režimu %1$s. Archiv zůstane beze změny.</string>
     <string name="extract_low_storage_warning_title">Nedostatek volného místa pro standardní rozbalování</string>
     <string name="extract_low_storage_warning_body">Vyžaduje %1$s ve špičce (%2$s volných). Přepněte na rozbalování In-Place.</string>
     <string name="extract_low_storage_use_inplace">Použít In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">zbývá asi %1$d min</string>
     <string name="notif_time_hours">zbývá asi %1$d h %2$d min</string>
     <string name="open_failed_title">Nelze otevřít %1$s</string>
-    <string name="open_failed_not_archive">Není to archiv, který KaiHatch umí číst. Otevírá ZIP, 7Z, APK, TAR a TAR.GZ.</string>
+    <string name="open_failed_not_archive">Není to archiv, který KaiHatch umí číst. Otevírá ZIP, 7Z, RAR, APK, TAR a TAR.GZ.</string>
     <string name="open_failed_damaged">Archiv vypadá poškozený nebo neúplný. Zkuste ho stáhnout nebo zkopírovat znovu.</string>
+    <string name="open_failed_multi_part_rar">Toto je jen jedna část vícedílného archivu RAR. Ty KaiHatch zatím neumí otevřít.</string>
     <string name="split_joining">Spojování částí archivu %1$s. U velkých archivů to chvíli trvá.</string>
     <string name="split_joined">Spojeno do %1$s. Samostatné části byly odstraněny.</string>
     <string name="split_part_missing">Chybí %1$s. Dejte všechny části do jedné složky a zkuste to znovu. Vaše soubory se nezměnily.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Nesprávné heslo. Archiv se nezměnil. Zkontrolujte heslo a zkuste to znovu.</string>
     <string name="unpack_password_needed">Tento archiv má heslo. Zadejte ho a zkuste to znovu.</string>
     <string name="unpack_encryption_unsupported">Tento ZIP je zamčený šifrováním AES, které KaiHatch neumí otevřít. Archiv se nezměnil.</string>
+    <string name="unpack_needs_memory">Tento RAR byl zabalen s větší pamětí, než kolik může telefon aplikaci poskytnout, proto ho tu nelze rozbalit.</string>
     <string name="unpack_damaged_title">Některé soubory se nepodařilo rozbalit</string>
     <string name="unpack_damaged_stopped">Soubor %1$s byl v archivu poškozený už předem, proto se u něj rozbalování zastavilo.</string>
     <string name="unpack_damaged_restore_hint">Chcete-li získat ostatní soubory, obnovte ZIP a potom ho rozbalte v režimu %1$s.</string>

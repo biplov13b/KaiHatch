@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">더 스마트하게 압축을 풀고, 공간은 더 적게 사용하세요.</string>
-    <string name="extract_empty_body">열기를 눌러 ZIP, 7Z, APK, TAR 또는 TAR.GZ 파일을 선택하세요. 압축 해제 폴더의 아카이브도 여기에 표시됩니다.</string>
+    <string name="extract_empty_body">열기를 눌러 ZIP, 7Z, RAR, APK, TAR 또는 TAR.GZ 파일을 선택하세요. 압축 해제 폴더의 아카이브도 여기에 표시됩니다.</string>
     <string name="extract_empty_title">열린 아카이브 없음</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">파일로 ZIP, 7Z, TAR 또는 TAR.GZ를 만듭니다.</string>
     <string name="explorer_header_title">탐색기</string>
     <string name="explorer_header_subtitle_default">폴더를 검사하고 파일을 미리 보며 필요한 항목만 추출하세요</string>
-    <string name="explorer_empty_subtitle">ZIP, 7Z, APK, TAR 또는 TAR.GZ를 열어 내용을 확인하고 필요한 것만 추출하세요.</string>
+    <string name="explorer_empty_subtitle">ZIP, 7Z, RAR, APK, TAR 또는 TAR.GZ를 열어 내용을 확인하고 필요한 것만 추출하세요.</string>
     <string name="history_header_title">절약 장부</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">제자리 압축 해제가 공간을 확보하는 방법을 보고 샘플로 사용해 보세요</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">파일이 추출되는 동안 아카이브에서 공간을 회수합니다.</string>
     <string name="onboarding_feature_local_title">로컬 저장소에 맞게 설계</string>
     <string name="onboarding_feature_local_subtitle">전체 임시 복사본 없이 로컬 아카이브에서 직접 작동합니다.</string>
-    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, TAR.GZ 및 7Z 아카이브 지원</string>
+    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, RAR, TAR, TAR.GZ 및 7Z 아카이브 지원</string>
 
     <string name="onboarding_what_is_title">KaiHatch란 무엇인가요?</string>
     <string name="onboarding_what_is_p1">KaiHatch는 진정한 제자리(In-Place) 압축 해제를 중심으로 설계된 Android 아카이브 추출기입니다.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">표준</string>
     <string name="extract_method_standard_subtitle">원본 아카이브 유지</string>
     <string name="extract_inplace_destructive_notice">제자리 압축 해제 중에는 원본 아카이브가 점진적으로 축소되고 소모됩니다.</string>
+    <string name="extract_rar_standard_only">이 RAR은 %1$s 방식으로만 풀 수 있습니다. 원본은 바뀌지 않습니다.</string>
     <string name="extract_low_storage_warning_title">표준 압축 해제를 위한 여유 공간 부족</string>
     <string name="extract_low_storage_warning_body">최대 %1$s 필요 (여유 공간 %2$s). 제자리 압축 해제로 전환하세요.</string>
     <string name="extract_low_storage_use_inplace">제자리 사용</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">약 %1$d분 남음</string>
     <string name="notif_time_hours">약 %1$d시간 %2$d분 남음</string>
     <string name="open_failed_title">%1$s 열 수 없음</string>
-    <string name="open_failed_not_archive">KaiHatch가 읽을 수 있는 아카이브가 아닙니다. ZIP, 7Z, APK, TAR, TAR.GZ를 열 수 있습니다.</string>
+    <string name="open_failed_not_archive">KaiHatch가 읽을 수 있는 아카이브가 아닙니다. ZIP, 7Z, RAR, APK, TAR, TAR.GZ를 열 수 있습니다.</string>
     <string name="open_failed_damaged">아카이브가 손상되었거나 불완전한 것 같습니다. 다시 다운로드하거나 복사해 보세요.</string>
+    <string name="open_failed_multi_part_rar">여러 부분으로 나뉜 RAR의 한 부분입니다. KaiHatch에서는 아직 열 수 없습니다.</string>
     <string name="split_joining">%1$s의 분할 파일을 합치는 중입니다. 큰 압축 파일은 시간이 걸립니다.</string>
     <string name="split_joined">%1$s(으)로 합쳤습니다. 분할 파일은 삭제했습니다.</string>
     <string name="split_part_missing">%1$s 파일이 없습니다. 모든 분할 파일을 한 폴더에 넣고 다시 시도하세요. 파일은 변경되지 않았습니다.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">비밀번호가 틀렸습니다. 압축 파일은 변경되지 않았습니다. 비밀번호를 확인하고 다시 시도하세요.</string>
     <string name="unpack_password_needed">이 압축 파일에는 비밀번호가 있습니다. 입력하고 다시 시도하세요.</string>
     <string name="unpack_encryption_unsupported">이 ZIP은 KaiHatch에서 열 수 없는 AES 암호화로 잠겨 있습니다. 압축 파일은 변경되지 않았습니다.</string>
+    <string name="unpack_needs_memory">이 RAR은 휴대전화가 앱에 줄 수 있는 것보다 많은 메모리로 압축되어 여기서 풀 수 없습니다.</string>
     <string name="unpack_damaged_title">일부 파일의 압축을 풀 수 없습니다</string>
     <string name="unpack_damaged_stopped">%1$s 파일이 압축 파일 안에서 이미 손상되어 거기서 압축 풀기를 멈췄습니다.</string>
     <string name="unpack_damaged_restore_hint">다른 파일을 가져오려면 ZIP을 복원한 다음 \'%1$s\' 방식으로 압축을 푸세요.</string>

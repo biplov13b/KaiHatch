@@ -75,6 +75,9 @@ internal class RarArchive private constructor(
         else -> RAR4_WINDOW
     }
 
+    /** @throws RarMemoryException if one of [files] needs more memory than the app can get. */
+    fun requireMemoryFor(files: List<RarFile>) = checkMemory(files.maxOfOrNull(::memoryNeeded) ?: 0L)
+
     fun endMarker(): ByteArray {
         val plain = RarKeys.plainEndMarker(listing.isRar5)
         if (!listing.hasEncryptedNames) return plain

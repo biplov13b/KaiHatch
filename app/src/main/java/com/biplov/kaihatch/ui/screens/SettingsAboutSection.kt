@@ -157,6 +157,11 @@ internal val VERIFIED_THIRD_PARTY_NOTICES: List<ThirdPartyLicenseNotice> = listO
         copyrightHolder = "Copyright 2002–2024 The Apache Software Foundation"
     ),
     ThirdPartyLicenseNotice(
+        name = "unrar5j",
+        license = "Apache 2.0, BSD 2-Clause, MIT",
+        copyrightHolder = "Copyright 2026 Stephane BURY. Includes code by Grzegorz Antoniak, Tim Kientzle, Andres Mejia, shunnag and Igor Pavlov"
+    ),
+    ThirdPartyLicenseNotice(
         name = "AndroidX Core",
         license = "Apache 2.0",
         copyrightHolder = "The Android Open Source Project"

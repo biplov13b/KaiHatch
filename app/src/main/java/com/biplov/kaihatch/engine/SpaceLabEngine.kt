@@ -374,7 +374,7 @@ object SpaceLabEngine {
         val isHatchModeSupported = when {
             targetFiles.isEmpty() -> false
             format == ArchiveFormat.TAR_GZ -> false
-            format == ArchiveFormat.RAR -> false
+            RarEntries.needStandard(entries) -> false
             isPartialSelection -> false
             format == ArchiveFormat.SEVEN_Z && anyEncrypted -> false
             isSolidSevenZ -> false

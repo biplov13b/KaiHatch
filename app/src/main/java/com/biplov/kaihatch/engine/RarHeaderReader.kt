@@ -561,6 +561,30 @@ internal class RarHeaderReader(
 
         fun isRar(header: ByteArray): Boolean = startsWith(header, RAR4_SIGNATURE) || startsWith(header, RAR5_SIGNATURE)
 
+        /** Whether the start of a file says that it is one part of a set. Unknown when the names are locked. */
+        fun isPartOfSet(start: ByteArray): Boolean {
+            if (startsWith(start, RAR4_SIGNATURE)) {
+                return start.size >= 12 && start[9] == 0x73.toByte() && start[10].toInt() and 1 != 0
+            }
+            if (!startsWith(start, RAR5_SIGNATURE)) return false
+            var at = 12
+            fun number(): Long {
+                var value = 0L
+                var shift = 0
+                while (at < start.size && shift < 63) {
+                    val byte = start[at++].toInt()
+                    value = value or ((byte and 0x7F).toLong() shl shift)
+                    if (byte and 0x80 == 0) break
+                    shift += 7
+                }
+                return value
+            }
+            number()
+            if (number() != 1L) return false
+            if (number() and 1L != 0L) number()
+            return number() and 1L != 0L
+        }
+
         private fun startsWith(data: ByteArray, signature: ByteArray): Boolean =
             data.size >= signature.size && signature.indices.all { data[it] == signature[it] }
 

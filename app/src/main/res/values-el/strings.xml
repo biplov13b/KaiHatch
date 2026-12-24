@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Πιο έξυπνη εξαγωγή. Λιγότερος χώρος.</string>
-    <string name="extract_empty_body">Πατήστε Άνοιγμα για να επιλέξετε αρχείο ZIP, 7Z, APK, TAR ή TAR.GZ. Εδώ εμφανίζονται και τα αρχεία του φακέλου εξαγωγής.</string>
+    <string name="extract_empty_body">Πατήστε Άνοιγμα για να επιλέξετε αρχείο ZIP, 7Z, RAR, APK, TAR ή TAR.GZ. Εδώ εμφανίζονται και τα αρχεία του φακέλου εξαγωγής.</string>
     <string name="extract_empty_title">Δεν υπάρχει ανοιχτό αρχείο</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Φτιάξτε ZIP, 7Z, TAR ή TAR.GZ από τα αρχεία σας.</string>
     <string name="explorer_header_title">Εξερευνητής</string>
     <string name="explorer_header_subtitle_default">Επιθεωρήστε φακέλους, κάντε προεπισκόπηση αρχείων και εξαγάγετε μόνο όσα χρειάζεστε</string>
-    <string name="explorer_empty_subtitle">Ανοίξτε ZIP, 7Z, APK, TAR ή TAR.GZ για να δείτε το περιεχόμενο και να εξαγάγετε μόνο ό,τι χρειάζεστε.</string>
+    <string name="explorer_empty_subtitle">Ανοίξτε ZIP, 7Z, RAR, APK, TAR ή TAR.GZ για να δείτε το περιεχόμενο και να εξαγάγετε μόνο ό,τι χρειάζεστε.</string>
     <string name="history_header_title">Μητρώο Εξοικονόμησης</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Δείτε πώς η επιτόπου αποσυμπίεση ελευθερώνει χώρο και δοκιμάστε τη σε ένα δείγμα</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Ανακτά χώρο από το ίδιο το αρχείο ενώ εξάγονται τα περιεχόμενά του.</string>
     <string name="onboarding_feature_local_title">Φτιαγμένο για τοπικό χώρο</string>
     <string name="onboarding_feature_local_subtitle">Λειτουργεί απευθείας με τοπικά αρχεία χωρίς πλήρη προσωρινά αντίγραφα.</string>
-    <string name="onboarding_supported_formats">Υποστηρίζει αρχεία ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
+    <string name="onboarding_supported_formats">Υποστηρίζει αρχεία ZIP, ZIP64, APK, RAR, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">Τι είναι το KaiHatch;</string>
     <string name="onboarding_what_is_p1">Το KaiHatch είναι ένα εργαλείο εξαγωγής αρχείων για Android βασισμένο στην αυθεντική επιτόπια εξαγωγή (in-place).</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Τυπική</string>
     <string name="extract_method_standard_subtitle">Διατηρεί το αρχικό αρχείο</string>
     <string name="extract_inplace_destructive_notice">Το αρχείο προέλευσης συρρικνώνεται προοδευτικά και καταναλώνεται κατά την επιτόπια εξαγωγή.</string>
+    <string name="extract_rar_standard_only">Αυτό το RAR αποσυμπιέζεται μόνο με τη μέθοδο %1$s. Δεν αλλάζει.</string>
     <string name="extract_low_storage_warning_title">Ανεπαρκής ελεύθερος χώρος για τυπική εξαγωγή</string>
     <string name="extract_low_storage_warning_body">Απαιτείται αιχμή %1$s (%2$s ελεύθερα). Μεταβείτε σε επιτόπια εξαγωγή In-Place.</string>
     <string name="extract_low_storage_use_inplace">Χρήση In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">απομένουν περίπου %1$d λ.</string>
     <string name="notif_time_hours">απομένουν περίπου %1$d ώ. %2$d λ.</string>
     <string name="open_failed_title">Δεν ανοίγει το %1$s</string>
-    <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, APK, TAR και TAR.GZ.</string>
+    <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, RAR, APK, TAR και TAR.GZ.</string>
     <string name="open_failed_damaged">Το αρχείο φαίνεται κατεστραμμένο ή ελλιπές. Δοκιμάστε να το κατεβάσετε ή να το αντιγράψετε ξανά.</string>
+    <string name="open_failed_multi_part_rar">Αυτό είναι ένα μέρος από RAR πολλών μερών. Το KaiHatch δεν μπορεί να τα ανοίξει ακόμη.</string>
     <string name="split_joining">Ένωση των τμημάτων του %1$s. Τα μεγάλα αρχεία χρειάζονται λίγη ώρα.</string>
     <string name="split_joined">Ενώθηκαν στο %1$s. Τα ξεχωριστά τμήματα αφαιρέθηκαν.</string>
     <string name="split_part_missing">Λείπει το %1$s. Βάλτε όλα τα τμήματα σε έναν φάκελο και δοκιμάστε ξανά. Τα αρχεία σας δεν άλλαξαν.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Λάθος κωδικός. Το συμπιεσμένο αρχείο δεν άλλαξε. Ελέγξτε τον κωδικό και δοκιμάστε ξανά.</string>
     <string name="unpack_password_needed">Αυτό το συμπιεσμένο αρχείο έχει κωδικό. Εισαγάγετέ τον και δοκιμάστε ξανά.</string>
     <string name="unpack_encryption_unsupported">Αυτό το ZIP είναι κλειδωμένο με κρυπτογράφηση AES, την οποία το KaiHatch δεν μπορεί να ανοίξει. Το ZIP δεν άλλαξε.</string>
+    <string name="unpack_needs_memory">Αυτό το RAR δημιουργήθηκε με περισσότερη μνήμη από όση μπορεί να δώσει το τηλέφωνο στην εφαρμογή, οπότε δεν αποσυμπιέζεται εδώ.</string>
     <string name="unpack_damaged_title">Ορισμένα αρχεία δεν αποσυμπιέστηκαν</string>
     <string name="unpack_damaged_stopped">Το %1$s ήταν ήδη κατεστραμμένο στο συμπιεσμένο αρχείο, γι\' αυτό η αποσυμπίεση σταμάτησε εκεί.</string>
     <string name="unpack_damaged_restore_hint">Για να πάρετε τα υπόλοιπα αρχεία, επαναφέρετε το ZIP και αποσυμπιέστε το με τη μέθοδο «%1$s».</string>

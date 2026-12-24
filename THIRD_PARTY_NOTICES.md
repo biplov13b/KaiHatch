@@ -21,6 +21,7 @@ This document lists the conceptual inspiration and third-party libraries used by
 | :--- | :--- | :--- | :--- | :--- |
 | **Apache Commons Compress** | `org.apache.commons:commons-compress` | `1.26.2` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Copyright 2002–2024 The Apache Software Foundation |
 | **XZ for Java** | `org.tukaani:xz` | `1.10` | [0BSD](https://opensource.org/license/0bsd) | Lasse Collin (`<lasse.collin@tukaani.org>`) |
+| **unrar5j** | Source in [`unrar5j`](unrar5j), with changes | `3.0.1` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), parts [BSD-2-Clause](https://opensource.org/license/bsd-2-clause) and [MIT](https://opensource.org/license/mit). Full notices in [`unrar5j/NOTICE`](unrar5j/NOTICE) | Stephane BURY; Grzegorz Antoniak, Tim Kientzle, Andres Mejia (libarchive); shunnag (KaitoKit); Igor Pavlov (PPMd, public domain) |
 | **AndroidX Core KTX** | `androidx.core:core-ktx` | `1.18.0` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | The Android Open Source Project |
 | **AndroidX Lifecycle** | `androidx.lifecycle:lifecycle-runtime-ktx`, `lifecycle-viewmodel-compose`, `lifecycle-runtime-compose` | `2.10.0` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | The Android Open Source Project |
 | **AndroidX Activity Compose** | `androidx.activity:activity-compose` | `1.13.0` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | The Android Open Source Project |

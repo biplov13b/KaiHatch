@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">לחלץ חכם יותר. לתפוס פחות מקום.</string>
-    <string name="extract_empty_body">הקש על פתיחה כדי לבחור קובץ ZIP, 7Z, APK, TAR או TAR.GZ. גם ארכיונים בתיקיית החילוץ מופיעים כאן.</string>
+    <string name="extract_empty_body">הקש על פתיחה כדי לבחור קובץ ZIP, 7Z, RAR, APK, TAR או TAR.GZ. גם ארכיונים בתיקיית החילוץ מופיעים כאן.</string>
     <string name="extract_empty_title">אין ארכיון פתוח</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">יצירת ZIP, ‏7Z, ‏TAR או TAR.GZ מהקבצים שלך.</string>
     <string name="explorer_header_title">סייר</string>
     <string name="explorer_header_subtitle_default">בדיקת תיקיות, תצוגה מקדימה של קבצים וחילוץ של מה שנחוץ בלבד</string>
-    <string name="explorer_empty_subtitle">פתח ZIP, ‏7Z, ‏APK, ‏TAR או TAR.GZ כדי לראות מה יש בפנים ולחלץ רק את מה שצריך.</string>
+    <string name="explorer_empty_subtitle">פתח ZIP, ‏7Z, ‏RAR, ‏APK, ‏TAR או TAR.GZ כדי לראות מה יש בפנים ולחלץ רק את מה שצריך.</string>
     <string name="history_header_title">יומן חיסכון</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">כך חילוץ במקום מפנה שטח, ואפשר לנסות על דוגמה</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">מפנה שטח מהארכיון בזמן שהקבצים מחולצים.</string>
     <string name="onboarding_feature_local_title">נבנה לאחסון מקומי</string>
     <string name="onboarding_feature_local_subtitle">עובד ישירות עם ארכיונים מקומיים ללא עותקים זמניים מלאים.</string>
-    <string name="onboarding_supported_formats">תומך בארכיוני ZIP, ZIP64, APK, TAR, TAR.GZ ו-7Z</string>
+    <string name="onboarding_supported_formats">תומך בארכיוני ZIP, ZIP64, APK, RAR, TAR, TAR.GZ ו-7Z</string>
 
     <string name="onboarding_what_is_title">מה זה KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch הוא מחלץ ארכיונים ל-Android הבנוי סביב חילוץ אמיתי במקום.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">רגיל</string>
     <string name="extract_method_standard_subtitle">שומר על הארכיון המקורי</string>
     <string name="extract_inplace_destructive_notice">ארכיון המקור מתכווץ ונצרך בהדרגה במהלך חילוץ במקום.</string>
+    <string name="extract_rar_standard_only">את קובץ ה-RAR הזה אפשר לחלץ רק בשיטה %1$s. הוא לא ישתנה.</string>
     <string name="extract_low_storage_warning_title">אין מספיק שטח פנוי לחילוץ רגיל</string>
     <string name="extract_low_storage_warning_body">דורש שיא של %1$s (%2$s פנויים). עבור לחילוץ במקום.</string>
     <string name="extract_low_storage_use_inplace">שימוש בחילוץ במקום</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">נותרו בערך %1$d דק׳</string>
     <string name="notif_time_hours">נותרו בערך %1$d שע׳ ו-%2$d דק׳</string>
     <string name="open_failed_title">לא ניתן לפתוח את %1$s</string>
-    <string name="open_failed_not_archive">זה לא ארכיון ש-KaiHatch יכול לקרוא. הוא פותח ZIP,‏ 7Z,‏ APK,‏ TAR ו-TAR.GZ.</string>
+    <string name="open_failed_not_archive">זה לא ארכיון ש-KaiHatch יכול לקרוא. הוא פותח ZIP,‏ 7Z,‏ RAR,‏ APK,‏ TAR ו-TAR.GZ.</string>
     <string name="open_failed_damaged">נראה שהארכיון פגום או חלקי. נסו להוריד או להעתיק אותו שוב.</string>
+    <string name="open_failed_multi_part_rar">זה רק חלק אחד מארכיון RAR מרובה חלקים. KaiHatch עדיין לא יכול לפתוח אותם.</string>
     <string name="split_joining">מאחד את החלקים של %1$s. בארכיונים גדולים זה לוקח זמן.</string>
     <string name="split_joined">החלקים אוחדו לקובץ %1$s. החלקים הנפרדים הוסרו.</string>
     <string name="split_part_missing">%1$s חסר. שימו את כל החלקים בתיקייה אחת ונסו שוב. הקבצים שלכם לא השתנו.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">סיסמה שגויה. הארכיון לא השתנה. יש לבדוק את הסיסמה ולנסות שוב.</string>
     <string name="unpack_password_needed">לארכיון הזה יש סיסמה. יש להזין אותה ולנסות שוב.</string>
     <string name="unpack_encryption_unsupported">קובץ ה-ZIP הזה נעול בהצפנת AES, ש-KaiHatch לא יכול לפתוח. הארכיון לא השתנה.</string>
+    <string name="unpack_needs_memory">קובץ ה-RAR הזה נארז עם יותר זיכרון ממה שהטלפון יכול לתת לאפליקציה, ולכן אי אפשר לחלץ אותו כאן.</string>
     <string name="unpack_damaged_title">לא ניתן היה לחלץ חלק מהקבצים</string>
     <string name="unpack_damaged_stopped">%1$s היה פגום בארכיון מלכתחילה, ולכן החילוץ נעצר שם.</string>
     <string name="unpack_damaged_restore_hint">כדי לקבל את שאר הקבצים, יש לשחזר את ה-ZIP ואז לחלץ אותו בשיטה „%1$s”.</string>

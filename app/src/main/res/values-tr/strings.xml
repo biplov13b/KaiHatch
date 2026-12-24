@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Daha akıllıca çıkartın. Daha az yer kullanın.</string>
-    <string name="extract_empty_body">ZIP, 7Z, APK, TAR veya TAR.GZ dosyası seçmek için Aç\'a dokunun. Çıkartma klasörünüzdeki arşivler de burada görünür.</string>
+    <string name="extract_empty_body">ZIP, 7Z, RAR, APK, TAR veya TAR.GZ dosyası seçmek için Aç\'a dokunun. Çıkartma klasörünüzdeki arşivler de burada görünür.</string>
     <string name="extract_empty_title">Açık arşiv yok</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Dosyalarınızdan ZIP, 7Z, TAR veya TAR.GZ oluşturun.</string>
     <string name="explorer_header_title">Gezgin</string>
     <string name="explorer_header_subtitle_default">Klasörleri inceleyin, dosyaları önizleyin ve yalnızca ihtiyacınız olanı çıkartın</string>
-    <string name="explorer_empty_subtitle">İçine bakmak ve yalnızca gerekeni çıkarmak için ZIP, 7Z, APK, TAR veya TAR.GZ açın.</string>
+    <string name="explorer_empty_subtitle">İçine bakmak ve yalnızca gerekeni çıkarmak için ZIP, 7Z, RAR, APK, TAR veya TAR.GZ açın.</string>
     <string name="history_header_title">Tasarruf Kayıtları</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Yerinde açmanın nasıl yer açtığını görün ve bir örnekte deneyin</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Dosyalar çıkartılırken arşivdeki alanı geri kazanır.</string>
     <string name="onboarding_feature_local_title">Yerel depolama için tasarlandı</string>
     <string name="onboarding_feature_local_subtitle">Tam geçici kopyalar oluşturmadan doğrudan yerel arşivlerle çalışır.</string>
-    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, TAR, TAR.GZ ve 7Z arşivlerini destekler</string>
+    <string name="onboarding_supported_formats">ZIP, ZIP64, APK, RAR, TAR, TAR.GZ ve 7Z arşivlerini destekler</string>
 
     <string name="onboarding_what_is_title">KaiHatch nedir?</string>
     <string name="onboarding_what_is_p1">KaiHatch, gerçek yerinde (in-place) çıkartma üzerine kurulmuş bir Android arşiv çıkartıcısıdır.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standart</string>
     <string name="extract_method_standard_subtitle">Orijinal arşivi korur</string>
     <string name="extract_inplace_destructive_notice">Kaynak arşiv, Yerinde Çıkartma sırasında aşamalı olarak küçültülür ve tüketilir.</string>
+    <string name="extract_rar_standard_only">Bu RAR yalnızca %1$s ile çıkarılabilir. Dosya değişmez.</string>
     <string name="extract_low_storage_warning_title">Standart Çıkartma İçin Yetersiz Boş Alan</string>
     <string name="extract_low_storage_warning_body">Tepe noktada %1$s gerektirir (%2$s boş). Yerinde (In-Place) Çıkartma\'ya geçin.</string>
     <string name="extract_low_storage_use_inplace">In-Place Kullan</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">yaklaşık %1$d dk kaldı</string>
     <string name="notif_time_hours">yaklaşık %1$d sa %2$d dk kaldı</string>
     <string name="open_failed_title">%1$s açılamıyor</string>
-    <string name="open_failed_not_archive">Bu, KaiHatch’in okuyabildiği bir arşiv değil. ZIP, 7Z, APK, TAR ve TAR.GZ dosyalarını açar.</string>
+    <string name="open_failed_not_archive">Bu, KaiHatch’in okuyabildiği bir arşiv değil. ZIP, 7Z, RAR, APK, TAR ve TAR.GZ dosyalarını açar.</string>
     <string name="open_failed_damaged">Arşiv bozuk veya eksik görünüyor. Yeniden indirmeyi veya kopyalamayı deneyin.</string>
+    <string name="open_failed_multi_part_rar">Bu, çok parçalı bir RAR’ın yalnızca bir parçası. KaiHatch bunları henüz açamıyor.</string>
     <string name="split_joining">%1$s parçaları birleştiriliyor. Büyük arşivler biraz zaman alır.</string>
     <string name="split_joined">%1$s olarak birleştirildi. Ayrı parçalar kaldırıldı.</string>
     <string name="split_part_missing">%1$s eksik. Tüm parçaları tek bir klasöre koyup yeniden deneyin. Dosyalarınız değiştirilmedi.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Yanlış parola. Arşiv değiştirilmedi. Parolayı kontrol edip yeniden deneyin.</string>
     <string name="unpack_password_needed">Bu arşivin parolası var. Parolayı girip yeniden deneyin.</string>
     <string name="unpack_encryption_unsupported">Bu ZIP, KaiHatch\'in açamadığı AES şifrelemesiyle kilitli. Arşiv değiştirilmedi.</string>
+    <string name="unpack_needs_memory">Bu RAR, telefonun uygulamaya verebileceğinden daha fazla bellekle sıkıştırılmış, bu yüzden burada açılamaz.</string>
     <string name="unpack_damaged_title">Bazı dosyalar çıkarılamadı</string>
     <string name="unpack_damaged_stopped">%1$s arşivde zaten hasarlıydı, bu yüzden çıkarma orada durdu.</string>
     <string name="unpack_damaged_restore_hint">Diğer dosyaları almak için ZIP\'i geri yükleyin, ardından %1$s yöntemiyle çıkarın.</string>

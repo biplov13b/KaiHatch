@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Extrage mai inteligent. Folosește mai puțin spațiu.</string>
-    <string name="extract_empty_body">Atinge Deschide pentru a alege un fișier ZIP, 7Z, APK, TAR sau TAR.GZ. Arhivele din folderul de extragere apar și ele aici.</string>
+    <string name="extract_empty_body">Atinge Deschide pentru a alege un fișier ZIP, 7Z, RAR, APK, TAR sau TAR.GZ. Arhivele din folderul de extragere apar și ele aici.</string>
     <string name="extract_empty_title">Nicio arhivă deschisă</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Creează un ZIP, 7Z, TAR sau TAR.GZ din fișierele tale.</string>
     <string name="explorer_header_title">Explorator</string>
     <string name="explorer_header_subtitle_default">Inspectează dosare, previzualizează fișiere și extrage doar ceea ce ai nevoie</string>
-    <string name="explorer_empty_subtitle">Deschide un ZIP, 7Z, APK, TAR sau TAR.GZ ca să vezi conținutul și să extragi doar ce ai nevoie.</string>
+    <string name="explorer_empty_subtitle">Deschide un ZIP, 7Z, RAR, APK, TAR sau TAR.GZ ca să vezi conținutul și să extragi doar ce ai nevoie.</string>
     <string name="history_header_title">Registru de Economii</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Vezi cum dezarhivarea pe loc eliberează spațiu și încearc-o pe o mostră</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Recuperează spațiu din arhivă în timp ce fișierele sunt extrase.</string>
     <string name="onboarding_feature_local_title">Creat pentru stocarea locală</string>
     <string name="onboarding_feature_local_subtitle">Funcționează direct cu arhivele locale fără copii temporare complete.</string>
-    <string name="onboarding_supported_formats">Acceptă arhive ZIP, ZIP64, APK, TAR, TAR.GZ și 7Z</string>
+    <string name="onboarding_supported_formats">Acceptă arhive ZIP, ZIP64, APK, RAR, TAR, TAR.GZ și 7Z</string>
 
     <string name="onboarding_what_is_title">Ce este KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch este un extractor de arhive pentru Android construit în jurul extragerii autentice pe loc (in-place).</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standard</string>
     <string name="extract_method_standard_subtitle">Păstrează arhiva originală</string>
     <string name="extract_inplace_destructive_notice">Arhiva sursă este micșorată progresiv și consumată în timpul extragerii In-Place.</string>
+    <string name="extract_rar_standard_only">Acest RAR poate fi extras doar cu %1$s. Fișierul nu se modifică.</string>
     <string name="extract_low_storage_warning_title">Spațiu liber insuficient pentru extragerea standard</string>
     <string name="extract_low_storage_warning_body">Necesită %1$s la vârf (%2$s liberi). Comută la extragerea In-Place.</string>
     <string name="extract_low_storage_use_inplace">Folosește In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">aproximativ %1$d min rămase</string>
     <string name="notif_time_hours">aproximativ %1$d h %2$d min rămase</string>
     <string name="open_failed_title">Nu se poate deschide %1$s</string>
-    <string name="open_failed_not_archive">Nu este o arhivă pe care KaiHatch o poate citi. Deschide ZIP, 7Z, APK, TAR și TAR.GZ.</string>
+    <string name="open_failed_not_archive">Nu este o arhivă pe care KaiHatch o poate citi. Deschide ZIP, 7Z, RAR, APK, TAR și TAR.GZ.</string>
     <string name="open_failed_damaged">Arhiva pare deteriorată sau incompletă. Încearcă să o descarci sau să o copiezi din nou.</string>
+    <string name="open_failed_multi_part_rar">Aceasta este doar o parte dintr-un RAR în mai multe părți. KaiHatch nu le poate deschide încă.</string>
     <string name="split_joining">Se unesc părțile arhivei %1$s. La arhivele mari durează puțin.</string>
     <string name="split_joined">Părțile au fost unite în %1$s. Părțile separate au fost eliminate.</string>
     <string name="split_part_missing">Lipsește %1$s. Pune toate părțile într-un singur dosar și încearcă din nou. Fișierele tale nu au fost modificate.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Parolă greșită. Arhiva nu a fost modificată. Verifică parola și încearcă din nou.</string>
     <string name="unpack_password_needed">Această arhivă are o parolă. Introdu-o și încearcă din nou.</string>
     <string name="unpack_encryption_unsupported">Acest ZIP este blocat cu criptare AES, pe care KaiHatch nu o poate deschide. Arhiva nu a fost modificată.</string>
+    <string name="unpack_needs_memory">Acest RAR a fost creat cu mai multă memorie decât poate oferi telefonul aplicației, așa că nu poate fi extras aici.</string>
     <string name="unpack_damaged_title">Unele fișiere nu au putut fi despachetate</string>
     <string name="unpack_damaged_stopped">%1$s era deja deteriorat în arhivă, așa că despachetarea s-a oprit acolo.</string>
     <string name="unpack_damaged_restore_hint">Pentru a obține celelalte fișiere, restaurează ZIP-ul, apoi despachetează-l cu metoda %1$s.</string>

@@ -9,9 +9,12 @@ import com.biplov.kaihatch.model.ArchiveVerificationState
 import com.biplov.kaihatch.model.VerificationLevel
 import com.biplov.kaihatch.model.VerificationStatus
 import com.biplov.kaihatch.model.ZipEntryInfo
+import java.io.OutputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
@@ -374,17 +377,7 @@ object ArchiveVerifierEngine {
 
         when (format) {
             ArchiveFormat.RAR -> {
-                emitState(
-                    ArchiveVerificationState(
-                        archiveName = archiveName,
-                        level = level,
-                        status = VerificationStatus.UNSUPPORTED,
-                        summaryMessage = "RAR verification is not supported",
-                        detailMessage = "Proprietary RAR archives cannot be verified before extraction.",
-                        sourceFingerprint = initialFingerprint,
-                        elapsedTimeMs = (System.currentTimeMillis() - startTime).coerceAtLeast(0L)
-                    )
-                )
+                verifyRarChannel(channel, archiveName, level, password, initialFingerprint, recheckFingerprint, startTime, emitState)
             }
 
             ArchiveFormat.SPLIT_ZIP -> {
@@ -456,6 +449,122 @@ object ArchiveVerifierEngine {
                 )
             }
         }
+    }
+
+    private suspend fun verifyRarChannel(
+        channel: FileChannel,
+        archiveName: String,
+        level: VerificationLevel,
+        password: String?,
+        initialFingerprint: ArchiveSourceFingerprint,
+        recheckFingerprint: () -> Boolean,
+        startTime: Long,
+        emitState: suspend (ArchiveVerificationState) -> Unit
+    ) {
+        fun state(status: VerificationStatus, summary: String, detail: String? = null) = ArchiveVerificationState(
+            archiveName = archiveName,
+            level = level,
+            status = status,
+            summaryMessage = summary,
+            detailMessage = detail,
+            sourceFingerprint = initialFingerprint,
+            elapsedTimeMs = (System.currentTimeMillis() - startTime).coerceAtLeast(0L)
+        )
+        // The decoder can't suspend, so its progress goes through a channel
+        channelFlow {
+            var current: RarFile? = null
+            try {
+                val archive = RarArchive.open(channel, password) { ensureActive() }
+                val files = archive.files.filter { !it.isDirectory && it.link == null }
+                val total = files.sumOf { it.size.coerceAtLeast(0L) }
+                var checkedBytes = 0L
+                var checkedFiles = 0
+                var provenFiles = 0
+                if (level == VerificationLevel.FULL_VERIFY) {
+                    if (password.isNullOrEmpty() && files.any { it.encryption != null }) throw RarPasswordException(isWrong = false)
+                    archive.requireMemoryFor(files)
+                    var lastReport = 0L
+                    val counter = object : OutputStream() {
+                        override fun write(value: Int) = write(byteArrayOf(value.toByte()), 0, 1)
+
+                        override fun write(data: ByteArray, offset: Int, length: Int) {
+                            checkedBytes += length
+                            val now = System.currentTimeMillis()
+                            if (now - lastReport < 160L) return
+                            lastReport = now
+                            trySend(
+                                state(VerificationStatus.RUNNING, "Verifying RAR payload streams...").copy(
+                                    totalEntries = files.size,
+                                    processedEntries = checkedFiles,
+                                    totalBytes = total,
+                                    processedBytes = checkedBytes,
+                                    currentEntryName = current?.path.orEmpty(),
+                                    crcVerifiedEntries = provenFiles
+                                )
+                            )
+                        }
+                    }
+                    for (file in files) {
+                        current = file
+                        if (archive.unpack(file, counter)) provenFiles++
+                        checkedFiles++
+                    }
+                    current = null
+                }
+                if (recheckFingerprint()) {
+                    send(
+                        state(
+                            VerificationStatus.FAILED,
+                            "Source archive changed during verification",
+                            "The RAR archive was modified on disk while verification was running."
+                        ).copy(isSourceModifiedSinceVerify = true)
+                    )
+                } else {
+                    val isProven = level == VerificationLevel.FULL_VERIFY && provenFiles == files.size
+                    send(
+                        state(
+                            if (isProven) VerificationStatus.PASSED_FULL_INTEGRITY else VerificationStatus.PASSED_STRUCTURAL,
+                            if (isProven) "Full RAR integrity verified ($checkedFiles files)" else "RAR structure is valid (${files.size} files)",
+                            when {
+                                isProven -> "Unpacked every file in memory and compared its checksum. The archive wasn't changed."
+                                level == VerificationLevel.FULL_VERIFY -> "Every file unpacks, but ${files.size - provenFiles} have no checksum to compare."
+                                else -> "All file headers are readable. File contents weren't checked."
+                            }
+                        ).copy(
+                            totalEntries = files.size,
+                            processedEntries = files.size,
+                            totalBytes = total,
+                            processedBytes = checkedBytes,
+                            crcVerifiedEntries = provenFiles,
+                            structuralCheckedEntries = files.size
+                        )
+                    )
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: RarPasswordException) {
+                send(
+                    if (e.isWrong) {
+                        state(VerificationStatus.FAILED, "Incorrect RAR password", e.message)
+                    } else {
+                        state(VerificationStatus.UNSUPPORTED, "Password required for encrypted RAR archive", e.message)
+                    }
+                )
+            } catch (e: RarMemoryException) {
+                send(state(VerificationStatus.UNSUPPORTED, "RAR needs more memory than this device allows", e.message))
+            } catch (e: RarMultiPartException) {
+                send(state(VerificationStatus.UNSUPPORTED, "Multi-part RAR archives are not supported yet", e.message))
+            } catch (e: RarUnsupportedException) {
+                send(state(VerificationStatus.UNSUPPORTED, "RAR feature not supported", e.message))
+            } catch (t: Throwable) {
+                val damaged = current
+                val hint = if (damaged?.encryption != null) " The password may also be wrong." else ""
+                send(
+                    state(VerificationStatus.FAILED, "RAR verification failed", (t.localizedMessage ?: t.javaClass.simpleName) + hint)
+                        .copy(corruptedEntryPath = damaged?.path)
+                )
+            }
+        }.collect { emitState(it) }
     }
 
     private suspend fun verifyZipChannel(

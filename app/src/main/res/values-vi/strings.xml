@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Giải nén thông minh hơn. Tốn ít dung lượng hơn.</string>
-    <string name="extract_empty_body">Nhấn Mở để chọn tệp ZIP, 7Z, APK, TAR hoặc TAR.GZ. Các tệp lưu trữ trong thư mục giải nén cũng hiện ở đây.</string>
+    <string name="extract_empty_body">Nhấn Mở để chọn tệp ZIP, 7Z, RAR, APK, TAR hoặc TAR.GZ. Các tệp lưu trữ trong thư mục giải nén cũng hiện ở đây.</string>
     <string name="extract_empty_title">Chưa mở tệp lưu trữ nào</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Tạo ZIP, 7Z, TAR hoặc TAR.GZ từ tệp của bạn.</string>
     <string name="explorer_header_title">Trình khám phá</string>
     <string name="explorer_header_subtitle_default">Kiểm tra thư mục, xem trước tệp và chỉ giải nén những gì bạn cần</string>
-    <string name="explorer_empty_subtitle">Mở ZIP, 7Z, APK, TAR hoặc TAR.GZ để xem bên trong và chỉ giải nén những gì bạn cần.</string>
+    <string name="explorer_empty_subtitle">Mở ZIP, 7Z, RAR, APK, TAR hoặc TAR.GZ để xem bên trong và chỉ giải nén những gì bạn cần.</string>
     <string name="history_header_title">Sổ cái tiết kiệm</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Xem cách giải nén tại chỗ giải phóng dung lượng và thử với tệp mẫu</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Thu hồi dung lượng từ chính tệp lưu trữ trong khi các tệp đang được giải nén.</string>
     <string name="onboarding_feature_local_title">Thiết kế cho bộ nhớ trong máy</string>
     <string name="onboarding_feature_local_subtitle">Làm việc trực tiếp với tệp lưu trữ trên máy mà không tạo bản sao tạm đầy đủ.</string>
-    <string name="onboarding_supported_formats">Hỗ trợ các định dạng ZIP, ZIP64, APK, TAR, TAR.GZ &amp; 7Z</string>
+    <string name="onboarding_supported_formats">Hỗ trợ các định dạng ZIP, ZIP64, APK, RAR, TAR, TAR.GZ &amp; 7Z</string>
 
     <string name="onboarding_what_is_title">KaiHatch là gì?</string>
     <string name="onboarding_what_is_p1">KaiHatch là trình giải nén trên Android được xây dựng xoay quanh công nghệ giải nén tại chỗ thực thụ.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Tiêu chuẩn</string>
     <string name="extract_method_standard_subtitle">Giữ nguyên tệp lưu trữ gốc</string>
     <string name="extract_inplace_destructive_notice">Tệp lưu trữ nguồn sẽ được thu nhỏ dần và tiêu thụ trong quá trình Giải nén tại chỗ.</string>
+    <string name="extract_rar_standard_only">Tệp RAR này chỉ giải nén được bằng %1$s. Tệp gốc không thay đổi.</string>
     <string name="extract_low_storage_warning_title">Không đủ dung lượng trống cho Giải nén tiêu chuẩn</string>
     <string name="extract_low_storage_warning_body">Cần tối đa %1$s (còn trống %2$s). Hãy chuyển sang Giải nén tại chỗ.</string>
     <string name="extract_low_storage_use_inplace">Dùng Tại chỗ</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">còn khoảng %1$d phút</string>
     <string name="notif_time_hours">còn khoảng %1$d giờ %2$d phút</string>
     <string name="open_failed_title">Không thể mở %1$s</string>
-    <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, APK, TAR và TAR.GZ.</string>
+    <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, RAR, APK, TAR và TAR.GZ.</string>
     <string name="open_failed_damaged">Tệp lưu trữ có vẻ bị hỏng hoặc không đầy đủ. Hãy thử tải xuống hoặc sao chép lại.</string>
+    <string name="open_failed_multi_part_rar">Đây chỉ là một phần của tệp RAR nhiều phần. KaiHatch chưa mở được loại này.</string>
     <string name="split_joining">Đang ghép các phần của %1$s. Tệp nén lớn sẽ mất một lúc.</string>
     <string name="split_joined">Đã ghép thành %1$s. Các phần riêng lẻ đã được xóa.</string>
     <string name="split_part_missing">Thiếu %1$s. Hãy đặt tất cả các phần vào một thư mục rồi thử lại. Tệp của bạn không bị thay đổi.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Sai mật khẩu. Tệp nén không bị thay đổi. Hãy kiểm tra mật khẩu rồi thử lại.</string>
     <string name="unpack_password_needed">Tệp nén này có mật khẩu. Hãy nhập mật khẩu rồi thử lại.</string>
     <string name="unpack_encryption_unsupported">ZIP này được khóa bằng mã hóa AES mà KaiHatch không mở được. Tệp nén không bị thay đổi.</string>
+    <string name="unpack_needs_memory">Tệp RAR này được nén với nhiều bộ nhớ hơn mức điện thoại có thể cấp cho ứng dụng nên không thể giải nén tại đây.</string>
     <string name="unpack_damaged_title">Không thể giải nén một số tệp</string>
     <string name="unpack_damaged_stopped">%1$s đã bị hỏng sẵn trong tệp nén nên quá trình giải nén đã dừng ở đó.</string>
     <string name="unpack_damaged_restore_hint">Để lấy các tệp khác, hãy khôi phục ZIP rồi giải nén bằng cách %1$s.</string>

@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Slimmer uitpakken. Gebruik minder ruimte.</string>
-    <string name="extract_empty_body">Tik op Openen om een ZIP-, 7Z-, APK-, TAR- of TAR.GZ-bestand te kiezen. Archieven in uw uitpakmap staan hier ook.</string>
+    <string name="extract_empty_body">Tik op Openen om een ZIP-, 7Z-, RAR-, APK-, TAR- of TAR.GZ-bestand te kiezen. Archieven in uw uitpakmap staan hier ook.</string>
     <string name="extract_empty_title">Geen archief geopend</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Maak een ZIP, 7Z, TAR of TAR.GZ van je bestanden.</string>
     <string name="explorer_header_title">Verkenner</string>
     <string name="explorer_header_subtitle_default">Inspecteer mappen, bekijk bestanden vooraf en pak alleen uit wat u nodig hebt</string>
-    <string name="explorer_empty_subtitle">Open een ZIP, 7Z, APK, TAR of TAR.GZ om de inhoud te bekijken en alleen uit te pakken wat je nodig hebt.</string>
+    <string name="explorer_empty_subtitle">Open een ZIP, 7Z, RAR, APK, TAR of TAR.GZ om de inhoud te bekijken en alleen uit te pakken wat je nodig hebt.</string>
     <string name="history_header_title">Besparingsoverzicht</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Bekijk hoe ter plekke uitpakken ruimte vrijmaakt en probeer het met een voorbeeld</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Wint ruimte uit het archief terug terwijl bestanden worden uitgepakt.</string>
     <string name="onboarding_feature_local_title">Gemaakt voor lokale opslag</string>
     <string name="onboarding_feature_local_subtitle">Werkt rechtstreeks met lokale archieven zonder volledige tijdelijke kopieën.</string>
-    <string name="onboarding_supported_formats">Ondersteunt ZIP-, ZIP64-, APK-, TAR-, TAR.GZ- &amp; 7Z-archieven</string>
+    <string name="onboarding_supported_formats">Ondersteunt ZIP-, ZIP64-, APK-, RAR-, TAR-, TAR.GZ- &amp; 7Z-archieven</string>
 
     <string name="onboarding_what_is_title">Wat is KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch is een archiefuitpakker voor Android die is gebouwd rondom echt in-place uitpakken.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Standaard</string>
     <string name="extract_method_standard_subtitle">Behoudt het oorspronkelijke archief</string>
     <string name="extract_inplace_destructive_notice">Het bronarchief wordt tijdens In-Place Uitpakken geleidelijk verkleind en verbruikt.</string>
+    <string name="extract_rar_standard_only">Deze RAR kan alleen met %1$s worden uitgepakt. Het bestand verandert niet.</string>
     <string name="extract_low_storage_warning_title">Onvoldoende vrije ruimte voor Standaard Uitpakken</string>
     <string name="extract_low_storage_warning_body">Vereist %1$s piek (%2$s vrij). Schakel over naar In-Place Uitpakken.</string>
     <string name="extract_low_storage_use_inplace">In-Place gebruiken</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">nog ongeveer %1$d min</string>
     <string name="notif_time_hours">nog ongeveer %1$d u %2$d min</string>
     <string name="open_failed_title">Kan %1$s niet openen</string>
-    <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, APK, TAR en TAR.GZ.</string>
+    <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, RAR, APK, TAR en TAR.GZ.</string>
     <string name="open_failed_damaged">Het archief lijkt beschadigd of onvolledig. Probeer het opnieuw te downloaden of te kopiëren.</string>
+    <string name="open_failed_multi_part_rar">Dit is maar één deel van een RAR in meerdere delen. Die kan KaiHatch nog niet openen.</string>
     <string name="split_joining">De delen van %1$s worden samengevoegd. Bij grote archieven duurt dat even.</string>
     <string name="split_joined">Samengevoegd tot %1$s. De losse delen zijn verwijderd.</string>
     <string name="split_part_missing">%1$s ontbreekt. Zet alle delen in één map en probeer het opnieuw. Je bestanden zijn niet gewijzigd.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Onjuist wachtwoord. Het archief is niet gewijzigd. Controleer het wachtwoord en probeer het opnieuw.</string>
     <string name="unpack_password_needed">Dit archief heeft een wachtwoord. Voer het in en probeer het opnieuw.</string>
     <string name="unpack_encryption_unsupported">Deze ZIP is vergrendeld met AES-versleuteling, die KaiHatch niet kan openen. Het archief is niet gewijzigd.</string>
+    <string name="unpack_needs_memory">Deze RAR is ingepakt met meer geheugen dan je telefoon de app kan geven, dus uitpakken kan hier niet.</string>
     <string name="unpack_damaged_title">Sommige bestanden konden niet worden uitgepakt</string>
     <string name="unpack_damaged_stopped">%1$s was al beschadigd in het archief, dus het uitpakken is daar gestopt.</string>
     <string name="unpack_damaged_restore_hint">Herstel de ZIP en pak die uit met %1$s om de andere bestanden te krijgen.</string>

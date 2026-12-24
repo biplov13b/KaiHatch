@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Extraia com mais inteligência. Use menos espaço.</string>
-    <string name="extract_empty_body">Toque em Abrir para escolher um arquivo ZIP, 7Z, APK, TAR ou TAR.GZ. Os pacotes da sua pasta de extração também aparecem aqui.</string>
+    <string name="extract_empty_body">Toque em Abrir para escolher um arquivo ZIP, 7Z, RAR, APK, TAR ou TAR.GZ. Os pacotes da sua pasta de extração também aparecem aqui.</string>
     <string name="extract_empty_title">Nenhum pacote aberto</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Crie um ZIP, 7Z, TAR ou TAR.GZ com seus arquivos.</string>
     <string name="explorer_header_title">Explorador</string>
     <string name="explorer_header_subtitle_default">Inspecione pastas, visualize arquivos e extraia apenas o que você precisa</string>
-    <string name="explorer_empty_subtitle">Abra um ZIP, 7Z, APK, TAR ou TAR.GZ para ver o conteúdo e extrair só o que precisar.</string>
+    <string name="explorer_empty_subtitle">Abra um ZIP, 7Z, RAR, APK, TAR ou TAR.GZ para ver o conteúdo e extrair só o que precisar.</string>
     <string name="history_header_title">Registro de Economia</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Veja como a descompactação no local libera espaço e teste com uma amostra</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Recupera espaço do próprio pacote enquanto os arquivos são extraídos.</string>
     <string name="onboarding_feature_local_title">Feito para armazenamento local</string>
     <string name="onboarding_feature_local_subtitle">Trabalha diretamente com pacotes locais sem cópias temporárias completas.</string>
-    <string name="onboarding_supported_formats">Suporta pacotes ZIP, ZIP64, APK, TAR, TAR.GZ e 7Z</string>
+    <string name="onboarding_supported_formats">Suporta pacotes ZIP, ZIP64, APK, RAR, TAR, TAR.GZ e 7Z</string>
 
     <string name="onboarding_what_is_title">O que é o KaiHatch?</string>
     <string name="onboarding_what_is_p1">O KaiHatch é um extrator de pacotes para Android construído em torno da verdadeira extração in-place.</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Padrão</string>
     <string name="extract_method_standard_subtitle">Preserva o pacote original</string>
     <string name="extract_inplace_destructive_notice">O pacote de origem é progressivamente reduzido e consumido durante a extração In-Place.</string>
+    <string name="extract_rar_standard_only">Este RAR só pode ser extraído com %1$s. Ele não é alterado.</string>
     <string name="extract_low_storage_warning_title">Espaço livre insuficiente para a extração padrão</string>
     <string name="extract_low_storage_warning_body">Requer %1$s de pico (%2$s livres). Mude para a extração In-Place.</string>
     <string name="extract_low_storage_use_inplace">Usar In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">faltam cerca de %1$d min</string>
     <string name="notif_time_hours">faltam cerca de %1$d h %2$d min</string>
     <string name="open_failed_title">Não foi possível abrir %1$s</string>
-    <string name="open_failed_not_archive">O KaiHatch não consegue ler este arquivo. Ele abre ZIP, 7Z, APK, TAR e TAR.GZ.</string>
+    <string name="open_failed_not_archive">O KaiHatch não consegue ler este arquivo. Ele abre ZIP, 7Z, RAR, APK, TAR e TAR.GZ.</string>
     <string name="open_failed_damaged">O pacote parece danificado ou incompleto. Tente baixar ou copiar de novo.</string>
+    <string name="open_failed_multi_part_rar">Esta é só uma parte de um RAR dividido em várias. O KaiHatch ainda não abre esse tipo.</string>
     <string name="split_joining">Juntando as partes de %1$s. Arquivos grandes demoram um pouco.</string>
     <string name="split_joined">Partes unidas em %1$s. As partes separadas foram removidas.</string>
     <string name="split_part_missing">Falta %1$s. Coloque todas as partes em uma pasta e tente de novo. Seus arquivos não foram alterados.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Senha incorreta. O arquivo compactado não foi alterado. Confira a senha e tente de novo.</string>
     <string name="unpack_password_needed">Este arquivo compactado tem senha. Digite-a e tente de novo.</string>
     <string name="unpack_encryption_unsupported">Este ZIP está bloqueado com criptografia AES, que o KaiHatch não consegue abrir. O ZIP não foi alterado.</string>
+    <string name="unpack_needs_memory">Este RAR foi criado com mais memória do que o celular pode dar ao app, então não dá para extrair aqui.</string>
     <string name="unpack_damaged_title">Não foi possível extrair alguns arquivos</string>
     <string name="unpack_damaged_stopped">%1$s já estava danificado no arquivo compactado, então a extração parou ali.</string>
     <string name="unpack_damaged_restore_hint">Para obter os outros arquivos, restaure o ZIP e extraia-o com o método %1$s.</string>

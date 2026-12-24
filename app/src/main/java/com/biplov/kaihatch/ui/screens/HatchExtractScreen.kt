@@ -2,6 +2,8 @@ package com.biplov.kaihatch.ui.screens
 
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.StopCircle
+import androidx.compose.ui.draw.alpha
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -432,7 +434,9 @@ fun HatchExtractScreen(
     val selectedFile by viewModel.selectedArchiveFile.collectAsStateWithLifecycle()
     val selectedSafUri by viewModel.selectedSafUri.collectAsStateWithLifecycle()
     val archiveSummary by viewModel.archiveSummary.collectAsStateWithLifecycle()
-    val isHatchMode by viewModel.isHatchMode.collectAsStateWithLifecycle()
+    val prefersHatchMode by viewModel.isHatchMode.collectAsStateWithLifecycle()
+    val needsStandard = remember(archiveSummary) { archiveSummary?.let { RarEntries.needStandard(it.entries) } == true }
+    val isHatchMode = prefersHatchMode && !needsStandard
     val archivePassword by viewModel.archivePassword.collectAsStateWithLifecycle()
     val progressState = viewModel.extractionProgress.collectAsStateWithLifecycle()
     val pendingResumeStates by viewModel.pendingResumeStates.collectAsStateWithLifecycle()
@@ -1474,6 +1478,7 @@ fun HatchExtractScreen(
                         subtitle = stringResource(R.string.extract_method_inplace_subtitle),
                         selected = isHatchMode,
                         onClick = { viewModel.setHatchMode(true) },
+                        enabled = !needsStandard,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -1487,6 +1492,20 @@ fun HatchExtractScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
+                    )
+                }
+
+                if (needsStandard) {
+                    Text(
+                        text = stringResource(
+                            R.string.extract_rar_standard_only,
+                            stringResource(R.string.extract_method_standard_title)
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .testTag("rar_standard_only_note")
                     )
                 }
 
@@ -2441,16 +2460,18 @@ private fun ExtractionMethodCard(
     subtitle: String,
     selected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = modifier
+            .alpha(if (enabled) 1f else 0.38f)
             .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
             .then(if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .padding(14.dp)
     ) {
         Row(

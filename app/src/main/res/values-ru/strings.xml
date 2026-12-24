@@ -127,13 +127,13 @@
     <!-- Main Screen Headers -->
     <string name="extract_header_title">KaiHatch</string>
     <string name="extract_header_subtitle">Распаковывайте умнее. Тратьте меньше места.</string>
-    <string name="extract_empty_body">Нажмите «Открыть», чтобы выбрать файл ZIP, 7Z, APK, TAR или TAR.GZ. Здесь же появляются архивы из папки для распаковки.</string>
+    <string name="extract_empty_body">Нажмите «Открыть», чтобы выбрать файл ZIP, 7Z, RAR, APK, TAR или TAR.GZ. Здесь же появляются архивы из папки для распаковки.</string>
     <string name="extract_empty_title">Архив не открыт</string>
     <string name="compress_header_title">Pack Studio</string>
     <string name="compress_header_subtitle">Создайте ZIP, 7Z, TAR или TAR.GZ из своих файлов.</string>
     <string name="explorer_header_title">Проводник</string>
     <string name="explorer_header_subtitle_default">Просматривайте папки, открывайте предпросмотр файлов и извлекайте только нужное</string>
-    <string name="explorer_empty_subtitle">Откройте ZIP, 7Z, APK, TAR или TAR.GZ, чтобы посмотреть содержимое и извлечь только нужное.</string>
+    <string name="explorer_empty_subtitle">Откройте ZIP, 7Z, RAR, APK, TAR или TAR.GZ, чтобы посмотреть содержимое и извлечь только нужное.</string>
     <string name="history_header_title">Журнал экономии</string>
     <string name="spacelab_header_title">Space Lab</string>
     <string name="spacelab_header_subtitle">Узнайте, как распаковка на месте освобождает место, и попробуйте на образце</string>
@@ -193,7 +193,7 @@
     <string name="onboarding_feature_inplace_subtitle">Освобождает место из самого архива по мере извлечения файлов.</string>
     <string name="onboarding_feature_local_title">Создано для локального хранилища</string>
     <string name="onboarding_feature_local_subtitle">Работает напрямую с локальными архивами без полных временных копий.</string>
-    <string name="onboarding_supported_formats">Поддерживает архивы ZIP, ZIP64, APK, TAR, TAR.GZ и 7Z</string>
+    <string name="onboarding_supported_formats">Поддерживает архивы ZIP, ZIP64, APK, RAR, TAR, TAR.GZ и 7Z</string>
 
     <string name="onboarding_what_is_title">Что такое KaiHatch?</string>
     <string name="onboarding_what_is_p1">KaiHatch — это распаковщик архивов для Android, созданный на основе настоящей распаковки на месте (in-place).</string>
@@ -342,6 +342,7 @@
     <string name="extract_method_standard_title">Стандартно</string>
     <string name="extract_method_standard_subtitle">Сохраняет исходный архив</string>
     <string name="extract_inplace_destructive_notice">Исходный архив постепенно уменьшается и удаляется в ходе распаковки на месте.</string>
+    <string name="extract_rar_standard_only">Этот RAR можно распаковать только способом «%1$s». Файл не изменится.</string>
     <string name="extract_low_storage_warning_title">Недостаточно свободного места для стандартной распаковки</string>
     <string name="extract_low_storage_warning_body">Требуется %1$s в пике (свободно %2$s). Переключитесь на распаковку In-Place.</string>
     <string name="extract_low_storage_use_inplace">Использовать In-Place</string>
@@ -604,8 +605,9 @@
     <string name="notif_time_minutes">осталось около %1$d мин</string>
     <string name="notif_time_hours">осталось около %1$d ч %2$d мин</string>
     <string name="open_failed_title">Не удаётся открыть %1$s</string>
-    <string name="open_failed_not_archive">Это не архив, который KaiHatch может прочитать. Поддерживаются ZIP, 7Z, APK, TAR и TAR.GZ.</string>
+    <string name="open_failed_not_archive">Это не архив, который KaiHatch может прочитать. Поддерживаются ZIP, 7Z, RAR, APK, TAR и TAR.GZ.</string>
     <string name="open_failed_damaged">Архив повреждён или неполный. Попробуйте загрузить или скопировать его снова.</string>
+    <string name="open_failed_multi_part_rar">Это только одна часть многотомного RAR. KaiHatch пока не умеет их открывать.</string>
     <string name="split_joining">Объединяем части %1$s. Большие архивы требуют времени.</string>
     <string name="split_joined">Объединено в %1$s. Отдельные части удалены.</string>
     <string name="split_part_missing">Не хватает %1$s. Поместите все части в одну папку и повторите попытку. Ваши файлы не изменились.</string>
@@ -616,6 +618,7 @@
     <string name="unpack_wrong_password">Неверный пароль. Архив не изменён. Проверьте пароль и попробуйте снова.</string>
     <string name="unpack_password_needed">Этот архив защищён паролем. Введите его и попробуйте снова.</string>
     <string name="unpack_encryption_unsupported">Этот ZIP защищён шифрованием AES, которое KaiHatch не может открыть. Архив не изменён.</string>
+    <string name="unpack_needs_memory">Этот RAR упакован с использованием большего объёма памяти, чем телефон может дать приложению, поэтому распаковать его здесь нельзя.</string>
     <string name="unpack_damaged_title">Некоторые файлы не удалось распаковать</string>
     <string name="unpack_damaged_stopped">Файл %1$s уже был повреждён в архиве, поэтому распаковка остановилась на нём.</string>
     <string name="unpack_damaged_restore_hint">Чтобы получить остальные файлы, восстановите ZIP и распакуйте его способом «%1$s».</string>
