@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d fájl · %2$s · %3$s felszabadítva</string>
     <string name="extract_completed_files_button">Fájlok</string>
     <string name="extract_section_output_folders">Kibontott kimeneti mappák</string>
-    <string name="extract_folder_meta">%1$s · %2$d fájl</string>
     <string name="extract_folder_pack_button">Tömörítés</string>
     <string name="extract_folder_delete_cd">Kibontott mappa törlése</string>
     <string name="extract_folder_collapse">Összecsukás</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Nem nyitható meg: %1$s</string>
     <string name="open_failed_not_archive">Ez nem olyan archívum, amelyet a KaiHatch olvasni tud. ZIP, 7Z, RAR, APK, TAR és TAR.GZ fájlokat nyit meg.</string>
     <string name="open_failed_damaged">Az archívum sérültnek vagy hiányosnak tűnik. Töltse le vagy másolja át újra.</string>
-    <string name="open_failed_multi_part_rar">Ez egy többrészes RAR egyik része. Ezeket a KaiHatch még nem tudja megnyitni.</string>
+    <string name="open_failed_multi_part_rar">A KaiHatch még nem támogatja a többrészes RAR-fájlokat.</string>
     <string name="split_joining">A(z) %1$s részeinek összefűzése. Nagy archívumoknál ez eltart egy ideig.</string>
     <string name="split_joined">Összefűzve ide: %1$s. A különálló részek törölve lettek.</string>
     <string name="split_part_missing">Hiányzik: %1$s. Tegye az összes részt egy mappába, és próbálja újra. A fájljai nem változtak.</string>

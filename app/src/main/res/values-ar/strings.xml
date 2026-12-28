@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d ملفات · %2$s · تم استرداد %3$s</string>
     <string name="extract_completed_files_button">الملفات</string>
     <string name="extract_section_output_folders">مجلدات الإخراج المستخرجة</string>
-    <string name="extract_folder_meta">%1$s · %2$d ملفات</string>
     <string name="extract_folder_pack_button">ضغط</string>
     <string name="extract_folder_delete_cd">حذف المجلد المستخرج</string>
     <string name="extract_folder_collapse">طي</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">لا يمكن فتح %1$s</string>
     <string name="open_failed_not_archive">ليس أرشيفًا يستطيع KaiHatch قراءته. يفتح التطبيق ZIP و7Z وRAR وAPK وTAR وTAR.GZ.</string>
     <string name="open_failed_damaged">يبدو الأرشيف تالفًا أو غير مكتمل. حاول تنزيله أو نسخه مرة أخرى.</string>
-    <string name="open_failed_multi_part_rar">هذا جزء واحد من أرشيف RAR متعدد الأجزاء. لا يستطيع KaiHatch فتح هذا النوع بعد.</string>
+    <string name="open_failed_multi_part_rar">ملفات RAR متعددة الأجزاء غير مدعومة في KaiHatch بعد.</string>
     <string name="split_joining">جارٍ دمج أجزاء %1$s. تستغرق الأرشيفات الكبيرة بعض الوقت.</string>
     <string name="split_joined">تم الدمج في %1$s. أُزيلت الأجزاء المنفصلة.</string>
     <string name="split_part_missing">الجزء %1$s مفقود. ضع كل الأجزاء في مجلد واحد وحاول مرة أخرى. لم تتغير ملفاتك.</string>

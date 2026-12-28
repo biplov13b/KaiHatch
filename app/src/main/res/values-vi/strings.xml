@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d tệp · %2$s · Đã thu hồi %3$s</string>
     <string name="extract_completed_files_button">Tệp</string>
     <string name="extract_section_output_folders">Thư mục đầu ra đã giải nén</string>
-    <string name="extract_folder_meta">%1$s · %2$d tệp</string>
     <string name="extract_folder_pack_button">Nén</string>
     <string name="extract_folder_delete_cd">Xóa thư mục đã giải nén</string>
     <string name="extract_folder_collapse">Thu gọn</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Không thể mở %1$s</string>
     <string name="open_failed_not_archive">Đây không phải tệp lưu trữ mà KaiHatch đọc được. Ứng dụng mở ZIP, 7Z, RAR, APK, TAR và TAR.GZ.</string>
     <string name="open_failed_damaged">Tệp lưu trữ có vẻ bị hỏng hoặc không đầy đủ. Hãy thử tải xuống hoặc sao chép lại.</string>
-    <string name="open_failed_multi_part_rar">Đây chỉ là một phần của tệp RAR nhiều phần. KaiHatch chưa mở được loại này.</string>
+    <string name="open_failed_multi_part_rar">KaiHatch chưa hỗ trợ tệp RAR nhiều phần.</string>
     <string name="split_joining">Đang ghép các phần của %1$s. Tệp nén lớn sẽ mất một lúc.</string>
     <string name="split_joined">Đã ghép thành %1$s. Các phần riêng lẻ đã được xóa.</string>
     <string name="split_part_missing">Thiếu %1$s. Hãy đặt tất cả các phần vào một thư mục rồi thử lại. Tệp của bạn không bị thay đổi.</string>

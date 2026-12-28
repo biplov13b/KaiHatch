@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d فایل · %2$s · %3$s بازیابی شد</string>
     <string name="extract_completed_files_button">فایل‌ها</string>
     <string name="extract_section_output_folders">پوشه‌های خروجی استخراج‌شده</string>
-    <string name="extract_folder_meta">%1$s · %2$d فایل</string>
     <string name="extract_folder_pack_button">فشرده‌سازی</string>
     <string name="extract_folder_delete_cd">حذف پوشه استخراج‌شده</string>
     <string name="extract_folder_collapse">جمع کردن</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">%1$s باز نمی‌شود</string>
     <string name="open_failed_not_archive">این فایل آرشیوی نیست که KaiHatch بتواند بخواند. ZIP، 7Z، RAR، APK، TAR و TAR.GZ باز می‌شوند.</string>
     <string name="open_failed_damaged">آرشیو خراب یا ناقص به نظر می‌رسد. دوباره آن را دانلود یا کپی کنید.</string>
-    <string name="open_failed_multi_part_rar">این فقط یک بخش از یک RAR چندبخشی است. KaiHatch هنوز نمی‌تواند آن‌ها را باز کند.</string>
+    <string name="open_failed_multi_part_rar">فایل‌های RAR چندبخشی هنوز در KaiHatch پشتیبانی نمی‌شوند.</string>
     <string name="split_joining">در حال پیوستن بخش‌های %1$s. آرشیوهای بزرگ کمی زمان می‌برند.</string>
     <string name="split_joined">بخش‌ها در %1$s به هم پیوستند. بخش‌های جداگانه حذف شدند.</string>
     <string name="split_part_missing">%1$s وجود ندارد. همه بخش‌ها را در یک پوشه بگذارید و دوباره امتحان کنید. فایل‌های شما تغییر نکردند.</string>

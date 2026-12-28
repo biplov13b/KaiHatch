@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d filer · %2$s · %3$s återvunnet</string>
     <string name="extract_completed_files_button">Filer</string>
     <string name="extract_section_output_folders">Extraherade utdatamappar</string>
-    <string name="extract_folder_meta">%1$s · %2$d filer</string>
     <string name="extract_folder_pack_button">Packa</string>
     <string name="extract_folder_delete_cd">Ta bort extraherad mapp</string>
     <string name="extract_folder_collapse">Fäll ihop</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Det går inte att öppna %1$s</string>
     <string name="open_failed_not_archive">Det är inte ett arkiv som KaiHatch kan läsa. Appen öppnar ZIP, 7Z, RAR, APK, TAR och TAR.GZ.</string>
     <string name="open_failed_damaged">Arkivet verkar skadat eller ofullständigt. Försök hämta eller kopiera det igen.</string>
-    <string name="open_failed_multi_part_rar">Det här är bara en del av ett RAR-arkiv i flera delar. Sådana kan KaiHatch inte öppna än.</string>
+    <string name="open_failed_multi_part_rar">RAR-filer i flera delar stöds inte i KaiHatch än.</string>
     <string name="split_joining">Fogar ihop delarna av %1$s. Stora arkiv tar en stund.</string>
     <string name="split_joined">Ihopfogat till %1$s. De enskilda delarna togs bort.</string>
     <string name="split_part_missing">%1$s saknas. Lägg alla delar i en mapp och försök igen. Dina filer ändrades inte.</string>

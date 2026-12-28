@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d tiedostoa · %2$s · %3$s vapautettu</string>
     <string name="extract_completed_files_button">Tiedostot</string>
     <string name="extract_section_output_folders">Puretut tulostuskansiot</string>
-    <string name="extract_folder_meta">%1$s · %2$d tiedostoa</string>
     <string name="extract_folder_pack_button">Pakkaa</string>
     <string name="extract_folder_delete_cd">Poista purettu kansio</string>
     <string name="extract_folder_collapse">Pienennä</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Kohdetta %1$s ei voi avata</string>
     <string name="open_failed_not_archive">KaiHatch ei osaa lukea tätä tiedostoa. Se avaa ZIP-, 7Z-, RAR-, APK-, TAR- ja TAR.GZ-arkistot.</string>
     <string name="open_failed_damaged">Arkisto näyttää vioittuneelta tai puutteelliselta. Lataa tai kopioi se uudelleen.</string>
-    <string name="open_failed_multi_part_rar">Tämä on vain yksi osa moniosaisesta RAR-arkistosta. KaiHatch ei osaa vielä avata niitä.</string>
+    <string name="open_failed_multi_part_rar">KaiHatch ei vielä tue moniosaisia RAR-tiedostoja.</string>
     <string name="split_joining">Yhdistetään arkiston %1$s osia. Suurilla arkistoilla tämä kestää hetken.</string>
     <string name="split_joined">Yhdistetty tiedostoksi %1$s. Erilliset osat poistettiin.</string>
     <string name="split_part_missing">%1$s puuttuu. Laita kaikki osat samaan kansioon ja yritä uudelleen. Tiedostojasi ei muutettu.</string>

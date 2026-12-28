@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d 个文件 · %2$s · 已回收 %3$s</string>
     <string name="extract_completed_files_button">文件</string>
     <string name="extract_section_output_folders">已解压输出文件夹</string>
-    <string name="extract_folder_meta">%1$s · %2$d 个文件</string>
     <string name="extract_folder_pack_button">打包</string>
     <string name="extract_folder_delete_cd">删除已解压文件夹</string>
     <string name="extract_folder_collapse">收起</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">无法打开 %1$s</string>
     <string name="open_failed_not_archive">这不是 KaiHatch 能读取的压缩包。支持 ZIP、7Z、RAR、APK、TAR 和 TAR.GZ。</string>
     <string name="open_failed_damaged">压缩包似乎已损坏或不完整。请重新下载或复制。</string>
-    <string name="open_failed_multi_part_rar">这只是分卷 RAR 的其中一部分。KaiHatch 还不能打开分卷 RAR。</string>
+    <string name="open_failed_multi_part_rar">KaiHatch 暂不支持分卷 RAR 文件。</string>
     <string name="split_joining">正在合并 %1$s 的各个分卷。大型压缩包需要一些时间。</string>
     <string name="split_joined">已合并为 %1$s。单独的分卷已删除。</string>
     <string name="split_part_missing">缺少 %1$s。请将所有分卷放在同一文件夹中，然后重试。您的文件未被更改。</string>

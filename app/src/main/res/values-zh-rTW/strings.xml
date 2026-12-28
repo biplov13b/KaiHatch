@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d 個檔案 · %2$s · 已回收 %3$s</string>
     <string name="extract_completed_files_button">檔案</string>
     <string name="extract_section_output_folders">已解壓縮輸出資料夾</string>
-    <string name="extract_folder_meta">%1$s · %2$d 個檔案</string>
     <string name="extract_folder_pack_button">打包</string>
     <string name="extract_folder_delete_cd">刪除已解壓縮資料夾</string>
     <string name="extract_folder_collapse">收合</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">無法開啟 %1$s</string>
     <string name="open_failed_not_archive">這不是 KaiHatch 能讀取的封存檔。支援 ZIP、7Z、RAR、APK、TAR 和 TAR.GZ。</string>
     <string name="open_failed_damaged">封存檔似乎已損毀或不完整。請重新下載或複製。</string>
-    <string name="open_failed_multi_part_rar">這只是分割 RAR 的其中一部分。KaiHatch 還無法開啟分割 RAR。</string>
+    <string name="open_failed_multi_part_rar">KaiHatch 尚不支援分割 RAR 檔案。</string>
     <string name="split_joining">正在合併 %1$s 的各個分割檔。大型壓縮檔需要一些時間。</string>
     <string name="split_joined">已合併為 %1$s。個別的分割檔已刪除。</string>
     <string name="split_part_missing">缺少 %1$s。請將所有分割檔放在同一個資料夾，然後再試一次。您的檔案未變更。</string>

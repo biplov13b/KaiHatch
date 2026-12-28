@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d file · %2$s · %3$s dipulihkan</string>
     <string name="extract_completed_files_button">File</string>
     <string name="extract_section_output_folders">Folder Keluaran Hasil Ekstraksi</string>
-    <string name="extract_folder_meta">%1$s · %2$d file</string>
     <string name="extract_folder_pack_button">Kemas</string>
     <string name="extract_folder_delete_cd">Hapus folder hasil ekstraksi</string>
     <string name="extract_folder_collapse">Ciutkan</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Tidak dapat membuka %1$s</string>
     <string name="open_failed_not_archive">Ini bukan arsip yang dapat dibaca KaiHatch. KaiHatch membuka ZIP, 7Z, RAR, APK, TAR, dan TAR.GZ.</string>
     <string name="open_failed_damaged">Arsip tampak rusak atau tidak lengkap. Coba unduh atau salin lagi.</string>
-    <string name="open_failed_multi_part_rar">Ini hanya satu bagian dari RAR multi-bagian. KaiHatch belum bisa membukanya.</string>
+    <string name="open_failed_multi_part_rar">File RAR multi-bagian belum didukung di KaiHatch.</string>
     <string name="split_joining">Menggabungkan bagian-bagian %1$s. Arsip besar butuh waktu.</string>
     <string name="split_joined">Digabungkan menjadi %1$s. Bagian yang terpisah telah dihapus.</string>
     <string name="split_part_missing">%1$s tidak ada. Letakkan semua bagian di satu folder lalu coba lagi. File Anda tidak berubah.</string>

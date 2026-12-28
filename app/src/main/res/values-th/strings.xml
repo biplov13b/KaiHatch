@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d ไฟล์ · %2$s · เรียกคืนได้ %3$s</string>
     <string name="extract_completed_files_button">ไฟล์</string>
     <string name="extract_section_output_folders">โฟลเดอร์เอาต์พุตที่แตกไฟล์แล้ว</string>
-    <string name="extract_folder_meta">%1$s · %2$d ไฟล์</string>
     <string name="extract_folder_pack_button">บีบอัด</string>
     <string name="extract_folder_delete_cd">ลบโฟลเดอร์ที่แตกไฟล์แล้ว</string>
     <string name="extract_folder_collapse">ยุบ</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">เปิด %1$s ไม่ได้</string>
     <string name="open_failed_not_archive">ไฟล์นี้ไม่ใช่ไฟล์บีบอัดที่ KaiHatch อ่านได้ แอปเปิด ZIP, 7Z, RAR, APK, TAR และ TAR.GZ</string>
     <string name="open_failed_damaged">ไฟล์บีบอัดอาจเสียหายหรือไม่สมบูรณ์ ลองดาวน์โหลดหรือคัดลอกใหม่อีกครั้ง</string>
-    <string name="open_failed_multi_part_rar">นี่เป็นเพียงส่วนหนึ่งของ RAR ที่แบ่งเป็นหลายส่วน KaiHatch ยังเปิดไฟล์แบบนี้ไม่ได้</string>
+    <string name="open_failed_multi_part_rar">KaiHatch ยังไม่รองรับไฟล์ RAR ที่แบ่งเป็นหลายส่วน</string>
     <string name="split_joining">กำลังรวมส่วนต่าง ๆ ของ %1$s ไฟล์บีบอัดขนาดใหญ่จะใช้เวลาสักครู่</string>
     <string name="split_joined">รวมเป็น %1$s แล้ว และลบไฟล์ส่วนที่แยกกันแล้ว</string>
     <string name="split_part_missing">ไม่พบ %1$s ใส่ทุกส่วนไว้ในโฟลเดอร์เดียวกันแล้วลองอีกครั้ง ไฟล์ของคุณไม่มีการเปลี่ยนแปลง</string>

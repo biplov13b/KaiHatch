@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d Dateien · %2$s · %3$s freigegeben</string>
     <string name="extract_completed_files_button">Dateien</string>
     <string name="extract_section_output_folders">Entpackte Ausgabeordner</string>
-    <string name="extract_folder_meta">%1$s · %2$d Dateien</string>
     <string name="extract_folder_pack_button">Packen</string>
     <string name="extract_folder_delete_cd">Entpackten Ordner löschen</string>
     <string name="extract_folder_collapse">Einklappen</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">%1$s kann nicht geöffnet werden</string>
     <string name="open_failed_not_archive">Das ist kein Archiv, das KaiHatch lesen kann. Geöffnet werden ZIP, 7Z, RAR, APK, TAR und TAR.GZ.</string>
     <string name="open_failed_damaged">Das Archiv ist anscheinend beschädigt oder unvollständig. Laden oder kopieren Sie es erneut.</string>
-    <string name="open_failed_multi_part_rar">Das ist nur ein Teil eines mehrteiligen RAR-Archivs. Solche kann KaiHatch noch nicht öffnen.</string>
+    <string name="open_failed_multi_part_rar">Mehrteilige RAR-Dateien werden in KaiHatch noch nicht unterstützt.</string>
     <string name="split_joining">Die Teile von %1$s werden zusammengefügt. Bei großen Archiven dauert das etwas.</string>
     <string name="split_joined">Zu %1$s zusammengefügt. Die einzelnen Teile wurden entfernt.</string>
     <string name="split_part_missing">%1$s fehlt. Legen Sie alle Teile in einen Ordner und versuchen Sie es erneut. Ihre Dateien wurden nicht verändert.</string>

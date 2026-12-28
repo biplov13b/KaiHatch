@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d αρχεία · %2$s · %3$s ανακτήθηκαν</string>
     <string name="extract_completed_files_button">Αρχεία</string>
     <string name="extract_section_output_folders">Εξαχθέντες Φάκελοι Εξόδου</string>
-    <string name="extract_folder_meta">%1$s · %2$d αρχεία</string>
     <string name="extract_folder_pack_button">Συμπίεση</string>
     <string name="extract_folder_delete_cd">Διαγραφή εξαχθέντος φακέλου</string>
     <string name="extract_folder_collapse">Σύμπτυξη</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Δεν ανοίγει το %1$s</string>
     <string name="open_failed_not_archive">Δεν είναι αρχείο που μπορεί να διαβάσει το KaiHatch. Ανοίγει ZIP, 7Z, RAR, APK, TAR και TAR.GZ.</string>
     <string name="open_failed_damaged">Το αρχείο φαίνεται κατεστραμμένο ή ελλιπές. Δοκιμάστε να το κατεβάσετε ή να το αντιγράψετε ξανά.</string>
-    <string name="open_failed_multi_part_rar">Αυτό είναι ένα μέρος από RAR πολλών μερών. Το KaiHatch δεν μπορεί να τα ανοίξει ακόμη.</string>
+    <string name="open_failed_multi_part_rar">Τα αρχεία RAR πολλών μερών δεν υποστηρίζονται ακόμη στο KaiHatch.</string>
     <string name="split_joining">Ένωση των τμημάτων του %1$s. Τα μεγάλα αρχεία χρειάζονται λίγη ώρα.</string>
     <string name="split_joined">Ενώθηκαν στο %1$s. Τα ξεχωριστά τμήματα αφαιρέθηκαν.</string>
     <string name="split_part_missing">Λείπει το %1$s. Βάλτε όλα τα τμήματα σε έναν φάκελο και δοκιμάστε ξανά. Τα αρχεία σας δεν άλλαξαν.</string>

@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d ファイル · %2$s · %3$s 回収</string>
     <string name="extract_completed_files_button">ファイル</string>
     <string name="extract_section_output_folders">展開済み出力フォルダ</string>
-    <string name="extract_folder_meta">%1$s · %2$d ファイル</string>
     <string name="extract_folder_pack_button">圧縮</string>
     <string name="extract_folder_delete_cd">展開済みフォルダを削除</string>
     <string name="extract_folder_collapse">折りたたむ</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">%1$s を開けません</string>
     <string name="open_failed_not_archive">KaiHatch で読み取れるアーカイブではありません。ZIP、7Z、RAR、APK、TAR、TAR.GZ を開けます。</string>
     <string name="open_failed_damaged">アーカイブが破損しているか不完全なようです。もう一度ダウンロードまたはコピーしてください。</string>
-    <string name="open_failed_multi_part_rar">これは分割 RAR の一部です。KaiHatch ではまだ開けません。</string>
+    <string name="open_failed_multi_part_rar">分割 RAR ファイルは KaiHatch ではまだサポートされていません。</string>
     <string name="split_joining">%1$s の分割ファイルを結合しています。大きなアーカイブは時間がかかります。</string>
     <string name="split_joined">%1$s に結合しました。元の分割ファイルは削除しました。</string>
     <string name="split_part_missing">%1$s が見つかりません。すべての分割ファイルを同じフォルダに入れて、もう一度お試しください。ファイルは変更されていません。</string>

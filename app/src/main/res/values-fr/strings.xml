@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d fichiers · %2$s · %3$s récupérés</string>
     <string name="extract_completed_files_button">Fichiers</string>
     <string name="extract_section_output_folders">Dossiers de sortie extraits</string>
-    <string name="extract_folder_meta">%1$s · %2$d fichiers</string>
     <string name="extract_folder_pack_button">Compresser</string>
     <string name="extract_folder_delete_cd">Supprimer le dossier extrait</string>
     <string name="extract_folder_collapse">Réduire</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Impossible d\'ouvrir %1$s</string>
     <string name="open_failed_not_archive">Ce n’est pas une archive que KaiHatch peut lire. Il ouvre les formats ZIP, 7Z, RAR, APK, TAR et TAR.GZ.</string>
     <string name="open_failed_damaged">L\'archive semble endommagée ou incomplète. Essayez de la télécharger ou de la copier à nouveau.</string>
-    <string name="open_failed_multi_part_rar">Ce n’est qu’une partie d’un RAR en plusieurs parties. KaiHatch ne peut pas encore les ouvrir.</string>
+    <string name="open_failed_multi_part_rar">Les fichiers RAR en plusieurs parties ne sont pas encore pris en charge par KaiHatch.</string>
     <string name="split_joining">Assemblage des parties de %1$s. Les grandes archives prennent un peu de temps.</string>
     <string name="split_joined">Parties assemblées dans %1$s. Les parties séparées ont été supprimées.</string>
     <string name="split_part_missing">Il manque %1$s. Placez toutes les parties dans un même dossier et réessayez. Vos fichiers n\'ont pas été modifiés.</string>

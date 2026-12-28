@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d bestanden · %2$s · %3$s teruggewonnen</string>
     <string name="extract_completed_files_button">Bestanden</string>
     <string name="extract_section_output_folders">Uitgepakte uitvoermappen</string>
-    <string name="extract_folder_meta">%1$s · %2$d bestanden</string>
     <string name="extract_folder_pack_button">Inpakken</string>
     <string name="extract_folder_delete_cd">Uitgepakte map verwijderen</string>
     <string name="extract_folder_collapse">Inklappen</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Kan %1$s niet openen</string>
     <string name="open_failed_not_archive">Dit is geen archief dat KaiHatch kan lezen. Het opent ZIP, 7Z, RAR, APK, TAR en TAR.GZ.</string>
     <string name="open_failed_damaged">Het archief lijkt beschadigd of onvolledig. Probeer het opnieuw te downloaden of te kopiëren.</string>
-    <string name="open_failed_multi_part_rar">Dit is maar één deel van een RAR in meerdere delen. Die kan KaiHatch nog niet openen.</string>
+    <string name="open_failed_multi_part_rar">RAR-bestanden in meerdere delen worden nog niet ondersteund in KaiHatch.</string>
     <string name="split_joining">De delen van %1$s worden samengevoegd. Bij grote archieven duurt dat even.</string>
     <string name="split_joined">Samengevoegd tot %1$s. De losse delen zijn verwijderd.</string>
     <string name="split_part_missing">%1$s ontbreekt. Zet alle delen in één map en probeer het opnieuw. Je bestanden zijn niet gewijzigd.</string>

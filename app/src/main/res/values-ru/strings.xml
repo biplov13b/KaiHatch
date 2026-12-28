@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">Файлов: %1$d · %2$s · освобождено %3$s</string>
     <string name="extract_completed_files_button">Файлы</string>
     <string name="extract_section_output_folders">Распакованные папки</string>
-    <string name="extract_folder_meta">%1$s · Файлов: %2$d</string>
     <string name="extract_folder_pack_button">Сжать</string>
     <string name="extract_folder_delete_cd">Удалить распакованную папку</string>
     <string name="extract_folder_collapse">Свернуть</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Не удаётся открыть %1$s</string>
     <string name="open_failed_not_archive">Это не архив, который KaiHatch может прочитать. Поддерживаются ZIP, 7Z, RAR, APK, TAR и TAR.GZ.</string>
     <string name="open_failed_damaged">Архив повреждён или неполный. Попробуйте загрузить или скопировать его снова.</string>
-    <string name="open_failed_multi_part_rar">Это только одна часть многотомного RAR. KaiHatch пока не умеет их открывать.</string>
+    <string name="open_failed_multi_part_rar">Многотомные файлы RAR пока не поддерживаются в KaiHatch.</string>
     <string name="split_joining">Объединяем части %1$s. Большие архивы требуют времени.</string>
     <string name="split_joined">Объединено в %1$s. Отдельные части удалены.</string>
     <string name="split_part_missing">Не хватает %1$s. Поместите все части в одну папку и повторите попытку. Ваши файлы не изменились.</string>

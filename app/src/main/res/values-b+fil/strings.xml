@@ -403,7 +403,6 @@
     <string name="extract_completed_summary_reclaimed">%1$d file · %2$s · %3$s ang nabawi</string>
     <string name="extract_completed_files_button">Mga File</string>
     <string name="extract_section_output_folders">Mga Na-extract na Output Folder</string>
-    <string name="extract_folder_meta">%1$s · %2$d file</string>
     <string name="extract_folder_pack_button">I-pack</string>
     <string name="extract_folder_delete_cd">I-delete ang na-extract na folder</string>
     <string name="extract_folder_collapse">I-collapse</string>
@@ -607,7 +606,7 @@
     <string name="open_failed_title">Hindi mabuksan ang %1$s</string>
     <string name="open_failed_not_archive">Hindi ito archive na nababasa ng KaiHatch. Binubuksan nito ang ZIP, 7Z, RAR, APK, TAR at TAR.GZ.</string>
     <string name="open_failed_damaged">Mukhang sira o kulang ang archive. Subukang i-download o kopyahin ito muli.</string>
-    <string name="open_failed_multi_part_rar">Isang bahagi lang ito ng RAR na may maraming bahagi. Hindi pa ito nabubuksan ng KaiHatch.</string>
+    <string name="open_failed_multi_part_rar">Hindi pa sinusuportahan sa KaiHatch ang mga RAR file na may maraming bahagi.</string>
     <string name="split_joining">Pinagsasama ang mga bahagi ng %1$s. Matagal ito para sa malalaking archive.</string>
     <string name="split_joined">Pinagsama sa %1$s. Inalis ang magkakahiwalay na bahagi.</string>
     <string name="split_part_missing">Nawawala ang %1$s. Ilagay ang lahat ng bahagi sa isang folder at subukan ulit. Hindi nabago ang mga file mo.</string>
