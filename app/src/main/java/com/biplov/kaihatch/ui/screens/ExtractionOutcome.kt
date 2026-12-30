@@ -29,11 +29,14 @@ private fun isSevenZip(archiveName: String): Boolean = archiveName.endsWith(".7z
 private fun isZipBased(archiveName: String): Boolean =
     archiveName.endsWith(".zip", ignoreCase = true) || archiveName.endsWith(".apk", ignoreCase = true)
 
+private fun isRar(archiveName: String): Boolean =
+    archiveName.endsWith(".rar", ignoreCase = true) || archiveName.endsWith(".cbr", ignoreCase = true)
+
 /** What will happen to the archive if unpacking is stopped now. */
 internal fun ExtractionProgress.outcomeIfStopped(): ArchiveOutcome = when {
     isArchiveUnchanged -> ArchiveOutcome.UNCHANGED
     isSevenZip(archiveName) -> ArchiveOutcome.INCOMPLETE
-    isZipBased(archiveName) -> ArchiveOutcome.REBUILT
+    isZipBased(archiveName) || isRar(archiveName) -> ArchiveOutcome.REBUILT
     else -> ArchiveOutcome.RESUMABLE
 }
 
@@ -102,5 +105,6 @@ internal val ArchiveOpenFailure.messageRes: Int?
     get() = when (this) {
         ArchiveOpenFailure.NOT_AN_ARCHIVE -> R.string.open_failed_not_archive
         ArchiveOpenFailure.DAMAGED -> R.string.open_failed_damaged
+        ArchiveOpenFailure.MULTI_PART_RAR -> R.string.open_failed_multi_part_rar
         ArchiveOpenFailure.OTHER -> null
     }

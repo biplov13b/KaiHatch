@@ -1,5 +1,6 @@
 package com.biplov.kaihatch.engine
 
+import com.biplov.kaihatch.model.ZipEntryInfo
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
@@ -98,6 +99,12 @@ internal class SafeNames {
             } else {
                 Normalizer.normalize(path, Normalizer.Form.NFD).uppercase(Locale.ROOT).lowercase(Locale.ROOT)
             }
+
+        /** The end of [entry] in its archive, or somewhat before it. The size of its header isn't in the list. */
+        fun leastEndInArchive(entry: ZipEntryInfo): Long {
+            val header = if (RarEntries.isRar(entry)) 0L else 30L + minBytesInZip(entry.path)
+            return entry.localHeaderOffset + header + entry.compressedSize
+        }
 
         /**
          * Fewest bytes this name can take in the ZIP itself, where it may be written in an older

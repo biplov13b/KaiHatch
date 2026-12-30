@@ -18,6 +18,7 @@ import android.widget.Toast
 import androidx.compose.runtime.Immutable
 import androidx.core.content.FileProvider
 import com.biplov.kaihatch.R
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.engine.ZipCryptoCipher
 import com.biplov.kaihatch.engine.ZipParser
 import com.biplov.kaihatch.model.DamagedCopy
@@ -1309,7 +1310,7 @@ object StorageHelper {
      * name was changed, for example because two files share it; those are read by position instead.
      */
     private fun isListedUnderItsName(archiveFile: File, entry: ZipEntryInfo): Boolean {
-        if (entry.isEncrypted || entry.compressionMethod in listOf(70, 100) || entry.isZip64) return false
+        if (entry.isEncrypted || entry.compressionMethod in listOf(70, 100) || entry.isZip64 || RarEntries.isRar(entry)) return false
         return try {
             ZipFile(archiveFile).use { zip -> zip.getEntry(entry.path)?.crc == entry.crc32 }
         } catch (_: Exception) {
@@ -1393,6 +1394,18 @@ object StorageHelper {
             val cleanName = entry.name.substringAfterLast('/').ifEmpty { "extracted_entry" }
             val outFile = File(destDir, cleanName)
             candidateOut = outFile
+            if (RarEntries.isRar(entry)) {
+                outFile.outputStream().use { output ->
+                    if (archiveFile != null) {
+                        RandomAccessFile(archiveFile, "r").use { RarEntries.unpackOne(it.channel, entry.path, password, output) }
+                    } else {
+                        context.contentResolver.openFileDescriptor(safUri!!, "r")!!.use { pfd ->
+                            FileInputStream(pfd.fileDescriptor).use { RarEntries.unpackOne(it.channel, entry.path, password, output) }
+                        }
+                    }
+                }
+                return outFile
+            }
             // This way loads the whole file into memory, so better none than half a file
             if (entry.uncompressedSize > 64L * 1024L * 1024L) return null
             val cap = entry.uncompressedSize.toInt()
@@ -1450,6 +1463,7 @@ object StorageHelper {
         password: String?,
         maxBytesToRead: Int
     ): ByteArray {
+        if (RarEntries.isRar(entry)) return RarEntries.readStart(channel, entry.path, password, maxBytesToRead)
         if (entry.compressionMethod == 70) {
             // 7Z entry preview via CommonsCompressBufferStrategy buffered SevenZFile
             channel.position(0L)

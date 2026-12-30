@@ -16,8 +16,8 @@ android {
     applicationId = "com.biplov.kaihatch"
     minSdk = 24
     targetSdk = 36
-    versionCode = 3
-    versionName = "1.1.0"
+    versionCode = 4
+    versionName = "1.2.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -141,6 +141,7 @@ dependencies {
   implementation(libs.commons.compress)
   implementation(libs.tukaani.xz)
   implementation(libs.androidx.work.runtime.ktx)
+  implementation(project(":unrar5j"))
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)

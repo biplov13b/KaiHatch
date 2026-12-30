@@ -42,9 +42,12 @@ object ZipParser {
 
     fun detectFormat(fileName: String, channel: FileChannel? = null): ArchiveFormat {
         val lower = fileName.lowercase().trim()
+        // Files are often renamed, so the content decides whether something is a RAR
+        val isRar = channel?.let(::isRar)
+        if (isRar == true) return ArchiveFormat.RAR
         when {
             lower.endsWith(".7z") || lower.matches(Regex(".*\\.7z\\.\\d{3}$")) -> return ArchiveFormat.SEVEN_Z
-            lower.endsWith(".rar") || lower.matches(Regex(".*\\.rar\\.\\d{3}$")) -> return ArchiveFormat.RAR
+            isRar == null && (lower.endsWith(".rar") || lower.matches(Regex(".*\\.rar\\.\\d{3}$"))) -> return ArchiveFormat.RAR
             lower.endsWith(".apk") || lower.endsWith(".xapk") || lower.endsWith(".apks") || lower.endsWith(".aab") -> return ArchiveFormat.APK
             lower.endsWith(".tar.gz") || lower.endsWith(".tgz") || lower.endsWith(".gz") -> return ArchiveFormat.TAR_GZ
             lower.endsWith(".tar") -> return ArchiveFormat.TAR
@@ -77,6 +80,15 @@ object ZipParser {
         return ArchiveFormat.ZIP
     }
 
+    /** Null when the start of the file can't be read. */
+    private fun isRar(channel: FileChannel): Boolean? = try {
+        val start = ByteBuffer.allocate(8)
+        while (start.hasRemaining() && channel.read(start, start.position().toLong()) >= 0) Unit
+        RarHeaderReader.isRar(start.array())
+    } catch (_: Exception) {
+        null
+    }
+
     fun parseArchive(file: File, password: String? = null): List<ZipEntryInfo> {
         if (!file.exists() || file.length() < 6L) {
             return emptyList()
@@ -88,7 +100,8 @@ object ZipParser {
                     ArchiveFormat.SEVEN_Z -> parseSevenZChannel(raf.channel, file.name, password)
                     ArchiveFormat.TAR -> parseTarChannel(raf.channel)
                     ArchiveFormat.TAR_GZ -> parseTarGzFile(file)
-                    ArchiveFormat.APK, ArchiveFormat.ZIP, ArchiveFormat.RAR, ArchiveFormat.SPLIT_ZIP -> {
+                    ArchiveFormat.RAR -> RarEntries.list(raf.channel, file.name, password)
+                    ArchiveFormat.APK, ArchiveFormat.ZIP, ArchiveFormat.SPLIT_ZIP -> {
                         val parsed = parseZipChannel(raf.channel)
                         if (parsed.isNotEmpty()) {
                             parsed
@@ -130,7 +143,8 @@ object ZipParser {
                                 }
                             } ?: emptyList()
                         }
-                        ArchiveFormat.APK, ArchiveFormat.ZIP, ArchiveFormat.RAR, ArchiveFormat.SPLIT_ZIP -> {
+                        ArchiveFormat.RAR -> RarEntries.list(channel, fileName, password)
+                        ArchiveFormat.APK, ArchiveFormat.ZIP, ArchiveFormat.SPLIT_ZIP -> {
                             val parsed = parseZipChannel(channel)
                             if (parsed.isNotEmpty()) {
                                 parsed

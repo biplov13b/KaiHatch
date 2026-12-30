@@ -67,6 +67,7 @@ import com.biplov.kaihatch.R
 import com.biplov.kaihatch.data.ExtractedFileEntry
 import com.biplov.kaihatch.data.FilePreviewData
 import com.biplov.kaihatch.data.StorageHelper
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.model.ZipEntryInfo
 import com.biplov.kaihatch.ui.screens.shortenMiddle
 import java.util.Locale
@@ -464,6 +465,7 @@ private fun ArchiveEntryDetails(entry: ZipEntryInfo) {
             0 -> add(stringResource(R.string.viewer_method) to "Store")
             8 -> add(stringResource(R.string.viewer_method) to "Deflate")
             70 -> add(stringResource(R.string.viewer_method) to "LZMA")
+            in RarEntries.METHOD..RarEntries.METHOD_LOCKED_LIST -> add(stringResource(R.string.viewer_method) to "RAR")
         }
         if (entry.crc32 != 0L) add(stringResource(R.string.viewer_checksum) to entry.crcHex.removePrefix("0x"))
         if (folder.isNotEmpty()) add(stringResource(R.string.compress_add_folder_chip) to folder)

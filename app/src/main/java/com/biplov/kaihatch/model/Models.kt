@@ -456,7 +456,7 @@ data class ZipEntryInfo(
     val compressedSize: Long,
     val uncompressedSize: Long,
     val crc32: Long,
-    val compressionMethod: Int, // 0 = Stored, 8 = Deflated, 100 = TAR 512B block
+    val compressionMethod: Int, // 0 = Stored, 8 = Deflated, 70 = 7Z, 90 = RAR, 100 = TAR 512B block
     val localHeaderOffset: Long,
     val lastModified: Long = System.currentTimeMillis(),
     val isEncrypted: Boolean = false,
@@ -629,6 +629,9 @@ enum class ArchiveOpenFailure {
     NOT_AN_ARCHIVE,
     DAMAGED,
 
+    /** One part of a multi-part RAR. These can't be opened yet. */
+    MULTI_PART_RAR,
+
     /** Something else went wrong. The reported reason says what. */
     OTHER
 }
@@ -642,11 +645,17 @@ enum class UnpackProblem {
     /** Unpacking in place stopped at a file that looks damaged but may only have the wrong password. */
     DAMAGED_FILE,
 
+    /** The same in a RAR, which was closed properly so that the rest still opens. */
+    DAMAGED_FILE_IN_RAR,
+
     /** Unpacking in place kept what it could read of the damaged files and went on. */
     DAMAGED_FILES_KEPT,
 
     /** Standard unpacked everything except the damaged files. */
-    DAMAGED_FILES_SKIPPED
+    DAMAGED_FILES_SKIPPED,
+
+    /** The archive was packed with more memory than the phone allows. */
+    NOT_ENOUGH_MEMORY
 }
 
 /** What was unpacked of a file that is damaged in the archive. */

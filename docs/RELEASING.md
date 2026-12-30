@@ -124,7 +124,8 @@ defaultConfig {
 For each new release:
 1. Increment `versionCode` by at least `+1` (must always be a strictly increasing integer so Android permits upgrading over older installations).
 2. Update `versionName` (for example, `"1.0"` for `v1.0`, `"1.1"` for `v1.1`).
-3. Commit and push the version bump to `main`.
+3. Write the release notes in `RELEASE_NOTES_UNRELEASED.md`. If the first line is `# KaiHatch <version_tag>` (for example, `# KaiHatch v1.1`), the workflow puts them in the draft release.
+4. Commit and push the version bump to `main`.
 
 > **Note:** The release workflow automatically checks that the `version_tag` input (such as `v1.0`) matches `versionName` (`"1.0"`) in `app/build.gradle.kts` and fails early if they do not match or if the tag/release already exists.
 

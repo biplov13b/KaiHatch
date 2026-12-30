@@ -42,5 +42,11 @@ This product includes or depends upon software developed by third parties:
    Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors
    Licensed under the Apache License, Version 2.0.
 
+5. unrar5j (included as source in the unrar5j folder, with changes)
+   Copyright 2026 Stephane BURY
+   Licensed under the Apache License, Version 2.0. Parts of it are ported from
+   libarchive (BSD 2-Clause) and KaitoKit (MIT). Their notices are in
+   unrar5j/NOTICE.
+
 See THIRD_PARTY_NOTICES.md for the complete dependency inventory and license
 details.

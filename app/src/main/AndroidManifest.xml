@@ -112,6 +112,7 @@
                 <!-- Android Packages (ZIP) -->
                 <data android:mimeType="application/vnd.android.package-archive" />
                 <!-- RAR formats -->
+                <data android:mimeType="application/vnd.rar" />
                 <data android:mimeType="application/x-rar-compressed" />
                 <data android:mimeType="application/x-rar" />
                 <data android:mimeType="application/rar" />

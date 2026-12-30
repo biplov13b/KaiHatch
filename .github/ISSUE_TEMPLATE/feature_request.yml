@@ -30,7 +30,7 @@ body:
     id: proposed_behavior
     attributes:
       label: Proposed Behavior
-      description: How should the feature work from the user's perspective, and how should it interact with Standard Mode or Hatch Mode?
+      description: How should the feature work from the user's perspective, and how should it interact with Standard or In place?
       placeholder: Describe how you envision the feature working...
     validations:
       required: true

@@ -87,17 +87,17 @@ object KaiHatchEngine {
         targetTreeUri: Uri? = null,
         targetFolderDocUri: Uri? = null,
         pauseController: ExtractionPauseController? = null
-    ): Flow<ExtractionProgress> = flow {
+    ): Flow<ExtractionProgress> = channelFlow {
         try {
             if (!archiveFile.exists()) {
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveFile.name,
                         status = ExtractionStatus.ERROR,
                         errorMessage = "Archive file not found: ${archiveFile.absolutePath}"
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             val originalArchiveSize = archiveFile.length()
@@ -109,7 +109,7 @@ object KaiHatchEngine {
                 ZipParser.detectFormat(archiveFile.name)
             }
 
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = archiveFile.name,
                     isHatchMode = isHatchMode,
@@ -133,8 +133,8 @@ object KaiHatchEngine {
                     targetFolderDocUri = targetFolderDocUri,
                     pauseController = pauseController,
                     onDeleteSource = { if (isHatchMode && selectedEntryPaths == null) archiveFile.delete() }
-                ).collect { emit(it) }
-                return@flow
+                ).collect { send(it) }
+                return@channelFlow
             }
 
             if (format == ArchiveFormat.SEVEN_Z) {
@@ -165,7 +165,7 @@ object KaiHatchEngine {
                             if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                                 terminalEmitted = true
                             }
-                            emit(progress)
+                            send(progress)
                         }
                         if (pendingCompletion != null) {
                             maybeThrowSourceCloseFaultForTest(archiveFile.name)
@@ -177,7 +177,7 @@ object KaiHatchEngine {
                             archiveFile.delete()
                         }
                         terminalEmitted = true
-                        emit(completed)
+                        send(completed)
                     }
                 } catch (ce: kotlinx.coroutines.CancellationException) {
                     throw ce
@@ -185,7 +185,7 @@ object KaiHatchEngine {
                     if (!terminalEmitted) {
                         val err = t.localizedMessage ?: t.javaClass.simpleName
                         val completedSnapshot = pendingCompletion
-                        emit(
+                        send(
                             ExtractionProgress(
                                 archiveName = archiveFile.name,
                                 isHatchMode = effective7zHatch,
@@ -206,20 +206,20 @@ object KaiHatchEngine {
                         )
                     }
                 }
-                return@flow
+                return@channelFlow
             }
 
             val allEntries = try {
                 ZipParser.parseArchive(archiveFile, password)
             } catch (e: Exception) {
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveFile.name,
                         status = ExtractionStatus.ERROR,
                         errorMessage = "Failed to parse archive headers: ${e.message}"
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             val entriesToProcess = if (selectedEntryPaths != null) {
@@ -231,19 +231,19 @@ object KaiHatchEngine {
             }
 
             if (entriesToProcess.isEmpty()) {
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveFile.name,
                         status = ExtractionStatus.ERROR,
                         errorMessage = "Archive is empty or no matching entries found"
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             if (isHatchMode && selectedEntryPaths == null && !archiveFile.canWrite()) {
                 val errMsg = "Hatch Mode requires writable access to '${archiveFile.name}', but the file is read-only. Switch to Standard Mode to extract without modifying the source archive."
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveFile.name,
                         isHatchMode = true,
@@ -254,7 +254,7 @@ object KaiHatchEngine {
                         journalLogs = listOf("HATCH MODE ERROR: $errMsg")
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             val effectiveHatchMode = isHatchMode && selectedEntryPaths == null
@@ -297,7 +297,7 @@ object KaiHatchEngine {
                         if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                             terminalEmitted = true
                         }
-                        emit(progress)
+                        send(progress)
                     }
                     if (pendingCompletion != null) {
                         maybeThrowSourceCloseFaultForTest(archiveFile.name)
@@ -310,7 +310,7 @@ object KaiHatchEngine {
                         ResumeJournalManager.deleteState(stateFilePath)
                     }
                     terminalEmitted = true
-                    emit(completed)
+                    send(completed)
                 }
             } catch (ce: kotlinx.coroutines.CancellationException) {
                 throw ce
@@ -318,7 +318,7 @@ object KaiHatchEngine {
                 if (!terminalEmitted) {
                     val err = t.localizedMessage ?: t.javaClass.simpleName
                     val completedSnapshot = pendingCompletion
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = archiveFile.name,
                             isHatchMode = effectiveHatchMode,
@@ -343,7 +343,7 @@ object KaiHatchEngine {
             throw ce
         } catch (t: Throwable) {
             val err = t.localizedMessage ?: t.javaClass.simpleName
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = archiveFile.name,
                     status = ExtractionStatus.ERROR,
@@ -374,7 +374,7 @@ object KaiHatchEngine {
         targetTreeUri: Uri? = null,
         targetFolderDocUri: Uri? = null,
         pauseController: ExtractionPauseController? = null
-    ): Flow<ExtractionProgress> = flow {
+    ): Flow<ExtractionProgress> = channelFlow {
         try {
             val filteredEntries = if (selectedEntryPaths != null) {
                 entries.filter { e ->
@@ -385,14 +385,14 @@ object KaiHatchEngine {
             }
 
             if (filteredEntries.isEmpty()) {
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveName,
                         status = ExtractionStatus.ERROR,
                         errorMessage = "No entries found to extract"
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             val initialFormat = ZipParser.detectFormat(archiveName)
@@ -419,8 +419,8 @@ object KaiHatchEngine {
                             }
                         }
                     }
-                ).collect { emit(it) }
-                return@flow
+                ).collect { send(it) }
+                return@channelFlow
             }
 
             val wantsWrite = isHatchMode && selectedEntryPaths == null
@@ -449,7 +449,7 @@ object KaiHatchEngine {
                 try { pfd?.close() } catch (_: Throwable) {}
                 val reason = openWriteError ?: "write access denied"
                 val errMsg = "Hatch Mode requires writable access to '$archiveName', but the selected file is read-only ($reason). Switch to Standard Mode to extract without modifying the source archive."
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveName,
                         isHatchMode = true,
@@ -459,18 +459,18 @@ object KaiHatchEngine {
                         journalLogs = listOf("HATCH MODE ERROR: $errMsg")
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             if (pfd == null) {
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = archiveName,
                         status = ExtractionStatus.ERROR,
                         errorMessage = "Cannot open file descriptor for selected archive"
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             val stateFilePath = ResumeJournalManager.getStateFileForArchive(context, archiveName).absolutePath
@@ -509,7 +509,7 @@ object KaiHatchEngine {
                             val reason = descriptorProbe?.reason ?: "in-place truncation and durable fsync unsupported"
                             val errMsg = "Hatch Mode requires verified seekable read-write, in-place file truncation (ftruncate), and durable fsync on '$archiveName', which failed ($reason). Switch to Standard Mode to extract without modifying the source archive."
                             terminalEmitted = true
-                            emit(
+                            send(
                                 ExtractionProgress(
                                     archiveName = archiveName,
                                     isHatchMode = true,
@@ -521,7 +521,7 @@ object KaiHatchEngine {
                                     journalLogs = listOf("HATCH MODE ERROR: $errMsg")
                                 )
                             )
-                            return@flow
+                            return@channelFlow
                         }
 
                         if (isSevenZFormat) {
@@ -546,7 +546,7 @@ object KaiHatchEngine {
                                 if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                                     terminalEmitted = true
                                 }
-                                emit(progress)
+                                send(progress)
                             }
                         } else {
                             extractChannelInternal(
@@ -576,7 +576,7 @@ object KaiHatchEngine {
                                 if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                                     terminalEmitted = true
                                 }
-                                emit(progress)
+                                send(progress)
                             }
                         }
                         if (pendingCompletion != null) {
@@ -596,7 +596,7 @@ object KaiHatchEngine {
                         }
                     }
                     terminalEmitted = true
-                    emit(completed)
+                    send(completed)
                 }
             } catch (ce: kotlinx.coroutines.CancellationException) {
                 throw ce
@@ -604,7 +604,7 @@ object KaiHatchEngine {
                 if (!terminalEmitted) {
                     val err = t.localizedMessage ?: t.javaClass.simpleName
                     val completedSnapshot = pendingCompletion
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = archiveName,
                             isHatchMode = wantsWrite,
@@ -630,7 +630,7 @@ object KaiHatchEngine {
             throw ce
         } catch (t: Throwable) {
             val err = t.localizedMessage ?: t.javaClass.simpleName
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = archiveName,
                     status = ExtractionStatus.ERROR,
@@ -738,7 +738,7 @@ object KaiHatchEngine {
         interruptedDeflateEntryPath: String,
         restoreFaultInjector: TruncationFaultInjector,
         simulatedAvailableDiskBytes: Long?
-    ): Flow<ExtractionProgress> = flow {
+    ): Flow<ExtractionProgress> = channelFlow {
         val startTime = System.currentTimeMillis()
         val rechecked = ResumeJournalManager.assessRestoreEligibility(resumeState, context)
         if (rechecked !is ResumeJournalManager.RestoreEligibility.Restorable ||
@@ -749,7 +749,7 @@ object KaiHatchEngine {
                 is ResumeJournalManager.RestoreEligibility.UnsupportedFormat -> rechecked.reason
                 else -> "Interrupted DEFLATE tail-swap state changed before restoration began."
             }
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = resumeState.archiveName,
                     isHatchMode = true,
@@ -772,10 +772,10 @@ object KaiHatchEngine {
                     isPauseSupported = false
                 )
             )
-            return@flow
+            return@channelFlow
         }
 
-        emit(
+        send(
             ExtractionProgress(
                 archiveName = resumeState.archiveName,
                 isHatchMode = true,
@@ -815,7 +815,7 @@ object KaiHatchEngine {
                 stage1Failed = true
                 stage1ErrorProgress = progress.copy(isPauseSupported = false)
             } else {
-                emit(
+                send(
                     progress.copy(
                         status = ExtractionStatus.FINALIZING,
                         isPauseSupported = false
@@ -825,7 +825,7 @@ object KaiHatchEngine {
         }
 
         if (stage1Failed) {
-            emit(
+            send(
                 stage1ErrorProgress ?: ExtractionProgress(
                     archiveName = resumeState.archiveName,
                     isHatchMode = true,
@@ -836,7 +836,7 @@ object KaiHatchEngine {
                     isPauseSupported = false
                 )
             )
-            return@flow
+            return@channelFlow
         }
 
         // Stage 2: Reload the freshly persisted durable journal state from disk and verify transition invariants.
@@ -851,7 +851,7 @@ object KaiHatchEngine {
             stillHasTailSwapGuard ||
             stillHasTailSwapCkpt
         ) {
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = resumeState.archiveName,
                     isHatchMode = true,
@@ -869,7 +869,7 @@ object KaiHatchEngine {
                     isPauseSupported = false
                 )
             )
-            return@flow
+            return@channelFlow
         }
 
         // Rebuild Central Directory / ZIP64 / EOCD in-place for all remaining unextracted entries,
@@ -879,7 +879,7 @@ object KaiHatchEngine {
             resumeState = updatedState,
             faultInjector = restoreFaultInjector,
             simulatedAvailableDiskBytes = simulatedAvailableDiskBytes
-        ).collect { emit(it) }
+        ).collect { send(it) }
     }.flowOn(Dispatchers.IO)
 
     /**
@@ -925,7 +925,7 @@ object KaiHatchEngine {
         pauseController: ExtractionPauseController? = null,
         allowMutatedDeflateTransactionRecovery: Boolean,
         stopAfterDeflateEntryPathForRestore: String? = null
-    ): Flow<ExtractionProgress> = flow {
+    ): Flow<ExtractionProgress> = channelFlow {
         try {
             val targetDir = File(resumeState.targetDirPath)
             val resumeTreeUri = resumeState.targetTreeUriString?.takeIf { it.isNotEmpty() }?.let {
@@ -945,11 +945,12 @@ object KaiHatchEngine {
             } else null
 
             val isDirectPosixTarget = StorageHelper.isDirectPosixDestination(context, targetDir, resumeTreeUri)
-            val format = ZipParser.detectFormat(resumeState.archiveName)
+            val isRar = ResumeJournalManager.loadInitialIndex(resumeState.stateFilePath)?.firstOrNull()?.let(RarEntries::isRar) == true
+            val format = if (isRar) ArchiveFormat.RAR else ZipParser.detectFormat(resumeState.archiveName)
 
             val effectiveSafFolderDocUri = if (!isDirectPosixTarget) {
                 if (resumeTreeUri == null) {
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = resumeState.archiveName,
                             isHatchMode = true,
@@ -962,7 +963,7 @@ object KaiHatchEngine {
                             journalLogs = listOf("SAF destination URI missing on resume; preserving source archive and journal.")
                         )
                     )
-                    return@flow
+                    return@channelFlow
                 }
                 val verifiedFolderUri = StorageHelper.verifySafDestinationAccessible(
                     context = context,
@@ -971,7 +972,7 @@ object KaiHatchEngine {
                     subfolderName = targetDir.name
                 )
                 if (verifiedFolderUri == null) {
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = resumeState.archiveName,
                             isHatchMode = true,
@@ -984,7 +985,7 @@ object KaiHatchEngine {
                             journalLogs = listOf("SAF destination inaccessible or permission revoked; preserving source archive and journal.")
                         )
                     )
-                    return@flow
+                    return@channelFlow
                 }
                 verifiedFolderUri
             } else {
@@ -995,7 +996,7 @@ object KaiHatchEngine {
             if (eligibility is ResumeJournalManager.ResumeEligibility.Unrecoverable) {
                 // Preserve any partial DEFLATE output and recovery metadata on disk for inspection/future recovery;
                 // never delete them when reporting an unrecoverable tail-swap state.
-                emit(
+                send(
                     ExtractionProgress(
                         archiveName = resumeState.archiveName,
                         isHatchMode = true,
@@ -1008,7 +1009,7 @@ object KaiHatchEngine {
                         journalLogs = listOf("UNRECOVERABLE RESUME STATE: ${eligibility.reason}")
                     )
                 )
-                return@flow
+                return@channelFlow
             }
 
             // Reconcile completedPaths and remainingEntries using full-stream CRC32 verification
@@ -1061,12 +1062,12 @@ object KaiHatchEngine {
                         if (isSafIntact) {
                             verifiedCompleted.add(compPath)
                         } else if (meta != null) {
-                            val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                            val approxEnd = SafeNames.leastEndInArchive(meta)
                             if (approxEnd <= physicalArchiveLen) {
                                 reQueuedEntries.add(meta)
                             } else {
                                 val errMsg = "Resume integrity check failed: '${meta.name}' is corrupted or missing in SAF destination and its source archive region was already truncated."
-                                emit(
+                                send(
                                     ExtractionProgress(
                                         archiveName = resumeState.archiveName,
                                         isHatchMode = true,
@@ -1079,7 +1080,7 @@ object KaiHatchEngine {
                                         journalLogs = listOf("[RECOVERY ERROR] $errMsg")
                                     )
                                 )
-                                return@flow
+                                return@channelFlow
                             }
                         }
                     }
@@ -1096,12 +1097,12 @@ object KaiHatchEngine {
                     if (isIntact) {
                         verifiedCompleted.add(compPath)
                     } else {
-                        val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                        val approxEnd = SafeNames.leastEndInArchive(meta)
                         if (approxEnd <= physicalArchiveLen) {
                             reQueuedEntries.add(meta)
                         } else {
                             val errMsg = "Resume integrity check failed: '${meta.name}' is corrupted or missing on disk and its source archive region was already truncated."
-                            emit(
+                            send(
                                 ExtractionProgress(
                                     archiveName = resumeState.archiveName,
                                     isHatchMode = true,
@@ -1114,7 +1115,7 @@ object KaiHatchEngine {
                                     journalLogs = listOf("[RECOVERY ERROR] $errMsg")
                                 )
                             )
-                            return@flow
+                            return@channelFlow
                         }
                     }
                 } else {
@@ -1167,7 +1168,7 @@ object KaiHatchEngine {
                 } catch (t: Throwable) {
                     val err = t.localizedMessage ?: t.javaClass.simpleName
                     val errMsg = "Could not re-open SAF URI in writable ('rw') mode to resume Hatch Mode extraction ($err)"
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = resumeState.archiveName,
                             isHatchMode = true,
@@ -1184,11 +1185,11 @@ object KaiHatchEngine {
                             )
                         )
                     )
-                    return@flow
+                    return@channelFlow
                 }
                 if (pfd == null) {
                     val errMsg = "Could not re-open SAF URI in writable ('rw') mode to resume Hatch Mode extraction"
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = resumeState.archiveName,
                             isHatchMode = true,
@@ -1205,7 +1206,7 @@ object KaiHatchEngine {
                             )
                         )
                     )
-                    return@flow
+                    return@channelFlow
                 }
                 var pendingCompletion: ExtractionProgress? = null
                 var terminalEmitted = false
@@ -1222,7 +1223,7 @@ object KaiHatchEngine {
                             if (!sourceProbe.isSupported) {
                                 val errMsg = "Cannot resume Hatch Mode extraction: source SAF URI descriptor failed transactional capability check (${sourceProbe.reason})"
                                 terminalEmitted = true
-                                emit(
+                                send(
                                     ExtractionProgress(
                                         archiveName = resumeState.archiveName,
                                         isHatchMode = true,
@@ -1239,7 +1240,7 @@ object KaiHatchEngine {
                                         )
                                     )
                                 )
-                                return@flow
+                                return@channelFlow
                             }
                             extractChannelInternal(
                                 channel = fis.channel,
@@ -1272,7 +1273,7 @@ object KaiHatchEngine {
                                 if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                                     terminalEmitted = true
                                 }
-                                emit(progress)
+                                send(progress)
                             }
                             if (pendingCompletion != null) {
                                 maybeThrowSourceCloseFaultForTest(resumeState.archiveName)
@@ -1290,7 +1291,7 @@ object KaiHatchEngine {
                         }
                         ResumeJournalManager.deleteState(resumeState.stateFilePath)
                         terminalEmitted = true
-                        emit(completed)
+                        send(completed)
                     }
                 } catch (ce: kotlinx.coroutines.CancellationException) {
                     throw ce
@@ -1298,7 +1299,7 @@ object KaiHatchEngine {
                     if (!terminalEmitted) {
                         val errMsg = "Resume failed: ${t.localizedMessage ?: t.javaClass.simpleName}"
                         val completedSnapshot = pendingCompletion
-                        emit(
+                        send(
                             ExtractionProgress(
                                 archiveName = resumeState.archiveName,
                                 isHatchMode = true,
@@ -1325,7 +1326,7 @@ object KaiHatchEngine {
                 if (!archiveFile.exists()) {
                     ResumeJournalManager.deleteState(resumeState.stateFilePath)
                     val errMsg = "Interrupted archive file no longer exists"
-                    emit(
+                    send(
                         ExtractionProgress(
                             archiveName = resumeState.archiveName,
                             isHatchMode = true,
@@ -1340,7 +1341,7 @@ object KaiHatchEngine {
                             )
                         )
                     )
-                    return@flow
+                    return@channelFlow
                 }
                 var pendingCompletion: ExtractionProgress? = null
                 var terminalEmitted = false
@@ -1378,7 +1379,7 @@ object KaiHatchEngine {
                             if (progress.status == ExtractionStatus.ERROR || progress.status == ExtractionStatus.CANCELLED) {
                                 terminalEmitted = true
                             }
-                            emit(progress)
+                            send(progress)
                         }
                         if (pendingCompletion != null) {
                             maybeThrowSourceCloseFaultForTest(resumeState.archiveName)
@@ -1390,7 +1391,7 @@ object KaiHatchEngine {
                         archiveFile.delete()
                         ResumeJournalManager.deleteState(resumeState.stateFilePath)
                         terminalEmitted = true
-                        emit(completed)
+                        send(completed)
                     }
                 } catch (ce: kotlinx.coroutines.CancellationException) {
                     throw ce
@@ -1398,7 +1399,7 @@ object KaiHatchEngine {
                     if (!terminalEmitted) {
                         val errMsg = "Resume failed: ${t.localizedMessage ?: t.javaClass.simpleName}"
                         val completedSnapshot = pendingCompletion
-                        emit(
+                        send(
                             ExtractionProgress(
                                 archiveName = resumeState.archiveName,
                                 isHatchMode = true,
@@ -1424,7 +1425,7 @@ object KaiHatchEngine {
             throw ce
         } catch (t: Throwable) {
             val errMsg = "Resume failed: ${t.localizedMessage ?: t.javaClass.simpleName}"
-            emit(
+            send(
                 ExtractionProgress(
                     archiveName = resumeState.archiveName,
                     isHatchMode = true,
@@ -2175,7 +2176,7 @@ object KaiHatchEngine {
             "(device safe decoder limit: ${budget.safeDecoderLimitKb} KB / $limitMb; max app heap $maxHeapMb). [$stateDesc]"
     }
 
-    private fun quarantineOutputFile(
+    internal fun quarantineOutputFile(
         file: File?,
         context: Context? = null,
         docUri: Uri? = null
@@ -2467,6 +2468,41 @@ object KaiHatchEngine {
         onFinalTruncateDelete: () -> Unit,
         onReadyToComplete: ((ExtractionProgress) -> Unit)? = null
     ): Flow<ExtractionProgress> = channelFlow {
+        if (format == ArchiveFormat.RAR) {
+            RarUnpacker(
+                channel = channel,
+                archiveName = archiveName,
+                wanted = entries,
+                targetDir = targetDir,
+                inPlaceJob = if (isHatchMode) {
+                    RarJob(
+                        archiveName = archiveName,
+                        archivePath = archivePath,
+                        sourceUri = sourceUriString,
+                        stateFilePath = stateFilePath,
+                        targetDirPath = targetDir.absolutePath,
+                        targetTreeUri = targetTreeUri?.toString(),
+                        targetFolderDocUri = targetFolderDocUri?.toString(),
+                        originalSize = originalArchiveSize,
+                        password = password
+                    )
+                } else {
+                    null
+                },
+                fd = fileDescriptor,
+                resumeAfter = initialCompletedPaths.takeIf { isResuming },
+                resumeChecksums = initialVerifiedCrcs,
+                isZeroCopySaf = isZeroCopySaf,
+                originalSize = originalArchiveSize,
+                password = password,
+                context = context,
+                targetTreeUri = targetTreeUri,
+                targetFolderDocUri = targetFolderDocUri,
+                pause = pauseController
+            ).run(this, onReadyToComplete)
+            return@channelFlow
+        }
+
         val startTime = System.currentTimeMillis()
         val atomicLastSpeedCalcTime = AtomicLong(startTime)
         val atomicLastEmitTime = AtomicLong(0L)
@@ -5675,7 +5711,7 @@ object KaiHatchEngine {
         }
     }
 
-    private fun syncTargetOutputOrThrow(openedTarget: TargetOutput, entryName: String) {
+    internal fun syncTargetOutputOrThrow(openedTarget: TargetOutput, entryName: String) {
         val synced = outputSyncFaultHookForTest?.invoke(entryName) ?: openedTarget.sync()
         if (!synced) {
             throw java.io.IOException(
@@ -5684,7 +5720,7 @@ object KaiHatchEngine {
         }
     }
 
-    private fun checkSourceSyncForFinalization(
+    internal fun checkSourceSyncForFinalization(
         channel: FileChannel,
         fd: FileDescriptor?,
         archiveName: String
@@ -5700,7 +5736,7 @@ object KaiHatchEngine {
         return StorageHelper.syncFileDescriptorStrict(fd, channel)
     }
 
-    private fun truncateDescriptor(channel: FileChannel, fd: FileDescriptor?, newLength: Long): Boolean {
+    internal fun truncateDescriptor(channel: FileChannel, fd: FileDescriptor?, newLength: Long): Boolean {
         val safeLen = newLength.coerceAtLeast(0L)
         try {
             channel.truncate(safeLen)

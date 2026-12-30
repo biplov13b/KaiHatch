@@ -17,7 +17,7 @@ Because KaiHatch parses untrusted archive files and performs in-place filesystem
 
 1. **Archive Traversal & Path Sanitization (Zip Slip):**
    - Ensuring archive entry paths (`../`, absolute paths, symlink escapes, or malformed entry names) cannot write files outside the intended extraction destination directory.
-2. **Destructive Extraction & In-Place Truncation (`Hatch Mode`):**
+2. **Destructive Extraction & In-Place Truncation (`In place`, formerly `Hatch Mode`):**
    - Bugs in offset calculation, tail-swap sliding window boundaries, `CRC32` validation, `fsync` ordering, or `Os.ftruncate` execution that could cause silent data corruption or unintended file truncation.
 3. **Unsafe File Operations & Storage Permissions (SAF / FileProvider):**
    - Mishandling Android Storage Access Framework (`content://`) URIs, persisted folder URI permissions, or `FileProvider` URI grants that could expose or overwrite unintended files.
@@ -52,7 +52,7 @@ To help reproduce and evaluate the issue effectively, please include:
 - A clear description of the vulnerability or unsafe file operation and its potential impact.
 - Affected component(s), file path(s), and commit hash or app version.
 - Step-by-step instructions or a minimal proof-of-concept (e.g., a small synthetic archive generator script or hex layout) to reproduce the issue.
-- Device model, Android version, and extraction mode (`Hatch Mode` or `Standard Mode`), if applicable.
+- Device model, Android version, and extraction mode (`In place` or `Standard`), if applicable.
 - Please **do not** include personal data or real private files in sample archives.
 
 ---

@@ -1,5 +1,6 @@
 package com.biplov.kaihatch.data
 
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.engine.SafeNames
 import android.content.Context
 import com.biplov.kaihatch.engine.CheckpointableInflateEngine
@@ -1684,7 +1685,7 @@ object ResumeJournalManager {
                 val destFile = File(targetDir, meta.path)
                 val expectedCrc = if (meta.crc32 != 0L) meta.crc32 else state.verifiedEntryCrcs[compPath]
                 if (!verifyOutputFileIntegrity(destFile, meta.uncompressedSize, expectedCrc)) {
-                    val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                    val approxEnd = SafeNames.leastEndInArchive(meta)
                     if (approxEnd > effectiveRemainingArchiveLimit) {
                         return ResumeEligibility.Unrecoverable(
                             "Completed entry '${meta.name}' failed output CRC32 verification and its source archive region was already truncated."
@@ -1706,7 +1707,7 @@ object ResumeJournalManager {
                     expectedCrc32 = expectedCrc
                 )
                 if (!isSafIntact) {
-                    val approxEnd = meta.localHeaderOffset + 30L + SafeNames.minBytesInZip(meta.path) + meta.compressedSize
+                    val approxEnd = SafeNames.leastEndInArchive(meta)
                     if (approxEnd > effectiveRemainingArchiveLimit) {
                         return ResumeEligibility.Unrecoverable(
                             "Completed entry '${meta.name}' failed SAF output CRC32 verification and its source archive region was already truncated."
@@ -1744,8 +1745,7 @@ object ResumeJournalManager {
                 continue
             }
 
-            val minPayloadStart = entry.localHeaderOffset + 30L + SafeNames.minBytesInZip(entry.path)
-            val minPayloadEnd = minPayloadStart + entry.compressedSize
+            val minPayloadEnd = SafeNames.leastEndInArchive(entry)
             val isLargeStored = (entry.compressionMethod == 0 || entry.compressionMethod == 100) &&
                     entry.uncompressedSize >= 4L * 1024L * 1024L
             if (isLargeStored && destFile != null) {
@@ -2416,6 +2416,10 @@ object ResumeJournalManager {
 
         val fullIndex = loadInitialIndex(state.stateFilePath)
         val allEntries = fullIndex ?: state.remainingEntries
+        // By content, because a RAR can have any name and a ZIP directory would ruin it
+        if (allEntries.any(RarEntries::isRar)) {
+            return RestoreEligibility.UnsupportedFormat("RAR archives do not support in-place ZIP restoration.")
+        }
         if (allEntries.any { it.compressionMethod == 100 }) {
             return RestoreEligibility.UnsupportedFormat("TAR block entries cannot be restored as a ZIP archive.")
         }

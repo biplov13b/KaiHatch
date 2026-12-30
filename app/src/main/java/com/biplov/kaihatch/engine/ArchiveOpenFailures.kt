@@ -12,10 +12,11 @@ internal object ArchiveOpenFailures {
     private const val TAR_MAGIC_OFFSET = 257
     const val HEADER_BYTES = TAR_MAGIC_OFFSET + 5
 
-    private val supportedExtensions = listOf(".zip", ".7z", ".apk", ".tar", ".tar.gz", ".tgz", ".001")
+    private val supportedExtensions = listOf(".zip", ".7z", ".apk", ".tar", ".tar.gz", ".tgz", ".001", ".rar")
 
     /** A file with a supported name or header is damaged. Anything else isn't an archive the app can read. */
     fun classify(fileName: String, header: ByteArray): ArchiveOpenFailure {
+        if (RarHeaderReader.isPartOfSet(header)) return ArchiveOpenFailure.MULTI_PART_RAR
         val name = fileName.lowercase(Locale.ROOT)
         val looksSupported = supportedExtensions.any(name::endsWith) || hasSupportedHeader(header)
         return if (looksSupported) ArchiveOpenFailure.DAMAGED else ArchiveOpenFailure.NOT_AN_ARCHIVE
@@ -39,6 +40,7 @@ internal object ArchiveOpenFailures {
         header.hasAt(0, 0x50, 0x4B) ||
             header.hasAt(0, 0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C) ||
             header.hasAt(0, 0x1F, 0x8B) ||
+            RarHeaderReader.isRar(header) ||
             header.hasAt(TAR_MAGIC_OFFSET, 0x75, 0x73, 0x74, 0x61, 0x72)
 
     private fun ByteArray.hasAt(offset: Int, vararg bytes: Int): Boolean =

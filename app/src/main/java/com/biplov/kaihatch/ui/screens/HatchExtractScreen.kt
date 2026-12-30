@@ -1,7 +1,12 @@
 package com.biplov.kaihatch.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.StopCircle
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.pluralStringResource
+import com.biplov.kaihatch.engine.RarEntries
 import com.biplov.kaihatch.model.PreExtractionStoragePlan
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -432,7 +437,9 @@ fun HatchExtractScreen(
     val selectedFile by viewModel.selectedArchiveFile.collectAsStateWithLifecycle()
     val selectedSafUri by viewModel.selectedSafUri.collectAsStateWithLifecycle()
     val archiveSummary by viewModel.archiveSummary.collectAsStateWithLifecycle()
-    val isHatchMode by viewModel.isHatchMode.collectAsStateWithLifecycle()
+    val prefersHatchMode by viewModel.isHatchMode.collectAsStateWithLifecycle()
+    val needsStandard = remember(archiveSummary) { archiveSummary?.let { RarEntries.needStandard(it.entries) } == true }
+    val isHatchMode = prefersHatchMode && !needsStandard
     val archivePassword by viewModel.archivePassword.collectAsStateWithLifecycle()
     val progressState = viewModel.extractionProgress.collectAsStateWithLifecycle()
     val pendingResumeStates by viewModel.pendingResumeStates.collectAsStateWithLifecycle()
@@ -1474,6 +1481,7 @@ fun HatchExtractScreen(
                         subtitle = stringResource(R.string.extract_method_inplace_subtitle),
                         selected = isHatchMode,
                         onClick = { viewModel.setHatchMode(true) },
+                        enabled = !needsStandard,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -1487,6 +1495,20 @@ fun HatchExtractScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
+                    )
+                }
+
+                if (needsStandard) {
+                    Text(
+                        text = stringResource(
+                            R.string.extract_rar_standard_only,
+                            stringResource(R.string.extract_method_standard_title)
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .testTag("rar_standard_only_note")
                     )
                 }
 
@@ -1846,6 +1868,14 @@ fun HatchExtractScreen(
                         animationSpec = ExpressiveMotion.AccordionFloatSpring,
                         label = "root_folder_chevron_rotation"
                     )
+                    val headerColor by animateColorAsState(
+                        targetValue = if (isExpanded) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainer
+                        },
+                        label = "root_folder_header_color"
+                    )
                     val headerShape = if (isExpanded) {
                         RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
                     } else {
@@ -1861,7 +1891,7 @@ fun HatchExtractScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(headerShape)
-                                .background(MaterialTheme.colorScheme.surfaceContainer)
+                                .background(headerColor)
                                 .clickable(
                                     role = Role.Button,
                                     onClick = {
@@ -1897,11 +1927,8 @@ fun HatchExtractScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = stringResource(
-                                            R.string.extract_folder_meta,
-                                            formattedFolderSize,
-                                            displayItemCount
-                                        ),
+                                        text = formattedFolderSize + " · " +
+                                            pluralStringResource(R.plurals.file_count, displayItemCount, displayItemCount),
                                         style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -1959,8 +1986,8 @@ fun HatchExtractScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .background(MaterialTheme.colorScheme.surfaceContainer)
-                                            .padding(start = 52.dp, end = 16.dp, bottom = 16.dp)
+                                            .background(openFolderContentColor())
+                                            .padding(start = 52.dp, end = 16.dp, top = 12.dp, bottom = 16.dp)
                                     )
                                 } else if (!isLargeFolder) {
                                     ExtractedFolderAnimatedSubtree(
@@ -2069,7 +2096,7 @@ fun HatchExtractScreen(
                                 .fillMaxWidth()
                                 .height(16.dp)
                                 .clip(ExtractedFolderBottomShape)
-                                .background(MaterialTheme.colorScheme.surfaceContainer)
+                                .background(openFolderContentColor())
                         )
                     }
                 }
@@ -2441,16 +2468,18 @@ private fun ExtractionMethodCard(
     subtitle: String,
     selected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = modifier
+            .alpha(if (enabled) 1f else 0.38f)
             .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
             .then(if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .padding(14.dp)
     ) {
         Row(
@@ -3270,6 +3299,11 @@ private fun ExtractedFolderAnimatedSubtree(
 
 private val ExtractedFolderBottomShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
 
+/** A lighter mix of the open folder's header color, so its contents read as part of it. */
+@Composable
+private fun openFolderContentColor(): Color =
+    lerp(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.secondaryContainer, 0.35f)
+
 /** Icon, name and detail line shared by file and subfolder rows. */
 @Composable
 private fun RowScope.TreeRowText(icon: ImageVector, name: String, meta: String?) {
@@ -3346,7 +3380,7 @@ private fun ExtractedDirectoryTreeNodeRow(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.surfaceContainer)
+            .background(openFolderContentColor())
     ) {
         HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.45f))
         Row(
@@ -3389,7 +3423,8 @@ private fun ExtractedDirectoryTreeNodeRow(
                         node.isLoading -> stringResource(R.string.extract_hud_preparing)
                         totals?.second == 0 -> stringResource(R.string.extract_folder_empty)
                         else -> totals?.let { (bytes, count) ->
-                            stringResource(R.string.extract_folder_meta, StorageHelper.formatBytesForDisplay(bytes), count)
+                            StorageHelper.formatBytesForDisplay(bytes) + " · " +
+                                pluralStringResource(R.plurals.file_count, count, count)
                         }
                     }
                     TreeRowText(icon = Icons.Default.Folder, name = subfolder.name, meta = meta)

@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "KaiHatch"
 
 include(":app")
+include(":unrar5j")
