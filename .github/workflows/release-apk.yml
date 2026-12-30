@@ -237,6 +237,12 @@ jobs:
           3. Open **\`${APK_FILENAME}\`** on your Android device to install or update KaiHatch.
           EOF
 
+          # Use the prepared notes when they were written for this version.
+          if head -n 1 RELEASE_NOTES_UNRELEASED.md | tr -d '\r' | grep -qxF "# KaiHatch ${VERSION_TAG}"; then
+            tr -d '\r' < RELEASE_NOTES_UNRELEASED.md > "$NOTES_FILE"
+            printf '\n**SHA-256:** `%s`\n' "${CHECKSUM_LINE%% *}" >> "$NOTES_FILE"
+          fi
+
           gh release create "$VERSION_TAG" \
             "$FINAL_APK_PATH" \
             "$FINAL_SHA256_PATH" \
