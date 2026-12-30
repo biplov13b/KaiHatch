@@ -1,6 +1,37 @@
 # Changelog
 
-Notable user-facing changes are recorded here. For technical history, see [Git commits](https://github.com/biplov13b/KaiHatch/compare/v1.0.1...main).
+Notable user-facing changes are recorded here. For technical history, see [Git commits](https://github.com/biplov13b/KaiHatch/commits/main).
+
+## [v1.2.0]
+
+### Added
+- **RAR support:** open, check, preview and unpack RAR4 and RAR5 archives, including password-protected ones. In place works for RARs that are not solid and have readable file names. Multi-part RARs are not supported yet.
+- Photos open in the file viewer without unpacking the archive.
+- A question before In place starts, with Standard one tap away.
+- Show and hide button for passwords.
+- A note when Android may stop a very long job in the background.
+
+### Changed
+- Every screen, dialog and notification has a new, simpler design, in light and dark and with every accent color. "Hatch Mode" is now called **In place**.
+- The app is smoother: tabs stay ready, and large archives are listed faster.
+- File counts leave out folders.
+- A damaged file no longer stops the rest of a ZIP. Standard skips it. In place keeps what could be read. KaiHatch names the damaged files.
+- After a Standard unpack, only the result is shown.
+- An opened folder stands out from the ones around it.
+
+### Fixed
+- ZIPs that contain empty files unpack and verify again.
+- The password is checked before anything is changed. ZIPs with AES encryption, which are not supported, get their own message.
+- Split archives: the parts are kept until the joined file is complete and checked.
+- Files with the same name no longer replace each other. Names change only when Android can't store them, and the log lists the original names.
+- When unpacking fails, the real reason is shown.
+- Logs keep every line, and a cleared log stays cleared.
+- A folder chosen while the app is starting is kept.
+- The licenses page shows all of its text.
+
+### Compatibility & notes
+- Android 7.0+. Updates over earlier versions and keeps your settings.
+- In place still removes the archive as it unpacks. Use Standard to keep it.
 
 ## [v1.1.0] — 2026-11-23
 

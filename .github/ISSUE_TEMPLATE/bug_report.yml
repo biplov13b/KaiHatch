@@ -25,8 +25,8 @@ body:
       description: Exact steps to reproduce the behavior.
       placeholder: |
         1. Select a .zip archive in ...
-        2. Choose Hatch Mode / Standard Mode ...
-        3. Tap Extract ...
+        2. Choose In place / Standard ...
+        3. Tap Unpack ...
         4. Observe error ...
     validations:
       required: true
@@ -64,7 +64,7 @@ body:
     id: archive_details
     attributes:
       label: Archive Format and Approximate Size
-      description: Format (.zip, .7z, .apk, .tar.gz, etc.), approximate file size, and whether it contains large DEFLATE/STORED files or encryption.
+      description: Format (.zip, .7z, .rar, .apk, .tar.gz, etc.), approximate file size, and whether it contains large DEFLATE/STORED files or encryption.
       placeholder: "e.g., .zip, ~1.8 GB (multiple MP4 files, unencrypted)"
     validations:
       required: true
@@ -75,8 +75,8 @@ body:
       label: Extraction Mode
       description: Which mode or feature was being used when the bug occurred?
       options:
-        - Hatch Mode (In-place low-storage extraction)
-        - Standard Mode (Non-destructive extraction)
+        - In place (removes the archive as it unpacks)
+        - Standard (keeps the archive)
         - Pack Studio (Archive creation / compression)
         - Archive Explorer / Preview
         - Space Lab (Synthetic benchmark)
@@ -91,7 +91,7 @@ body:
       description: Please indicate whether the source archive or extracted output was affected.
       options:
         - No — all files and archives are intact
-        - Yes — source archive was partially truncated or modified (Hatch Mode)
+        - Yes — source archive was partially truncated or modified (In place)
         - Yes — extracted output files were incomplete or corrupted
         - Unsure
     validations:
@@ -101,7 +101,7 @@ body:
     id: logs_screenshots
     attributes:
       label: Relevant Logs and Screenshots
-      description: Paste any output from the in-app I/O Console, logcat stack traces, or attach screenshots (redact any personal filenames or paths).
+      description: Paste any output from the in-app Logs, logcat stack traces, or attach screenshots (redact any personal filenames or paths).
       render: shell
     validations:
       required: false

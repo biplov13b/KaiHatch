@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="docs/assets/kaihatch-header.svg" alt="KaiHatch — Extract more. Use less space." width="100%" />
-</p>
-
-<p align="center">
   <img src="docs/assets/kaihatch-app-icon.png" alt="KaiHatch app icon" width="96" />
 </p>
 
@@ -28,56 +24,86 @@
 <p align="center">
   <a href="#why-kaihatch">Why KaiHatch?</a> ·
   <a href="#features">Features</a> ·
-  <a href="#screenshots">Screenshots</a> ·
   <a href="#supported-formats">Formats</a> ·
   <a href="#installation--updates">Install</a> ·
   <a href="#safety--limitations">Safety</a>
+</p>
+
+<p align="center">
+  <img src="docs/media/inplace.webp" width="270" alt="Unpack in place is tapped for Holiday 2026.zip and confirmed. The progress runs to 100 percent while the archive frees its space, and the finished folder opens." />
+  <img src="docs/media/check.webp" width="270" alt="Quick check and Full verify pass for a RAR file. Compare storage then shows that Standard needs 2.9 GB at its peak and In place 1.7 GB." />
+  <img src="docs/media/resume.webp" width="270" alt="An interrupted unpack is resumed at 40 percent, paused, resumed again and finished." />
+</p>
+
+<p align="center">
+  <sub>Unpack in place &nbsp;·&nbsp; Check first, compare storage &nbsp;·&nbsp; Resume after an interruption</sub>
+</p>
+
+<p align="center">
+  <img src="docs/media/browse.webp" width="270" alt="In Explorer the Photos folder of an archive is opened and a photo is shown without unpacking the archive." />
+  <img src="docs/media/pack.webp" width="270" alt="In Pack Studio the format is changed to 7Z and the compression to Smallest. The archive is then created." />
+  <img src="docs/media/look.webp" width="270" alt="In Settings the accent color changes from blue to green, violet and red, the theme changes to light, and the language list opens." />
+</p>
+
+<p align="center">
+  <sub>Look inside and preview &nbsp;·&nbsp; Make archives &nbsp;·&nbsp; Your theme, color and language</sub><br />
+  <sub>The app's own screens, played with sample files.</sub>
 </p>
 
 ---
 
 ## Why KaiHatch?
 
-Ordinarily, extracting a large archive means keeping **the original archive and the extracted files** on your device at the same time. When storage is almost full, that can be a problem.
+Unpacking a large archive usually means keeping **the archive and the unpacked files** on your phone at the same time. When storage is almost full, that can be a problem.
 
 KaiHatch gives you two choices:
 
-| **Standard Extraction** | **In-Place Extraction (Hatch Mode)** |
+| **Standard** | **In place (Hatch Mode)** |
 | --- | --- |
-| Keeps the original archive untouched. | Progressively consumes the source archive and reclaims its space during extraction. |
-| Best when you want to preserve the original. | Best when available storage is limited and you no longer need the full original archive. |
-
-For example, when a 1 GB archive contains 2 GB of files, Standard Mode may need roughly 2 GB of **additional** free space. Hatch Mode can reuse space released from the archive as extraction progresses. The actual peak requirement depends on the archive's contents, working space, and your storage provider—so KaiHatch shows a **Storage Planner** before you start.
+| Keeps the archive untouched. | Shrinks the archive while its files come out, so its space is freed along the way. |
+| Best when you want to keep the archive. | Best when storage is short and you no longer need the archive. |
 
 <p align="center">
-  <img src="docs/assets/kaihatch-overview.webp" alt="Standard extraction compared with progressive in-place extraction" width="760" />
+  <img src="docs/media/two-ways.webp" alt="Two storage bars. With Standard the archive stays while the files are added, and the phone runs out of space. With In place the archive shrinks as the files grow, and everything fits." width="760" />
 </p>
 
-> **Important:** Hatch Mode is destructive. It changes and progressively shrinks the original archive. Choose **Standard Extraction** when keeping your original archive is essential.
+For example, when a 1 GB archive holds 2 GB of files, Standard needs roughly 2 GB of **extra** free space. In place reuses the space that the archive gives back. The real peak depends on the archive, the working space and your storage, so KaiHatch shows an estimate under **Compare storage** before you start.
+
+> **Important:** In place removes the archive as it unpacks. Choose **Standard** when you need to keep it.
 
 ## Features
 
-### Extract with confidence
+### Know before you start
 
-- **Storage Planner:** Compare estimated peak storage needs for Standard and Hatch modes, including temporary working space and a safety reserve.
-- **Verify Before Hatch:** Run a read-only **Quick Check** for structure and headers, or **Full Verify** to stream supported payloads and check integrity/CRC32 without changing the source.
-- **Live extraction controls:** Follow progress, speed, reclaimed space, verification status, and Pause / Resume / Stop actions.
-- **Archive preview and browsing:** Inspect archive contents and browse your extracted files; create new archives through **Pack Studio**.
+- **Compare storage:** See the estimated peak of Standard and In place, with working space and a safety reserve.
+- **Quick check and Full verify:** Check the structure and headers, or read every file against its checksum. Neither changes the archive.
+- **Explorer:** Look inside an archive, preview photos and text, and unpack only the files you pick.
+
+### Unpack
+
+- **ZIP, 7Z, RAR, TAR and more**, with passwords for supported archives. See [Supported formats](#supported-formats).
+- **Live progress** with speed and freed space, in the app and in a notification, with Pause, Resume and Stop.
+- **Damaged files don't stop the rest** where the format allows it. KaiHatch names them, so you know what is missing.
+- **Split archives:** Pick any part of a split ZIP or 7Z. The parts are removed only after the joined archive has been checked.
+- **Safe file names:** A file is renamed only if Android can't store its name or it would overwrite another file. The log lists the original names.
+
+### Make archives
+
+- **Pack Studio** makes ZIP, 7Z, TAR and TAR.GZ archives, with a choice of compression. ZIP archives can have a password.
 
 ### Recover from interruptions
 
-- **Crash-safe checkpoints:** Recovery journals and transactional checkpoints help preserve progress across supported interrupted Hatch Mode operations, including recoverable large DEFLATE tail-swaps.
-- **Resume extraction:** Continue an eligible interrupted extraction after an unexpected app shutdown.
-- **Restore Remaining ZIP:** Rebuild a usable ZIP/ZIP64 archive **in place** from entries that have not yet been extracted, when recovery checks permit it. A deliberate Stop also attempts safe ZIP restoration.
-- **Persistent I/O Console:** Keep extraction and recovery logs across app sessions until you clear them.
+- **Resume unpacking:** Progress is saved while In place works, so a supported unpack can continue after the app was closed.
+- **Restore the ZIP:** Turn what is left of a ZIP back into a working archive with the files that were not unpacked yet, without a second copy. Stop tries this too.
+- **Logs:** Kept between app starts until you clear them.
 
 Recovery and restoration are **conditional**, not guaranteed after every interruption. See [Safety & Limitations](#safety--limitations).
 
 ### Built for Android
 
-- **Material 3 Expressive UI:** Animated, expandable Settings; themes, accent palettes, and haptic feedback.
+- **Your look:** Light and dark themes, five accent colors or the colors of your wallpaper.
 - **32 language options:** In-app language picker, with system-language selection where supported.
-- **Local storage support:** Internal storage, Downloads, and compatible SD/USB storage via Android's Storage Access Framework (SAF). Optional **All Files Access** can improve direct local-file access and recovery compatibility.
+- **Local storage support:** Internal storage, Downloads, and compatible SD/USB storage via Android's Storage Access Framework (SAF). Optional **All Files Access** makes resuming faster and safer.
 - **Built-in GitHub updates:** Check for a new stable release in **Settings → About**, receive update notifications, and download an APK verified against its SHA-256, package, version, and signing certificate. Installation uses Android's system installer and requires your confirmation.
 
 <details>
@@ -90,63 +116,22 @@ Japanese · Korean · Chinese (Simplified) · Chinese (Traditional) · Indonesia
 
 </details>
 
-## Screenshots
-
-**Plan, inspect, and verify**
-
-<p align="center">
-  <a href="docs/screenshots/10-unpack-setup.png"><img src="docs/screenshots/10-unpack-setup.png" alt="Archive selected with extraction modes" width="30%" /></a>
-  &nbsp;
-  <a href="docs/screenshots/11-storage-planner.png"><img src="docs/screenshots/11-storage-planner.png" alt="Estimated peak storage comparison" width="30%" /></a>
-  &nbsp;
-  <a href="docs/screenshots/12-verify-before-hatch.png"><img src="docs/screenshots/12-verify-before-hatch.png" alt="Quick Check and Full Verify results" width="30%" /></a>
-</p>
-
-**Extract, recover, and manage**
-
-<p align="center">
-  <a href="docs/screenshots/13-live-extraction.png"><img src="docs/screenshots/13-live-extraction.png" alt="Live in-place extraction with reclaimed storage" width="30%" /></a>
-  &nbsp;
-  <a href="docs/screenshots/14-crash-recovery.png"><img src="docs/screenshots/14-crash-recovery.png" alt="Resume extraction or restore remaining ZIP" width="30%" /></a>
-  &nbsp;
-  <a href="docs/screenshots/15-settings-permissions.png"><img src="docs/screenshots/15-settings-permissions.png" alt="Expandable Settings and permissions" width="30%" /></a>
-</p>
-
-**Make it yours**
-
-<p align="center">
-  <a href="docs/screenshots/16-language-picker.png"><img src="docs/screenshots/16-language-picker.png" alt="Searchable app language picker" width="34%" /></a>
-</p>
-
-<details>
-<summary>First-launch onboarding and permissions</summary>
-
-<p align="center">
-  <a href="docs/screenshots/17-onboarding-permissions.png"><img src="docs/screenshots/17-onboarding-permissions.png" alt="Optional notifications, All Files Access, and destination setup" width="38%" /></a>
-</p>
-
-</details>
-
 ## Supported formats
 
-| Format | Standard Extraction | Hatch Mode | Notes |
+| Format | Standard | In place | Notes |
 | --- | :---: | :---: | --- |
 | ZIP / ZIP64 / JAR / APK | ✅ | ✅ | In-place support for compatible `STORED` and `DEFLATE` entries; eligible ZIP/ZIP64 restoration. |
 | TAR (uncompressed) | ✅ | ✅ | Header/checksum validation; TAR does not carry per-file CRC32 checksums. |
-| 7z (non-solid) | ✅ | ✅* | Hatch Mode requires independently accessible blocks and compatible storage. |
-| 7z (solid) | ✅ | ❌ | Use Standard Extraction. |
-| TAR.GZ / TGZ / GZ | ✅ | ❌ | Forward-only compressed stream; Standard Extraction only. |
-| RAR (RAR4 and RAR5) | ✅ | ✅* | Opening and unpacking only, including passwords. Hatch Mode needs a non-solid archive with readable file names. Multi-part sets are not supported yet. |
+| 7z (non-solid) | ✅ | ✅* | In place needs blocks that can be read on their own, and compatible storage. |
+| 7z (solid) | ✅ | ❌ | Use Standard. |
+| TAR.GZ / TGZ / GZ | ✅ | ❌ | Can only be read from start to end, so Standard only. |
+| RAR (RAR4 and RAR5) | ✅ | ✅* | Opening and unpacking only, including passwords. In place needs a non-solid archive with readable file names. Multi-part RARs are not supported yet. |
 
-\* Actual Hatch Mode eligibility depends on the archive layout and the storage provider. KaiHatch does not silently switch from Hatch Mode to Standard Extraction when an in-place operation is unsupported.
+\* Whether In place works depends on the archive and the storage. KaiHatch never switches between the two on its own.
 
-**Passwords:** Password-based extraction is available for compatible archives, including supported ZipCrypto ZIP and 7z cases. Not every encryption or compression method is supported; unsupported entries are rejected rather than assumed safe for Hatch Mode.
+**Passwords:** Password-protected ZIP (ZipCrypto), 7z and RAR archives are supported. ZIPs with AES encryption are not, and KaiHatch says so before anything is changed.
 
-## How Hatch Mode works
-
-<p align="center">
-  <img src="docs/assets/hatch-mode.webp" alt="Extract, verify, and reclaim archive space" width="680" />
-</p>
+## How In place works
 
 1. **Inspect and plan.** Read the archive index (the central directory in a ZIP), check storage capabilities, and estimate working-space requirements.
 2. **Work backwards.** Process eligible archive entries in reverse physical order, starting near the end of the file.
@@ -154,7 +139,7 @@ Japanese · Korean · Chinese (Simplified) · Chinese (Traditional) · Indonesia
 4. **Record progress.** Persist recovery checkpoints in a `.hatchstate.json` journal before destructive changes. Large `STORED`/`DEFLATE` entries use additional bounded/chunked extraction strategies where applicable.
 5. **Reclaim space.** Progressively truncate the source archive (`ftruncate()`) as verified work completes.
 
-For recoverable interruptions, KaiHatch validates its saved journal, source archive, and output before presenting **Resume** or **Restore Remaining ZIP**. ZIP restoration rebuilds the remaining archive's directory metadata **without creating a second full archive or recompressing the remaining payloads**.
+For recoverable interruptions, KaiHatch validates its saved journal, source archive, and output before offering **Resume unpacking** or **Restore the ZIP**. Restoring rebuilds the remaining archive's directory metadata **without creating a second full archive or recompressing the remaining payloads**.
 
 ## Installation & updates
 
@@ -169,12 +154,12 @@ Archive extraction, verification, browsing, and compression work **offline**. Ne
 
 ## Safety & limitations
 
-- **Hatch Mode consumes the source.** Already-extracted entries have been removed from it; **Restore Remaining ZIP does not recreate the original complete archive**.
+- **In place uses up the archive.** Already-extracted entries have been removed from it; **Restore the ZIP does not bring back the complete original**.
 - **Recovery is eligibility-checked.** It requires intact checkpoints and accessible, consistent source/output files. Unexpected storage errors, external file changes, deleted app data, or unsupported providers may prevent recovery. If checks fail, KaiHatch refuses potentially unsafe recovery.
-- **Restoration is format-limited.** In-place **Restore Remaining ZIP** applies to eligible ZIP/ZIP64 archives, not solid 7z, TAR, or arbitrary split archives.
-- **Provider capabilities matter.** Hatch Mode needs seekable, writable storage with reliable positional I/O, truncation, and syncing. Some SAF/cloud-backed or read-only providers cannot support it. SAF remains available without optional All Files Access, subject to provider capabilities.
+- **Restoration is format-limited.** **Restore the ZIP** applies to eligible ZIP/ZIP64 archives, not 7z, RAR or TAR.
+- **Provider capabilities matter.** In place needs seekable, writable storage with reliable positional I/O, truncation, and syncing. Some SAF/cloud-backed or read-only providers cannot support it. SAF remains available without optional All Files Access, subject to provider capabilities.
 - **Pre-verification varies by format.** ZIP CRC32 checks provide payload-integrity verification when supported; TAR's header checksum cannot establish end-to-end payload integrity.
-- **A pre-extraction check is not a guarantee.** Hardware failures, damaged archives, or changes in free space can still interrupt extraction. Use Standard Extraction when preserving the archive is more important than saving space.
+- **A pre-extraction check is not a guarantee.** Hardware failures, damaged archives, or changes in free space can still interrupt extraction. Use Standard when preserving the archive is more important than saving space.
 
 ## Build & test
 
