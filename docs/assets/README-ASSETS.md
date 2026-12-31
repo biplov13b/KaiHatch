@@ -6,6 +6,7 @@ This directory contains the complete, self-contained visual media pack for the *
 
 | Asset Filename | Dimensions | Format & Specification | Actual File Size | Recommended Placement |
 | :--- | :--- | :--- | :--- | :--- |
+| `kaihatch-banner.png` | `2560 × 800` | PNG banner (name, formats and two app screens with sample files) | **594 KB** (608,035 bytes) | Top of the main page |
 | `extraction-modes.svg` | `1000 × 500` | Static SVG (Comparison cards + data loss warning) | **7.3 KB** (7,511 bytes) | Inside the *Extraction Modes & Safety* section |
 | `storage-comparison.svg` | `1000 × 420` | Static SVG (Conceptual disk usage bars) | **6.5 KB** (6,607 bytes) | Inside the *Why Progressive Extraction Matters* section |
 | `features/progressive-extraction.svg` | `64 × 64` | Static SVG Icon | **1003 B** (1,003 bytes) | README Feature Grid |

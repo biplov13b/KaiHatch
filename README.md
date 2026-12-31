@@ -1,12 +1,9 @@
 <p align="center">
-  <img src="docs/assets/kaihatch-app-icon.png" alt="KaiHatch app icon" width="96" />
+  <img src="docs/assets/kaihatch-banner.png" alt="KaiHatch. Extract smarter. Use less space. Opens ZIP, 7Z, RAR and TAR archives. Two phones show an archive being unpacked in place and the finished folder." width="100%" />
 </p>
 
-<h1 align="center">KaiHatch</h1>
-
 <p align="center">
-  <strong>An Android port of <a href="https://github.com/xevrion/hatchzip">HatchZip</a> by <a href="https://github.com/xevrion">xevrion</a>, with additional features.</strong><br />
-  Extract smarter. Use less space.
+  <strong>An Android port of <a href="https://github.com/xevrion/hatchzip">HatchZip</a> by <a href="https://github.com/xevrion">xevrion</a>, with additional features.</strong>
 </p>
 
 <p align="center">
